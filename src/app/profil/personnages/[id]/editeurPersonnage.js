@@ -42,7 +42,11 @@ function Couleurs({ lignes, setLignes, coloriage }) {
         const rows = lignes.filter((r) => r.groupe === groupe);
         return (
           <section key={groupe} className="carte" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <b style={{ fontSize: '1rem' }}>{groupe}</b>
+            <Deroulant titre="Changer le groupe" ariaLabel={`Groupe ${groupe} : toucher pour le changer`} value={groupe} recherche={false}
+              onChange={(g) => setLignes((l) => l.map((r) => (r.groupe === groupe ? { ...r, groupe: g } : r)))}
+              options={GROUPES.map((g) => ({ valeur: g, label: g }))}
+              style={{ background: 'transparent', border: 'none', padding: '2px 0', margin: 0, width: 'auto', alignSelf: 'flex-start', gap: '6px',
+                color: 'var(--btn)', fontWeight: 800, fontSize: '1.05rem' }} />
             {rows.map((r, i) => {
               const sym = coloriage ? symboleDans(coloriage, r.num) : null;
               return (
@@ -56,10 +60,8 @@ function Couleurs({ lignes, setLignes, coloriage }) {
                   )}
                   <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '4px' }}>
                     <input placeholder="Utilisation (ex: Pelage, ombre pelage)" aria-label="Utilisation de la couleur" maxLength={100}
-                      value={r.label} onChange={(e) => setRow(r.id, { label: e.target.value })} style={{ margin: 0, width: '100%', fontWeight: 700 }} />
+                      value={r.label} onChange={(e) => setRow(r.id, { label: e.target.value })} style={{ margin: 0, width: '100%' }} />
                     <ChampCodeCouleur value={r.num} hex={r.hex} label={r.label} onChange={(num, hex) => setRow(r.id, { num, hex })} />
-                    <Deroulant compact titre="Groupe" ariaLabel="Groupe de la couleur" value={r.groupe} recherche={false}
-                      onChange={(g) => setRow(r.id, { groupe: g })} options={GROUPES.map((g) => ({ valeur: g, label: `Groupe : ${g}` }))} />
                   </div>
                   <div className="actions-code">
                     <button type="button" className="fleche" disabled={i === 0} aria-label="Monter" onClick={() => deplacer(r, -1)}>▲</button>

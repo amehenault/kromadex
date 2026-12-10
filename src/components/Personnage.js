@@ -95,7 +95,7 @@ export function CouleursLecture({ codes, coloriage }) {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
       {GROUPES.filter((g) => lignes.some((r) => r.groupe === g)).map((groupe) => (
         <section key={groupe} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <b style={{ fontSize: '0.95rem', borderBottom: '1px solid var(--bordure-carte)', paddingBottom: '2px' }}>{groupe}</b>
+          <b style={{ fontSize: '1rem', color: 'var(--btn)', borderBottom: '1px solid var(--bordure-carte)', paddingBottom: '2px' }}>{groupe}</b>
       {lignes.filter((r) => r.groupe === groupe).map((r, j) => {
         const sym = coloriage ? symboleDans(coloriage, r.num) : null;
         return (
@@ -111,7 +111,7 @@ export function CouleursLecture({ codes, coloriage }) {
             )}
             <Pastille hex={r.hex} taille={24} />
             <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
-              {r.label && <b style={{ display: 'block', fontSize: '0.92rem' }}>{r.label}</b>}
+              {r.label && <span style={{ display: 'block', fontSize: '0.92rem' }}>{r.label}</span>}
               <small style={{ color: 'var(--texte-secondaire)' }}>{r.num || '?'}</small>
             </span>
           </div>

@@ -115,7 +115,11 @@ export default function Recadrage({ source, ratio = 3 / 4, coteMax = 1400, onVal
     const canvas = document.createElement('canvas');
     canvas.width = sortieL;
     canvas.height = sortieH;
-    canvas.getContext('2d').drawImage(img, vue.cx - l / 2, vue.cy - h / 2, l, h, 0, 0, sortieL, sortieH);
+    const ctx = canvas.getContext('2d');
+    // Fond blanc : les images sans fond (PNG transparents) ne deviennent pas noires en JPEG.
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, sortieL, sortieH);
+    ctx.drawImage(img, vue.cx - l / 2, vue.cy - h / 2, l, h, 0, 0, sortieL, sortieH);
     const blob = await new Promise((ok) => canvas.toBlob(ok, 'image/jpeg', 0.85));
     if (blob) onValider(blob);
     else setErreur("L'image n'a pas pu être recadrée.");

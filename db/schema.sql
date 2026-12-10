@@ -779,3 +779,6 @@ create table if not exists personnage_likes (
   personnage_id int not null references personnages(id) on delete cascade,
   primary key (user_id, personnage_id)
 );
+
+;
+alter table personnages add column if not exists vignette_b64 text;

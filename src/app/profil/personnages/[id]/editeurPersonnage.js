@@ -100,13 +100,16 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
   const [retirerImage, setRetirerImage] = useState(false);
   const [apercu, setApercu] = useState(personnage.a_image ? imagePersonnage(personnage) : null);
   const [aRecadrer, setARecadrer] = useState(null);
+  const [aRonder, setARonder] = useState(null);
+  const [vignette, setVignette] = useState(null);
+  const [apercuRond, setApercuRond] = useState(personnage.a_image ? `/api/personnages/${personnage.id}/image?rond=1&v=${new Date(personnage.maj_le).getTime()}` : null);
   const [photoOrigine, setPhotoOrigine] = useState(null);
   const [coloriage, setColoriage] = useState(null);
   const [busy, setBusy] = useState(false);
   const [erreur, setErreur] = useState('');
   const [enregistre, setEnregistre] = useState(false);
 
-  const etat = JSON.stringify({ f, sections, image: Boolean(image), retirerImage });
+  const etat = JSON.stringify({ f, sections, image: Boolean(image), vignette: Boolean(vignette), retirerImage });
   const [depart, setDepart] = useState(etat);
   const { liberer } = useGardeQuitter(etat !== depart, `Es-tu ${acc('sûre', 'sûr')} de vouloir quitter ? Tes changements ne sont pas enregistrés.`);
 
@@ -124,7 +127,9 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
   }
   function recadree(b) {
     setPhotoOrigine(aRecadrer); setARecadrer(null);
-    setImage(b); setApercu(URL.createObjectURL(b)); setRetirerImage(false);
+    const url = URL.createObjectURL(b);
+    setImage(b); setApercu(url); setApercuRond(url); setVignette(null); setRetirerImage(false);
+    setARonder(b);
   }
 
   // Copie les couleurs d'un coloriage lié (sans les numéros, qui changent d'une page à l'autre),
@@ -149,6 +154,7 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
     fd.append('partagee', f.partagee ? '1' : '0');
     fd.append('codes', JSON.stringify(sections));
     if (image) fd.append('image', image, 'image.jpg');
+    if (vignette) fd.append('vignette', vignette, 'rond.jpg');
     if (retirerImage) fd.append('retirer_image', '1');
     const r = await fetch('/api/personnages', { method: 'POST', body: fd });
     const d = await r.json().catch(() => ({}));
@@ -207,8 +213,14 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
           {apercu && (
             <div style={{ display: 'flex', gap: '6px' }}>
               <button type="button" className="btn alt" aria-label="Recadrer" onClick={() => setARecadrer(photoOrigine || apercu)} style={{ flex: 1, minHeight: '44px' }}><Crop size={16} aria-hidden="true" /></button>
-              <button type="button" className="btn alt" aria-label="Retirer la photo" onClick={() => { setImage(null); setApercu(null); setPhotoOrigine(null); setRetirerImage(true); }} style={{ flex: 1, minHeight: '44px' }}><Trash2 size={16} aria-hidden="true" /></button>
+              <button type="button" className="btn alt" aria-label="Retirer la photo" onClick={() => { setImage(null); setApercu(null); setPhotoOrigine(null); setVignette(null); setApercuRond(null); setRetirerImage(true); }} style={{ flex: 1, minHeight: '44px' }}><Trash2 size={16} aria-hidden="true" /></button>
             </div>
+          )}
+          {apercuRond && (
+            <button type="button" className="btn alt" onClick={() => setARonder(image || apercu)} aria-label="Choisir ce qu’on voit dans le rond"
+              style={{ minHeight: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '0.8rem', padding: '4px 6px' }}>
+              <img src={apercuRond} alt="" style={{ width: 32, height: 32, borderRadius: '50%', objectFit: 'cover', flex: '0 0 auto' }} /> Rond
+            </button>
           )}
         </div>
         <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -260,6 +272,11 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
       </div>
 
       {aRecadrer && <Recadrage source={aRecadrer} onValider={recadree} onFermer={() => setARecadrer(null)} />}
+      {aRonder && (
+        <Recadrage source={aRonder} ratio={1} coteMax={400} rond titre="Choisir le rond"
+          aide="Place le visage dans le rond : c’est ce qu’on verra quand tu lies le personnage. Glisse la photo et pince pour zoomer."
+          onValider={(b) => { setVignette(b); setApercuRond(URL.createObjectURL(b)); setARonder(null); }} onFermer={() => setARonder(null)} />
+      )}
     </div>
   );
 }

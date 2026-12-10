@@ -5,7 +5,7 @@ import Feuille from './Feuille';
 
 const ZOOM_MAX = 4;
 
-export default function Recadrage({ source, ratio = 3 / 4, coteMax = 1400, onValider, onFermer }) {
+export default function Recadrage({ source, ratio = 3 / 4, coteMax = 1400, onValider, onFermer, titre = 'Recadrer la photo', aide, rond }) {
   const cadre = useRef(null);
   const [img, setImg] = useState(null);
   const [W, setW] = useState(0);
@@ -121,11 +121,11 @@ export default function Recadrage({ source, ratio = 3 / 4, coteMax = 1400, onVal
 
   const s = echelleBase * (vue?.z || 1);
   return (
-    <Feuille titre="Recadrer la photo" onFermer={onFermer}>
+    <Feuille titre={titre} onFermer={onFermer}>
       {erreur && <p className="erreur" style={{ margin: 0 }}>{erreur}</p>}
       {img && (
         <>
-          <small style={{ color: 'var(--texte-secondaire)' }}>Glisse la photo pour la placer. Pince à deux doigts ou utilise le curseur pour zoomer.</small>
+          <small style={{ color: 'var(--texte-secondaire)' }}>{aide || 'Glisse la photo pour la placer. Pince à deux doigts ou utilise le curseur pour zoomer.'}</small>
           <div ref={cadre} onPointerDown={debut} onPointerMove={bouger} onPointerUp={fin} onPointerCancel={fin}
             style={{ position: 'relative', width: '100%', maxWidth: '340px', margin: '0 auto', aspectRatio: `${ratio}`, overflow: 'hidden',
               borderRadius: 'var(--rayon-m)', border: '2px solid var(--couleur-secondaire)', background: 'var(--blanc)', touchAction: 'none', cursor: 'grab', userSelect: 'none' }}>
@@ -133,6 +133,9 @@ export default function Recadrage({ source, ratio = 3 / 4, coteMax = 1400, onVal
               <img src={img.src} alt="" draggable={false}
                 style={{ position: 'absolute', left: 0, top: 0, width: img.naturalWidth, height: img.naturalHeight, maxWidth: 'none', transformOrigin: '0 0',
                   transform: `translate(${W / 2 - vue.cx * s}px, ${H / 2 - vue.cy * s}px) scale(${s})`, pointerEvents: 'none' }} />
+            )}
+            {rond && (
+              <span aria-hidden="true" style={{ position: 'absolute', inset: 0, borderRadius: '50%', boxShadow: '0 0 0 9999px rgb(0 0 0 / 0.5)', border: '2px dashed var(--blanc)', pointerEvents: 'none' }} />
             )}
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', width: '100%', maxWidth: '340px', margin: '0 auto' }}>

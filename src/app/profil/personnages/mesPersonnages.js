@@ -77,7 +77,7 @@ export default function MesPersonnages() {
       {liste === null && <p>Chargement…</p>}
       {liste && !liste.length && <p style={{ color: 'var(--texte-secondaire)', textAlign: 'center' }}>Aucun personnage pour l’instant. Crée-en un ici ou depuis la fiche d’un coloriage.</p>}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '10px' }}>
+      <div className="grille-personnages">
         {visibles.map((p) => (
           <Link key={p.id} href={`/profil/personnages/${p.id}`} className="carte"
             style={{ display: 'flex', flexDirection: 'column', gap: '6px', minWidth: 0, color: 'inherit', textDecoration: 'none' }}>

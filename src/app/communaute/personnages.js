@@ -64,7 +64,7 @@ export default function Personnages() {
         </p>
       )}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '10px' }}>
+      <div className="grille-personnages">
         {(liste || []).map((p) => (
           <div key={p.fiche_id} role="button" tabIndex={0} className="carte" onClick={() => setOuvert(p.fiche_id)} onKeyDown={(e) => e.key === 'Enter' && setOuvert(p.fiche_id)}
             style={{ cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: '6px', minWidth: 0 }}>

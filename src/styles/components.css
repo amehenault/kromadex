@@ -748,6 +748,11 @@ div.vide {
   .grille-mes-tomes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
+.grille-personnages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 600px) {
+  .grille-personnages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 /* --- MENU DÉROULANT --- */
 .deroulant {
   display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-width: 0;

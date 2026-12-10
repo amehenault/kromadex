@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { UserRound, Lightbulb, Copy, BookOpen } from 'lucide-react';
+import { Lightbulb, Copy, BookOpen } from 'lucide-react';
+import IconePrincesse from '@/components/IconePrincesse';
 import { Glyph } from './SymbolPicker';
 import Deroulant from './Deroulant';
 import Feuille from './Feuille';
@@ -33,7 +34,7 @@ export function PhotoPersonnage({ p, taille }) {
       width: taille || '100%', aspectRatio: '3 / 4', borderRadius: 'var(--rayon-m)', overflow: 'hidden', background: 'var(--carte)',
       border: '1px solid var(--bordure-carte)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--texte-secondaire)', flex: '0 0 auto',
     }}>
-      {p.a_image ? <img src={imagePersonnage(p)} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <UserRound size={32} aria-hidden="true" />}
+      {p.a_image ? <img src={imagePersonnage(p)} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <IconePrincesse size={32} aria-hidden="true" />}
     </span>
   );
 }

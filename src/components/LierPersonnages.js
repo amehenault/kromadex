@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
-import { X, Plus, Search, Check, UserRound } from 'lucide-react';
+import { X, Plus, Search, Check } from 'lucide-react';
+import IconePrincesse from '@/components/IconePrincesse';
 import Feuille from './Feuille';
 
 // Personnages liés à un coloriage : on les choisit parmi ses personnages ou on en crée un nouveau.
@@ -74,7 +75,7 @@ export default function LierPersonnages({ valeur, onChange }) {
                 style={{ minHeight: '48px', display: 'flex', alignItems: 'center', gap: '10px', textAlign: 'left', padding: '6px 10px' }}>
                 {p.a_image
                   ? <img src={`/api/personnages/${p.id}/image?v=${new Date(p.maj_le).getTime()}`} alt="" style={{ width: 36, height: 36, borderRadius: '50%', objectFit: 'cover', flex: '0 0 auto' }} />
-                  : <UserRound size={22} aria-hidden="true" style={{ flex: '0 0 auto' }} />}
+                  : <IconePrincesse size={22} aria-hidden="true" style={{ flex: '0 0 auto' }} />}
                 <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
                   {p.nom}{p.univers ? <small style={{ display: 'block', fontWeight: 400 }}>{p.univers}</small> : null}
                 </span>

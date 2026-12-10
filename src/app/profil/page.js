@@ -36,8 +36,8 @@ import {
   Compass,
   CalendarClock,
   AlertTriangle,
-  UserRound,
 } from 'lucide-react';
+import IconePrincesse from '@/components/IconePrincesse';
 import { recompensesDe } from '@/lib/recompensesServeur';
 import { rappelsDuJour } from '@/lib/planification';
 import MesRecompenses from '@/components/MesRecompenses';
@@ -530,7 +530,7 @@ export default async function ProfilPage() {
         </Link>
 
         <Link href="/profil/personnages" className="btn profil-acces-lien">
-          <UserRound size={22} aria-hidden="true" />
+          <IconePrincesse size={22} aria-hidden="true" />
           <span>Personnages</span>
         </Link>
 

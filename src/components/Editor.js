@@ -15,7 +15,8 @@ import { appliquerCode, codeDuSymbole } from '@/lib/codesCouleurs';
 import { debutDoublePage, estDoublePage, numeroDoublePage } from '@/lib/doublePage';
 import { X, Camera, AlertTriangle, Check, Crop } from 'lucide-react';
 import Deroulant from './Deroulant';
-import LierPersonnages, { PersonnageSection } from './LierPersonnages';
+import { PersonnageSection } from './LierPersonnages';
+import { ChessQueen as IconePersonnage } from 'lucide-react';
 
 const uid = () => crypto.randomUUID();
 const groupeVide = () => ({ id: uid(), name: '', rows: [{ id: uid(), label: '', sym: 'A', num: '' }] });
@@ -279,7 +280,7 @@ function Groupe({ g, maj, retirer, enExport, colonnes = 2, changerCode, codePour
   );
 }
 
-export default function Editor({ page, initial, bibliotheque = [], mesTypes = [], tomeCatalogue = null, palette: paletteInitiale = null, personnages: personnagesInitiaux = [] }) {
+export default function Editor({ page, initial, bibliotheque = [], mesTypes = [], tomeCatalogue = null, palette: paletteInitiale = null }) {
   const acc = useAccord();
   const [palette, setPalette] = useState(paletteInitiale);
   const pageRef = useRef(null);
@@ -298,7 +299,6 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
     && (!tomeChoisi?.total || premiere < tomeChoisi.total);
   const pageFinale = double && doublePossible ? numeroDoublePage(premiere) : f.page_no;
   const [groupes, setGroupes] = useState(() => normaliser(page?.codes));
-  const [personnages, setPersonnages] = useState(personnagesInitiaux);
   const [image, setImage] = useState(null);
   const [apercu, setApercu] = useState(page?.has_image ? `/api/pages/${page.id}/image?s=${page.img_size || 0}` : null);
   const [photoOrigine, setPhotoOrigine] = useState(null);
@@ -314,9 +314,9 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
       window.history.replaceState(null, '', window.location.pathname);
     }
   }, []);
-  const etat = (idPalette, persos = personnages) => JSON.stringify({ f, double, groupes, publiee, typeColo, palette: idPalette, image: Boolean(image), persos: persos.map((p) => p.id) });
+  const etat = (idPalette) => JSON.stringify({ f, double, groupes, publiee, typeColo, palette: idPalette, image: Boolean(image) });
   const etatPage = etat(palette?.id || null);
-  const etatDepart = useRef(page ? etat(page.palette_id || null, personnagesInitiaux) : etatPage);
+  const etatDepart = useRef(page ? etat(page.palette_id || null) : etatPage);
   const { confirmer: confirmerQuitter, liberer: libererPage } = useGardeQuitter(etatPage !== etatDepart.current,
     `Es-tu ${acc('sûre', 'sûr')} de vouloir quitter cette page ? Tu perdras tout le contenu de cette page.`);
   const [logoExport, setLogoExport] = useState('/logo.svg');
@@ -399,7 +399,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
     fd.append('publiee', publiee ? '1' : '0');
     fd.append('type_coloriage', typeFinal);
     fd.append('palette_id', palette ? String(palette.id) : '');
-    fd.append('personnages', JSON.stringify(personnages.map((p) => p.id)));
+    fd.append('personnages', '[]');
     if (image) fd.append('image', image, 'image.jpg');
     if (!page) fd.append('mots_cles_attente', JSON.stringify(motsAttente));
 
@@ -509,7 +509,10 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
                   onChange={(e) => set('memo', e.target.value)} style={{ width: '100%', resize: 'vertical', font: 'inherit' }} />
               </label>
 
-              <LierPersonnages valeur={personnages} onChange={setPersonnages} />
+              <small style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', color: 'var(--texte-secondaire)' }}>
+                <IconePersonnage size={16} aria-hidden="true" style={{ flex: '0 0 auto', marginTop: '2px' }} />
+                <span>Pour lier un personnage, touche « Lier cette sous-catégorie à un personnage » dans les codes couleurs plus bas.</span>
+              </small>
 
               <div style={{ border: '1px solid var(--bordure-carte)', borderRadius: 'var(--rayon-m)', padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <label style={{ display: 'flex', alignItems: 'center', gap: '10px', fontWeight: 700, cursor: 'pointer' }}>

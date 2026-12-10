@@ -143,6 +143,26 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
 
   const vides = SECTIONS_PROPOSEES.filter((n) => !nomsPris.has(n.toLowerCase()));
 
+  const messages = (
+    <>
+      {enregistre && (
+        <div role="status" style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'var(--accent-doux)', padding: '10px 14px', borderRadius: 'var(--rayon-m)', fontWeight: 700 }}>
+          <Check size={18} aria-hidden="true" /> Personnage enregistré
+        </div>
+      )}
+      {erreur && (
+        <div role="alert" style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#fee2e2', color: '#dc2626', padding: '10px 14px', borderRadius: 'var(--rayon-m)', fontWeight: 700 }}>
+          <AlertTriangle size={16} aria-hidden="true" /> {erreur}
+        </div>
+      )}
+    </>
+  );
+  const boutonEnregistrer = (
+    <button type="button" className="btn btn-save" onClick={enregistrer} disabled={busy || !f.nom.trim()} style={{ flex: 1, minHeight: '48px' }}>
+      {busy ? 'Enregistrement…' : 'Enregistrer'}
+    </button>
+  );
+
   return (
     <div style={{ maxWidth: 'var(--largeur-max)', margin: '0 auto', padding: 'var(--espace-3)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
       <datalist id="sections-personnage">{SECTIONS_PROPOSEES.map((n) => <option key={n} value={n} />)}</datalist>
@@ -152,6 +172,8 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
         </Link>
         <h2 style={{ margin: 0, fontSize: '1.2rem', flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>{f.nom || 'Personnage'}</h2>
       </div>
+      <div style={{ display: 'flex' }}>{boutonEnregistrer}</div>
+      {messages}
 
       <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
         <div style={{ width: '40%', flex: '0 0 auto', display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -210,22 +232,10 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
       <OuLeRetrouver coloriages={coloriages} liens />
       {!coloriages.length && <small style={{ color: 'var(--texte-secondaire)' }}>Pour lier ce personnage, ouvre un coloriage et touche « Lier un personnage ».</small>}
 
-      {enregistre && (
-        <div role="status" style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'var(--accent-doux)', padding: '10px 14px', borderRadius: 'var(--rayon-m)', fontWeight: 700 }}>
-          <Check size={18} aria-hidden="true" /> Personnage enregistré
-        </div>
-      )}
-      {erreur && (
-        <div role="alert" style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#fee2e2', color: '#dc2626', padding: '10px 14px', borderRadius: 'var(--rayon-m)', fontWeight: 700 }}>
-          <AlertTriangle size={16} aria-hidden="true" /> {erreur}
-        </div>
-      )}
-
+      {messages}
       <div style={{ display: 'flex', gap: '8px', marginTop: '6px' }}>
         <button type="button" className="btn danger" onClick={supprimer} style={{ minHeight: '48px' }}>Supprimer</button>
-        <button type="button" className="btn btn-save" onClick={enregistrer} disabled={busy || !f.nom.trim()} style={{ flex: 1, minHeight: '48px' }}>
-          {busy ? 'Enregistrement…' : 'Enregistrer'}
-        </button>
+        {boutonEnregistrer}
       </div>
 
       {aRecadrer && <Recadrage source={aRecadrer} onValider={recadree} onFermer={() => setARecadrer(null)} />}

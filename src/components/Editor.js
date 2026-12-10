@@ -593,7 +593,18 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
         {contenu(false)}
       </div>
 
-      {aRecadrer && <Recadrage source={aRecadrer} onValider={recadree} onFermer={() => setARecadrer(null)} />}
+      {erreur && (
+        <div role="alert" style={{ background: '#fee2e2', color: '#dc2626', padding: '12px 16px', borderRadius: '8px', border: '1px solid #fca5a5', margin: '12px 0 0', fontWeight: 'bold', textAlign: 'center' }}>
+          <AlertTriangle size={16} aria-hidden="true" style={{ verticalAlign: 'middle', marginRight: '6px' }} />
+          {erreur}
+        </div>
+      )}
+      <div className="barre" style={{ marginTop: 'var(--espace-2)' }}>
+        <button className="btn btn-save" onClick={enregistrer} disabled={busy || !f.title.trim() || (publiee && !typeFinal)}
+          style={{ flex: 1, minHeight: '48px' }}>{busy ? 'Enregistrement...' : 'Enregistrer'}</button>
+      </div>
+
+      {aRecadrer &&<Recadrage source={aRecadrer} onValider={recadree} onFermer={() => setARecadrer(null)} />}
 
       {enExport && (
         <div aria-hidden="true" style={{ position: 'fixed', left: '-10000px', top: 0, pointerEvents: 'none' }}>

@@ -6,6 +6,7 @@ import { ChampCodeCouleur } from '@/components/Editor';
 import Recadrage from '@/components/Recadrage';
 import Deroulant from '@/components/Deroulant';
 import SignalerPersonnage from '@/components/SignalerPersonnage';
+import BoutonEnsembles from '@/components/EnsemblesPersonnage';
 import { Glyph } from '@/components/SymbolPicker';
 import { useGardeQuitter } from '@/components/GardeQuitter';
 import { useAccord } from '@/components/Genre';
@@ -240,6 +241,7 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
         </div>
       </div>
 
+      <BoutonEnsembles personnage={personnage} />
       <BandeCouleurs codes={enGroupes(lignes)} />
       <MemoNumeros coloriages={coloriages} valeur={coloriage} onChange={setColoriage} />
 

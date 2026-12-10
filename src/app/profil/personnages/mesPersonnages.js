@@ -6,6 +6,7 @@ import { ArrowLeft, Search, Plus, Share2 } from 'lucide-react';
 import Feuille from '@/components/Feuille';
 import { PhotoPersonnage, BandeCouleurs, nbCouleurs } from '@/components/Personnage';
 import { Semblables, chercherSemblables } from '@/components/LierPersonnages';
+import RechercherPersonnage from './rechercherPersonnage';
 
 export default function MesPersonnages() {
   const router = useRouter();
@@ -15,10 +16,10 @@ export default function MesPersonnages() {
   const [erreur, setErreur] = useState('');
   const [busy, setBusy] = useState(false);
   const [semblables, setSemblables] = useState(null);
+  const [rechercheGlobale, setRechercheGlobale] = useState(false);
 
-  useEffect(() => {
-    fetch('/api/personnages?vue=mes').then((r) => (r.ok ? r.json() : {})).then((d) => setListe(d.personnages || [])).catch(() => setListe([]));
-  }, []);
+  const charger = () => fetch('/api/personnages?vue=mes').then((r) => (r.ok ? r.json() : {})).then((d) => setListe(d.personnages || [])).catch(() => setListe([]));
+  useEffect(() => { charger(); }, []);
 
   async function verifier(e) {
     e.preventDefault();
@@ -61,11 +62,15 @@ export default function MesPersonnages() {
         style={{ minHeight: '48px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontWeight: 700 }}>
         <Plus size={18} aria-hidden="true" /> Nouveau personnage
       </button>
+      <button type="button" className="btn alt" onClick={() => setRechercheGlobale(true)}
+        style={{ minHeight: '48px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontWeight: 700 }}>
+        <Search size={18} aria-hidden="true" /> Rechercher un personnage
+      </button>
 
       {liste?.length > 0 && (
         <div style={{ position: 'relative' }}>
           <Search size={16} aria-hidden="true" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--texte-secondaire)' }} />
-          <input placeholder="Chercher un personnage" aria-label="Chercher un personnage" value={recherche} onChange={(e) => setRecherche(e.target.value)} style={{ width: '100%', paddingLeft: '36px' }} />
+          <input placeholder="Chercher dans mes personnages" aria-label="Chercher dans mes personnages" value={recherche} onChange={(e) => setRecherche(e.target.value)} style={{ width: '100%', paddingLeft: '36px' }} />
         </div>
       )}
 
@@ -88,6 +93,8 @@ export default function MesPersonnages() {
         ))}
       </div>
       {liste?.length > 0 && !visibles.length && <p style={{ color: 'var(--texte-secondaire)' }}>Aucun personnage ne correspond.</p>}
+
+      {rechercheGlobale && <RechercherPersonnage onFermer={() => setRechercheGlobale(false)} onAjoute={charger} />}
 
       {creation && (
         <Feuille titre="Nouveau personnage" onFermer={() => setCreation(null)}>

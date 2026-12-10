@@ -47,6 +47,18 @@ export async function GET(req) {
     return NextResponse.json({ personnages });
   }
 
+  // Les ensembles partagés par les autres pour un personnage.
+  if (vue === 'ensembles') {
+    const ensembles = await sql`
+      SELECT f.id AS fiche_id, f.codes, u.id AS auteur_id, u.pseudo, u.name, u.role, (u.avatar_b64 IS NOT NULL) AS a_avatar, u.avatar_maj,
+             (SELECT count(*)::int FROM personnage_fiche_likes l WHERE l.fiche_id = f.id) AS likes,
+             EXISTS (SELECT 1 FROM personnage_fiche_likes l WHERE l.fiche_id = f.id AND l.user_id = ${moi}) AS aime
+      FROM personnage_fiches f JOIN users u ON u.id = f.user_id
+      WHERE f.personnage_id = ${parseInt(q.get('personnage'), 10) || 0} AND f.user_id <> ${moi} AND f.partagee AND f.publie_le IS NOT NULL
+      ORDER BY likes DESC, f.publie_le DESC LIMIT 100`;
+    return NextResponse.json({ ensembles });
+  }
+
   if (vue === 'semblables') {
     return NextResponse.json({ personnages: await personnagesSemblables(txt(q.get('nom'), 80), parseInt(q.get('sauf'), 10) || 0) });
   }

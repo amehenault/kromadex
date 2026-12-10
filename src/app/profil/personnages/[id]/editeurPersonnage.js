@@ -95,7 +95,7 @@ function Couleurs({ lignes, setLignes, coloriage }) {
   );
 }
 
-export default function EditeurPersonnage({ personnage, coloriages, apercu }) {
+export default function EditeurPersonnage({ personnage, coloriages, ensemblesApercu }) {
   const acc = useAccord();
   const [f, setF] = useState({ nom: personnage.nom, univers: personnage.univers || '', partagee: personnage.partagee });
   const [lignes, setLignes] = useState(() => normaliser(personnage.codes));
@@ -251,7 +251,7 @@ export default function EditeurPersonnage({ personnage, coloriages, apercu }) {
 
       <h3 style={{ margin: '4px 0 0' }}>Couleurs</h3>
       <Couleurs lignes={lignes} setLignes={setLignes} coloriage={choisi} />
-      <BoutonEnsembles personnage={personnage} apercu={apercu} />
+      <BoutonEnsembles personnage={personnage} apercu={ensemblesApercu} />
 
       <OuLeRetrouver coloriages={coloriages} liens />
       {!coloriages.length && <small style={{ color: 'var(--texte-secondaire)' }}>Pour lier ce personnage, ouvre un coloriage et touche « Lier un personnage ».</small>}

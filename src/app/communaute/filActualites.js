@@ -7,6 +7,7 @@ import { CartePublication, PublicationDetail, aimerPublication } from './publica
 import Pseudo from '@/components/Pseudo';
 import { mentionActivite } from '@/lib/activitesNoms';
 import { MessageCircle } from 'lucide-react';
+import FichePersonnage, { PhotoPersonnage, BandeCouleurs, nbCouleurs } from '@/components/Personnage';
 
 const quand = (d) => new Date(d).toLocaleDateString('fr-CA', { day: 'numeric', month: 'long' });
 
@@ -17,6 +18,7 @@ export default function FilActualites({ vue = 'fil' }) {
   const [charge, setCharge] = useState(false);
   const [fiche, setFiche] = useState(null);
   const [publication, setPublication] = useState(null);
+  const [personnage, setPersonnage] = useState(null);
 
   async function charger(reinit) {
     setCharge(true);
@@ -36,6 +38,11 @@ export default function FilActualites({ vue = 'fil' }) {
     const r = await poster('/api/communaute', { id: f.id });
     if (r) maj('coloriage')(f.id, r);
   }
+  async function aimerPersonnage(p) {
+    maj('personnage')(p.id, { aime: !p.aime, likes: p.likes + (p.aime ? -1 : 1) });
+    const r = await poster('/api/personnages', { like: p.id });
+    if (r) maj('personnage')(p.id, r);
+  }
 
   const puce = { flex: '0 0 auto', minHeight: '44px', borderRadius: '999px', fontSize: '0.85rem', padding: '4px 12px' };
 
@@ -49,7 +56,28 @@ export default function FilActualites({ vue = 'fil' }) {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
         {fil.map((x) => (x.sorte === 'publication'
           ? <CartePublication key={`p${x.id}`} p={x} onOuvrir={setPublication} onLike={(p) => aimerPublication(p, maj('publication'))} />
-          : x.sorte === 'participation' ? (
+          : x.sorte === 'personnage' ? (
+            <div key={`pe${x.id}`} role="button" tabIndex={0} onClick={() => setPersonnage(x.id)} onKeyDown={(e) => e.key === 'Enter' && setPersonnage(x.id)}
+              style={{ cursor: 'pointer', background: 'var(--fond-carte)', border: '1px solid var(--bordure-carte)', borderRadius: 'var(--rayon-m)', padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+                <Link href={`/membre/${x.auteur_id}`} onClick={(e) => e.stopPropagation()} aria-label="Voir le profil"><Avatar x={x} taille={28} /></Link>
+                <span style={{ flex: 1, minWidth: 0 }}>
+                  <small style={{ display: 'block' }}><Pseudo x={x} /></small>
+                  <small style={{ color: 'var(--texte-secondaire)' }}>Couleurs d’un personnage · {quand(x.date)}</small>
+                </span>
+              </div>
+              <div style={{ display: 'flex', gap: '10px', alignItems: 'center', minWidth: 0 }}>
+                <PhotoPersonnage p={x} taille="30%" />
+                <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                  <b style={{ overflowWrap: 'anywhere' }}>{x.nom}</b>
+                  {x.univers && <small style={{ color: 'var(--texte-secondaire)', overflowWrap: 'anywhere' }}>{x.univers}</small>}
+                  <BandeCouleurs codes={x.codes} />
+                  <small style={{ color: 'var(--texte-secondaire)' }}>{nbCouleurs(x.codes)} couleur{nbCouleurs(x.codes) > 1 ? 's' : ''}</small>
+                </div>
+              </div>
+              <div><BoutonJaime aime={x.aime} likes={x.likes} onClick={() => aimerPersonnage(x)} petit /></div>
+            </div>
+          ) : x.sorte === 'participation' ? (
             <div key={x.cle} role="button" tabIndex={0} onClick={() => setFiche(x.id)} onKeyDown={(e) => e.key === 'Enter' && setFiche(x.id)}
               style={{ cursor: 'pointer', background: 'var(--fond-carte)', border: '1px solid var(--bordure-carte)', borderRadius: 'var(--rayon-m)', padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
@@ -109,6 +137,7 @@ export default function FilActualites({ vue = 'fil' }) {
       )}
 
       {fiche && <FicheDetail id={fiche} onFermer={() => setFiche(null)} onLike={maj('coloriage')} />}
+      {personnage && <FichePersonnage id={personnage} onFermer={() => setPersonnage(null)} onLike={(id, r) => maj('personnage')(id, r)} />}
       {publication && (
         <PublicationDetail id={publication} onFermer={() => setPublication(null)} onMaj={maj('publication')}
           onRetiree={(id) => setFil((l) => l.filter((x) => !(x.sorte === 'publication' && x.id === id)))} />

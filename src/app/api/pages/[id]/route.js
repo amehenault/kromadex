@@ -6,6 +6,7 @@ import { lirePublication, lirePalette } from '@/lib/pages';
 import { accorderXPColoriage, ajusterXPDoublePage, retirerXPColoriage } from '@/lib/xpColoriage';
 import { imageDuFormulaire, ErreurImage, reponseErreurImage, COTE } from '@/lib/images';
 import { verifierParrainage } from '@/lib/parrainage';
+import { lierPersonnages } from '@/lib/personnages';
 
 export async function PUT(req, { params }) {
   try {
@@ -62,6 +63,7 @@ export async function PUT(req, { params }) {
 
     await ajusterXPDoublePage(user.id, id).catch(() => {});
     if (pub.publiee) await verifierParrainage(user.id).catch(() => {});
+    if (formData.has('personnages')) await lierPersonnages(user.id, id, formData.get('personnages')).catch(() => {});
     if (changePalette) await sql`UPDATE pages SET palette_id = ${paletteId} WHERE id = ${id} AND user_id = ${user.id}`;
     if (tome) await sql`DELETE FROM user_tomes_masques WHERE user_id = ${String(user.id)} AND lower(nom) = lower(${tome})`;
     revalidatePath('/');

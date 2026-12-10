@@ -58,7 +58,17 @@ export async function GET(req) {
       AND (${suivis}::boolean IS NOT TRUE OR p.user_id IN (SELECT suivi FROM abonnements WHERE suiveur = ${moi}))
     ORDER BY p.publiee_le DESC LIMIT 20`;
   const participations = await participationsActivites(moi, { visibles, avant, suivis });
-  const fil = [...publications, ...coloriages, ...participations].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 20);
+  const personnages = await sql`
+    SELECT 'personnage' AS sorte, pe.id, pe.nom, pe.univers, pe.codes, pe.maj_le, pe.publie_le AS date, (pe.image_b64 IS NOT NULL) AS a_image,
+           u.id AS auteur_id, u.pseudo, u.name, u.role, (u.avatar_b64 IS NOT NULL) AS a_avatar, u.avatar_maj,
+           (SELECT count(*)::int FROM personnage_likes l WHERE l.personnage_id = pe.id) AS likes,
+           EXISTS (SELECT 1 FROM personnage_likes l WHERE l.personnage_id = pe.id AND l.user_id = ${moi}) AS aime
+    FROM personnages pe JOIN users u ON u.id = pe.user_id
+    WHERE pe.partagee AND pe.publie_le IS NOT NULL
+      AND (${avant}::timestamptz IS NULL OR pe.publie_le < ${avant}::timestamptz)
+      AND (${suivis}::boolean IS NOT TRUE OR pe.user_id IN (SELECT suivi FROM abonnements WHERE suiveur = ${moi}))
+    ORDER BY pe.publie_le DESC LIMIT 20`.catch(() => []);
+  const fil = [...publications, ...coloriages, ...participations, ...personnages].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 20);
   return NextResponse.json({ fil });
 }
 

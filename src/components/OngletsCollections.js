@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, BookOpen, Pencil, Heart, ArrowLeftRight } from 'lucide-react';
+import { ArrowLeft, BookOpen, Pencil, Heart, ArrowLeftRight, UserRound } from 'lucide-react';
 import { VALEURS_TYPES, nomCollections, nomMesTomes } from '@/lib/typesColoriage';
 
 export default function OngletsCollections({ actif, visibles: visiblesDonnes }) {
@@ -34,10 +34,16 @@ export default function OngletsCollections({ actif, visibles: visiblesDonnes }) 
         {onglet('/profil/collection', actif === 'crayons', <><Pencil size={18} aria-hidden="true" /> Crayons</>)}
         {onglet('/profil/progression', actif !== 'crayons', <><BookOpen size={18} aria-hidden="true" /> {tomes}</>)}
       </nav>
-      <Link href="/profil/souhaits" className="btn alt"
-        style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', minHeight: '44px', fontWeight: 700, fontSize: '0.9rem' }}>
-        <Heart size={18} aria-hidden="true" /> Ma liste de souhaits
-      </Link>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '6px' }}>
+        <Link href="/profil/souhaits" className="btn alt"
+          style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', minHeight: '44px', fontWeight: 700, fontSize: '0.9rem', minWidth: 0, textAlign: 'center' }}>
+          <Heart size={18} aria-hidden="true" style={{ flex: '0 0 auto' }} /> Ma liste de souhaits
+        </Link>
+        <Link href="/profil/personnages" className="btn alt"
+          style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', minHeight: '44px', fontWeight: 700, fontSize: '0.9rem', minWidth: 0, textAlign: 'center' }}>
+          <UserRound size={18} aria-hidden="true" style={{ flex: '0 0 auto' }} /> Mes personnages
+        </Link>
+      </div>
       {actif === 'crayons' && (
         <Link href="/profil/equivalences" className="btn alt"
           style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', minHeight: '44px', fontWeight: 700, fontSize: '0.9rem' }}>

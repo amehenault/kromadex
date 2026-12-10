@@ -35,12 +35,15 @@ export default async function Fiche({ params, searchParams }) {
     select c.id, c.nom, exists (select 1 from user_tomes u where u.tome_id = c.id and u.user_id = ${String(user.id)}) as possede
     from tome_catalog c where lower(c.nom) = lower(${page.tome})
     order by possede desc limit 1` : [];
+  const personnages = page ? await sql`
+    select pe.id, pe.nom from page_personnages pp join personnages pe on pe.id = pp.personnage_id
+    where pp.page_id = ${page.id} and pe.user_id = ${user.id} order by lower(pe.nom)` : [];
   const initial = page ? null : { tome: String(q?.tome || '').slice(0, 60), page_no: String(q?.page || '').slice(0, 10) };
   const idPalette = parseInt(q?.palette, 10) || page?.palette_id || null;
   const [palette] = idPalette ? await sql`
     select id, nom, couleurs from palettes where id = ${idPalette} and (user_id = ${user.id} or partagee)` : [];
   return (
     <Editor page={page} initial={initial} bibliotheque={bibliotheque} mesTypes={moi?.types_pratiques || []}
-      tomeCatalogue={tomeCatalogue || null} palette={palette || null} />
+      tomeCatalogue={tomeCatalogue || null} palette={palette || null} personnages={personnages} />
   );
 }

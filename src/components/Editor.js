@@ -15,6 +15,7 @@ import { appliquerCode, codeDuSymbole } from '@/lib/codesCouleurs';
 import { debutDoublePage, estDoublePage, numeroDoublePage } from '@/lib/doublePage';
 import { X, Camera, AlertTriangle, Check, Crop } from 'lucide-react';
 import Deroulant from './Deroulant';
+import LierPersonnages from './LierPersonnages';
 
 const uid = () => crypto.randomUUID();
 const groupeVide = () => ({ id: uid(), name: '', rows: [{ id: uid(), label: '', sym: 'A', num: '' }] });
@@ -92,7 +93,7 @@ const Pastille = ({ hex }) => (hex ? (
 
 const LARGEUR_EXPORT = { 2: 390, 3: 560, 4: 740 };
 
-function ChampCodeCouleur({ value, hex, onChange, enExport, sym, label }) {
+export function ChampCodeCouleur({ value, hex, onChange, enExport, sym, label }) {
   const [mode, setMode] = useState(value ? 'rempli' : 'choix');
   const [packs, setPacks] = useState(false);
   const champ = useHauteurAuto([value, mode, enExport]);
@@ -145,7 +146,9 @@ function ChampCodeCouleur({ value, hex, onChange, enExport, sym, label }) {
       )}
       {packs && (
         <ChoixCrayon
-          rappel={<>Couleur pour <span style={{ fontSize: '1.4rem', fontFamily: 'var(--typo-code)', minWidth: '28px', textAlign: 'center', lineHeight: 1 }}><Glyph v={sym} /></span>{label?.trim() ? <span style={{ fontWeight: 400, overflowWrap: 'anywhere' }}>· {label}</span> : null}</>}
+          rappel={sym === undefined
+            ? <>Couleur{label?.trim() ? <span style={{ fontWeight: 400, overflowWrap: 'anywhere' }}> : {label}</span> : null}</>
+            : <>Couleur pour <span style={{ fontSize: '1.4rem', fontFamily: 'var(--typo-code)', minWidth: '28px', textAlign: 'center', lineHeight: 1 }}><Glyph v={sym} /></span>{label?.trim() ? <span style={{ fontWeight: 400, overflowWrap: 'anywhere' }}>· {label}</span> : null}</>}
           onFermer={() => setPacks(false)}
           onManuel={() => { setPacks(false); choisirMode('manuel'); }}
           onChoisir={(c) => { onChange(`${c.code} ${c.marque}`.trim(), c.hex || ''); setPacks(false); setMode('rempli'); }}
@@ -274,7 +277,7 @@ function Groupe({ g, maj, retirer, enExport, colonnes = 2, changerCode, codePour
   );
 }
 
-export default function Editor({ page, initial, bibliotheque = [], mesTypes = [], tomeCatalogue = null, palette: paletteInitiale = null }) {
+export default function Editor({ page, initial, bibliotheque = [], mesTypes = [], tomeCatalogue = null, palette: paletteInitiale = null, personnages: personnagesInitiaux = [] }) {
   const acc = useAccord();
   const [palette, setPalette] = useState(paletteInitiale);
   const pageRef = useRef(null);
@@ -293,6 +296,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
     && (!tomeChoisi?.total || premiere < tomeChoisi.total);
   const pageFinale = double && doublePossible ? numeroDoublePage(premiere) : f.page_no;
   const [groupes, setGroupes] = useState(() => normaliser(page?.codes));
+  const [personnages, setPersonnages] = useState(personnagesInitiaux);
   const [image, setImage] = useState(null);
   const [apercu, setApercu] = useState(page?.has_image ? `/api/pages/${page.id}/image?s=${page.img_size || 0}` : null);
   const [photoOrigine, setPhotoOrigine] = useState(null);
@@ -308,9 +312,9 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
       window.history.replaceState(null, '', window.location.pathname);
     }
   }, []);
-  const etat = (idPalette) => JSON.stringify({ f, double, groupes, publiee, typeColo, palette: idPalette, image: Boolean(image) });
+  const etat = (idPalette, persos = personnages) => JSON.stringify({ f, double, groupes, publiee, typeColo, palette: idPalette, image: Boolean(image), persos: persos.map((p) => p.id) });
   const etatPage = etat(palette?.id || null);
-  const etatDepart = useRef(page ? etat(page.palette_id || null) : etatPage);
+  const etatDepart = useRef(page ? etat(page.palette_id || null, personnagesInitiaux) : etatPage);
   const { confirmer: confirmerQuitter, liberer: libererPage } = useGardeQuitter(etatPage !== etatDepart.current,
     `Es-tu ${acc('sûre', 'sûr')} de vouloir quitter cette page ? Tu perdras tout le contenu de cette page.`);
   const [logoExport, setLogoExport] = useState('/logo.svg');
@@ -393,6 +397,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
     fd.append('publiee', publiee ? '1' : '0');
     fd.append('type_coloriage', typeFinal);
     fd.append('palette_id', palette ? String(palette.id) : '');
+    fd.append('personnages', JSON.stringify(personnages.map((p) => p.id)));
     if (image) fd.append('image', image, 'image.jpg');
     if (!page) fd.append('mots_cles_attente', JSON.stringify(motsAttente));
 
@@ -501,6 +506,8 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
                 <textarea rows={3} maxLength={1000} placeholder="ex: fond fait au Ohuhu, reste les cheveux…" value={f.memo}
                   onChange={(e) => set('memo', e.target.value)} style={{ width: '100%', resize: 'vertical', font: 'inherit' }} />
               </label>
+
+              <LierPersonnages valeur={personnages} onChange={setPersonnages} />
 
               <div style={{ border: '1px solid var(--bordure-carte)', borderRadius: 'var(--rayon-m)', padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <label style={{ display: 'flex', alignItems: 'center', gap: '10px', fontWeight: 700, cursor: 'pointer' }}>

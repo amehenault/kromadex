@@ -1,11 +1,12 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Newspaper, HelpCircle, Brush, Images, Palette, Trophy } from 'lucide-react';
+import { ArrowLeft, Newspaper, HelpCircle, Brush, Images, Palette, Trophy, UserRound } from 'lucide-react';
 import FilActualites from './filActualites';
 import Publications from './publications';
 import Termines from './termines';
 import CodesCouleurs from './codesCouleurs';
+import Personnages from './personnages';
 
 const ONGLETS = [
   ['fil', 'Fil d’actualités', Newspaper],
@@ -13,6 +14,7 @@ const ONGLETS = [
   ['en_cours', 'Coloriages en cours', Brush],
   ['termines', 'Coloriages terminés', Images],
   ['codes', 'Codes couleurs', Palette],
+  ['personnages', 'Personnages', UserRound],
   ['participations', 'Participations aux activités', Trophy],
 ];
 
@@ -31,11 +33,12 @@ export default function Communaute({ monId, integre }) {
       )}
 
       <div role="tablist" aria-label="Communauté" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '6px', marginBottom: 'var(--espace-3)' }}>
-        {ONGLETS.map(([cle, label, Icone]) => (
+        {ONGLETS.map(([cle, label, Icone], i) => (
           <button key={cle} type="button" role="tab" aria-selected={onglet === cle} onClick={() => setOnglet(cle)} className={onglet === cle ? 'btn' : 'btn alt'}
             style={{
               display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '2px',
               minHeight: '54px', padding: '6px 4px', fontSize: '0.78rem', lineHeight: 1.2, minWidth: 0, overflowWrap: 'normal', wordBreak: 'normal',
+              gridColumn: i === ONGLETS.length - 1 && ONGLETS.length % 3 === 1 ? '1 / -1' : undefined,
             }}>
             <Icone size={18} aria-hidden="true" /> {label}
           </button>
@@ -48,6 +51,7 @@ export default function Communaute({ monId, integre }) {
       {onglet === 'en_cours' && <Publications genre="en_cours" />}
       {onglet === 'termines' && <Termines />}
       {onglet === 'codes' && <CodesCouleurs />}
+      {onglet === 'personnages' && <Personnages />}
     </div>
   );
 }

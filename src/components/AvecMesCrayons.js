@@ -4,18 +4,9 @@ import { Pencil, Check, ArrowRight, HelpCircle } from 'lucide-react';
 import { crayonLePlusProche } from '@/lib/palettes';
 import { libelleMarque } from '@/lib/libelleCrayon';
 
-const norme = (s) => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
-const estHex = (h) => /^#[0-9a-f]{6}$/i.test(h || '');
+import { jePossede, normeCode as norme } from '@/lib/possession';
 
-function jePossede(num, crayons) {
-  const n = norme(num);
-  return crayons.some((c) => {
-    const code = norme(c.code);
-    if (!code) return false;
-    if (n === code) return true;
-    return n.startsWith(`${code} `) && n.includes(norme(c.marque));
-  });
-}
+const estHex = (h) => /^#[0-9a-f]{6}$/i.test(h || '');
 
 const proximite = (d) => (d < 6 ? 'presque identique' : d < 15 ? 'proche' : 'approximatif');
 

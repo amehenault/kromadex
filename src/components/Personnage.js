@@ -49,6 +49,14 @@ export function BandeCouleurs({ codes, hauteur = 14 }) {
   );
 }
 
+// Sous-catégories du coloriage liées à ce personnage ; s'il n'y en a aucune, tout le coloriage.
+export function sectionsDuPersonnage(coloriage, personnageId) {
+  const groupes = Array.isArray(coloriage?.codes) ? coloriage.codes : [];
+  const liees = groupes.filter((g) => g?.personnage?.id && String(g.personnage.id) === String(personnageId));
+  return liees.length ? liees : groupes;
+}
+export const pourPersonnage = (coloriage, personnageId) => (coloriage ? { ...coloriage, codes: sectionsDuPersonnage(coloriage, personnageId) } : null);
+
 // Symbole attribué à une couleur dans un coloriage (le même code de couleur).
 export function symboleDans(coloriage, num) {
   const n = normeCode(num);
@@ -162,7 +170,7 @@ export default function FichePersonnage({ id, onFermer, onLike }) {
     if (!r) setErreur('Copie impossible.');
   }
 
-  const choisi = p?.coloriages.find((c) => String(c.id) === String(coloriage)) || null;
+  const choisi = pourPersonnage(p?.coloriages.find((c) => String(c.id) === String(coloriage)), p?.id);
 
   return (
     <Feuille titre={p?.nom || 'Personnage'} onFermer={onFermer} haute>

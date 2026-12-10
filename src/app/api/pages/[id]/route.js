@@ -63,7 +63,7 @@ export async function PUT(req, { params }) {
 
     await ajusterXPDoublePage(user.id, id).catch(() => {});
     if (pub.publiee) await verifierParrainage(user.id).catch(() => {});
-    if (formData.has('personnages')) await lierPersonnages(user.id, id, formData.get('personnages')).catch(() => {});
+    if (formData.has('personnages')) await lierPersonnages(user.id, id, formData.get('personnages'), formData.get('codes')).catch(() => {});
     if (changePalette) await sql`UPDATE pages SET palette_id = ${paletteId} WHERE id = ${id} AND user_id = ${user.id}`;
     if (tome) await sql`DELETE FROM user_tomes_masques WHERE user_id = ${String(user.id)} AND lower(nom) = lower(${tome})`;
     revalidatePath('/');

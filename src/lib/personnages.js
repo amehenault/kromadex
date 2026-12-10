@@ -22,10 +22,11 @@ export function lireCodesPersonnage(brut) {
 export const aDesCouleurs = (groupes) => groupes.some((g) => g.rows.some((r) => r.num));
 
 // Lie un coloriage aux personnages choisis (seulement ceux de la même personne).
-export async function lierPersonnages(userId, pageId, brut) {
+// Les personnages liés à une sous-catégorie comptent aussi comme liés au coloriage.
+export async function lierPersonnages(userId, pageId, brut, codes) {
   let ids = [];
   try { ids = JSON.parse(String(brut || '[]')); } catch {}
-  ids = [...new Set((Array.isArray(ids) ? ids : []).map((x) => parseInt(x, 10)).filter((x) => x > 0))].slice(0, 30);
+  ids = [...new Set([...(Array.isArray(ids) ? ids : []), ...idsDesSections(codes)].map((x) => parseInt(x, 10)).filter((x) => x > 0))].slice(0, 30);
   const [page] = await sql`SELECT id FROM pages WHERE id = ${pageId} AND user_id = ${userId}`;
   if (!page) return;
   await sql.transaction([
@@ -49,4 +50,10 @@ export async function crayonsDe(userId) {
     sql`SELECT code, '' AS nom, upper(hex) AS hex, marque, '' AS sorte FROM crayons_unite WHERE user_id = ${userId}`,
   ]);
   return [...catalogue, ...unite];
+}
+
+export function idsDesSections(codes) {
+  let groupes = codes;
+  if (typeof codes === 'string') { try { groupes = JSON.parse(codes); } catch { groupes = []; } }
+  return (Array.isArray(groupes) ? groupes : []).map((g) => parseInt(g?.personnage?.id, 10)).filter((x) => x > 0);
 }

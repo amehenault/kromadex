@@ -15,7 +15,7 @@ import { appliquerCode, codeDuSymbole } from '@/lib/codesCouleurs';
 import { debutDoublePage, estDoublePage, numeroDoublePage } from '@/lib/doublePage';
 import { X, Camera, AlertTriangle, Check, Crop } from 'lucide-react';
 import Deroulant from './Deroulant';
-import LierPersonnages from './LierPersonnages';
+import LierPersonnages, { PersonnageSection } from './LierPersonnages';
 
 const uid = () => crypto.randomUUID();
 const groupeVide = () => ({ id: uid(), name: '', rows: [{ id: uid(), label: '', sym: 'A', num: '' }] });
@@ -63,7 +63,8 @@ function normaliser(codes) {
   }
   return codes.map((g) => ({ 
     id: g.id || uid(), 
-    name: g.name || '', 
+    name: g.name || '',
+    personnage: g.personnage?.id ? { id: g.personnage.id, nom: g.personnage.nom || '' } : null,
     rows: (g.rows || []).map((r) => ({ 
       id: r.id || uid(), 
       label: r.label || '',
@@ -263,6 +264,7 @@ function Groupe({ g, maj, retirer, enExport, colonnes = 2, changerCode, codePour
         )}
         <button type="button" className="retirer" aria-label="Retirer la sous-catégorie" onClick={retirer}><X size={14} aria-hidden="true" /></button>
       </div>
+      {!enExport && <div style={{ display: 'flex', margin: '4px 0 6px' }}><PersonnageSection valeur={g.personnage || null} onChange={(p) => maj({ ...g, personnage: p })} /></div>}
 
       <div className="grille-codes-deux-colonnes">
         {colonnesCodes.map((liste, c) => (

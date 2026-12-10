@@ -50,7 +50,7 @@ export async function POST(req) {
     if (image && pub.publiee) await verifierParrainage(user.id).catch(() => {});
 
     if (tome) await sql`DELETE FROM user_tomes_masques WHERE user_id = ${String(user.id)} AND lower(nom) = lower(${tome})`;
-    if (formData.has('personnages')) await lierPersonnages(user.id, nouvelle.id, formData.get('personnages')).catch(() => {});
+    if (formData.has('personnages')) await lierPersonnages(user.id, nouvelle.id, formData.get('personnages'), formData.get('codes')).catch(() => {});
     await accorderSerie(user.id, 'coloriage').catch(() => {});
     let attente = [];
     try { attente = JSON.parse(String(formData.get('mots_cles_attente') || '[]')); } catch {}

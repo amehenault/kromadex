@@ -10,7 +10,7 @@ import { useGardeQuitter } from '@/components/GardeQuitter';
 import { useAccord } from '@/components/Genre';
 import { compresserImage } from '@/lib/compressionImage';
 import { normeCode } from '@/lib/possession';
-import { BandeCouleurs, MemoNumeros, OuLeRetrouver, symboleDans, imagePersonnage, nomColoriage } from '@/components/Personnage';
+import { BandeCouleurs, MemoNumeros, OuLeRetrouver, symboleDans, imagePersonnage, nomColoriage, pourPersonnage, sectionsDuPersonnage } from '@/components/Personnage';
 
 const SECTIONS_PROPOSEES = ['Peau', 'Cheveux', 'Yeux', 'Lèvres', 'Vêtements', 'Accessoires', 'Arme', 'Animal', 'Arrière-plan'];
 const uid = () => crypto.randomUUID();
@@ -89,7 +89,7 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
   const [depart, setDepart] = useState(etat);
   const { liberer } = useGardeQuitter(etat !== depart, `Es-tu ${acc('sûre', 'sûr')} de vouloir quitter ? Tes changements ne sont pas enregistrés.`);
 
-  const choisi = coloriages.find((c) => String(c.id) === String(coloriage)) || null;
+  const choisi = pourPersonnage(coloriages.find((c) => String(c.id) === String(coloriage)), personnage.id);
   const majSection = (g) => setSections((l) => l.map((x) => (x.id === g.id ? g : x)));
   const retirerSection = (g) => {
     if (g.rows.some((r) => r.num || r.label) && !window.confirm('Retirer cette section et ses couleurs ?')) return;
@@ -111,8 +111,8 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
     const c = coloriages.find((x) => String(x.id) === String(id));
     if (!c) return;
     const deja = new Set(sections.flatMap((s) => s.rows.map((r) => normeCode(r.num))).filter(Boolean));
-    const ajouts = (Array.isArray(c.codes) ? c.codes : []).map((g) => ({
-      id: uid(), name: g.name || '',
+    const ajouts = sectionsDuPersonnage(c, personnage.id).map((g) => ({
+      id: uid(), name: !g.name || g.name.trim().toLowerCase() === f.nom.trim().toLowerCase() ? 'Couleurs' : g.name,
       rows: (g.rows || []).filter((r) => r.num && !deja.has(normeCode(r.num)) && (deja.add(normeCode(r.num)), true))
         .map((r) => ({ id: uid(), label: r.label || '', num: r.num, hex: /^#[0-9a-f]{6}$/i.test(r.hex || '') ? r.hex : '' })),
     })).filter((g) => g.rows.length);

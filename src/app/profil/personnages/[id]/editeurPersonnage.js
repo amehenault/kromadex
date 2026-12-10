@@ -1,12 +1,13 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Crop, X, Plus, Check, AlertTriangle, Trash2 } from 'lucide-react';
+import { ArrowLeft, Crop, X, Plus, Check, AlertTriangle, Trash2, SlidersHorizontal, Eye, EyeOff } from 'lucide-react';
 import { ChampCodeCouleur } from '@/components/Editor';
 import Recadrage from '@/components/Recadrage';
 import Deroulant from '@/components/Deroulant';
 import SignalerPersonnage from '@/components/SignalerPersonnage';
-import BoutonEnsembles from '@/components/EnsemblesPersonnage';
+import { Combinaison } from '@/components/EnsemblesPersonnage';
+import { partPossedee, TOLERANCE_MANQUANTS } from '@/lib/possession';
 import { Glyph } from '@/components/SymbolPicker';
 import { useGardeQuitter } from '@/components/GardeQuitter';
 import { useAccord } from '@/components/Genre';
@@ -23,7 +24,8 @@ function normaliser(codes) {
 
 // Couleurs rangées par groupe : utilisation (ex. « Pelage »), puis le code du crayon et le groupe.
 // Le numéro du coloriage choisi s'affiche devant.
-function Couleurs({ lignes, setLignes, coloriage }) {
+// Avec « autres » (groupe -> combinaisons), les combinaisons des autres s'affichent sous les miennes dans chaque groupe.
+function Couleurs({ lignes, setLignes, coloriage, autres }) {
   const setRow = (id, champs) => setLignes((l) => l.map((r) => (r.id === id ? { ...r, ...champs } : r)));
   // Monter ou descendre une couleur à l'intérieur de son groupe.
   const deplacer = (r, sens) => setLignes((l) => {
@@ -36,19 +38,20 @@ function Couleurs({ lignes, setLignes, coloriage }) {
   });
   const retirerLigne = (r) => { if ((!r.num && !r.label) || window.confirm('Retirer cette couleur ?')) setLignes((l) => l.filter((x) => x.id !== r.id)); };
   const ajouter = (groupe) => setLignes((l) => [...l, ligneVide(groupe)]);
-  const vides = GROUPES.filter((g) => !lignes.some((r) => r.groupe === g));
+  const aDesAutres = (g) => (autres?.get(g) || []).length > 0;
+  const vides = GROUPES.filter((g) => !lignes.some((r) => r.groupe === g) && !aDesAutres(g));
 
   return (
     <>
-      {GROUPES.filter((g) => lignes.some((r) => r.groupe === g)).map((groupe) => {
+      {GROUPES.filter((g) => lignes.some((r) => r.groupe === g) || aDesAutres(g)).map((groupe) => {
         const rows = lignes.filter((r) => r.groupe === groupe);
         return (
           <section key={groupe} className="carte" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <Deroulant titre="Changer le groupe" ariaLabel={`Groupe ${groupe} : toucher pour le changer`} value={groupe} recherche={false}
+            {!rows.length ? <b style={{ color: 'var(--btn)', fontWeight: 800, fontSize: '1.05rem' }}>{groupe}</b> : <Deroulant titre="Changer le groupe" ariaLabel={`Groupe ${groupe} : toucher pour le changer`} value={groupe} recherche={false}
               onChange={(g) => setLignes((l) => l.map((r) => (r.groupe === groupe ? { ...r, groupe: g } : r)))}
               options={GROUPES.map((g) => ({ valeur: g, label: g }))}
               style={{ background: 'transparent', border: 'none', padding: '2px 0', margin: 0, width: 'auto', alignSelf: 'flex-start', gap: '6px',
-                color: 'var(--btn)', fontWeight: 800, fontSize: '1.05rem' }} />
+                color: 'var(--btn)', fontWeight: 800, fontSize: '1.05rem' }} />}
             {rows.map((r, i) => {
               const sym = coloriage ? symboleDans(coloriage, r.num) : null;
               return (
@@ -77,6 +80,12 @@ function Couleurs({ lignes, setLignes, coloriage }) {
               style={{ minHeight: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
               <Plus size={16} aria-hidden="true" /> Couleur
             </button>
+            {aDesAutres(groupe) && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', borderTop: '1px solid var(--bordure-carte)', paddingTop: '8px' }}>
+                <small style={{ fontWeight: 700, color: 'var(--texte-secondaire)' }}>Combinaisons des autres</small>
+                {autres.get(groupe).map(({ e, lignes: l }) => <Combinaison key={e.fiche_id} e={e} lignes={l} />)}
+              </div>
+            )}
           </section>
         );
       })}
@@ -97,6 +106,40 @@ function Couleurs({ lignes, setLignes, coloriage }) {
 
 export default function EditeurPersonnage({ personnage, coloriages, ensemblesApercu }) {
   const acc = useAccord();
+  const [voirAutres, setVoirAutres] = useState(Boolean(ensemblesApercu));
+  const [ensembles, setEnsembles] = useState(ensemblesApercu || null);
+  const [filtres, setFiltres] = useState(false);
+  const [mesCrayons, setMesCrayons] = useState(false);
+  const [crayons, setCrayons] = useState(null);
+
+  useEffect(() => {
+    if (!voirAutres || ensembles) return;
+    fetch(`/api/personnages?vue=ensembles&personnage=${personnage.id}`).then((r) => (r.ok ? r.json() : {}))
+      .then((d) => setEnsembles(d.ensembles || [])).catch(() => setEnsembles([]));
+  }, [voirAutres, ensembles, personnage.id]);
+  useEffect(() => {
+    if (!mesCrayons || crayons) return;
+    fetch('/api/mes-crayons').then((r) => (r.ok ? r.json() : {})).then((d) => setCrayons((d.crayons || []).filter((c) => c.code))).catch(() => setCrayons([]));
+  }, [mesCrayons, crayons]);
+
+  // Combinaisons des autres, par groupe ; avec le filtre, seulement celles faites à 95 % ou plus avec mes crayons.
+  const autres = useMemo(() => {
+    if (!voirAutres || !ensembles) return null;
+    const parGroupe = new Map();
+    for (const e of ensembles) {
+      const toutes = lignesDe(e.codes).filter((r) => r.num || r.label);
+      for (const g of GROUPES) {
+        const l = toutes.filter((r) => r.groupe === g);
+        if (!l.length) continue;
+        if (mesCrayons) {
+          const part = crayons ? partPossedee([{ rows: l }], crayons) : null;
+          if (part === null || part < 1 - TOLERANCE_MANQUANTS) continue;
+        }
+        parGroupe.set(g, [...(parGroupe.get(g) || []), { e, lignes: l }]);
+      }
+    }
+    return parGroupe;
+  }, [voirAutres, ensembles, mesCrayons, crayons]);
   const [f, setF] = useState({ nom: personnage.nom, univers: personnage.univers || '', partagee: personnage.partagee });
   const [lignes, setLignes] = useState(() => normaliser(personnage.codes));
   const [image, setImage] = useState(null);
@@ -250,8 +293,33 @@ export default function EditeurPersonnage({ personnage, coloriages, ensemblesApe
       )}
 
       <h3 style={{ margin: '4px 0 0' }}>Couleurs</h3>
-      <Couleurs lignes={lignes} setLignes={setLignes} coloriage={choisi} />
-      <BoutonEnsembles personnage={personnage} apercu={ensemblesApercu} />
+      <div style={{ display: 'flex', gap: '8px' }}>
+        <button type="button" className={voirAutres ? 'btn' : 'btn alt'} aria-pressed={voirAutres} onClick={() => setVoirAutres((v) => !v)}
+          style={{ flex: 1, minHeight: '44px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+          {voirAutres ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
+          {voirAutres ? 'Cacher le code des autres' : 'Voir le code des autres utilisateurs'}
+        </button>
+        {voirAutres && (
+          <button type="button" className={filtres || mesCrayons ? 'btn' : 'btn alt'} aria-expanded={filtres} onClick={() => setFiltres((x) => !x)}
+            style={{ minHeight: '44px', display: 'inline-flex', alignItems: 'center', gap: '6px', flex: '0 0 auto', padding: '4px 12px' }}>
+            <SlidersHorizontal size={16} aria-hidden="true" /> Filtre{mesCrayons ? ' (1)' : ''}
+          </button>
+        )}
+      </div>
+      {voirAutres && filtres && (
+        <div className="carte">
+          <label style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', cursor: 'pointer', fontWeight: 700 }}>
+            <input type="checkbox" checked={mesCrayons} onChange={(e) => setMesCrayons(e.target.checked)} style={{ width: '22px', height: '22px', margin: 0, flex: '0 0 auto' }} />
+            <span style={{ minWidth: 0 }}>Utiliser mes crayons uniquement
+              <small style={{ display: 'block', fontWeight: 400, color: 'var(--texte-secondaire)' }}>Montre seulement les combinaisons faites avec tes crayons (jusqu’à 5 % de couleurs manquantes acceptées).</small>
+            </span>
+          </label>
+        </div>
+      )}
+      {voirAutres && ensembles === null && <small>Chargement du code des autres…</small>}
+      {voirAutres && mesCrayons && crayons && !crayons.length && <small style={{ color: 'var(--texte-secondaire)' }}>Ajoute tes coffrets dans tes Collections (onglet Crayons) pour utiliser ce filtre.</small>}
+      {voirAutres && autres && !autres.size && <small style={{ color: 'var(--texte-secondaire)' }}>{mesCrayons ? 'Aucune combinaison des autres avec tes crayons.' : 'Personne d’autre n’a encore partagé ses couleurs pour ce personnage.'}</small>}
+      <Couleurs lignes={lignes} setLignes={setLignes} coloriage={choisi} autres={autres} />
 
       <OuLeRetrouver coloriages={coloriages} liens />
       {!coloriages.length && <small style={{ color: 'var(--texte-secondaire)' }}>Pour lier ce personnage, ouvre un coloriage et touche « Lier un personnage ».</small>}

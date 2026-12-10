@@ -8,7 +8,7 @@ import { Avatar } from '@/app/communaute/outils';
 import { lignesDe, GROUPES } from '@/lib/couleursPersonnage';
 
 // Une combinaison d'une personne pour une catégorie : ses couleurs, puis « Réalisé par… » vers son profil.
-function Combinaison({ e, lignes }) {
+export function Combinaison({ e, lignes }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', padding: '8px 10px', border: '1px solid var(--bordure-carte)', borderRadius: 'var(--rayon-m)', background: 'var(--fond-carte)', minWidth: 0 }}>
       {lignes.map((r, j) => (

@@ -46,6 +46,7 @@ export function ChoixPersonnages({ titre, choisis, onBasculer, onFermer, unique 
   const [busy, setBusy] = useState(false);
   const [erreur, setErreur] = useState('');
   const [semblables, setSemblables] = useState(null);
+  const [nouveau, setNouveau] = useState(null);
 
   useEffect(() => {
     fetch('/api/personnages?vue=tous').then((r) => (r.ok ? r.json() : {})).then((d) => setMes(d.personnages || [])).catch(() => setMes([]));
@@ -57,21 +58,25 @@ export function ChoixPersonnages({ titre, choisis, onBasculer, onFermer, unique 
   const existeDeja = (mes || []).some((p) => p.nom.toLowerCase() === q);
   const choisir = (p) => { onBasculer({ id: p.id, nom: p.nom }); if (unique) onFermer(); };
 
-  async function verifier() {
+  const ouvrirNouveau = () => { setNouveau({ nom: recherche.trim(), univers: '' }); setErreur(''); setSemblables(null); };
+
+  async function verifier(e) {
+    e?.preventDefault();
+    if (!nouveau?.nom.trim()) return;
     setBusy(true); setErreur('');
-    const liste = await chercherSemblables(recherche.trim());
+    const liste = await chercherSemblables(nouveau.nom.trim());
     setBusy(false);
     if (liste.length) setSemblables(liste); else creer();
   }
 
   async function creer() {
     setBusy(true); setErreur(''); setSemblables(null);
-    const r = await fetch('/api/personnages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nom: recherche.trim() }) });
+    const r = await fetch('/api/personnages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nom: nouveau.nom.trim(), univers: nouveau.univers.trim() }) });
     const d = await r.json().catch(() => ({}));
     setBusy(false);
     if (!r.ok) { setErreur(d.error || 'Création impossible.'); return; }
-    setMes((l) => [...(l || []), { id: d.id, nom: d.nom, mien: true }]);
-    setRecherche('');
+    setMes((l) => [...(l || []), { id: d.id, nom: d.nom, univers: nouveau.univers.trim(), mien: true }]);
+    setRecherche(''); setNouveau(null);
     choisir({ id: d.id, nom: d.nom });
   }
 
@@ -82,19 +87,34 @@ export function ChoixPersonnages({ titre, choisis, onBasculer, onFermer, unique 
         <input value={recherche} onChange={(e) => setRecherche(e.target.value)} placeholder="Nom du personnage" aria-label="Chercher ou créer un personnage" style={{ margin: 0, flex: 1, minWidth: 0 }} />
       </label>
       {semblables && (
-        <Semblables nom={recherche.trim()} liste={semblables} busy={busy} onCreer={creer}
-          onChoisir={(p) => { setSemblables(null); setRecherche(''); choisir(p); }} />
+        <Semblables nom={nouveau?.nom.trim() || ''} liste={semblables} busy={busy} onCreer={creer}
+          onChoisir={(p) => { setSemblables(null); setNouveau(null); setRecherche(''); choisir(p); }} />
       )}
-      {q && !existeDeja && !semblables && (
-        <button type="button" className="btn" onClick={verifier} disabled={busy}
+      {nouveau && !semblables && (
+        <form onSubmit={verifier} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <b>Nouveau personnage</b>
+          <label style={{ margin: 0 }}>Nom du personnage *
+            <input autoFocus required maxLength={80} placeholder="ex: Merida" value={nouveau.nom} onChange={(e) => setNouveau({ ...nouveau, nom: e.target.value })} style={{ width: '100%' }} />
+          </label>
+          <label style={{ margin: 0 }}>Univers ou série
+            <input maxLength={80} placeholder="ex: Rebelle" value={nouveau.univers} onChange={(e) => setNouveau({ ...nouveau, univers: e.target.value })} style={{ width: '100%' }} />
+          </label>
+          <div style={{ display: 'flex', gap: '8px' }}>
+            <button type="button" className="btn alt" onClick={() => setNouveau(null)} style={{ flex: 1, minHeight: '44px' }}>Annuler</button>
+            <button type="submit" className="btn" disabled={busy || !nouveau.nom.trim()} style={{ flex: 1, minHeight: '44px' }}>{busy ? 'Vérification…' : 'Créer'}</button>
+          </div>
+        </form>
+      )}
+      {q && !existeDeja && !semblables && !nouveau && (
+        <button type="button" className="btn" onClick={ouvrirNouveau} disabled={busy}
           style={{ minHeight: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', overflowWrap: 'anywhere' }}>
-          <Plus size={16} aria-hidden="true" /> {busy ? 'Création…' : `Créer « ${recherche.trim()} »`}
+          <Plus size={16} aria-hidden="true" /> {`Créer « ${recherche.trim()} »`}
         </button>
       )}
       {erreur && <small style={{ color: 'var(--danger)' }}>{erreur}</small>}
       {mes === null && <p>Chargement…</p>}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', overflowY: 'auto', minHeight: 0 }}>
-        {!semblables && visibles.map((p) => {
+        {!semblables && !nouveau && visibles.map((p) => {
           const actif = choisis.has(p.id);
           return (
             <button key={p.id} type="button" onClick={() => choisir(p)} aria-pressed={actif} className={actif ? 'btn' : 'btn alt'}
@@ -109,8 +129,14 @@ export function ChoixPersonnages({ titre, choisis, onBasculer, onFermer, unique 
             </button>
           );
         })}
-        {mes && !visibles.length && !q && <small style={{ color: 'var(--texte-secondaire)' }}>Écris le nom du personnage pour le trouver parmi ceux de la communauté, ou pour le créer.</small>}
+        {mes && !visibles.length && !q && !nouveau && <small style={{ color: 'var(--texte-secondaire)' }}>Écris le nom du personnage pour le trouver parmi ceux de la communauté, ou pour le créer.</small>}
       </div>
+      {!nouveau && !semblables && (
+        <button type="button" className="btn alt" onClick={ouvrirNouveau}
+          style={{ minHeight: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontWeight: 700 }}>
+          <Plus size={16} aria-hidden="true" /> Ajouter un personnage
+        </button>
+      )}
       {!unique && <button type="button" className="btn" onClick={onFermer} style={{ minHeight: '44px' }}>Terminé</button>}
     </Feuille>
   );

@@ -52,7 +52,7 @@ export function ChoixPersonnages({ titre, choisis, onBasculer, onFermer, unique 
             <button key={p.id} type="button" onClick={() => choisir(p)} aria-pressed={actif} className={actif ? 'btn' : 'btn alt'}
               style={{ minHeight: '48px', display: 'flex', alignItems: 'center', gap: '10px', textAlign: 'left', padding: '6px 10px' }}>
               {p.a_image
-                ? <img src={`/api/personnages/${p.id}/image?rond=1&v=${new Date(p.maj_le).getTime()}`} alt="" style={{ width: 36, height: 36, borderRadius: '50%', objectFit: 'cover', flex: '0 0 auto' }} />
+                ? <img src={`/api/personnages/${p.id}/image?v=${new Date(p.maj_le).getTime()}`} alt="" style={{ width: 36, height: 36, borderRadius: '50%', objectFit: 'cover', objectPosition: 'center top', flex: '0 0 auto' }} />
                 : <IconePersonnage size={22} aria-hidden="true" style={{ flex: '0 0 auto' }} />}
               <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
                 {p.nom}{p.univers ? <small style={{ display: 'block', fontWeight: 400 }}>{p.univers}</small> : null}

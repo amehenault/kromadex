@@ -8,8 +8,7 @@ export async function GET(req, { params }) {
   const { id } = await params;
   const user = await getUser();
   if (!user) return new Response(null, { status: 404 });
-  const rond = new URL(req.url).searchParams.has('rond');
-  const [r] = await sql`SELECT CASE WHEN ${rond}::boolean THEN COALESCE(vignette_b64, image_b64) ELSE image_b64 END AS image_b64 FROM personnages
+  const [r] = await sql`SELECT image_b64 FROM personnages
     WHERE id = ${parseInt(id, 10) || 0} AND image_b64 IS NOT NULL AND (user_id = ${user.id} OR partagee)`;
   if (!r) return new Response(null, { status: 404 });
   const contenu = Buffer.from(r.image_b64, 'base64');

@@ -1,6 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ajouterCouleurs, lignesDe } from '../../src/lib/couleursPersonnage.js';
+import { ajouterCouleurs, lignesDe, enGroupes, groupePour } from '../../src/lib/couleursPersonnage.js';
+
+test('le groupe est détecté d’après l’utilisation', () => {
+  const cas = {
+    Peau: 'Peau ou Pelage', 'Ombre peau': 'Peau ou Pelage', Pelage: 'Peau ou Pelage', 'Ombre pelage': 'Peau ou Pelage',
+    Langue: 'Corps', Yeux: 'Corps', 'Ombre queue': 'Corps', Cheveux: 'Cheveux', 'Mèches foncées': 'Cheveux',
+    Chandail: 'Vêtements', 'Ombre chandail': 'Vêtements', Chaussure: 'Vêtements', Pantalon: 'Vêtements', 'Veste et chaussure': 'Vêtements',
+    Collier: 'Accessoires', Médaille: 'Accessoires', 'Boucle d’oreille': 'Accessoires', Arc: 'Accessoires',
+    Contour: 'Autres', '': 'Autres', Citrouille: 'Autres',
+  };
+  for (const [texte, attendu] of Object.entries(cas)) assert.equal(groupePour(texte), attendu, texte);
+});
 
 test('seules les couleurs avec une utilisation sont ajoutées, sans doublon', () => {
   let n = 0;
@@ -9,8 +20,15 @@ test('seules les couleurs avec une utilisation sont ajoutées, sans doublon', ()
   ], () => `x${n++}`);
   assert.equal(ajoutees, 1);
   assert.deepEqual(lignes.map((r) => r.label), ['Pelage', 'Ombre pelage']);
+  assert.equal(lignes[1].groupe, 'Peau ou Pelage');
 });
 
-test('les anciennes sections deviennent une seule liste', () => {
-  assert.equal(lignesDe([{ rows: [{ num: '1' }] }, { rows: [{ num: '2' }, { num: '3' }] }]).length, 3);
+test('une ancienne liste sans groupe est rangée, dans l’ordre des groupes', () => {
+  const lignes = lignesDe([{ name: '', rows: [{ num: '1', label: 'Contour' }, { num: '2', label: 'Collier' }, { num: '3', label: 'Pelage' }] }]);
+  assert.deepEqual(enGroupes(lignes).map((g) => `${g.name}:${g.rows.map((r) => r.label).join('/')}`), ['Peau ou Pelage:Pelage', 'Accessoires:Collier', 'Autres:Contour']);
+});
+
+test('un groupe choisi à la main est gardé', () => {
+  const lignes = lignesDe([{ name: 'Corps', rows: [{ num: '1', label: 'Pelage' }] }]);
+  assert.equal(lignes[0].groupe, 'Corps');
 });

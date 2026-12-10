@@ -1,12 +1,12 @@
 import { randomUUID } from 'node:crypto';
 import { sql } from '@/lib/db';
-import { ajouterCouleurs, lignesDe, enGroupe } from '@/lib/couleursPersonnage';
+import { ajouterCouleurs, lignesDe, enGroupes } from '@/lib/couleursPersonnage';
 
 const txt = (v, n) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
 const estHex = (h) => /^#[0-9a-f]{6}$/i.test(h || '');
 
-// Couleurs d'un personnage : une seule liste [{ id, name: '', rows: [{ id, label, num, hex }] }].
-// Les anciennes sections sont fusionnées et les lignes vides retirées.
+// Couleurs d'un personnage : une sous-catégorie par groupe (Peau ou Pelage, Corps…), dans l'ordre des groupes.
+// Les lignes sans groupe connu sont rangées d'après leur utilisation ; les lignes vides sont retirées.
 export function lireCodesPersonnage(brut) {
   let groupes = brut;
   if (typeof brut === 'string') { try { groupes = JSON.parse(brut); } catch { groupes = []; } }
@@ -15,8 +15,9 @@ export function lireCodesPersonnage(brut) {
     label: txt(r?.label, 100),
     num: txt(r?.num, 120),
     hex: estHex(r?.hex) ? r.hex : '',
+    groupe: r.groupe,
   })).filter((r) => r.num || r.label);
-  return lignes.length ? enGroupe(lignes) : [];
+  return enGroupes(lignes);
 }
 
 export const aDesCouleurs = (groupes) => groupes.some((g) => g.rows.some((r) => r.num));
@@ -61,7 +62,7 @@ export async function ajouterCouleursDesSections(userId, personnageId, listeCode
   if (seulementSiVide && aDesCouleurs(actuels)) return false;
   const { lignes: toutes, ajoutees } = ajouterCouleurs(lignesDe(actuels), lignes, () => randomUUID());
   if (!ajoutees) return false;
-  await sql`UPDATE personnages SET codes = ${JSON.stringify(lireCodesPersonnage(enGroupe(toutes)))}::jsonb, maj_le = now(),
+  await sql`UPDATE personnages SET codes = ${JSON.stringify(lireCodesPersonnage(enGroupes(toutes)))}::jsonb, maj_le = now(),
     publie_le = CASE WHEN partagee THEN COALESCE(publie_le, now()) ELSE publie_le END
     WHERE id = ${personnageId} AND user_id = ${userId}`;
   return true;

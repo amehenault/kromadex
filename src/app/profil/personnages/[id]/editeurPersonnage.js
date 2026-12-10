@@ -9,57 +9,85 @@ import { Glyph } from '@/components/SymbolPicker';
 import { useGardeQuitter } from '@/components/GardeQuitter';
 import { useAccord } from '@/components/Genre';
 import { compresserImage } from '@/lib/compressionImage';
-import { ajouterCouleurs, lignesDe, enGroupe } from '@/lib/couleursPersonnage';
+import { ajouterCouleurs, lignesDe, enGroupes, GROUPES } from '@/lib/couleursPersonnage';
 import { BandeCouleurs, MemoNumeros, OuLeRetrouver, symboleDans, imagePersonnage, nomColoriage, pourPersonnage, sectionsDuPersonnage } from '@/components/Personnage';
 
 const uid = () => crypto.randomUUID();
-const ligneVide = () => ({ id: uid(), label: '', num: '', hex: '' });
+const ligneVide = (groupe) => ({ id: uid(), label: '', num: '', hex: '', groupe });
 
 function normaliser(codes) {
-  const lignes = lignesDe(codes).map((r) => ({ id: r.id || uid(), label: r.label || '', num: r.num || '', hex: r.hex || '' }));
-  return lignes.length ? lignes : [ligneVide()];
+  return lignesDe(codes).map((r) => ({ id: r.id || uid(), label: r.label || '', num: r.num || '', hex: r.hex || '', groupe: r.groupe }));
 }
 
-// Liste des couleurs : utilisation (ex. « Pelage »), puis le code du crayon. Le numéro du coloriage choisi s'affiche devant.
+// Couleurs rangées par groupe : utilisation (ex. « Pelage »), puis le code du crayon et le groupe.
+// Le numéro du coloriage choisi s'affiche devant.
 function Couleurs({ lignes, setLignes, coloriage }) {
   const setRow = (id, champs) => setLignes((l) => l.map((r) => (r.id === id ? { ...r, ...champs } : r)));
-  const deplacer = (de, vers) => {
-    if (vers < 0 || vers >= lignes.length) return;
-    setLignes((l) => { const rows = [...l]; const [x] = rows.splice(de, 1); rows.splice(vers, 0, x); return rows; });
-  };
+  // Monter ou descendre une couleur à l'intérieur de son groupe.
+  const deplacer = (r, sens) => setLignes((l) => {
+    const memes = l.filter((x) => x.groupe === r.groupe);
+    const voisine = memes[memes.indexOf(r) + sens];
+    if (!voisine) return l;
+    const rows = [...l]; const a = rows.indexOf(r), b = rows.indexOf(voisine);
+    [rows[a], rows[b]] = [rows[b], rows[a]];
+    return rows;
+  });
   const retirerLigne = (r) => { if ((!r.num && !r.label) || window.confirm('Retirer cette couleur ?')) setLignes((l) => l.filter((x) => x.id !== r.id)); };
+  const ajouter = (groupe) => setLignes((l) => [...l, ligneVide(groupe)]);
+  const vides = GROUPES.filter((g) => !lignes.some((r) => r.groupe === g));
 
   return (
-    <section className="carte" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-      {lignes.map((r, i) => {
-        const sym = coloriage ? symboleDans(coloriage, r.num) : null;
+    <>
+      {GROUPES.filter((g) => lignes.some((r) => r.groupe === g)).map((groupe) => {
+        const rows = lignes.filter((r) => r.groupe === groupe);
         return (
-          <div key={r.id} style={{ display: 'flex', gap: '6px', alignItems: 'flex-start', borderTop: i ? '1px solid var(--bordure-carte)' : 'none', paddingTop: i ? '8px' : 0 }}>
-            {coloriage && (
-              <span title={sym ? 'Numéro dans ce coloriage' : 'Pas dans ce coloriage'} style={{
-                flex: '0 0 auto', minWidth: '34px', height: '34px', marginTop: '4px', borderRadius: 'var(--rayon-s)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                border: sym ? '2px solid var(--btn)' : '1px dashed var(--bordure-carte)', fontFamily: 'var(--typo-code)', fontWeight: 800,
-                color: sym ? 'inherit' : 'var(--texte-secondaire)', background: sym ? 'var(--fond-carte)' : 'transparent',
-              }}>{sym ? <Glyph v={sym} /> : '–'}</span>
-            )}
-            <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '4px' }}>
-              <input placeholder="Utilisation (ex: Pelage, ombre pelage)" aria-label="Utilisation de la couleur" maxLength={100}
-                value={r.label} onChange={(e) => setRow(r.id, { label: e.target.value })} style={{ margin: 0, width: '100%', fontWeight: 700 }} />
-              <ChampCodeCouleur value={r.num} hex={r.hex} label={r.label} onChange={(num, hex) => setRow(r.id, { num, hex })} />
-            </div>
-            <div className="actions-code">
-              <button type="button" className="fleche" disabled={i === 0} aria-label="Monter" onClick={() => deplacer(i, i - 1)}>▲</button>
-              <button type="button" className="fleche" disabled={i === lignes.length - 1} aria-label="Descendre" onClick={() => deplacer(i, i + 1)}>▼</button>
-              <button type="button" className="retirer" aria-label="Retirer la couleur" onClick={() => retirerLigne(r)}><X size={14} aria-hidden="true" /></button>
-            </div>
-          </div>
+          <section key={groupe} className="carte" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <b style={{ fontSize: '1rem' }}>{groupe}</b>
+            {rows.map((r, i) => {
+              const sym = coloriage ? symboleDans(coloriage, r.num) : null;
+              return (
+                <div key={r.id} style={{ display: 'flex', gap: '6px', alignItems: 'flex-start', borderTop: '1px solid var(--bordure-carte)', paddingTop: '8px' }}>
+                  {coloriage && (
+                    <span title={sym ? 'Numéro dans ce coloriage' : 'Pas dans ce coloriage'} style={{
+                      flex: '0 0 auto', minWidth: '34px', height: '34px', marginTop: '4px', borderRadius: 'var(--rayon-s)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                      border: sym ? '2px solid var(--btn)' : '1px solid var(--bordure-carte)', fontFamily: 'var(--typo-code)', fontWeight: 800,
+                      color: sym ? 'inherit' : 'var(--texte-secondaire)', background: sym ? 'var(--fond-carte)' : 'transparent',
+                    }}>{sym ? <Glyph v={sym} /> : '–'}</span>
+                  )}
+                  <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                    <input placeholder="Utilisation (ex: Pelage, ombre pelage)" aria-label="Utilisation de la couleur" maxLength={100}
+                      value={r.label} onChange={(e) => setRow(r.id, { label: e.target.value })} style={{ margin: 0, width: '100%', fontWeight: 700 }} />
+                    <ChampCodeCouleur value={r.num} hex={r.hex} label={r.label} onChange={(num, hex) => setRow(r.id, { num, hex })} />
+                    <Deroulant compact titre="Groupe" ariaLabel="Groupe de la couleur" value={r.groupe} recherche={false}
+                      onChange={(g) => setRow(r.id, { groupe: g })} options={GROUPES.map((g) => ({ valeur: g, label: `Groupe : ${g}` }))} />
+                  </div>
+                  <div className="actions-code">
+                    <button type="button" className="fleche" disabled={i === 0} aria-label="Monter" onClick={() => deplacer(r, -1)}>▲</button>
+                    <button type="button" className="fleche" disabled={i === rows.length - 1} aria-label="Descendre" onClick={() => deplacer(r, 1)}>▼</button>
+                    <button type="button" className="retirer" aria-label="Retirer la couleur" onClick={() => retirerLigne(r)}><X size={14} aria-hidden="true" /></button>
+                  </div>
+                </div>
+              );
+            })}
+            <button type="button" className="btn alt" onClick={() => ajouter(groupe)}
+              style={{ minHeight: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+              <Plus size={16} aria-hidden="true" /> Couleur
+            </button>
+          </section>
         );
       })}
-      <button type="button" className="btn alt" onClick={() => setLignes((l) => [...l, ligneVide()])}
-        style={{ minHeight: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
-        <Plus size={16} aria-hidden="true" /> Couleur
-      </button>
-    </section>
+      {!lignes.length && <small style={{ color: 'var(--texte-secondaire)' }}>Choisis un groupe pour ajouter une couleur, ou lie ce personnage à une sous-catégorie d’un coloriage.</small>}
+      {vides.length > 0 && (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+          {vides.map((g) => (
+            <button key={g} type="button" className="btn alt" onClick={() => ajouter(g)}
+              style={{ minHeight: '40px', borderRadius: '999px', fontSize: '0.85rem', padding: '4px 12px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              <Plus size={14} aria-hidden="true" /> {g}
+            </button>
+          ))}
+        </div>
+      )}
+    </>
   );
 }
 
@@ -71,16 +99,13 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
   const [retirerImage, setRetirerImage] = useState(false);
   const [apercu, setApercu] = useState(personnage.a_image ? imagePersonnage(personnage) : null);
   const [aRecadrer, setARecadrer] = useState(null);
-  const [aRonder, setARonder] = useState(null);
-  const [vignette, setVignette] = useState(null);
-  const [apercuRond, setApercuRond] = useState(personnage.a_image ? `/api/personnages/${personnage.id}/image?rond=1&v=${new Date(personnage.maj_le).getTime()}` : null);
   const [photoOrigine, setPhotoOrigine] = useState(null);
   const [coloriage, setColoriage] = useState(null);
   const [busy, setBusy] = useState(false);
   const [erreur, setErreur] = useState('');
   const [enregistre, setEnregistre] = useState(false);
 
-  const etat = JSON.stringify({ f, lignes, image: Boolean(image), vignette: Boolean(vignette), retirerImage });
+  const etat = JSON.stringify({ f, lignes, image: Boolean(image), retirerImage });
   const [depart, setDepart] = useState(etat);
   const { liberer } = useGardeQuitter(etat !== depart, `Es-tu ${acc('sûre', 'sûr')} de vouloir quitter ? Tes changements ne sont pas enregistrés.`);
 
@@ -93,8 +118,7 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
   function recadree(b) {
     setPhotoOrigine(aRecadrer); setARecadrer(null);
     const url = URL.createObjectURL(b);
-    setImage(b); setApercu(url); setApercuRond(url); setVignette(null); setRetirerImage(false);
-    setARonder(b);
+    setImage(b); setApercu(url); setRetirerImage(false);
   }
 
   // Copie les couleurs d'un coloriage lié (sans les numéros, qui changent d'une page à l'autre),
@@ -117,9 +141,8 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
     fd.append('nom', f.nom);
     fd.append('univers', f.univers);
     fd.append('partagee', f.partagee ? '1' : '0');
-    fd.append('codes', JSON.stringify(enGroupe(lignes)));
+    fd.append('codes', JSON.stringify(enGroupes(lignes)));
     if (image) fd.append('image', image, 'image.jpg');
-    if (vignette) fd.append('vignette', vignette, 'rond.jpg');
     if (retirerImage) fd.append('retirer_image', '1');
     const r = await fetch('/api/personnages', { method: 'POST', body: fd });
     const d = await r.json().catch(() => ({}));
@@ -177,14 +200,8 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
           {apercu && (
             <div style={{ display: 'flex', gap: '6px' }}>
               <button type="button" className="btn alt" aria-label="Recadrer" onClick={() => setARecadrer(photoOrigine || apercu)} style={{ flex: 1, minHeight: '44px' }}><Crop size={16} aria-hidden="true" /></button>
-              <button type="button" className="btn alt" aria-label="Retirer la photo" onClick={() => { setImage(null); setApercu(null); setPhotoOrigine(null); setVignette(null); setApercuRond(null); setRetirerImage(true); }} style={{ flex: 1, minHeight: '44px' }}><Trash2 size={16} aria-hidden="true" /></button>
+              <button type="button" className="btn alt" aria-label="Retirer la photo" onClick={() => { setImage(null); setApercu(null); setPhotoOrigine(null); setRetirerImage(true); }} style={{ flex: 1, minHeight: '44px' }}><Trash2 size={16} aria-hidden="true" /></button>
             </div>
-          )}
-          {apercuRond && (
-            <button type="button" className="btn alt" onClick={() => setARonder(image || apercu)} aria-label="Choisir ce qu’on voit dans le rond"
-              style={{ minHeight: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '0.8rem', padding: '4px 6px' }}>
-              <img src={apercuRond} alt="" style={{ width: 32, height: 32, borderRadius: '50%', objectFit: 'cover', flex: '0 0 auto' }} /> Rond
-            </button>
           )}
         </div>
         <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -203,7 +220,7 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
         </div>
       </div>
 
-      <BandeCouleurs codes={enGroupe(lignes)} />
+      <BandeCouleurs codes={enGroupes(lignes)} />
       <MemoNumeros coloriages={coloriages} valeur={coloriage} onChange={setColoriage} />
 
       {coloriages.length > 0 && (
@@ -223,11 +240,9 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
         {boutonEnregistrer}
       </div>
 
-      {aRecadrer && <Recadrage source={aRecadrer} onValider={recadree} onFermer={() => setARecadrer(null)} />}
-      {aRonder && (
-        <Recadrage source={aRonder} ratio={1} coteMax={400} rond titre="Choisir le rond"
-          aide="Place le visage dans le rond : c’est ce qu’on verra quand tu lies le personnage. Glisse la photo et pince pour zoomer."
-          onValider={(b) => { setVignette(b); setApercuRond(URL.createObjectURL(b)); setARonder(null); }} onFermer={() => setARonder(null)} />
+      {aRecadrer && (
+        <Recadrage source={aRecadrer} onValider={recadree} onFermer={() => setARecadrer(null)} guideRond
+          aide="Glisse la photo et pince pour zoomer. Place le visage dans le rond : c’est ce qu’on verra quand tu lies le personnage." />
       )}
     </div>
   );

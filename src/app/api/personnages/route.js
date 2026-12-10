@@ -89,8 +89,8 @@ export async function POST(req) {
     if (corps.copier) {
       const id = parseInt(corps.copier, 10) || 0;
       const [copie] = await sql`
-        INSERT INTO personnages (user_id, nom, univers, codes, image_b64, image_type, vignette_b64, partagee)
-        SELECT ${moi}, nom, univers, codes, image_b64, image_type, vignette_b64, false FROM personnages
+        INSERT INTO personnages (user_id, nom, univers, codes, image_b64, image_type, partagee)
+        SELECT ${moi}, nom, univers, codes, image_b64, image_type, false FROM personnages
         WHERE id = ${id} AND (partagee OR user_id = ${moi})
         RETURNING id`;
       if (!copie) return NextResponse.json({ error: 'Introuvable' }, { status: 404 });
@@ -112,15 +112,13 @@ export async function POST(req) {
     const partagee = f.get('partagee') === '1';
     const publier = partagee && aDesCouleurs(codes);
     const image = await imageDuFormulaire(f.get('image'), { coteMax: COTE.couverture });
-    const vignette = await imageDuFormulaire(f.get('vignette'), { coteMax: 400 });
     const retirerImage = f.get('retirer_image') === '1';
 
     const [maj] = await sql`
       UPDATE personnages SET nom = ${nom}, univers = ${univers}, codes = ${JSON.stringify(codes)}::jsonb, partagee = ${partagee},
         publie_le = CASE WHEN ${publier}::boolean THEN COALESCE(publie_le, now()) ELSE publie_le END, maj_le = now(),
         image_b64 = CASE WHEN ${Boolean(image)}::boolean THEN ${image?.b64 ?? null} WHEN ${retirerImage}::boolean THEN NULL ELSE image_b64 END,
-        image_type = CASE WHEN ${Boolean(image)}::boolean THEN ${image?.type ?? null} WHEN ${retirerImage}::boolean THEN NULL ELSE image_type END,
-        vignette_b64 = CASE WHEN ${Boolean(vignette)}::boolean THEN ${vignette?.b64 ?? null} WHEN ${Boolean(image) || retirerImage}::boolean THEN NULL ELSE vignette_b64 END
+        image_type = CASE WHEN ${Boolean(image)}::boolean THEN ${image?.type ?? null} WHEN ${retirerImage}::boolean THEN NULL ELSE image_type END
       WHERE id = ${id} AND user_id = ${moi} RETURNING id`;
     if (!maj) return NextResponse.json({ error: 'Personnage introuvable' }, { status: 404 });
     return NextResponse.json({ ok: true, id: maj.id });

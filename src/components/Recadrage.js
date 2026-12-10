@@ -5,7 +5,7 @@ import Feuille from './Feuille';
 
 const ZOOM_MAX = 4;
 
-export default function Recadrage({ source, ratio = 3 / 4, coteMax = 1400, onValider, onFermer, titre = 'Recadrer la photo', aide, rond }) {
+export default function Recadrage({ source, ratio = 3 / 4, coteMax = 1400, onValider, onFermer, titre = 'Recadrer la photo', aide, guideRond }) {
   const cadre = useRef(null);
   const [img, setImg] = useState(null);
   const [W, setW] = useState(0);
@@ -15,12 +15,14 @@ export default function Recadrage({ source, ratio = 3 / 4, coteMax = 1400, onVal
   const [erreur, setErreur] = useState('');
 
   useEffect(() => {
+    // Le chargement annulé (React relance l'effet en développement) ne doit pas afficher d'erreur.
+    let annule = false;
     const url = typeof source === 'string' ? source : URL.createObjectURL(source);
     const i = new Image();
-    i.onload = () => { setImg(i); setVue({ z: 1, cx: i.naturalWidth / 2, cy: i.naturalHeight / 2 }); };
-    i.onerror = () => setErreur("Cette image n'a pas pu être lue.");
+    i.onload = () => { if (annule) return; setErreur(''); setImg(i); setVue({ z: 1, cx: i.naturalWidth / 2, cy: i.naturalHeight / 2 }); };
+    i.onerror = () => { if (!annule) setErreur("Cette image n'a pas pu être lue."); };
     i.src = url;
-    return () => { if (typeof source !== 'string') URL.revokeObjectURL(url); };
+    return () => { annule = true; if (typeof source !== 'string') URL.revokeObjectURL(url); };
   }, [source]);
 
   useEffect(() => {
@@ -134,8 +136,8 @@ export default function Recadrage({ source, ratio = 3 / 4, coteMax = 1400, onVal
                 style={{ position: 'absolute', left: 0, top: 0, width: img.naturalWidth, height: img.naturalHeight, maxWidth: 'none', transformOrigin: '0 0',
                   transform: `translate(${W / 2 - vue.cx * s}px, ${H / 2 - vue.cy * s}px) scale(${s})`, pointerEvents: 'none' }} />
             )}
-            {rond && (
-              <span aria-hidden="true" style={{ position: 'absolute', inset: 0, borderRadius: '50%', boxShadow: '0 0 0 9999px rgb(0 0 0 / 0.5)', border: '2px dashed var(--blanc)', pointerEvents: 'none' }} />
+            {guideRond && (
+              <span aria-hidden="true" style={{ position: 'absolute', left: 0, top: 0, width: '100%', aspectRatio: '1 / 1', borderRadius: '50%', border: '2px solid var(--blanc)', boxShadow: '0 0 0 1px rgb(0 0 0 / 0.4), inset 0 0 0 1px rgb(0 0 0 / 0.4)', pointerEvents: 'none' }} />
             )}
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', width: '100%', maxWidth: '340px', margin: '0 auto' }}>

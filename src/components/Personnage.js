@@ -10,7 +10,7 @@ import Pseudo from './Pseudo';
 import AvecMesCrayons from './AvecMesCrayons';
 import { Avatar, BoutonJaime, imagePage, poster } from '@/app/communaute/outils';
 import { normeCode } from '@/lib/possession';
-import { lignesDe } from '@/lib/couleursPersonnage';
+import { lignesDe, GROUPES } from '@/lib/couleursPersonnage';
 
 const estHex = (h) => /^#[0-9a-f]{6}$/i.test(h || '');
 
@@ -71,7 +71,7 @@ export function symboleDans(coloriage, num) {
 // Mémo mis en évidence : choisir le tome et la page pour voir le numéro de chaque couleur.
 export function MemoNumeros({ coloriages, valeur, onChange }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '10px 12px', borderRadius: 'var(--rayon-m)', background: 'var(--accent-doux)', border: '2px dashed var(--btn)' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '10px 12px', borderRadius: 'var(--rayon-m)', background: 'var(--accent-doux)', border: '1px solid var(--bordure-carte)' }}>
       <b style={{ display: 'flex', alignItems: 'flex-start', gap: '6px' }}>
         <Lightbulb size={18} aria-hidden="true" style={{ flex: '0 0 auto', marginTop: '2px' }} />
         <span>Sélectionne le tome et la page pour voir quelle couleur est attribuée à quel numéro.</span>
@@ -87,20 +87,23 @@ export function MemoNumeros({ coloriages, valeur, onChange }) {
   );
 }
 
-// Lecture des couleurs : utilisation, pastille et code ; le numéro du coloriage choisi devant.
+// Lecture des couleurs par groupe : utilisation, pastille et code ; le numéro du coloriage choisi devant.
 export function CouleursLecture({ codes, coloriage }) {
   const lignes = lignesDe(codes).filter((r) => r.num || r.label);
   if (!lignes.length) return <small style={{ color: 'var(--texte-secondaire)' }}>Aucune couleur notée.</small>;
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-      {lignes.map((r, j) => {
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+      {GROUPES.filter((g) => lignes.some((r) => r.groupe === g)).map((groupe) => (
+        <section key={groupe} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <b style={{ fontSize: '0.95rem', borderBottom: '1px solid var(--bordure-carte)', paddingBottom: '2px' }}>{groupe}</b>
+      {lignes.filter((r) => r.groupe === groupe).map((r, j) => {
         const sym = coloriage ? symboleDans(coloriage, r.num) : null;
         return (
           <div key={r.id || j} style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
             {coloriage && (
               <span title={sym ? 'Numéro dans ce coloriage' : 'Pas dans ce coloriage'} style={{
                 flex: '0 0 auto', minWidth: '32px', height: '32px', borderRadius: 'var(--rayon-s)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                background: sym ? 'var(--fond-carte)' : 'transparent', border: sym ? '2px solid var(--btn)' : '1px dashed var(--bordure-carte)',
+                background: sym ? 'var(--fond-carte)' : 'transparent', border: sym ? '2px solid var(--btn)' : '1px solid var(--bordure-carte)',
                 fontFamily: 'var(--typo-code)', fontWeight: 800, color: sym ? 'inherit' : 'var(--texte-secondaire)',
               }}>
                 {sym ? <Glyph v={sym} /> : '–'}
@@ -114,6 +117,8 @@ export function CouleursLecture({ codes, coloriage }) {
           </div>
         );
       })}
+        </section>
+      ))}
     </div>
   );
 }

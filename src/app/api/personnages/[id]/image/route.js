@@ -9,7 +9,7 @@ export async function GET(req, { params }) {
   const user = await getUser();
   if (!user) return new Response(null, { status: 404 });
   const [r] = await sql`SELECT image_b64 FROM personnages
-    WHERE id = ${parseInt(id, 10) || 0} AND image_b64 IS NOT NULL AND (user_id = ${user.id} OR partagee)`;
+    WHERE id = ${parseInt(id, 10) || 0} AND image_b64 IS NOT NULL`;
   if (!r) return new Response(null, { status: 404 });
   const contenu = Buffer.from(r.image_b64, 'base64');
   const versionnee = new URL(req.url).searchParams.has('v');

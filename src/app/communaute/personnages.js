@@ -23,10 +23,10 @@ export default function Personnages() {
     return () => clearTimeout(t);
   }, [recherche, mesCrayons]);
 
-  const majLike = (id, r) => setListe((l) => (l || []).map((x) => (x.id === id ? { ...x, ...r } : x)));
+  const majLike = (id, r) => setListe((l) => (l || []).map((x) => (x.fiche_id === id ? { ...x, ...r } : x)));
   async function aimer(p) {
-    const r = await poster('/api/personnages', { like: p.id });
-    if (r) majLike(p.id, r);
+    const r = await poster('/api/personnages', { like: p.fiche_id });
+    if (r) majLike(p.fiche_id, r);
   }
 
   return (
@@ -66,7 +66,7 @@ export default function Personnages() {
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '10px' }}>
         {(liste || []).map((p) => (
-          <div key={p.id} role="button" tabIndex={0} className="carte" onClick={() => setOuvert(p.id)} onKeyDown={(e) => e.key === 'Enter' && setOuvert(p.id)}
+          <div key={p.fiche_id} role="button" tabIndex={0} className="carte" onClick={() => setOuvert(p.fiche_id)} onKeyDown={(e) => e.key === 'Enter' && setOuvert(p.fiche_id)}
             style={{ cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: '6px', minWidth: 0 }}>
             <PhotoPersonnage p={p} />
             <b style={{ overflowWrap: 'anywhere', lineHeight: 1.2 }}>{p.nom}</b>

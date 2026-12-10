@@ -8,6 +8,7 @@ import Deroulant from './Deroulant';
 import Feuille from './Feuille';
 import Pseudo from './Pseudo';
 import AvecMesCrayons from './AvecMesCrayons';
+import SignalerPersonnage from './SignalerPersonnage';
 import { Avatar, BoutonJaime, imagePage, poster } from '@/app/communaute/outils';
 import { normeCode } from '@/lib/possession';
 import { lignesDe, GROUPES } from '@/lib/couleursPersonnage';
@@ -154,19 +155,19 @@ export default function FichePersonnage({ id, onFermer, onLike }) {
   const [copie, setCopie] = useState('');
 
   useEffect(() => {
-    fetch(`/api/personnages?id=${id}`).then(async (r) => {
+    fetch(`/api/personnages?fiche=${id}`).then(async (r) => {
       const d = await r.json().catch(() => ({}));
       if (r.ok) setP(d.personnage); else setErreur(d.error || 'Personnage introuvable.');
     }).catch(() => setErreur('Connexion impossible.'));
   }, [id]);
 
   async function aimer() {
-    const r = await poster('/api/personnages', { like: p.id });
-    if (r) { setP((x) => ({ ...x, ...r })); onLike?.(p.id, r); }
+    const r = await poster('/api/personnages', { like: p.fiche_id });
+    if (r) { setP((x) => ({ ...x, ...r })); onLike?.(p.fiche_id, r); }
   }
   async function copier() {
     setCopie('…');
-    const r = await poster('/api/personnages', { copier: p.id });
+    const r = await poster('/api/personnages', { copier: p.fiche_id });
     setCopie(r?.id ? String(r.id) : '');
     if (!r) setErreur('Copie impossible.');
   }
@@ -207,6 +208,7 @@ export default function FichePersonnage({ id, onFermer, onLike }) {
                 <Copy size={16} aria-hidden="true" /> {copie === '…' ? 'Copie…' : 'Copier dans mes personnages'}
               </button>
             )}
+            <SignalerPersonnage personnage={p} />
           </>
         )}
       </div>

@@ -1,10 +1,11 @@
 'use client';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Crop, X, Plus, Check, AlertTriangle, Trash2 } from 'lucide-react';
 import { ChampCodeCouleur } from '@/components/Editor';
 import Recadrage from '@/components/Recadrage';
 import Deroulant from '@/components/Deroulant';
+import SignalerPersonnage from '@/components/SignalerPersonnage';
 import { Glyph } from '@/components/SymbolPicker';
 import { useGardeQuitter } from '@/components/GardeQuitter';
 import { useAccord } from '@/components/Genre';
@@ -111,10 +112,18 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
   const [depart, setDepart] = useState(etat);
   const { liberer } = useGardeQuitter(etat !== depart, `Es-tu ${acc('sûre', 'sûr')} de vouloir quitter ? Tes changements ne sont pas enregistrés.`);
 
+  // L'image est commune : on prévient une fois avant de changer celle que tout le monde voit.
+  const imageConfirmee = useRef(!personnage.a_image);
+  function confirmerImage() {
+    if (imageConfirmee.current) return true;
+    imageConfirmee.current = window.confirm(`Es-tu ${acc('sûre', 'sûr')} de vouloir changer l’image ? Tous les utilisateurs verront ces modifications.`);
+    return imageConfirmee.current;
+  }
+
   const choisi = pourPersonnage(coloriages.find((c) => String(c.id) === String(coloriage)), personnage.id);
 
   async function choisirPhoto(e) {
-    const x = e.target.files[0]; e.target.value = ''; if (!x) return;
+    const x = e.target.files[0]; e.target.value = ''; if (!x || !confirmerImage()) return;
     setARecadrer(await compresserImage(x, 1400, 0.82));
   }
   function recadree(b) {
@@ -154,7 +163,7 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
   }
 
   async function supprimer() {
-    if (!window.confirm(`Supprimer ${f.nom || 'ce personnage'} pour toujours ? Les coloriages liés ne seront pas supprimés.`)) return;
+    if (!window.confirm(`Retirer ${f.nom || 'ce personnage'} de tes personnages ? Tes couleurs et tes liens vers tes coloriages seront retirés (les coloriages restent).`)) return;
     const r = await fetch('/api/personnages', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: personnage.id }) });
     if (r.ok) { liberer(); window.location.href = '/profil/personnages'; } else setErreur('Suppression impossible.');
   }
@@ -201,18 +210,27 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
           </label>
           {apercu && (
             <div style={{ display: 'flex', gap: '6px' }}>
-              <button type="button" className="btn alt" aria-label="Recadrer" onClick={() => setARecadrer(photoOrigine || apercu)} style={{ flex: 1, minHeight: '44px' }}><Crop size={16} aria-hidden="true" /></button>
-              <button type="button" className="btn alt" aria-label="Retirer la photo" onClick={() => { setImage(null); setApercu(null); setPhotoOrigine(null); setRetirerImage(true); }} style={{ flex: 1, minHeight: '44px' }}><Trash2 size={16} aria-hidden="true" /></button>
+              <button type="button" className="btn alt" aria-label="Recadrer" onClick={() => confirmerImage() && setARecadrer(photoOrigine || apercu)} style={{ flex: 1, minHeight: '44px' }}><Crop size={16} aria-hidden="true" /></button>
+              <button type="button" className="btn alt" aria-label="Retirer la photo" onClick={() => { if (!confirmerImage()) return; setImage(null); setApercu(null); setPhotoOrigine(null); setRetirerImage(true); }} style={{ flex: 1, minHeight: '44px' }}><Trash2 size={16} aria-hidden="true" /></button>
             </div>
           )}
         </div>
         <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <label>Nom *
-            <input required maxLength={80} value={f.nom} onChange={(e) => setF({ ...f, nom: e.target.value })} style={{ width: '100%' }} />
-          </label>
-          <label>Univers ou série
-            <input maxLength={80} placeholder="ex: Princesses" value={f.univers} onChange={(e) => setF({ ...f, univers: e.target.value })} style={{ width: '100%' }} />
-          </label>
+          {personnage.peutRenommer ? (
+            <>
+              <label>Nom *
+                <input required maxLength={80} value={f.nom} onChange={(e) => setF({ ...f, nom: e.target.value })} style={{ width: '100%' }} />
+              </label>
+              <label>Univers ou série
+                <input maxLength={80} placeholder="ex: Princesses" value={f.univers} onChange={(e) => setF({ ...f, univers: e.target.value })} style={{ width: '100%' }} />
+              </label>
+            </>
+          ) : (
+            <>
+              {f.univers && <small style={{ color: 'var(--texte-secondaire)', overflowWrap: 'anywhere' }}>{f.univers}</small>}
+              <small style={{ color: 'var(--texte-secondaire)' }}>Ce personnage est commun à tous : seule la personne qui l’a créé peut changer son nom.</small>
+            </>
+          )}
           <label style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', cursor: 'pointer', fontWeight: 700 }}>
             <input type="checkbox" checked={f.partagee} onChange={(e) => setF({ ...f, partagee: e.target.checked })} style={{ width: '22px', height: '22px', margin: 0, flex: '0 0 auto' }} />
             <span style={{ minWidth: 0 }}>Partager dans la communauté
@@ -238,9 +256,11 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
 
       {messages}
       <div style={{ display: 'flex', gap: '8px', marginTop: '6px' }}>
-        <button type="button" className="btn danger" onClick={supprimer} style={{ minHeight: '48px' }}>Supprimer</button>
+        <button type="button" className="btn danger" onClick={supprimer} style={{ minHeight: '48px' }}>Retirer</button>
         {boutonEnregistrer}
       </div>
+
+      <SignalerPersonnage personnage={personnage} />
 
       {aRecadrer && (
         <Recadrage source={aRecadrer} onValider={recadree} onFermer={() => setARecadrer(null)} guideRond

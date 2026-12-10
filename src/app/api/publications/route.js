@@ -59,15 +59,15 @@ export async function GET(req) {
     ORDER BY p.publiee_le DESC LIMIT 20`;
   const participations = await participationsActivites(moi, { visibles, avant, suivis });
   const personnages = await sql`
-    SELECT 'personnage' AS sorte, pe.id, pe.nom, pe.univers, pe.codes, pe.maj_le, pe.publie_le AS date, (pe.image_b64 IS NOT NULL) AS a_image,
+    SELECT 'personnage' AS sorte, f.id AS fiche_id, pe.id, pe.nom, pe.univers, f.codes, pe.maj_le, f.publie_le AS date, (pe.image_b64 IS NOT NULL) AS a_image,
            u.id AS auteur_id, u.pseudo, u.name, u.role, (u.avatar_b64 IS NOT NULL) AS a_avatar, u.avatar_maj,
-           (SELECT count(*)::int FROM personnage_likes l WHERE l.personnage_id = pe.id) AS likes,
-           EXISTS (SELECT 1 FROM personnage_likes l WHERE l.personnage_id = pe.id AND l.user_id = ${moi}) AS aime
-    FROM personnages pe JOIN users u ON u.id = pe.user_id
-    WHERE pe.partagee AND pe.publie_le IS NOT NULL
-      AND (${avant}::timestamptz IS NULL OR pe.publie_le < ${avant}::timestamptz)
-      AND (${suivis}::boolean IS NOT TRUE OR pe.user_id IN (SELECT suivi FROM abonnements WHERE suiveur = ${moi}))
-    ORDER BY pe.publie_le DESC LIMIT 20`.catch(() => []);
+           (SELECT count(*)::int FROM personnage_fiche_likes l WHERE l.fiche_id = f.id) AS likes,
+           EXISTS (SELECT 1 FROM personnage_fiche_likes l WHERE l.fiche_id = f.id AND l.user_id = ${moi}) AS aime
+    FROM personnage_fiches f JOIN personnages pe ON pe.id = f.personnage_id JOIN users u ON u.id = f.user_id
+    WHERE f.partagee AND f.publie_le IS NOT NULL
+      AND (${avant}::timestamptz IS NULL OR f.publie_le < ${avant}::timestamptz)
+      AND (${suivis}::boolean IS NOT TRUE OR f.user_id IN (SELECT suivi FROM abonnements WHERE suiveur = ${moi}))
+    ORDER BY f.publie_le DESC LIMIT 20`.catch(() => []);
   const fil = [...publications, ...coloriages, ...participations, ...personnages].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 20);
   return NextResponse.json({ fil });
 }

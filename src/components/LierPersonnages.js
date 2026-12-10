@@ -4,29 +4,73 @@ import { X, Plus, Search, Check } from 'lucide-react';
 import { ChessQueen as IconePersonnage } from 'lucide-react';
 import Feuille from './Feuille';
 
-// Fenêtre de choix : ses personnages, avec recherche et création. En mode « unique », un choix ferme la fenêtre.
+const imageDe = (p) => `/api/personnages/${p.id}/image?v=${new Date(p.maj_le).getTime()}`;
+
+export async function chercherSemblables(nom) {
+  const r = await fetch(`/api/personnages?vue=semblables&nom=${encodeURIComponent(nom)}`).catch(() => null);
+  return r?.ok ? ((await r.json().catch(() => ({}))).personnages || []) : [];
+}
+
+// Avant de créer un personnage : ceux qui ont un nom semblable, pour éviter les doublons.
+export function Semblables({ nom, liste, onChoisir, onCreer, busy }) {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+      <b>Est-ce que ton personnage est l’un d’eux ?</b>
+      <small style={{ color: 'var(--texte-secondaire)' }}>Les personnages sont communs à tout le monde : choisis-le s’il existe déjà.</small>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '8px' }}>
+        {liste.map((p) => (
+          <button key={p.id} type="button" className="btn alt" onClick={() => onChoisir(p)} disabled={busy}
+            style={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: '6px', padding: '8px', textAlign: 'left', minWidth: 0 }}>
+            <span style={{ aspectRatio: '3 / 4', borderRadius: 'var(--rayon-m)', overflow: 'hidden', background: 'var(--carte)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              {p.a_image
+                ? <img src={imageDe(p)} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                : <IconePersonnage size={32} aria-hidden="true" />}
+            </span>
+            <span style={{ overflowWrap: 'anywhere', lineHeight: 1.2 }}>{p.nom}
+              {p.univers ? <small style={{ display: 'block', fontWeight: 400 }}>{p.univers}</small> : null}
+            </span>
+          </button>
+        ))}
+      </div>
+      <button type="button" className="btn" onClick={onCreer} disabled={busy} style={{ minHeight: '44px', overflowWrap: 'anywhere' }}>
+        {busy ? 'Création…' : `Non, créer « ${nom} »`}
+      </button>
+    </div>
+  );
+}
+
+// Fenêtre de choix : les personnages de tout le monde (les miens d'abord), avec recherche et création. En mode « unique », un choix ferme la fenêtre.
 export function ChoixPersonnages({ titre, choisis, onBasculer, onFermer, unique }) {
   const [mes, setMes] = useState(null);
   const [recherche, setRecherche] = useState('');
   const [busy, setBusy] = useState(false);
   const [erreur, setErreur] = useState('');
+  const [semblables, setSemblables] = useState(null);
 
   useEffect(() => {
-    fetch('/api/personnages?vue=mes').then((r) => (r.ok ? r.json() : {})).then((d) => setMes(d.personnages || [])).catch(() => setMes([]));
+    fetch('/api/personnages?vue=tous').then((r) => (r.ok ? r.json() : {})).then((d) => setMes(d.personnages || [])).catch(() => setMes([]));
   }, []);
 
   const q = recherche.trim().toLowerCase();
-  const visibles = (mes || []).filter((p) => !q || `${p.nom} ${p.univers || ''}`.toLowerCase().includes(q));
+  const visibles = (mes || []).filter((p) => (q ? `${p.nom} ${p.univers || ''}`.toLowerCase().includes(q) : p.mien || choisis.has(p.id)))
+    .sort((a, b) => Number(Boolean(b.mien)) - Number(Boolean(a.mien)));
   const existeDeja = (mes || []).some((p) => p.nom.toLowerCase() === q);
   const choisir = (p) => { onBasculer({ id: p.id, nom: p.nom }); if (unique) onFermer(); };
 
-  async function creer() {
+  async function verifier() {
     setBusy(true); setErreur('');
+    const liste = await chercherSemblables(recherche.trim());
+    setBusy(false);
+    if (liste.length) setSemblables(liste); else creer();
+  }
+
+  async function creer() {
+    setBusy(true); setErreur(''); setSemblables(null);
     const r = await fetch('/api/personnages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nom: recherche.trim() }) });
     const d = await r.json().catch(() => ({}));
     setBusy(false);
     if (!r.ok) { setErreur(d.error || 'Création impossible.'); return; }
-    setMes((l) => [...(l || []), { id: d.id, nom: d.nom }]);
+    setMes((l) => [...(l || []), { id: d.id, nom: d.nom, mien: true }]);
     setRecherche('');
     choisir({ id: d.id, nom: d.nom });
   }
@@ -37,8 +81,12 @@ export function ChoixPersonnages({ titre, choisis, onBasculer, onFermer, unique 
         <Search size={16} aria-hidden="true" style={{ flex: '0 0 auto', color: 'var(--texte-secondaire)' }} />
         <input value={recherche} onChange={(e) => setRecherche(e.target.value)} placeholder="Nom du personnage" aria-label="Chercher ou créer un personnage" style={{ margin: 0, flex: 1, minWidth: 0 }} />
       </label>
-      {q && !existeDeja && (
-        <button type="button" className="btn" onClick={creer} disabled={busy}
+      {semblables && (
+        <Semblables nom={recherche.trim()} liste={semblables} busy={busy} onCreer={creer}
+          onChoisir={(p) => { setSemblables(null); setRecherche(''); choisir(p); }} />
+      )}
+      {q && !existeDeja && !semblables && (
+        <button type="button" className="btn" onClick={verifier} disabled={busy}
           style={{ minHeight: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', overflowWrap: 'anywhere' }}>
           <Plus size={16} aria-hidden="true" /> {busy ? 'Création…' : `Créer « ${recherche.trim()} »`}
         </button>
@@ -46,13 +94,13 @@ export function ChoixPersonnages({ titre, choisis, onBasculer, onFermer, unique 
       {erreur && <small style={{ color: 'var(--danger)' }}>{erreur}</small>}
       {mes === null && <p>Chargement…</p>}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', overflowY: 'auto', minHeight: 0 }}>
-        {visibles.map((p) => {
+        {!semblables && visibles.map((p) => {
           const actif = choisis.has(p.id);
           return (
             <button key={p.id} type="button" onClick={() => choisir(p)} aria-pressed={actif} className={actif ? 'btn' : 'btn alt'}
               style={{ minHeight: '48px', display: 'flex', alignItems: 'center', gap: '10px', textAlign: 'left', padding: '6px 10px' }}>
               {p.a_image
-                ? <img src={`/api/personnages/${p.id}/image?v=${new Date(p.maj_le).getTime()}`} alt="" style={{ width: 36, height: 36, borderRadius: '50%', objectFit: 'cover', objectPosition: 'center top', flex: '0 0 auto' }} />
+                ? <img src={imageDe(p)} alt="" style={{ width: 36, height: 36, borderRadius: '50%', objectFit: 'cover', objectPosition: 'center top', flex: '0 0 auto' }} />
                 : <IconePersonnage size={22} aria-hidden="true" style={{ flex: '0 0 auto' }} />}
               <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
                 {p.nom}{p.univers ? <small style={{ display: 'block', fontWeight: 400 }}>{p.univers}</small> : null}
@@ -61,7 +109,7 @@ export function ChoixPersonnages({ titre, choisis, onBasculer, onFermer, unique 
             </button>
           );
         })}
-        {mes && !mes.length && !q && <small style={{ color: 'var(--texte-secondaire)' }}>Tu n’as encore aucun personnage. Écris son nom pour le créer.</small>}
+        {mes && !visibles.length && !q && <small style={{ color: 'var(--texte-secondaire)' }}>Écris le nom du personnage pour le trouver parmi ceux de la communauté, ou pour le créer.</small>}
       </div>
       {!unique && <button type="button" className="btn" onClick={onFermer} style={{ minHeight: '44px' }}>Terminé</button>}
     </Feuille>

@@ -17,11 +17,14 @@ import MotsCles from './motsCles';
 import Lancement from './lancement';
 import ReglageParrainage from './reglageParrainage';
 import Recompenses from './recompenses';
+import PersonnagesAdmin from './personnagesAdmin';
+import { ChessQueen } from 'lucide-react';
 
 const ONGLETS = [
   { cle: 'demandes', label: 'Demandes', icone: Inbox, roles: ['admin'] },
   { cle: 'reglages', label: 'Réglages', icone: Settings, roles: ['admin'] },
   { cle: 'signalements', label: 'Contenu signalé', icone: Flag, roles: ['admin', 'modo'] },
+  { cle: 'personnages', label: 'Personnages', icone: ChessQueen, roles: ['admin', 'modo'] },
   { cle: 'moderation', label: 'Modération', icone: ShieldAlert, roles: ['admin', 'modo'] },
   { cle: 'motscles', label: 'Mots-clefs', icone: Tags, roles: ['admin', 'modo'] },
   { cle: 'titres', label: 'Titres', icone: Tag, roles: ['admin'] },
@@ -63,7 +66,7 @@ export default function EspaceAdmin({ role, monId }) {
   useEffect(() => {
     const verifier = () => fetch('/api/notifications').then((r) => (r.ok ? r.json() : null))
       .then((d) => d && setATraiter({
-        demandes: d.demandes, signalements: d.signales, motscles: d.mots_cles_signales,
+        demandes: d.demandes, signalements: d.signales, motscles: d.mots_cles_signales, personnages: d.personnages_signales,
         validation: d.validation, missives: d.missives_attente, lancement: d.inscriptions,
       })).catch(() => {});
     verifier();
@@ -127,6 +130,7 @@ export default function EspaceAdmin({ role, monId }) {
       {actif === 'validation' && <ValidationBingos />}
       {actif === 'signalements' && <><ContenuSignale /><SignalementsEpreuves /></>}
       {actif === 'motscles' && <MotsCles />}
+      {actif === 'personnages' && <PersonnagesAdmin />}
       {actif === 'lancement' && <Lancement />}
       {actif === 'reglages' && <ReglageParrainage />}
       {actif === 'recompenses' && <Recompenses />}

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft, Search, Plus, Share2 } from 'lucide-react';
 import Feuille from '@/components/Feuille';
 import { PhotoPersonnage, BandeCouleurs, nbCouleurs } from '@/components/Personnage';
+import { Semblables, chercherSemblables } from '@/components/LierPersonnages';
 
 export default function MesPersonnages() {
   const router = useRouter();
@@ -13,14 +14,29 @@ export default function MesPersonnages() {
   const [creation, setCreation] = useState(null);
   const [erreur, setErreur] = useState('');
   const [busy, setBusy] = useState(false);
+  const [semblables, setSemblables] = useState(null);
 
   useEffect(() => {
     fetch('/api/personnages?vue=mes').then((r) => (r.ok ? r.json() : {})).then((d) => setListe(d.personnages || [])).catch(() => setListe([]));
   }, []);
 
-  async function creer(e) {
+  async function verifier(e) {
     e.preventDefault();
     if (!creation.nom.trim()) return;
+    setBusy(true); setErreur('');
+    const liste = await chercherSemblables(creation.nom.trim());
+    if (liste.length) { setSemblables(liste); setBusy(false); } else creer();
+  }
+
+  // Un personnage qui existe déjà : il s'ajoute à mes personnages.
+  async function adopter(p) {
+    setBusy(true); setErreur('');
+    const r = await fetch('/api/personnages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ adopter: p.id }) });
+    if (r.ok) router.push(`/profil/personnages/${p.id}`);
+    else { setErreur('Ajout impossible.'); setBusy(false); }
+  }
+
+  async function creer() {
     setBusy(true); setErreur('');
     const r = await fetch('/api/personnages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(creation) });
     const d = await r.json().catch(() => ({}));
@@ -41,7 +57,7 @@ export default function MesPersonnages() {
       </div>
       <small style={{ color: 'var(--texte-secondaire)' }}>Note les couleurs de tes personnages pour les retrouver d’un coloriage à l’autre.</small>
 
-      <button type="button" className="btn" onClick={() => { setCreation({ nom: '', univers: '' }); setErreur(''); }}
+      <button type="button" className="btn" onClick={() => { setCreation({ nom: '', univers: '' }); setErreur(''); setSemblables(null); }}
         style={{ minHeight: '48px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontWeight: 700 }}>
         <Plus size={18} aria-hidden="true" /> Nouveau personnage
       </button>
@@ -75,7 +91,13 @@ export default function MesPersonnages() {
 
       {creation && (
         <Feuille titre="Nouveau personnage" onFermer={() => setCreation(null)}>
-          <form onSubmit={creer} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          {semblables ? (
+            <>
+              <Semblables nom={creation.nom.trim()} liste={semblables} busy={busy} onChoisir={adopter} onCreer={creer} />
+              {erreur && <small style={{ color: 'var(--danger)' }}>{erreur}</small>}
+            </>
+          ) : (
+          <form onSubmit={verifier} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <label>Nom du personnage *
               <input autoFocus required maxLength={80} placeholder="ex: Merida" value={creation.nom} onChange={(e) => setCreation({ ...creation, nom: e.target.value })} style={{ width: '100%' }} />
             </label>
@@ -83,8 +105,9 @@ export default function MesPersonnages() {
               <input maxLength={80} placeholder="ex: Princesses" value={creation.univers} onChange={(e) => setCreation({ ...creation, univers: e.target.value })} style={{ width: '100%' }} />
             </label>
             {erreur && <small style={{ color: 'var(--danger)' }}>{erreur}</small>}
-            <button type="submit" className="btn" disabled={busy || !creation.nom.trim()} style={{ minHeight: '44px' }}>{busy ? 'Création…' : 'Créer'}</button>
+            <button type="submit" className="btn" disabled={busy || !creation.nom.trim()} style={{ minHeight: '44px' }}>{busy ? 'Vérification…' : 'Créer'}</button>
           </form>
+          )}
         </Feuille>
       )}
     </div>

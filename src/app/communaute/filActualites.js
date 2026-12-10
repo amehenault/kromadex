@@ -32,16 +32,16 @@ export default function FilActualites({ vue = 'fil' }) {
   useEffect(() => { charger(true); }, [suivis]);
 
   const estPage = (s) => s === 'coloriage' || s === 'participation';
-  const maj = (sorte) => (id, champs) => setFil((l) => l.map((x) => ((estPage(sorte) ? estPage(x.sorte) : x.sorte === sorte) && x.id === id ? { ...x, ...champs } : x)));
+  const maj = (sorte) => (id, champs) => setFil((l) => l.map((x) => ((estPage(sorte) ? estPage(x.sorte) : x.sorte === sorte) && (sorte === 'personnage' ? x.fiche_id : x.id) === id ? { ...x, ...champs } : x)));
   async function aimerColoriage(f) {
     maj('coloriage')(f.id, { aime: !f.aime, likes: f.likes + (f.aime ? -1 : 1) });
     const r = await poster('/api/communaute', { id: f.id });
     if (r) maj('coloriage')(f.id, r);
   }
   async function aimerPersonnage(p) {
-    maj('personnage')(p.id, { aime: !p.aime, likes: p.likes + (p.aime ? -1 : 1) });
-    const r = await poster('/api/personnages', { like: p.id });
-    if (r) maj('personnage')(p.id, r);
+    maj('personnage')(p.fiche_id, { aime: !p.aime, likes: p.likes + (p.aime ? -1 : 1) });
+    const r = await poster('/api/personnages', { like: p.fiche_id });
+    if (r) maj('personnage')(p.fiche_id, r);
   }
 
   const puce = { flex: '0 0 auto', minHeight: '44px', borderRadius: '999px', fontSize: '0.85rem', padding: '4px 12px' };
@@ -57,7 +57,7 @@ export default function FilActualites({ vue = 'fil' }) {
         {fil.map((x) => (x.sorte === 'publication'
           ? <CartePublication key={`p${x.id}`} p={x} onOuvrir={setPublication} onLike={(p) => aimerPublication(p, maj('publication'))} />
           : x.sorte === 'personnage' ? (
-            <div key={`pe${x.id}`} role="button" tabIndex={0} onClick={() => setPersonnage(x.id)} onKeyDown={(e) => e.key === 'Enter' && setPersonnage(x.id)}
+            <div key={`pe${x.fiche_id}`} role="button" tabIndex={0} onClick={() => setPersonnage(x.fiche_id)} onKeyDown={(e) => e.key === 'Enter' && setPersonnage(x.fiche_id)}
               style={{ cursor: 'pointer', background: 'var(--fond-carte)', border: '1px solid var(--bordure-carte)', borderRadius: 'var(--rayon-m)', padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
                 <Link href={`/membre/${x.auteur_id}`} onClick={(e) => e.stopPropagation()} aria-label="Voir le profil"><Avatar x={x} taille={28} /></Link>

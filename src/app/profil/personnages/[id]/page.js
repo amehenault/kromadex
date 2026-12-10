@@ -1,26 +1,34 @@
 import { redirect, notFound } from 'next/navigation';
 import { sql } from '@/lib/db';
 import { getUser } from '@/lib/auth';
+import { getUserProfile } from '@/lib/user';
 import EditeurPersonnage from './editeurPersonnage';
 import { ajouterCouleursDesSections } from '@/lib/personnages';
 
 export const dynamic = 'force-dynamic';
 
+// Un personnage est commun à tout le monde ; les couleurs viennent de ma fiche (créée au besoin).
 export default async function PersonnagePage({ params }) {
   const { id } = await params;
   const user = await getUser();
   if (!user) redirect('/login');
-  const [personnage] = await sql`
-    SELECT id, nom, univers, codes, partagee, maj_le, (image_b64 IS NOT NULL) AS a_image
-    FROM personnages WHERE id = ${parseInt(id, 10) || 0} AND user_id = ${user.id}`;
-  if (!personnage) notFound();
+  const [p] = await sql`
+    SELECT id, user_id, nom, univers, maj_le, (image_b64 IS NOT NULL) AS a_image
+    FROM personnages WHERE id = ${parseInt(id, 10) || 0}`;
+  if (!p) notFound();
+  await sql`INSERT INTO personnage_fiches (user_id, personnage_id) VALUES (${user.id}, ${p.id}) ON CONFLICT (user_id, personnage_id) DO NOTHING`;
   const coloriages = await sql`
-    SELECT p.id, p.title, p.tome, p.page_no, p.codes, OCTET_LENGTH(p.image_b64) AS img_size
-    FROM page_personnages pp JOIN pages p ON p.id = pp.page_id
-    WHERE pp.personnage_id = ${personnage.id} AND p.user_id = ${user.id}
-    ORDER BY lower(p.tome), p.page_no, p.created_at`;
-  if (await ajouterCouleursDesSections(user.id, personnage.id, coloriages.map((c) => c.codes), { seulementSiVide: true }).catch(() => false)) {
-    personnage.codes = (await sql`SELECT codes FROM personnages WHERE id = ${personnage.id}`)[0].codes;
-  }
+    SELECT pg.id, pg.title, pg.tome, pg.page_no, pg.codes, OCTET_LENGTH(pg.image_b64) AS img_size
+    FROM page_personnages pp JOIN pages pg ON pg.id = pp.page_id
+    WHERE pp.personnage_id = ${p.id} AND pg.user_id = ${user.id}
+    ORDER BY lower(pg.tome), pg.page_no, pg.created_at`;
+  await ajouterCouleursDesSections(user.id, p.id, coloriages.map((c) => c.codes), { seulementSiVide: true }).catch(() => false);
+  const [fiche] = await sql`SELECT codes, partagee FROM personnage_fiches WHERE user_id = ${user.id} AND personnage_id = ${p.id}`;
+  const role = (await getUserProfile(user.id))?.role || '';
+  const personnage = {
+    id: p.id, nom: p.nom, univers: p.univers, maj_le: p.maj_le, a_image: p.a_image,
+    codes: fiche.codes, partagee: fiche.partagee,
+    peutRenommer: String(p.user_id) === String(user.id) || role === 'admin',
+  };
   return <EditeurPersonnage personnage={JSON.parse(JSON.stringify(personnage))} coloriages={JSON.parse(JSON.stringify(coloriages))} />;
 }

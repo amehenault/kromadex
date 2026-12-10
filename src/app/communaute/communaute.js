@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Newspaper, HelpCircle, Brush, Images, Palette, Trophy } from 'lucide-react';
-import IconePrincesse from '@/components/IconePrincesse';
+import { ChessQueen as IconePersonnage } from 'lucide-react';
 import FilActualites from './filActualites';
 import Publications from './publications';
 import Termines from './termines';
@@ -15,7 +15,7 @@ const ONGLETS = [
   ['en_cours', 'Coloriages en cours', Brush],
   ['termines', 'Coloriages terminés', Images],
   ['codes', 'Codes couleurs', Palette],
-  ['personnages', 'Personnages', IconePrincesse],
+  ['personnages', 'Personnages', IconePersonnage],
   ['participations', 'Participations aux activités', Trophy],
 ];
 

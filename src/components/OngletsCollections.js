@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, BookOpen, Pencil, Heart, ArrowLeftRight } from 'lucide-react';
-import IconePrincesse from '@/components/IconePrincesse';
+import { ChessQueen as IconePersonnage } from 'lucide-react';
 import { VALEURS_TYPES, nomCollections, nomMesTomes } from '@/lib/typesColoriage';
 
 export default function OngletsCollections({ actif, visibles: visiblesDonnes }) {
@@ -42,7 +42,7 @@ export default function OngletsCollections({ actif, visibles: visiblesDonnes }) 
         </Link>
         <Link href="/profil/personnages" className="btn alt"
           style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', minHeight: '44px', fontWeight: 700, fontSize: '0.9rem', minWidth: 0, textAlign: 'center' }}>
-          <IconePrincesse size={18} aria-hidden="true" style={{ flex: '0 0 auto' }} /> Mes personnages
+          <IconePersonnage size={18} aria-hidden="true" style={{ flex: '0 0 auto' }} /> Mes personnages
         </Link>
       </div>
       {actif === 'crayons' && (

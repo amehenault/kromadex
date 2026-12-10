@@ -9,10 +9,9 @@ import { Glyph } from '@/components/SymbolPicker';
 import { useGardeQuitter } from '@/components/GardeQuitter';
 import { useAccord } from '@/components/Genre';
 import { compresserImage } from '@/lib/compressionImage';
-import { normeCode } from '@/lib/possession';
+import { SECTIONS_PROPOSEES, rangerCouleurs } from '@/lib/sectionsPersonnage';
 import { BandeCouleurs, MemoNumeros, OuLeRetrouver, symboleDans, imagePersonnage, nomColoriage, pourPersonnage, sectionsDuPersonnage } from '@/components/Personnage';
 
-const SECTIONS_PROPOSEES = ['Peau', 'Cheveux', 'Yeux', 'Lèvres', 'Vêtements', 'Accessoires', 'Arme', 'Animal', 'Arrière-plan'];
 const uid = () => crypto.randomUUID();
 const ligneVide = () => ({ id: uid(), label: '', num: '', hex: '' });
 const sectionVide = (name = '') => ({ id: uid(), name, rows: [ligneVide()] });
@@ -106,18 +105,16 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
     setImage(b); setApercu(URL.createObjectURL(b)); setRetirerImage(false);
   }
 
-  // Copie les couleurs d'un coloriage lié (sans les numéros, qui changent d'une page à l'autre).
+  // Copie les couleurs d'un coloriage lié (sans les numéros, qui changent d'une page à l'autre),
+  // chacune rangée dans sa section d'après son utilisation.
   function importer(id) {
     const c = coloriages.find((x) => String(x.id) === String(id));
     if (!c) return;
-    const deja = new Set(sections.flatMap((s) => s.rows.map((r) => normeCode(r.num))).filter(Boolean));
-    const ajouts = sectionsDuPersonnage(c, personnage.id).map((g) => ({
-      id: uid(), name: !g.name || g.name.trim().toLowerCase() === f.nom.trim().toLowerCase() ? 'Couleurs' : g.name,
-      rows: (g.rows || []).filter((r) => r.num && !deja.has(normeCode(r.num)) && (deja.add(normeCode(r.num)), true))
-        .map((r) => ({ id: uid(), label: r.label || '', num: r.num, hex: /^#[0-9a-f]{6}$/i.test(r.hex || '') ? r.hex : '' })),
-    })).filter((g) => g.rows.length);
-    if (!ajouts.length) { window.alert('Toutes les couleurs de ce coloriage sont déjà dans la fiche.'); return; }
-    setSections((l) => [...l.filter((s) => s.rows.some((r) => r.num || r.label)), ...ajouts]);
+    const lignes = sectionsDuPersonnage(c, personnage.id).flatMap((g) => g.rows || []);
+    const pleines = sections.filter((s) => s.rows.some((r) => r.num || r.label));
+    const { groupes, ajoutees } = rangerCouleurs(pleines, lignes, uid);
+    if (!ajoutees) { window.alert('Toutes les couleurs de ce coloriage sont déjà dans la fiche.'); return; }
+    setSections(groupes);
   }
 
   async function enregistrer() {

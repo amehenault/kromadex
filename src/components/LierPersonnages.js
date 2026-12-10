@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { X, Plus, Search, Check } from 'lucide-react';
-import IconePrincesse from '@/components/IconePrincesse';
+import { ChessQueen as IconePersonnage } from 'lucide-react';
 import Feuille from './Feuille';
 
 // Fenêtre de choix : ses personnages, avec recherche et création. En mode « unique », un choix ferme la fenêtre.
@@ -53,7 +53,7 @@ export function ChoixPersonnages({ titre, choisis, onBasculer, onFermer, unique 
               style={{ minHeight: '48px', display: 'flex', alignItems: 'center', gap: '10px', textAlign: 'left', padding: '6px 10px' }}>
               {p.a_image
                 ? <img src={`/api/personnages/${p.id}/image?v=${new Date(p.maj_le).getTime()}`} alt="" style={{ width: 36, height: 36, borderRadius: '50%', objectFit: 'cover', flex: '0 0 auto' }} />
-                : <IconePrincesse size={22} aria-hidden="true" style={{ flex: '0 0 auto' }} />}
+                : <IconePersonnage size={22} aria-hidden="true" style={{ flex: '0 0 auto' }} />}
               <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
                 {p.nom}{p.univers ? <small style={{ display: 'block', fontWeight: 400 }}>{p.univers}</small> : null}
               </span>
@@ -78,7 +78,7 @@ export function PersonnageSection({ valeur, onChange }) {
     <>
       {valeur ? (
         <span style={{ ...pastilleNom, alignSelf: 'flex-start' }}>
-          <IconePrincesse size={16} aria-hidden="true" style={{ flex: '0 0 auto' }} />
+          <IconePersonnage size={16} aria-hidden="true" style={{ flex: '0 0 auto' }} />
           <button type="button" onClick={() => setOuvert(true)} aria-label={`Personnage de la sous-catégorie : ${valeur.nom}. Toucher pour changer`}
             style={{ border: 'none', background: 'transparent', padding: 0, font: 'inherit', color: 'inherit', cursor: 'pointer', overflowWrap: 'anywhere', textAlign: 'left' }}>
             {valeur.nom}
@@ -90,7 +90,7 @@ export function PersonnageSection({ valeur, onChange }) {
       ) : (
         <button type="button" className="btn alt" onClick={() => setOuvert(true)}
           style={{ alignSelf: 'flex-start', minHeight: '40px', borderRadius: '999px', fontSize: '0.8rem', display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '4px 12px' }}>
-          <IconePrincesse size={16} aria-hidden="true" /> Lier cette sous-catégorie à un personnage
+          <IconePersonnage size={16} aria-hidden="true" /> Lier cette sous-catégorie à un personnage
         </button>
       )}
       {ouvert && (

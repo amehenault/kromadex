@@ -1,4 +1,6 @@
+import { randomUUID } from 'node:crypto';
 import { sql } from '@/lib/db';
+import { rangerCouleurs } from '@/lib/sectionsPersonnage';
 
 const txt = (v, n) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
 const estHex = (h) => /^#[0-9a-f]{6}$/i.test(h || '');
@@ -22,11 +24,13 @@ export function lireCodesPersonnage(brut) {
 export const aDesCouleurs = (groupes) => groupes.some((g) => g.rows.some((r) => r.num));
 
 // Lie un coloriage aux personnages choisis (seulement ceux de la même personne).
-// Les personnages liés à une sous-catégorie comptent aussi comme liés au coloriage.
+// Les personnages liés à une sous-catégorie comptent aussi comme liés au coloriage, et les couleurs
+// de cette sous-catégorie sont ajoutées à leur fiche, rangées par section (Peau, Cheveux…).
 export async function lierPersonnages(userId, pageId, brut, codes) {
   let ids = [];
   try { ids = JSON.parse(String(brut || '[]')); } catch {}
-  ids = [...new Set([...(Array.isArray(ids) ? ids : []), ...idsDesSections(codes)].map((x) => parseInt(x, 10)).filter((x) => x > 0))].slice(0, 30);
+  const parSection = [...new Set(idsDesSections(codes))];
+  ids = [...new Set([...(Array.isArray(ids) ? ids : []), ...parSection].map((x) => parseInt(x, 10)).filter((x) => x > 0))].slice(0, 30);
   const [page] = await sql`SELECT id FROM pages WHERE id = ${pageId} AND user_id = ${userId}`;
   if (!page) return;
   await sql.transaction([
@@ -35,8 +39,35 @@ export async function lierPersonnages(userId, pageId, brut, codes) {
         SELECT ${pageId}, id FROM personnages WHERE user_id = ${userId} AND id = ANY(${ids}::int[])
         ON CONFLICT DO NOTHING`,
   ]);
+  for (const pid of parSection) {
+    await ajouterCouleursDesSections(userId, pid, [codes]).catch(() => {});
+  }
 }
 
+// Lignes avec un code des sous-catégories liées à ce personnage.
+export function lignesDesSections(codes, personnageId) {
+  let groupes = codes;
+  if (typeof codes === 'string') { try { groupes = JSON.parse(codes); } catch { groupes = []; } }
+  return (Array.isArray(groupes) ? groupes : [])
+    .filter((g) => String(g?.personnage?.id) === String(personnageId))
+    .flatMap((g) => g.rows || []).filter((r) => r?.num);
+}
+
+// Ajoute à la fiche du personnage les couleurs de ses sous-catégories liées (une liste de codes de coloriages).
+export async function ajouterCouleursDesSections(userId, personnageId, listeCodes, { seulementSiVide = false } = {}) {
+  const lignes = listeCodes.flatMap((c) => lignesDesSections(c, personnageId));
+  if (!lignes.length) return false;
+  const [perso] = await sql`SELECT codes FROM personnages WHERE id = ${personnageId} AND user_id = ${userId}`;
+  if (!perso) return false;
+  const actuels = lireCodesPersonnage(perso.codes);
+  if (seulementSiVide && aDesCouleurs(actuels)) return false;
+  const { groupes, ajoutees } = rangerCouleurs(actuels, lignes, () => randomUUID());
+  if (!ajoutees) return false;
+  await sql`UPDATE personnages SET codes = ${JSON.stringify(lireCodesPersonnage(groupes))}::jsonb, maj_le = now(),
+    publie_le = CASE WHEN partagee THEN COALESCE(publie_le, now()) ELSE publie_le END
+    WHERE id = ${personnageId} AND user_id = ${userId}`;
+  return true;
+}
 // Tous les crayons d'une personne (coffrets, crayons du catalogue et crayons à l'unité).
 export async function crayonsDe(userId) {
   const uid = String(userId);

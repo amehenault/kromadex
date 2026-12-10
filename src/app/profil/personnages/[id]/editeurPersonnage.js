@@ -333,8 +333,8 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
       <SignalerPersonnage personnage={personnage} />
 
       {aRecadrer && (
-        <Recadrage source={aRecadrer} onValider={recadree} onFermer={() => setARecadrer(null)} guideRond
-          aide="Glisse la photo et pince pour zoomer. Place le visage dans le rond : c’est ce qu’on verra quand tu lies le personnage. Format idéal : une image verticale (3 × 4), au moins 900 × 1200 pixels, avec le personnage au centre, sur un fond blanc ou transparent." />
+        <Recadrage source={aRecadrer} onValider={recadree} onFermer={() => setARecadrer(null)}
+          aide="Glisse la photo et pince pour zoomer. Tout ce qui est dans le cadre sera l’image du personnage. Format idéal : une image verticale (3 × 4), au moins 900 × 1200 pixels, avec le personnage au centre, sur un fond blanc ou transparent." />
       )}
     </div>
   );

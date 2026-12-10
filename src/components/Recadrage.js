@@ -5,7 +5,7 @@ import Feuille from './Feuille';
 
 const ZOOM_MAX = 4;
 
-export default function Recadrage({ source, ratio = 3 / 4, coteMax = 1400, onValider, onFermer, titre = 'Recadrer la photo', aide, guideRond }) {
+export default function Recadrage({ source, ratio = 3 / 4, coteMax = 1400, onValider, onFermer, titre = 'Recadrer la photo', aide }) {
   const cadre = useRef(null);
   const [img, setImg] = useState(null);
   const [W, setW] = useState(0);
@@ -139,9 +139,6 @@ export default function Recadrage({ source, ratio = 3 / 4, coteMax = 1400, onVal
               <img src={img.src} alt="" draggable={false}
                 style={{ position: 'absolute', left: 0, top: 0, width: img.naturalWidth, height: img.naturalHeight, maxWidth: 'none', transformOrigin: '0 0',
                   transform: `translate(${W / 2 - vue.cx * s}px, ${H / 2 - vue.cy * s}px) scale(${s})`, pointerEvents: 'none' }} />
-            )}
-            {guideRond && (
-              <span aria-hidden="true" style={{ position: 'absolute', left: 0, top: '50%', transform: 'translateY(-50%)', width: '100%', aspectRatio: '1 / 1', borderRadius: '50%', border: '2px solid var(--blanc)', boxShadow: '0 0 0 1px rgb(0 0 0 / 0.4), inset 0 0 0 1px rgb(0 0 0 / 0.4)', pointerEvents: 'none' }} />
             )}
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', width: '100%', maxWidth: '340px', margin: '0 auto' }}>

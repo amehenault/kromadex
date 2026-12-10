@@ -113,7 +113,7 @@ export function ChoixPersonnages({ titre, choisis, onBasculer, onFermer, unique 
       )}
       {erreur && <small style={{ color: 'var(--danger)' }}>{erreur}</small>}
       {mes === null && <p>Chargement…</p>}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', overflowY: 'auto', minHeight: 0 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', overflowY: 'auto', minHeight: 0, flex: 1 }}>
         {!semblables && !nouveau && visibles.map((p) => {
           const actif = choisis.has(p.id);
           return (

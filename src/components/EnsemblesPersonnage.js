@@ -48,9 +48,9 @@ export function CombinaisonsParCategorie({ ensembles }) {
 }
 
 // Bouton « Voir le code des autres utilisateurs » : affiche, sur la même page, les combinaisons des autres par catégorie.
-export default function BoutonEnsembles({ personnage }) {
-  const [ouvert, setOuvert] = useState(false);
-  const [ensembles, setEnsembles] = useState(null);
+export default function BoutonEnsembles({ personnage, apercu }) {
+  const [ouvert, setOuvert] = useState(Boolean(apercu));
+  const [ensembles, setEnsembles] = useState(apercu || null);
 
   useEffect(() => {
     if (!ouvert || ensembles) return;

@@ -49,10 +49,6 @@ export default function TomesAdmin() {
     {vue === 'ajouter' && <AjoutTome apres={(t) => { setTomes((l) => [...l, t]); }} />}
     {vue === 'pages' && <div className="carte" style={colonne}>
       <b style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><BookOpen size={18} aria-hidden="true" /> Nombre de pages</b>
-      <p style={aide}>
-        Cherche un tome ou un livre, change son nombre de pages et enregistre : c’est tout de suite à jour pour tout le monde,
-        sans npm run db:tomes. Un nombre changé ici n’est plus écrasé par db/tomes.json.
-      </p>
       <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
         <Search size={16} aria-hidden="true" style={{ position: 'absolute', left: '10px', color: 'var(--texte-secondaire)' }} />
         <input type="search" value={recherche} onChange={(e) => setRecherche(e.target.value)} placeholder="Nom du tome ou du livre"
@@ -100,10 +96,6 @@ function MiseAJour({ nb, apres }) {
   return (
     <div className="carte" style={colonne}>
       <b style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><RefreshCw size={18} aria-hidden="true" /> Mise à jour du catalogue</b>
-      <p style={aide}>
-        {nb} tome{nb > 1 ? 's' : ''} ou livre{nb > 1 ? 's' : ''} du code ne {nb > 1 ? 'sont' : 'est'} pas encore à jour dans l’appli
-        (nouveaux, renommés ou nombre de pages corrigé). Ce bouton fait la même chose que npm run db:tomes.
-      </p>
       <button type="button" className="btn" disabled={enCours} onClick={appliquer} style={{ ...petitBtn, justifyContent: 'center' }}>
         <RefreshCw size={16} aria-hidden="true" /> {enCours ? 'Mise à jour…' : 'Mettre le catalogue à jour'}
       </button>
@@ -121,13 +113,11 @@ function AjoutTome({ apres }) {
   const [apercu, setApercu] = useState('');
   const [enCours, setEnCours] = useState(false);
   const [message, setMessage] = useState('');
-  const [nomFichier, setNomFichier] = useState('');
   const fichierRef = useRef(null);
 
   async function choisirImage(e) {
     const f = e.target.files?.[0];
     if (!f) return;
-    setNomFichier(f.name);
     const petite = await compresserImage(f, 1200);
     setImage(petite);
     setApercu(URL.createObjectURL(petite));
@@ -148,7 +138,7 @@ function AjoutTome({ apres }) {
     setEnCours(false);
     if (!res.ok) { setMessage(d.error || 'Erreur'); return; }
     setMessage(`${d.tome.nom} est ajouté au catalogue.`);
-    setNom(''); setNbPages(''); setAuteur(''); setImage(null); setApercu(''); setNomFichier('');
+    setNom(''); setNbPages(''); setAuteur(''); setImage(null); setApercu('');
     if (fichierRef.current) fichierRef.current.value = '';
     apres(d.tome);
   }
@@ -190,7 +180,6 @@ function AjoutTome({ apres }) {
             <button type="button" className="btn alt" onClick={() => fichierRef.current?.click()} style={{ ...petitBtn, justifyContent: 'center' }}>
               <ImagePlus size={16} aria-hidden="true" /> {apercu ? 'Changer l’image' : 'Choisir une image'}
             </button>
-            <small style={{ ...aide, overflowWrap: 'anywhere', fontWeight: 400 }}>{nomFichier || 'Aucune image choisie (facultatif)'}</small>
           </span>
           <input ref={fichierRef} type="file" accept="image/jpeg,image/png,image/webp" onChange={choisirImage} hidden />
         </span>

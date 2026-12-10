@@ -10,7 +10,7 @@ import Pseudo from './Pseudo';
 import AvecMesCrayons from './AvecMesCrayons';
 import { Avatar, BoutonJaime, imagePage, poster } from '@/app/communaute/outils';
 import { normeCode } from '@/lib/possession';
-import { utilisationSansSection } from '@/lib/sectionsPersonnage';
+import { lignesDe } from '@/lib/couleursPersonnage';
 
 const estHex = (h) => /^#[0-9a-f]{6}$/i.test(h || '');
 
@@ -87,38 +87,33 @@ export function MemoNumeros({ coloriages, valeur, onChange }) {
   );
 }
 
-// Lecture des couleurs : pastille, code et utilisation ; le numéro du coloriage choisi devant.
+// Lecture des couleurs : utilisation, pastille et code ; le numéro du coloriage choisi devant.
 export function CouleursLecture({ codes, coloriage }) {
-  const groupes = (Array.isArray(codes) ? codes : []).filter((g) => (g.rows || []).length);
-  if (!groupes.length) return <small style={{ color: 'var(--texte-secondaire)' }}>Aucune couleur notée.</small>;
+  const lignes = lignesDe(codes).filter((r) => r.num || r.label);
+  if (!lignes.length) return <small style={{ color: 'var(--texte-secondaire)' }}>Aucune couleur notée.</small>;
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-      {groupes.map((g, i) => (
-        <section key={g.id || i} style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-          {g.name && <b style={{ fontSize: '0.95rem', borderBottom: '1px solid var(--bordure-carte)', paddingBottom: '2px' }}>{g.name}</b>}
-          {g.rows.map((r, j) => {
-            const sym = coloriage ? symboleDans(coloriage, r.num) : null;
-            return (
-              <div key={r.id || j} style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-                {coloriage && (
-                  <span title={sym ? 'Numéro dans ce coloriage' : 'Pas dans ce coloriage'} style={{
-                    flex: '0 0 auto', minWidth: '32px', height: '32px', borderRadius: 'var(--rayon-s)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                    background: sym ? 'var(--fond-carte)' : 'transparent', border: sym ? '2px solid var(--btn)' : '1px dashed var(--bordure-carte)',
-                    fontFamily: 'var(--typo-code)', fontWeight: 800, color: sym ? 'inherit' : 'var(--texte-secondaire)',
-                  }}>
-                    {sym ? <Glyph v={sym} /> : '–'}
-                  </span>
-                )}
-                <Pastille hex={r.hex} taille={24} />
-                <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
-                  <b style={{ display: 'block', fontSize: '0.92rem' }}>{r.num || '?'}</b>
-                  {utilisationSansSection(r.label, g.name) && <small style={{ color: 'var(--texte-secondaire)' }}>{utilisationSansSection(r.label, g.name)}</small>}
-                </span>
-              </div>
-            );
-          })}
-        </section>
-      ))}
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+      {lignes.map((r, j) => {
+        const sym = coloriage ? symboleDans(coloriage, r.num) : null;
+        return (
+          <div key={r.id || j} style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+            {coloriage && (
+              <span title={sym ? 'Numéro dans ce coloriage' : 'Pas dans ce coloriage'} style={{
+                flex: '0 0 auto', minWidth: '32px', height: '32px', borderRadius: 'var(--rayon-s)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                background: sym ? 'var(--fond-carte)' : 'transparent', border: sym ? '2px solid var(--btn)' : '1px dashed var(--bordure-carte)',
+                fontFamily: 'var(--typo-code)', fontWeight: 800, color: sym ? 'inherit' : 'var(--texte-secondaire)',
+              }}>
+                {sym ? <Glyph v={sym} /> : '–'}
+              </span>
+            )}
+            <Pastille hex={r.hex} taille={24} />
+            <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
+              {r.label && <b style={{ display: 'block', fontSize: '0.92rem' }}>{r.label}</b>}
+              <small style={{ color: 'var(--texte-secondaire)' }}>{r.num || '?'}</small>
+            </span>
+          </div>
+        );
+      })}
     </div>
   );
 }

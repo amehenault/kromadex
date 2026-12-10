@@ -1,31 +1,29 @@
 import { randomUUID } from 'node:crypto';
 import { sql } from '@/lib/db';
-import { rangerCouleurs, utilisationSansSection } from '@/lib/sectionsPersonnage';
+import { ajouterCouleurs, lignesDe, enGroupe } from '@/lib/couleursPersonnage';
 
 const txt = (v, n) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
 const estHex = (h) => /^#[0-9a-f]{6}$/i.test(h || '');
 
-// Sous-catégories d'un personnage : [{ id, name, rows: [{ id, label, num, hex }] }]. Les lignes vides sont retirées.
+// Couleurs d'un personnage : une seule liste [{ id, name: '', rows: [{ id, label, num, hex }] }].
+// Les anciennes sections sont fusionnées et les lignes vides retirées.
 export function lireCodesPersonnage(brut) {
   let groupes = brut;
   if (typeof brut === 'string') { try { groupes = JSON.parse(brut); } catch { groupes = []; } }
-  return (Array.isArray(groupes) ? groupes : []).slice(0, 30).map((g) => ({
-    id: txt(g?.id, 40),
-    name: txt(g?.name, 60),
-    rows: (Array.isArray(g?.rows) ? g.rows : []).slice(0, 60).map((r) => ({
-      id: txt(r?.id, 40),
-      label: utilisationSansSection(txt(r?.label, 100), txt(g?.name, 60)),
-      num: txt(r?.num, 120),
-      hex: estHex(r?.hex) ? r.hex : '',
-    })).filter((r) => r.num || r.label),
-  })).filter((g) => g.rows.length);
+  const lignes = lignesDe(groupes).slice(0, 120).map((r) => ({
+    id: txt(r?.id, 40),
+    label: txt(r?.label, 100),
+    num: txt(r?.num, 120),
+    hex: estHex(r?.hex) ? r.hex : '',
+  })).filter((r) => r.num || r.label);
+  return lignes.length ? enGroupe(lignes) : [];
 }
 
 export const aDesCouleurs = (groupes) => groupes.some((g) => g.rows.some((r) => r.num));
 
 // Lie un coloriage aux personnages choisis (seulement ceux de la même personne).
 // Les personnages liés à une sous-catégorie comptent aussi comme liés au coloriage, et les couleurs
-// de cette sous-catégorie sont ajoutées à leur fiche, rangées par section (Peau, Cheveux…).
+// de cette sous-catégorie qui ont une utilisation sont ajoutées à leur fiche.
 export async function lierPersonnages(userId, pageId, brut, codes) {
   let ids = [];
   try { ids = JSON.parse(String(brut || '[]')); } catch {}
@@ -61,9 +59,9 @@ export async function ajouterCouleursDesSections(userId, personnageId, listeCode
   if (!perso) return false;
   const actuels = lireCodesPersonnage(perso.codes);
   if (seulementSiVide && aDesCouleurs(actuels)) return false;
-  const { groupes, ajoutees } = rangerCouleurs(actuels, lignes, () => randomUUID());
+  const { lignes: toutes, ajoutees } = ajouterCouleurs(lignesDe(actuels), lignes, () => randomUUID());
   if (!ajoutees) return false;
-  await sql`UPDATE personnages SET codes = ${JSON.stringify(lireCodesPersonnage(groupes))}::jsonb, maj_le = now(),
+  await sql`UPDATE personnages SET codes = ${JSON.stringify(lireCodesPersonnage(enGroupe(toutes)))}::jsonb, maj_le = now(),
     publie_le = CASE WHEN partagee THEN COALESCE(publie_le, now()) ELSE publie_le END
     WHERE id = ${personnageId} AND user_id = ${userId}`;
   return true;

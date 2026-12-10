@@ -1046,7 +1046,7 @@
   },
   {
     "ean": "9782017356073",
-    "nom": "Grands classiques 2 (au numéro)",
+    "nom": "Grands classiques Tome 2 (au numéro)",
     "titre": "Coloriages au numéro - Grands classiques Tome 2",
     "type": "mystere",
     "collection": "Disney",
@@ -1068,7 +1068,7 @@
   },
   {
     "ean": "9782017356097",
-    "nom": "Grands classiques spécial débutants 2",
+    "nom": "Grands classiques spécial débutants Tome 2",
     "titre": "Grands classiques spécial débutants Tome 2",
     "type": "mystere",
     "collection": "Disney",
@@ -1095,7 +1095,7 @@
     "type": "mystere",
     "collection": "Disney",
     "editeur": "Hachette Heroes",
-    "nb_pages": 50,
+    "nb_pages": 100,
     "couverture": "/tomes/9782017285991.webp",
     "url": "https://www.hachetteheroes.com/produit/85503/9782017285991/coloriages-mysteres-disney-heros-mechants-la-battle"
   },
@@ -1244,7 +1244,7 @@
   },
   {
     "ean": "9782013236669",
-    "nom": "Les Grands classiques 1",
+    "nom": "Les Grands classiques Tome 1",
     "titre": "Coloriages mystères Disney - Les Grands classiques",
     "type": "mystere",
     "collection": "Disney",
@@ -1255,7 +1255,7 @@
   },
   {
     "ean": "9782012407565",
-    "nom": "Les Grands classiques 2",
+    "nom": "Les Grands classiques Tome 2",
     "titre": "Coloriages mystères Disney - Les Grands classiques Tome 2",
     "type": "mystere",
     "collection": "Disney",
@@ -1266,7 +1266,7 @@
   },
   {
     "ean": "9782016254899",
-    "nom": "Les Grands classiques 3",
+    "nom": "Les Grands classiques Tome 3",
     "titre": "Coloriages mystères Disney - Les Grands classiques Tome 3",
     "type": "mystere",
     "collection": "Disney",
@@ -1277,7 +1277,7 @@
   },
   {
     "ean": "9782017057819",
-    "nom": "Les Grands classiques 4",
+    "nom": "Les Grands classiques Tome 4",
     "titre": "Coloriages mystères Disney - Les Grands classiques Tome 4",
     "type": "mystere",
     "collection": "Disney",
@@ -1288,7 +1288,7 @@
   },
   {
     "ean": "9782017076698",
-    "nom": "Les Grands classiques 5",
+    "nom": "Les Grands classiques Tome 5",
     "titre": "Coloriages mystères Disney - Les Grands classiques Tome 5",
     "type": "mystere",
     "collection": "Disney",
@@ -1299,7 +1299,7 @@
   },
   {
     "ean": "9782017088431",
-    "nom": "Les Grands classiques 6",
+    "nom": "Les Grands classiques Tome 6",
     "titre": "Coloriages mystères Disney - Les Grands classiques Tome 6",
     "type": "mystere",
     "collection": "Disney",
@@ -1310,7 +1310,7 @@
   },
   {
     "ean": "9782017088301",
-    "nom": "Les Grands classiques 7",
+    "nom": "Les Grands classiques Tome 7",
     "titre": "coloriages mystères Disney - Les grands classiques Tome 7",
     "type": "mystere",
     "collection": "Disney",
@@ -1321,7 +1321,7 @@
   },
   {
     "ean": "9782019452407",
-    "nom": "Les Grands classiques 8",
+    "nom": "Les Grands classiques Tome 8",
     "titre": "Coloriages mystères Disney - Les Grands classiques Tome 8",
     "type": "mystere",
     "collection": "Disney",
@@ -1332,7 +1332,7 @@
   },
   {
     "ean": "9782019461386",
-    "nom": "Les Grands classiques 9",
+    "nom": "Les Grands classiques Tome 9",
     "titre": "Coloriages mystères Disney - Les Grands classiques Tome 9",
     "type": "mystere",
     "collection": "Disney",
@@ -1343,7 +1343,7 @@
   },
   {
     "ean": "9782376715313",
-    "nom": "Les Grands classiques 10",
+    "nom": "Les Grands classiques Tome 10",
     "titre": "Coloriages mystères Disney - Les Grands classiques Tome 10",
     "type": "mystere",
     "collection": "Disney",
@@ -1354,7 +1354,7 @@
   },
   {
     "ean": "9782017256953",
-    "nom": "Les Grands classiques 11",
+    "nom": "Les Grands classiques Tome 11",
     "titre": "Coloriages mystères Disney - Les Grands classiques Tome 11",
     "type": "mystere",
     "collection": "Disney",
@@ -1365,7 +1365,7 @@
   },
   {
     "ean": "9782017260158",
-    "nom": "Les Grands classiques 12",
+    "nom": "Les Grands classiques Tome 12",
     "titre": "Coloriages mystères Disney - Les Grands classiques Tome 12",
     "type": "mystere",
     "collection": "Disney",
@@ -1376,7 +1376,7 @@
   },
   {
     "ean": "9782017276302",
-    "nom": "Les Grands classiques 13",
+    "nom": "Les Grands classiques Tome 13",
     "titre": "Coloriages mystères Disney - Grands classiques Tome 13",
     "type": "mystere",
     "collection": "Disney",
@@ -5366,13 +5366,13 @@
     "type": "mystere",
     "collection": "Disney",
     "editeur": "Hachette Heroes",
-    "nb_pages": 100,
+    "nb_pages": 50,
     "couverture": "/tomes/9782017378006.webp",
     "url": "https://www.lireka.com/fr/livre/9782017378006"
   },
   {
     "ean": "9782017378181",
-    "nom": "Les Grands classiques 2 - Collector",
+    "nom": "Les Grands classiques Tome 2 - Collector",
     "titre": "Coloriages Mystères Disney - Grands classiques Tome 2 - Collector - Colorie les chiffres et découvre l'image",
     "type": "mystere",
     "collection": "Disney",
@@ -5383,7 +5383,7 @@
   },
   {
     "ean": "9782017386537",
-    "nom": "Très grands classiques 2",
+    "nom": "Très grands classiques Tome 2",
     "titre": "Coloriages Mystères Disney - Très grands classiques Tome 2 - Colorie les chiffres et découvre l'image",
     "type": "mystere",
     "collection": "Disney",
@@ -5391,5 +5391,27 @@
     "nb_pages": 40,
     "couverture": "/tomes/9782017386537.webp",
     "url": "https://www.lireka.com/fr/livre/9782017386537"
+  },
+  {
+    "ean": "9798188299231",
+    "nom": "Fantasy Cuties",
+    "titre": "Fantasy Cuties: Cute and Cozy Coloring Book",
+    "type": "cozy",
+    "collection": "Mimi Moty",
+    "editeur": "Mimi Moty",
+    "nb_pages": 40,
+    "couverture": "/tomes/9798188299231.webp",
+    "url": "https://www.amazon.ca/dp/B0H9RQ8TJT"
+  },
+  {
+    "ean": "9798217186501",
+    "nom": "Cozy Woodlands",
+    "titre": "Cozy Woodlands: Cute Coloring Book",
+    "type": "cozy",
+    "collection": "Jade Summer",
+    "editeur": "Jade Summer",
+    "nb_pages": 45,
+    "couverture": "/tomes/9798217186501.webp",
+    "url": "https://www.amazon.ca/dp/B0GLGG816F"
   }
 ]

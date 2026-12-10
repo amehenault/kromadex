@@ -2,7 +2,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, BookOpen, Search, Plus, Check, Heart, Images } from 'lucide-react';
-import { VALEURS_TYPES } from '@/lib/typesColoriage';
+import { VALEURS_TYPES, motPages } from '@/lib/typesColoriage';
 import OngletsCollections from '@/components/OngletsCollections';
 import AvisPagesCozy from '@/components/AvisPagesCozy';
 import AvisTome, { Cristaux } from '@/components/AvisTome';
@@ -231,9 +231,9 @@ export default function CatalogueTomesPage() {
               </Link>
               {possede ? (
                 <small style={{ color: 'var(--btn)', fontSize: '0.72rem', fontWeight: 'bold' }}>
-                  {progression[t.id]?.coloriees || 0} / {t.nb_pages || '?'} pages
+                  {progression[t.id]?.coloriees || 0} / {t.nb_pages || '?'} {motPages(t.type, t.nb_pages || 2)}
                 </small>
-              ) : t.nb_pages ? <small style={{ color: 'var(--texte-secondaire)', fontSize: '0.72rem' }}>{t.nb_pages} pages</small> : null}
+              ) : t.nb_pages ? <small style={{ color: 'var(--texte-secondaire)', fontSize: '0.72rem' }}>{t.nb_pages} {motPages(t.type, t.nb_pages)}</small> : null}
               <div style={{ marginTop: 'auto', display: 'flex', gap: '4px' }}>
                 <button
                   type="button"

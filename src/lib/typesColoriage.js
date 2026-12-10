@@ -25,6 +25,9 @@ export function nomBibliotheque(visibles) {
   return 'Mes tomes et livres';
 }
 
+// Les tomes de coloriages mystères se comptent en coloriages, les livres cozy en pages.
+export const motPages = (type, n = 2) => (type === 'mystere' ? 'coloriage' : 'page') + (n > 1 ? 's' : '');
+
 export function nomMesTomes(visibles) {
   const mystere = visibles.includes('mystere');
   const cozy = visibles.includes('cozy');

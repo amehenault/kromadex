@@ -1,4 +1,5 @@
 'use client';
+import { motPages } from '@/lib/typesColoriage';
 import { useEffect, useState } from 'react';
 import { Heart, Share2, X, BookOpen, Pencil } from 'lucide-react';
 
@@ -62,7 +63,7 @@ export default function ListeSouhaits({ id, moi, titre }) {
                 </span>
                 <span style={{ minWidth: 0 }}>
                   <b style={{ display: 'block', overflowWrap: 'anywhere' }}>{t.nom}</b>
-                  <small style={{ color: 'var(--texte-secondaire)' }}>{[t.collection, t.nb_pages ? `${t.nb_pages} pages` : ''].filter(Boolean).join(' · ')}</small>
+                  <small style={{ color: 'var(--texte-secondaire)' }}>{[t.collection, t.nb_pages ? `${t.nb_pages} ${motPages(t.type, t.nb_pages)}` : ''].filter(Boolean).join(' · ')}</small>
                   {t.url && <a href={t.url} target="_blank" rel="noopener noreferrer" style={{ display: 'block', fontSize: '0.8rem' }}>Où l’acheter</a>}
                 </span>
               </span>

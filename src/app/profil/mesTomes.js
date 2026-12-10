@@ -1,4 +1,5 @@
 'use client';
+import { motPages } from '@/lib/typesColoriage';
 
 import { useState } from 'react';
 import { compresserImage } from '@/lib/compressionImage';
@@ -244,8 +245,8 @@ export default function MesTomes({ tomes }) {
                   }}
                 >
                   {t.total
-                    ? `${t.faites} / ${t.total} pages`
-                    : `${t.faites} page${t.faites > 1 ? 's' : ''}`}
+                    ? `${t.faites} / ${t.total} ${motPages(t.type, t.total)}`
+                    : `${t.faites} ${motPages(t.type, t.faites)}`}
                 </small>
 
                 <div

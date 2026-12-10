@@ -54,7 +54,7 @@ export default function OngletsCollections({ actif, visibles: visiblesDonnes }) 
       {actif !== 'crayons' && (
         <nav aria-label={tomes} style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '6px', padding: '6px', borderRadius: 'var(--rayon-m)', background: 'var(--accent-doux)' }}>
           {onglet('/profil/progression', actif === 'collection', 'Ma collection', true)}
-          {onglet('/profil/tomes', actif === 'ajouter', `${tomes} à ajouter`, true)}
+          {onglet('/profil/tomes', actif === 'ajouter', 'À ajouter', true)}
         </nav>
       )}
     </div>

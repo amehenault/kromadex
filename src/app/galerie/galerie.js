@@ -1,4 +1,5 @@
 'use client';
+import { motPages } from '@/lib/typesColoriage';
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, BookOpen, Images } from 'lucide-react';
@@ -49,7 +50,7 @@ export default function Galerie({ tome, couverture, type, total, pageInitiale })
         <span style={{ minWidth: 0 }}>
           <b style={{ display: 'block', overflowWrap: 'anywhere' }}>{tome}</b>
           <small style={{ color: 'var(--texte-secondaire)' }}>
-            {fiches === null ? 'Chargement…' : `${fiches.length} coloriage${fiches.length > 1 ? 's' : ''} partagé${fiches.length > 1 ? 's' : ''}${total ? ` · ${total} pages dans ce ${mot}` : ''}`}
+            {fiches === null ? 'Chargement…' : `${fiches.length} coloriage${fiches.length > 1 ? 's' : ''} partagé${fiches.length > 1 ? 's' : ''}${total ? ` · ${total} ${motPages(type, total)} dans ce ${mot}` : ''}`}
           </small>
         </span>
       </div>

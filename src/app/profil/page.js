@@ -36,6 +36,7 @@ import {
   Compass,
   CalendarClock,
   AlertTriangle,
+  UserRound,
 } from 'lucide-react';
 import { recompensesDe } from '@/lib/recompensesServeur';
 import { rappelsDuJour } from '@/lib/planification';
@@ -526,6 +527,11 @@ export default async function ProfilPage() {
         <Link href="/coloriages" className="btn profil-acces-lien">
           <Images size={22} aria-hidden="true" />
           <span>Coloriages</span>
+        </Link>
+
+        <Link href="/profil/personnages" className="btn profil-acces-lien">
+          <UserRound size={22} aria-hidden="true" />
+          <span>Personnages</span>
         </Link>
 
         {role !== 'admin' && (

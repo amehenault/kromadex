@@ -120,7 +120,7 @@ export function ChoixPersonnages({ titre, choisis, onBasculer, onFermer, unique 
             <button key={p.id} type="button" onClick={() => choisir(p)} aria-pressed={actif} className={actif ? 'btn' : 'btn alt'}
               style={{ minHeight: '48px', display: 'flex', alignItems: 'center', gap: '10px', textAlign: 'left', padding: '6px 10px' }}>
               {p.a_image
-                ? <img src={imageDe(p)} alt="" style={{ width: 36, height: 36, borderRadius: '50%', objectFit: 'cover', objectPosition: 'center top', flex: '0 0 auto' }} />
+                ? <img src={imageDe(p)} alt="" style={{ width: 36, height: 36, borderRadius: '50%', objectFit: 'cover', objectPosition: 'center', flex: '0 0 auto' }} />
                 : <IconePersonnage size={22} aria-hidden="true" style={{ flex: '0 0 auto' }} />}
               <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
                 {p.nom}{p.univers ? <small style={{ display: 'block', fontWeight: 400 }}>{p.univers}</small> : null}
@@ -152,7 +152,7 @@ function RondPersonnage({ id }) {
   if (sansImage) return <IconePersonnage size={16} aria-hidden="true" style={{ flex: '0 0 auto', margin: '0 4px' }} />;
   return (
     <img src={`/api/personnages/${id}/image`} alt="" onError={() => setSansImage(true)}
-      style={{ width: 32, height: 32, borderRadius: '50%', objectFit: 'cover', objectPosition: 'center top', flex: '0 0 auto' }} />
+      style={{ width: 32, height: 32, borderRadius: '50%', objectFit: 'cover', objectPosition: 'center', flex: '0 0 auto' }} />
   );
 }
 

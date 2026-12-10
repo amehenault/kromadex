@@ -12,7 +12,7 @@ const imageDe = (p) => `/api/personnages/${p.id}/image?v=${new Date(p.maj_le).ge
 function Vignette({ p, taille = 56 }) {
   return (
     <span style={{ width: taille, height: taille, flex: '0 0 auto', borderRadius: '50%', overflow: 'hidden', background: 'var(--carte)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      {p?.a_image ? <img src={imageDe(p)} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top' }} /> : <IconePersonnage size={taille / 2} aria-hidden="true" />}
+      {p?.a_image ? <img src={imageDe(p)} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }} /> : <IconePersonnage size={taille / 2} aria-hidden="true" />}
     </span>
   );
 }

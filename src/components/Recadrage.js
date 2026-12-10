@@ -141,7 +141,7 @@ export default function Recadrage({ source, ratio = 3 / 4, coteMax = 1400, onVal
                   transform: `translate(${W / 2 - vue.cx * s}px, ${H / 2 - vue.cy * s}px) scale(${s})`, pointerEvents: 'none' }} />
             )}
             {guideRond && (
-              <span aria-hidden="true" style={{ position: 'absolute', left: 0, top: 0, width: '100%', aspectRatio: '1 / 1', borderRadius: '50%', border: '2px solid var(--blanc)', boxShadow: '0 0 0 1px rgb(0 0 0 / 0.4), inset 0 0 0 1px rgb(0 0 0 / 0.4)', pointerEvents: 'none' }} />
+              <span aria-hidden="true" style={{ position: 'absolute', left: 0, top: '50%', transform: 'translateY(-50%)', width: '100%', aspectRatio: '1 / 1', borderRadius: '50%', border: '2px solid var(--blanc)', boxShadow: '0 0 0 1px rgb(0 0 0 / 0.4), inset 0 0 0 1px rgb(0 0 0 / 0.4)', pointerEvents: 'none' }} />
             )}
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', width: '100%', maxWidth: '340px', margin: '0 auto' }}>

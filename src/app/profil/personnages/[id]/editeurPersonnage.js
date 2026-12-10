@@ -104,10 +104,10 @@ function Couleurs({ lignes, setLignes, coloriage, autres }) {
   );
 }
 
-export default function EditeurPersonnage({ personnage, coloriages, ensemblesApercu }) {
+export default function EditeurPersonnage({ personnage, coloriages }) {
   const acc = useAccord();
-  const [voirAutres, setVoirAutres] = useState(Boolean(ensemblesApercu));
-  const [ensembles, setEnsembles] = useState(ensemblesApercu || null);
+  const [voirAutres, setVoirAutres] = useState(false);
+  const [ensembles, setEnsembles] = useState(null);
   const [filtres, setFiltres] = useState(false);
   const [mesCrayons, setMesCrayons] = useState(false);
   const [crayons, setCrayons] = useState(null);

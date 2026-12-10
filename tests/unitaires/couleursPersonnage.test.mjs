@@ -32,3 +32,11 @@ test('un groupe choisi à la main est gardé', () => {
   const lignes = lignesDe([{ name: 'Corps', rows: [{ num: '1', label: 'Pelage' }] }]);
   assert.equal(lignes[0].groupe, 'Corps');
 });
+
+test('les couleurs sont rangées par partie, de la plus pâle à la plus foncée', async () => {
+  const { ordonner } = await import('../../src/lib/couleursPersonnage.js');
+  const labels = ['Ombre très foncée de la peau', 'Cheveux', 'Ombre de la peau', 'Ombre des cheveux', 'Peau', 'Ombre foncée de la peau', 'Lumière de la peau'];
+  assert.deepEqual(ordonner(labels.map((label) => ({ label }))).map((r) => r.label), [
+    'Lumière de la peau', 'Peau', 'Ombre de la peau', 'Ombre foncée de la peau', 'Ombre très foncée de la peau', 'Cheveux', 'Ombre des cheveux',
+  ]);
+});

@@ -48,8 +48,34 @@ export const lignesDe = (groupes) => (Array.isArray(groupes) ? groupes : []).fla
 })));
 
 // Range les lignes en sous-catégories, dans l'ordre des groupes ; les groupes vides sont omis.
+// Nuance d'une couleur d'après son utilisation : les plus pâles d'abord, puis la couleur de base, puis les ombres.
+export function nuance(label) {
+  const t = sansAccents(label);
+  if (/\btres (fonce|sombre)/.test(t)) return 3;
+  if (/\b(fonce|sombre)/.test(t)) return 2;
+  if (/\bombre/.test(t)) return 1;
+  if (/\btres clair/.test(t)) return -3;
+  if (/\b(lumiere|reflet|eclat|brillance|highlight)/.test(t)) return -2;
+  if (/\bclair/.test(t)) return -1;
+  return 0;
+}
+
+// La partie colorée (« Ombre foncée de la peau » → « peau »), sans les mots de nuance.
+const MOTS_NUANCE = /\b(ombres?|foncee?s?|sombres?|tres|claire?s?|lumieres?|reflets?|eclats?|brillances?|highlights?|de|la|le|les|du|des|d|l|plus|et)\b/g;
+export const partieDe = (label) => sansAccents(label).replace(/['’]/g, ' ').replace(MOTS_NUANCE, ' ').replace(/\s+/g, ' ').trim()
+  .replace(/s\b/g, '');
+
+// Range les couleurs d'un groupe : chaque partie ensemble (dans l'ordre où elle apparaît), de la plus pâle à la plus foncée.
+export function ordonner(lignes) {
+  const premiere = new Map();
+  lignes.forEach((r, i) => { const p = partieDe(r.label); if (!premiere.has(p)) premiere.set(p, i); });
+  return lignes.map((r, i) => ({ r, i, p: premiere.get(partieDe(r.label)), n: nuance(r.label) }))
+    .sort((a, b) => a.p - b.p || a.n - b.n || a.i - b.i)
+    .map((x) => x.r);
+}
+
 export const enGroupes = (lignes) => GROUPES
-  .map((name, i) => ({ id: `groupe-${i}`, name, rows: lignes.filter((r) => (GROUPES.includes(r.groupe) ? r.groupe : AUTRES) === name).map(({ groupe, ...r }) => r) }))
+  .map((name, i) => ({ id: `groupe-${i}`, name, rows: ordonner(lignes.filter((r) => (GROUPES.includes(r.groupe) ? r.groupe : AUTRES) === name)).map(({ groupe, ...r }) => r) }))
   .filter((g) => g.rows.length);
 
 // Ajoute les couleurs d'un coloriage : seulement celles qui ont une utilisation, sans doublon de code.

@@ -12,14 +12,20 @@ import { Glyph } from '@/components/SymbolPicker';
 import { useGardeQuitter } from '@/components/GardeQuitter';
 import { useAccord } from '@/components/Genre';
 import { compresserImage } from '@/lib/compressionImage';
-import { ajouterCouleurs, lignesDe, enGroupes, GROUPES } from '@/lib/couleursPersonnage';
+import { ajouterCouleurs, lignesDe, enGroupes, GROUPES, ordonner } from '@/lib/couleursPersonnage';
 import { BandeCouleurs, MemoNumeros, OuLeRetrouver, symboleDans, imagePersonnage, nomColoriage, pourPersonnage, sectionsDuPersonnage } from '@/components/Personnage';
 
 const uid = () => crypto.randomUUID();
 const ligneVide = (groupe) => ({ id: uid(), label: '', num: '', hex: '', groupe });
 
+// Range chaque groupe automatiquement (partie par partie, de la plus pâle à la plus foncée), sans changer l'ordre des groupes.
+function ranger(lignes) {
+  const parGroupe = new Map(GROUPES.map((g) => [g, ordonner(lignes.filter((r) => r.groupe === g))]));
+  return lignes.map((r) => (parGroupe.get(r.groupe) || [r]).shift() || r);
+}
+
 function normaliser(codes) {
-  return lignesDe(codes).map((r) => ({ id: r.id || uid(), label: r.label || '', num: r.num || '', hex: r.hex || '', groupe: r.groupe }));
+  return ranger(lignesDe(codes)).map((r) => ({ id: r.id || uid(), label: r.label || '', num: r.num || '', hex: r.hex || '', groupe: r.groupe }));
 }
 
 // Couleurs rangées par groupe : utilisation (ex. « Pelage »), puis le code du crayon et le groupe.
@@ -27,15 +33,8 @@ function normaliser(codes) {
 // Avec « autres » (groupe -> combinaisons), les combinaisons des autres s'affichent sous les miennes dans chaque groupe.
 function Couleurs({ lignes, setLignes, coloriage, autres }) {
   const setRow = (id, champs) => setLignes((l) => l.map((r) => (r.id === id ? { ...r, ...champs } : r)));
-  // Monter ou descendre une couleur à l'intérieur de son groupe.
-  const deplacer = (r, sens) => setLignes((l) => {
-    const memes = l.filter((x) => x.groupe === r.groupe);
-    const voisine = memes[memes.indexOf(r) + sens];
-    if (!voisine) return l;
-    const rows = [...l]; const a = rows.indexOf(r), b = rows.indexOf(voisine);
-    [rows[a], rows[b]] = [rows[b], rows[a]];
-    return rows;
-  });
+  // Quand on a fini d'écrire une utilisation, la couleur se range toute seule dans son groupe.
+  const trier = () => setLignes((l) => ranger(l));
   const retirerLigne = (r) => { if ((!r.num && !r.label) || window.confirm('Retirer cette couleur ?')) setLignes((l) => l.filter((x) => x.id !== r.id)); };
   const ajouter = (groupe) => setLignes((l) => [...l, ligneVide(groupe)]);
   const aDesAutres = (g) => (autres?.get(g) || []).length > 0;
@@ -65,12 +64,10 @@ function Couleurs({ lignes, setLignes, coloriage, autres }) {
                   )}
                   <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '4px' }}>
                     <input placeholder="Utilisation (ex: Pelage, ombre pelage)" aria-label="Utilisation de la couleur" maxLength={100}
-                      value={r.label} onChange={(e) => setRow(r.id, { label: e.target.value })} style={{ margin: 0, width: '100%' }} />
+                      value={r.label} onChange={(e) => setRow(r.id, { label: e.target.value })} onBlur={trier} style={{ margin: 0, width: '100%' }} />
                     <ChampCodeCouleur value={r.num} hex={r.hex} label={r.label} onChange={(num, hex) => setRow(r.id, { num, hex })} />
                   </div>
                   <div className="actions-code">
-                    <button type="button" className="fleche" disabled={i === 0} aria-label="Monter" onClick={() => deplacer(r, -1)}>▲</button>
-                    <button type="button" className="fleche" disabled={i === rows.length - 1} aria-label="Descendre" onClick={() => deplacer(r, 1)}>▼</button>
                     <button type="button" className="retirer" aria-label="Retirer la couleur" onClick={() => retirerLigne(r)}><X size={14} aria-hidden="true" /></button>
                   </div>
                 </div>
@@ -129,7 +126,7 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
     for (const e of ensembles) {
       const toutes = lignesDe(e.codes).filter((r) => r.num || r.label);
       for (const g of GROUPES) {
-        const l = toutes.filter((r) => r.groupe === g);
+        const l = ordonner(toutes.filter((r) => r.groupe === g));
         if (!l.length) continue;
         if (mesCrayons) {
           const part = crayons ? partPossedee([{ rows: l }], crayons) : null;

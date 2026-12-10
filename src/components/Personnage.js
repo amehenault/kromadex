@@ -11,7 +11,7 @@ import AvecMesCrayons from './AvecMesCrayons';
 import SignalerPersonnage from './SignalerPersonnage';
 import { Avatar, BoutonJaime, imagePage, poster } from '@/app/communaute/outils';
 import { normeCode } from '@/lib/possession';
-import { lignesDe, GROUPES } from '@/lib/couleursPersonnage';
+import { lignesDe, GROUPES, ordonner } from '@/lib/couleursPersonnage';
 
 const estHex = (h) => /^#[0-9a-f]{6}$/i.test(h || '');
 
@@ -97,7 +97,7 @@ export function CouleursLecture({ codes, coloriage }) {
       {GROUPES.filter((g) => lignes.some((r) => r.groupe === g)).map((groupe) => (
         <section key={groupe} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <b style={{ fontSize: '1rem', color: 'var(--btn)', borderBottom: '1px solid var(--bordure-carte)', paddingBottom: '2px' }}>{groupe}</b>
-      {lignes.filter((r) => r.groupe === groupe).map((r, j) => {
+      {ordonner(lignes.filter((r) => r.groupe === groupe)).map((r, j) => {
         const sym = coloriage ? symboleDans(coloriage, r.num) : null;
         return (
           <div key={r.id || j} style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>

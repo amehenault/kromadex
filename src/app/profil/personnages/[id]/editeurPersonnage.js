@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Crop, X, Plus, Check, AlertTriangle, Trash2, SlidersHorizontal, Eye, EyeOff } from 'lucide-react';
+import { ArrowLeft, Crop, X, Plus, Check, AlertTriangle, Trash2, SlidersHorizontal, Eye, EyeOff, FolderInput, Copy } from 'lucide-react';
+import Feuille from '@/components/Feuille';
 import { ChampCodeCouleur } from '@/components/Editor';
 import Recadrage from '@/components/Recadrage';
 import Deroulant from '@/components/Deroulant';
@@ -35,6 +36,10 @@ function Couleurs({ lignes, setLignes, coloriage, autres }) {
   const setRow = (id, champs) => setLignes((l) => l.map((r) => (r.id === id ? { ...r, ...champs } : r)));
   // Quand on a fini d'écrire une utilisation, la couleur se range toute seule dans son groupe.
   const trier = () => setLignes((l) => ranger(l));
+  // Déplacer une couleur dans une autre catégorie, ou la copier pour qu'elle apparaisse aussi dans une autre.
+  const [aClasser, setAClasser] = useState(null);
+  const deplacerVers = (r, g) => { setLignes((l) => ranger(l.map((x) => (x.id === r.id ? { ...x, groupe: g } : x)))); setAClasser(null); };
+  const dupliquerDans = (r, g) => { setLignes((l) => ranger([...l, { ...r, id: uid(), groupe: g }])); setAClasser(null); };
   const retirerLigne = (r) => { if ((!r.num && !r.label) || window.confirm('Retirer cette couleur ?')) setLignes((l) => l.filter((x) => x.id !== r.id)); };
   const ajouter = (groupe) => setLignes((l) => [...l, ligneVide(groupe)]);
   const aDesAutres = (g) => (autres?.get(g) || []).length > 0;
@@ -68,6 +73,7 @@ function Couleurs({ lignes, setLignes, coloriage, autres }) {
                     <ChampCodeCouleur value={r.num} hex={r.hex} label={r.label} onChange={(num, hex) => setRow(r.id, { num, hex })} />
                   </div>
                   <div className="actions-code">
+                    <button type="button" className="fleche" aria-label="Changer de catégorie ou dupliquer" title="Changer de catégorie ou dupliquer" onClick={() => setAClasser(r)}><FolderInput size={15} aria-hidden="true" /></button>
                     <button type="button" className="retirer" aria-label="Retirer la couleur" onClick={() => retirerLigne(r)}><X size={14} aria-hidden="true" /></button>
                   </div>
                 </div>
@@ -96,6 +102,25 @@ function Couleurs({ lignes, setLignes, coloriage, autres }) {
             </button>
           ))}
         </div>
+      )}
+      {aClasser && (
+        <Feuille titre={aClasser.label || 'Cette couleur'} onFermer={() => setAClasser(null)}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', overflowY: 'auto', minHeight: 0 }}>
+            <b style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><FolderInput size={16} aria-hidden="true" /> Déplacer vers</b>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+              {GROUPES.filter((g) => g !== aClasser.groupe).map((g) => (
+                <button key={g} type="button" className="btn alt" onClick={() => deplacerVers(aClasser, g)} style={{ minHeight: '44px', borderRadius: '999px', padding: '4px 14px' }}>{g}</button>
+              ))}
+            </div>
+            <b style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '6px' }}><Copy size={16} aria-hidden="true" /> Dupliquer dans</b>
+            <small style={{ color: 'var(--texte-secondaire)' }}>La couleur reste dans {aClasser.groupe} et apparaît aussi dans la catégorie choisie.</small>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+              {GROUPES.filter((g) => g !== aClasser.groupe).map((g) => (
+                <button key={g} type="button" className="btn alt" onClick={() => dupliquerDans(aClasser, g)} style={{ minHeight: '44px', borderRadius: '999px', padding: '4px 14px' }}>{g}</button>
+              ))}
+            </div>
+          </div>
+        </Feuille>
       )}
     </>
   );

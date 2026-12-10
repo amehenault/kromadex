@@ -1,6 +1,6 @@
 'use client';
-import { useEffect, useState } from 'react';
-import { Search, Check, BookOpen, Plus, RefreshCw, ImagePlus } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Search, Check, BookOpen, Plus, RefreshCw, ImagePlus, Hash } from 'lucide-react';
 import { envoyer, colonne, ligneCarte, aide, petitBtn, champ } from './outils';
 import { compresserImage } from '@/lib/compressionImage';
 
@@ -12,6 +12,7 @@ export default function TomesAdmin() {
   const [valeurs, setValeurs] = useState({});
   const [message, setMessage] = useState('');
   const [enAttente, setEnAttente] = useState(0);
+  const [vue, setVue] = useState('ajouter');
 
   function charger() {
     fetch('/api/tomes/admin').then((r) => (r.ok ? r.json() : null)).then((d) => {
@@ -37,9 +38,17 @@ export default function TomesAdmin() {
   return (
     <div style={colonne}>
     {enAttente > 0 && <MiseAJour nb={enAttente} apres={charger} />}
-    <AjoutTome apres={(t) => { setTomes((l) => [...l, t]); setRecherche(t.nom); }} />
-    <div className="carte" style={colonne}>
-      <b style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><BookOpen size={18} aria-hidden="true" /> Nombre de pages des tomes et livres</b>
+    <div role="tablist" aria-label="Tomes et livres" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '6px' }}>
+      {[['ajouter', 'Ajouter', Plus], ['pages', 'Nb de pages', Hash]].map(([cle, label, Icone]) => (
+        <button key={cle} type="button" role="tab" aria-selected={vue === cle} onClick={() => setVue(cle)} className={vue === cle ? 'btn' : 'btn alt'}
+          style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', minHeight: '44px', padding: '6px 4px', fontSize: '0.85rem', minWidth: 0 }}>
+          <Icone size={16} aria-hidden="true" /> {label}
+        </button>
+      ))}
+    </div>
+    {vue === 'ajouter' && <AjoutTome apres={(t) => { setTomes((l) => [...l, t]); }} />}
+    {vue === 'pages' && <div className="carte" style={colonne}>
+      <b style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><BookOpen size={18} aria-hidden="true" /> Nombre de pages</b>
       <p style={aide}>
         Cherche un tome ou un livre, change son nombre de pages et enregistre : c’est tout de suite à jour pour tout le monde,
         sans npm run db:tomes. Un nombre changé ici n’est plus écrasé par db/tomes.json.
@@ -72,7 +81,7 @@ export default function TomesAdmin() {
           </div>
         );
       })}
-    </div>
+    </div>}
     </div>
   );
 }
@@ -112,10 +121,13 @@ function AjoutTome({ apres }) {
   const [apercu, setApercu] = useState('');
   const [enCours, setEnCours] = useState(false);
   const [message, setMessage] = useState('');
+  const [nomFichier, setNomFichier] = useState('');
+  const fichierRef = useRef(null);
 
   async function choisirImage(e) {
     const f = e.target.files?.[0];
     if (!f) return;
+    setNomFichier(f.name);
     const petite = await compresserImage(f, 1200);
     setImage(petite);
     setApercu(URL.createObjectURL(petite));
@@ -136,7 +148,8 @@ function AjoutTome({ apres }) {
     setEnCours(false);
     if (!res.ok) { setMessage(d.error || 'Erreur'); return; }
     setMessage(`${d.tome.nom} est ajouté au catalogue.`);
-    setNom(''); setNbPages(''); setAuteur(''); setImage(null); setApercu('');
+    setNom(''); setNbPages(''); setAuteur(''); setImage(null); setApercu(''); setNomFichier('');
+    if (fichierRef.current) fichierRef.current.value = '';
     apres(d.tome);
   }
 
@@ -147,7 +160,7 @@ function AjoutTome({ apres }) {
 
   return (
     <form className="carte" style={colonne} onSubmit={ajouter}>
-      <b style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><Plus size={18} aria-hidden="true" /> Ajouter un tome ou un livre</b>
+      <b style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><Plus size={18} aria-hidden="true" /> Nouveau tome ou livre</b>
       <div role="group" aria-label="Type" style={{ display: 'flex', gap: '6px' }}>
         {choix('mystere', 'Coloriage mystère')}
         {choix('cozy', 'Cozy colo')}
@@ -166,16 +179,22 @@ function AjoutTome({ apres }) {
         <input type="text" value={auteur} onChange={(e) => setAuteur(e.target.value)} maxLength={80}
           placeholder={type === 'cozy' ? 'Ex. : Jade Summer' : 'Ex. : Disney'} />
       </label>
-      <label style={champ}>
+      <div style={champ}>
         Couverture
         <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           <span style={{ width: 56, flex: '0 0 auto', aspectRatio: '3 / 4', borderRadius: 'var(--rayon-s)', overflow: 'hidden', background: 'var(--carte)',
             display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             {apercu ? <img src={apercu} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain' }} /> : <ImagePlus size={20} aria-hidden="true" />}
           </span>
-          <input type="file" accept="image/jpeg,image/png,image/webp" onChange={choisirImage} style={{ minWidth: 0, flex: 1 }} />
+          <span style={{ display: 'flex', flexDirection: 'column', gap: '4px', minWidth: 0, flex: 1 }}>
+            <button type="button" className="btn alt" onClick={() => fichierRef.current?.click()} style={{ ...petitBtn, justifyContent: 'center' }}>
+              <ImagePlus size={16} aria-hidden="true" /> {apercu ? 'Changer l’image' : 'Choisir une image'}
+            </button>
+            <small style={{ ...aide, overflowWrap: 'anywhere', fontWeight: 400 }}>{nomFichier || 'Aucune image choisie (facultatif)'}</small>
+          </span>
+          <input ref={fichierRef} type="file" accept="image/jpeg,image/png,image/webp" onChange={choisirImage} hidden />
         </span>
-      </label>
+      </div>
       <button type="submit" className="btn" disabled={enCours || !type || !nom.trim() || !nbPages}
         style={{ ...petitBtn, justifyContent: 'center' }}>
         <Plus size={16} aria-hidden="true" /> {enCours ? 'Ajout…' : 'Ajouter au catalogue'}

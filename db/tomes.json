@@ -5358,5 +5358,38 @@
     "nb_pages": 80,
     "couverture": "/tomes/9782898421143.webp",
     "url": "https://www.lireka.com/fr/livre/9782898421143"
+  },
+  {
+    "ean": "9782017378006",
+    "nom": "Petits héros",
+    "titre": "Coloriages Mystères Disney - Petits héros - Colorie les chiffres et découvre l'image",
+    "type": "mystere",
+    "collection": "Disney",
+    "editeur": "Hachette Heroes",
+    "nb_pages": 100,
+    "couverture": "/tomes/9782017378006.webp",
+    "url": "https://www.lireka.com/fr/livre/9782017378006"
+  },
+  {
+    "ean": "9782017378181",
+    "nom": "Les Grands classiques 2 - Collector",
+    "titre": "Coloriages Mystères Disney - Grands classiques Tome 2 - Collector - Colorie les chiffres et découvre l'image",
+    "type": "mystere",
+    "collection": "Disney",
+    "editeur": "Hachette Heroes",
+    "nb_pages": 100,
+    "couverture": "/tomes/9782017378181.webp",
+    "url": "https://www.lireka.com/fr/livre/9782017378181"
+  },
+  {
+    "ean": "9782017386537",
+    "nom": "Très grands classiques 2",
+    "titre": "Coloriages Mystères Disney - Très grands classiques Tome 2 - Colorie les chiffres et découvre l'image",
+    "type": "mystere",
+    "collection": "Disney",
+    "editeur": "Hachette Heroes",
+    "nb_pages": 40,
+    "couverture": "/tomes/9782017386537.webp",
+    "url": "https://www.lireka.com/fr/livre/9782017386537"
   }
 ]

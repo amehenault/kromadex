@@ -10,6 +10,7 @@ import Pseudo from './Pseudo';
 import AvecMesCrayons from './AvecMesCrayons';
 import { Avatar, BoutonJaime, imagePage, poster } from '@/app/communaute/outils';
 import { normeCode } from '@/lib/possession';
+import { utilisationSansSection } from '@/lib/sectionsPersonnage';
 
 const estHex = (h) => /^#[0-9a-f]{6}$/i.test(h || '');
 
@@ -111,7 +112,7 @@ export function CouleursLecture({ codes, coloriage }) {
                 <Pastille hex={r.hex} taille={24} />
                 <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
                   <b style={{ display: 'block', fontSize: '0.92rem' }}>{r.num || '?'}</b>
-                  {r.label && <small style={{ color: 'var(--texte-secondaire)' }}>{r.label}</small>}
+                  {utilisationSansSection(r.label, g.name) && <small style={{ color: 'var(--texte-secondaire)' }}>{utilisationSansSection(r.label, g.name)}</small>}
                 </span>
               </div>
             );

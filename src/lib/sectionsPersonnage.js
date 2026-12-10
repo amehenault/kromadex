@@ -61,8 +61,25 @@ export function rangerCouleurs(groupes, lignes, nouvelId) {
       const avant = resultat.findIndex((g) => ordre(g.name) > ordre(nom));
       if (avant < 0) resultat.push(cible); else resultat.splice(avant, 0, cible);
     }
-    cible.rows.push({ id: nouvelId(), label: r.label || '', num: r.num, hex: /^#[0-9a-f]{6}$/i.test(r.hex || '') ? r.hex : '' });
+    cible.rows.push({ id: nouvelId(), label: utilisationSansSection(r.label, cible.name), num: r.num, hex: /^#[0-9a-f]{6}$/i.test(r.hex || '') ? r.hex : '' });
     ajoutees += 1;
   }
   return { groupes: resultat, ajoutees };
+}
+
+// Retire le nom de la section de l'utilisation, pour ne pas répéter les mots :
+// dans Peau, « Ombre peau » devient « Ombre » et « Peau » devient vide.
+const LIAISONS = new Set(['de', 'du', 'des', 'd', 'la', 'le', 'les', 'l', 'et', 'pour']);
+export function utilisationSansSection(utilisation, section) {
+  const texte = String(utilisation || '').trim();
+  const nom = sansAccents(section).trim();
+  if (!texte || !nom) return texte;
+  const formes = new Set([nom, nom.replace(/[sx]$/, '')]);
+  const nettoyer = (mot) => sansAccents(mot).replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, '');
+  let mots = texte.split(/\s+/).filter((m) => !formes.has(nettoyer(m)) && !formes.has(nettoyer(m).replace(/[sx]$/, '')));
+  if (mots.length === texte.split(/\s+/).length) return texte;
+  while (mots.length && LIAISONS.has(nettoyer(mots.at(-1)).replace(/'.*$/, ''))) mots.pop();
+  while (mots.length && LIAISONS.has(nettoyer(mots[0]).replace(/'.*$/, ''))) mots.shift();
+  const reste = mots.join(' ');
+  return reste ? reste.charAt(0).toUpperCase() + reste.slice(1) : '';
 }

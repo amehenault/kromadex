@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { sql } from '@/lib/db';
-import { rangerCouleurs } from '@/lib/sectionsPersonnage';
+import { rangerCouleurs, utilisationSansSection } from '@/lib/sectionsPersonnage';
 
 const txt = (v, n) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
 const estHex = (h) => /^#[0-9a-f]{6}$/i.test(h || '');
@@ -14,7 +14,7 @@ export function lireCodesPersonnage(brut) {
     name: txt(g?.name, 60),
     rows: (Array.isArray(g?.rows) ? g.rows : []).slice(0, 60).map((r) => ({
       id: txt(r?.id, 40),
-      label: txt(r?.label, 100),
+      label: utilisationSansSection(txt(r?.label, 100), txt(g?.name, 60)),
       num: txt(r?.num, 120),
       hex: estHex(r?.hex) ? r.hex : '',
     })).filter((r) => r.num || r.label),

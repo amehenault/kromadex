@@ -25,3 +25,14 @@ test('ranger : sans doublons, dans des sections dans l’ordre habituel', () => 
   assert.equal(ajoutees, 3);
   assert.deepEqual(groupes.map((g) => g.name), ['Peau', 'Cheveux', 'Vêtements', 'Autres']);
 });
+
+test('le nom de la section n’est pas répété dans l’utilisation', async () => {
+  const { utilisationSansSection } = await import('../../src/lib/sectionsPersonnage.js');
+  assert.equal(utilisationSansSection('Ombre peau', 'Peau'), 'Ombre');
+  assert.equal(utilisationSansSection('Peau', 'Peau'), '');
+  assert.equal(utilisationSansSection('cheveux', 'Cheveux'), '');
+  assert.equal(utilisationSansSection('ombre de la peau', 'Peau'), 'Ombre');
+  assert.equal(utilisationSansSection('Vêtement clair', 'Vêtements'), 'Clair');
+  assert.equal(utilisationSansSection('mèches foncées', 'Cheveux'), 'mèches foncées');
+  assert.equal(utilisationSansSection('Reflet', 'Cheveux'), 'Reflet');
+});

@@ -9,7 +9,7 @@ import { Glyph } from '@/components/SymbolPicker';
 import { useGardeQuitter } from '@/components/GardeQuitter';
 import { useAccord } from '@/components/Genre';
 import { compresserImage } from '@/lib/compressionImage';
-import { SECTIONS_PROPOSEES, rangerCouleurs } from '@/lib/sectionsPersonnage';
+import { SECTIONS_PROPOSEES, rangerCouleurs, utilisationSansSection } from '@/lib/sectionsPersonnage';
 import { BandeCouleurs, MemoNumeros, OuLeRetrouver, symboleDans, imagePersonnage, nomColoriage, pourPersonnage, sectionsDuPersonnage } from '@/components/Personnage';
 
 const uid = () => crypto.randomUUID();
@@ -19,7 +19,30 @@ const DEPART = ['Peau', 'Cheveux', 'Yeux', 'Vêtements'];
 
 function normaliser(codes) {
   if (!Array.isArray(codes) || !codes.length) return DEPART.map(sectionVide);
-  return codes.map((g) => ({ id: g.id || uid(), name: g.name || '', rows: (g.rows || []).map((r) => ({ id: r.id || uid(), label: r.label || '', num: r.num || '', hex: r.hex || '' })) }));
+  return codes.map((g) => ({ id: g.id || uid(), name: g.name || '', rows: (g.rows || []).map((r) => ({ id: r.id || uid(), label: utilisationSansSection(r.label, g.name), num: r.num || '', hex: r.hex || '' })) }));
+}
+
+const AUTRE_NOM = '__autre';
+
+// Nom d'une section : choisi dans la liste, ou écrit à la main avec « Autre nom… ».
+function NomSection({ valeur, onChange }) {
+  const [libre, setLibre] = useState(!valeur);
+  if (libre) {
+    return (
+      <input autoFocus={Boolean(valeur)} placeholder="Nom de la section (ex: Cape)" aria-label="Nom de la section" maxLength={60}
+        value={valeur} onChange={(e) => onChange(e.target.value)} onBlur={() => valeur.trim() && setLibre(false)}
+        style={{ flex: 1, minWidth: 0, fontWeight: 700, margin: 0 }} />
+    );
+  }
+  const options = [...SECTIONS_PROPOSEES, 'Autres'].map((n) => ({ valeur: n, label: n }));
+  if (valeur && !options.some((o) => o.valeur === valeur)) options.unshift({ valeur, label: valeur });
+  options.push({ valeur: AUTRE_NOM, label: 'Autre nom…' });
+  return (
+    <div style={{ flex: 1, minWidth: 0 }}>
+      <Deroulant titre="Nom de la section" ariaLabel="Nom de la section" value={valeur} recherche={false}
+        onChange={(v) => (v === AUTRE_NOM ? setLibre(true) : onChange(v))} options={options} />
+    </div>
+  );
 }
 
 function Section({ g, maj, retirer, coloriage }) {
@@ -34,8 +57,7 @@ function Section({ g, maj, retirer, coloriage }) {
   return (
     <section className="carte" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
       <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-        <input list="sections-personnage" placeholder="Section (ex: Cheveux)" aria-label="Nom de la section" maxLength={60}
-          value={g.name} onChange={(e) => maj({ ...g, name: e.target.value })} style={{ flex: 1, minWidth: 0, fontWeight: 700, margin: 0 }} />
+        <NomSection valeur={g.name} onChange={(name) => maj({ ...g, name })} />
         <button type="button" className="retirer" aria-label="Retirer la section" onClick={retirer}><X size={14} aria-hidden="true" /></button>
       </div>
       {g.rows.map((r, i) => {
@@ -51,7 +73,7 @@ function Section({ g, maj, retirer, coloriage }) {
             )}
             <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '4px' }}>
               <ChampCodeCouleur value={r.num} hex={r.hex} label={r.label} onChange={(num, hex) => setRow(r.id, { num, hex })} />
-              <input placeholder="Utilisation (ex: Peau, ombre peau)" aria-label="Utilisation de la couleur" maxLength={100}
+              <input placeholder="Utilisation (ex: Ombre, reflet)" aria-label="Utilisation de la couleur" maxLength={100}
                 value={r.label} onChange={(e) => setRow(r.id, { label: e.target.value })} style={{ margin: 0, width: '100%', fontSize: '0.9rem' }} />
             </div>
             <div className="actions-code">
@@ -165,7 +187,6 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
 
   return (
     <div style={{ maxWidth: 'var(--largeur-max)', margin: '0 auto', padding: 'var(--espace-3)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-      <datalist id="sections-personnage">{SECTIONS_PROPOSEES.map((n) => <option key={n} value={n} />)}</datalist>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
         <Link href="/profil/personnages" className="btn alt" aria-label="Retour à mes personnages" style={{ display: 'inline-flex', alignItems: 'center' }}>
           <ArrowLeft size={16} aria-hidden="true" />

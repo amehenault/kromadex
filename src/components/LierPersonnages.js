@@ -94,10 +94,10 @@ export function ChoixPersonnages({ titre, choisis, onBasculer, onFermer, unique 
         <form onSubmit={verifier} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <b>Nouveau personnage</b>
           <label style={{ margin: 0 }}>Nom du personnage *
-            <input autoFocus required maxLength={80} placeholder="ex: Merida" value={nouveau.nom} onChange={(e) => setNouveau({ ...nouveau, nom: e.target.value })} style={{ width: '100%' }} />
+            <input autoFocus required maxLength={80} placeholder="ex: Grincheux" value={nouveau.nom} onChange={(e) => setNouveau({ ...nouveau, nom: e.target.value })} style={{ width: '100%' }} />
           </label>
           <label style={{ margin: 0 }}>Univers ou série
-            <input maxLength={80} placeholder="ex: Rebelle" value={nouveau.univers} onChange={(e) => setNouveau({ ...nouveau, univers: e.target.value })} style={{ width: '100%' }} />
+            <input maxLength={80} placeholder="ex: Blanche-Neige et les sept nains" value={nouveau.univers} onChange={(e) => setNouveau({ ...nouveau, univers: e.target.value })} style={{ width: '100%' }} />
           </label>
           <div style={{ display: 'flex', gap: '8px' }}>
             <button type="button" className="btn alt" onClick={() => setNouveau(null)} style={{ flex: 1, minHeight: '44px' }}>Annuler</button>

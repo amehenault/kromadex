@@ -266,7 +266,7 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
                 <input required maxLength={80} value={f.nom} onChange={(e) => setF({ ...f, nom: e.target.value })} style={{ width: '100%' }} />
               </label>
               <label>Univers ou série
-                <input maxLength={80} placeholder="ex: Princesses" value={f.univers} onChange={(e) => setF({ ...f, univers: e.target.value })} style={{ width: '100%' }} />
+                <input maxLength={80} placeholder="ex: Blanche-Neige et les sept nains" value={f.univers} onChange={(e) => setF({ ...f, univers: e.target.value })} style={{ width: '100%' }} />
               </label>
             </>
           ) : (

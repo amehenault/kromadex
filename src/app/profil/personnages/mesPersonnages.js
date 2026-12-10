@@ -106,10 +106,10 @@ export default function MesPersonnages() {
           ) : (
           <form onSubmit={verifier} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <label>Nom du personnage *
-              <input autoFocus required maxLength={80} placeholder="ex: Merida" value={creation.nom} onChange={(e) => setCreation({ ...creation, nom: e.target.value })} style={{ width: '100%' }} />
+              <input autoFocus required maxLength={80} placeholder="ex: Grincheux" value={creation.nom} onChange={(e) => setCreation({ ...creation, nom: e.target.value })} style={{ width: '100%' }} />
             </label>
             <label>Univers ou série
-              <input maxLength={80} placeholder="ex: Princesses" value={creation.univers} onChange={(e) => setCreation({ ...creation, univers: e.target.value })} style={{ width: '100%' }} />
+              <input maxLength={80} placeholder="ex: Blanche-Neige et les sept nains" value={creation.univers} onChange={(e) => setCreation({ ...creation, univers: e.target.value })} style={{ width: '100%' }} />
             </label>
             {erreur && <small style={{ color: 'var(--danger)' }}>{erreur}</small>}
             <button type="submit" className="btn" disabled={busy || !creation.nom.trim()} style={{ minHeight: '44px' }}>{busy ? 'Vérification…' : 'Créer'}</button>

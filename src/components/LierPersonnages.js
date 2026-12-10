@@ -119,14 +119,25 @@ export function ChoixPersonnages({ titre, choisis, onBasculer, onFermer, unique 
 const pastilleNom = { display: 'inline-flex', alignItems: 'center', gap: '4px', borderRadius: '999px', background: 'var(--accent-doux)', paddingLeft: '10px', fontWeight: 700, fontSize: '0.85rem', minWidth: 0, maxWidth: '100%' };
 const boutonRetirer = { border: 'none', background: 'transparent', cursor: 'pointer', minWidth: '40px', minHeight: '40px', color: 'inherit', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto' };
 
+// Image ronde du personnage (l'icône s'il n'a pas d'image).
+function RondPersonnage({ id }) {
+  const [sansImage, setSansImage] = useState(false);
+  useEffect(() => setSansImage(false), [id]);
+  if (sansImage) return <IconePersonnage size={16} aria-hidden="true" style={{ flex: '0 0 auto', margin: '0 4px' }} />;
+  return (
+    <img src={`/api/personnages/${id}/image`} alt="" onError={() => setSansImage(true)}
+      style={{ width: 32, height: 32, borderRadius: '50%', objectFit: 'cover', objectPosition: 'center top', flex: '0 0 auto' }} />
+  );
+}
+
 // Personnage d'une sous-catégorie précise du coloriage (un seul par sous-catégorie).
 export function PersonnageSection({ valeur, onChange }) {
   const [ouvert, setOuvert] = useState(false);
   return (
     <>
       {valeur ? (
-        <span style={{ ...pastilleNom, alignSelf: 'flex-start' }}>
-          <IconePersonnage size={16} aria-hidden="true" style={{ flex: '0 0 auto' }} />
+        <span style={{ ...pastilleNom, alignSelf: 'flex-start', paddingLeft: '4px' }}>
+          <RondPersonnage id={valeur.id} />
           <button type="button" onClick={() => setOuvert(true)} aria-label={`Personnage de la sous-catégorie : ${valeur.nom}. Toucher pour changer`}
             style={{ border: 'none', background: 'transparent', padding: 0, font: 'inherit', color: 'inherit', cursor: 'pointer', overflowWrap: 'anywhere', textAlign: 'left' }}>
             {valeur.nom}

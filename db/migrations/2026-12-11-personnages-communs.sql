@@ -1,4 +1,4 @@
--- Les personnages (nom, univers, image) sont communs à tout le monde ; user_id est la personne qui l'a créé.
+-- Les personnages (nom, univers, image) sont communs à tout le monde, user_id est la personne qui l'a créé.
 -- Chaque personne a sa propre fiche de couleurs pour un personnage.
 create table if not exists personnage_fiches (
   id serial primary key,

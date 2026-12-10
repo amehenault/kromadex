@@ -2,45 +2,52 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ChevronDown, ChevronUp } from 'lucide-react';
-import Feuille from './Feuille';
 import Pseudo from './Pseudo';
-import { BandeCouleurs, CouleursLecture, nbCouleurs } from './Personnage';
-import { Avatar, BoutonJaime, poster } from '@/app/communaute/outils';
+import { Pastille } from './Personnage';
+import { Avatar } from '@/app/communaute/outils';
+import { lignesDe, GROUPES } from '@/lib/couleursPersonnage';
 
-// Un ensemble : la combinaison de couleurs d'une personne pour ce personnage.
-export function Ensemble({ e, onLike }) {
-  const [ouvert, setOuvert] = useState(false);
-  const n = nbCouleurs(e.codes);
+// Une combinaison d'une personne pour une catégorie : ses couleurs, puis « Réalisé par… » vers son profil.
+function Combinaison({ e, lignes }) {
   return (
-    <div className="carte" style={{ display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 }}>
-      <BandeCouleurs codes={e.codes} hauteur={18} />
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-        <Link href={`/membre/${e.auteur_id}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'inherit', minWidth: 0, flex: 1, minHeight: '44px' }}>
-          <Avatar x={e} taille={28} />
-          <small style={{ overflowWrap: 'anywhere' }}>Réalisé par <b><Pseudo x={e} /></b></small>
-        </Link>
-        {onLike && <BoutonJaime aime={e.aime} likes={e.likes} onClick={() => onLike(e)} petit />}
-      </div>
-      <button type="button" className="btn alt" onClick={() => setOuvert((o) => !o)} aria-expanded={ouvert}
-        style={{ minHeight: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '0.9rem' }}>
-        {ouvert ? <ChevronUp size={16} aria-hidden="true" /> : <ChevronDown size={16} aria-hidden="true" />}
-        {ouvert ? 'Cacher les couleurs' : `Voir les ${n} couleur${n > 1 ? 's' : ''}`}
-      </button>
-      {ouvert && <CouleursLecture codes={e.codes} />}
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', padding: '8px 10px', border: '1px solid var(--bordure-carte)', borderRadius: 'var(--rayon-m)', background: 'var(--fond-carte)', minWidth: 0 }}>
+      {lignes.map((r, j) => (
+        <div key={r.id || j} style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+          <Pastille hex={r.hex} taille={22} />
+          <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
+            {r.label && <span style={{ display: 'block', fontSize: '0.9rem' }}>{r.label}</span>}
+            <small style={{ color: 'var(--texte-secondaire)' }}>{r.num || '?'}</small>
+          </span>
+        </div>
+      ))}
+      <Link href={`/membre/${e.auteur_id}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'inherit', minWidth: 0, minHeight: '40px', borderTop: '1px solid var(--bordure-carte)', paddingTop: '6px' }}>
+        <Avatar x={e} taille={24} />
+        <small style={{ overflowWrap: 'anywhere' }}>Réalisé par <b><Pseudo x={e} /></b></small>
+      </Link>
     </div>
   );
 }
 
-export function ListeEnsembles({ ensembles, onLike }) {
-  if (!ensembles.length) return <p style={{ color: 'var(--texte-secondaire)', margin: 0 }}>Personne d’autre n’a encore partagé ses couleurs pour ce personnage.</p>;
+// Les combinaisons des autres, classées par catégorie (Peau ou Pelage, Cheveux, Vêtements…).
+export function CombinaisonsParCategorie({ ensembles }) {
+  const avecLignes = ensembles.map((e) => ({ e, lignes: lignesDe(e.codes).filter((r) => r.num || r.label) }));
+  const categories = GROUPES.filter((g) => avecLignes.some((x) => x.lignes.some((r) => r.groupe === g)));
+  if (!categories.length) return <p style={{ color: 'var(--texte-secondaire)', margin: 0 }}>Personne d’autre n’a encore partagé ses couleurs pour ce personnage.</p>;
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-      {ensembles.map((e) => <Ensemble key={e.fiche_id} e={e} onLike={onLike} />)}
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+      {categories.map((groupe) => (
+        <section key={groupe} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <b style={{ fontSize: '1rem', color: 'var(--btn)', borderBottom: '1px solid var(--bordure-carte)', paddingBottom: '2px' }}>{groupe}</b>
+          {avecLignes.filter((x) => x.lignes.some((r) => r.groupe === groupe)).map(({ e, lignes }) => (
+            <Combinaison key={e.fiche_id} e={e} lignes={lignes.filter((r) => r.groupe === groupe)} />
+          ))}
+        </section>
+      ))}
     </div>
   );
 }
 
-// Bouton « Voir le code des autres utilisateurs » : les ensembles partagés par les autres pour ce personnage.
+// Bouton « Voir le code des autres utilisateurs » : affiche, sur la même page, les combinaisons des autres par catégorie.
 export default function BoutonEnsembles({ personnage }) {
   const [ouvert, setOuvert] = useState(false);
   const [ensembles, setEnsembles] = useState(null);
@@ -51,23 +58,14 @@ export default function BoutonEnsembles({ personnage }) {
       .then((d) => setEnsembles(d.ensembles || [])).catch(() => setEnsembles([]));
   }, [ouvert, ensembles, personnage.id]);
 
-  async function aimer(e) {
-    const r = await poster('/api/personnages', { like: e.fiche_id });
-    if (r) setEnsembles((l) => l.map((x) => (x.fiche_id === e.fiche_id ? { ...x, ...r } : x)));
-  }
-
   return (
-    <>
-      <button type="button" className="btn alt" onClick={() => setOuvert(true)} style={{ minHeight: '44px', fontWeight: 700 }}>
-        Voir le code des autres utilisateurs
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+      <button type="button" className="btn alt" onClick={() => setOuvert((o) => !o)} aria-expanded={ouvert}
+        style={{ minHeight: '44px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+        {ouvert ? <ChevronUp size={16} aria-hidden="true" /> : <ChevronDown size={16} aria-hidden="true" />}
+        {ouvert ? 'Cacher le code des autres utilisateurs' : 'Voir le code des autres utilisateurs'}
       </button>
-      {ouvert && (
-        <Feuille titre={`${personnage.nom} : les ensembles des autres`} onFermer={() => setOuvert(false)} haute>
-          <div style={{ overflowY: 'auto', minHeight: 0 }}>
-            {ensembles === null ? <p>Chargement…</p> : <ListeEnsembles ensembles={ensembles} onLike={aimer} />}
-          </div>
-        </Feuille>
-      )}
-    </>
+      {ouvert && (ensembles === null ? <p style={{ margin: 0 }}>Chargement…</p> : <CombinaisonsParCategorie ensembles={ensembles} />)}
+    </div>
   );
 }

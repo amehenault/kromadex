@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { sql } from '@/lib/db';
 import { getUser } from '@/lib/auth';
+import { trierParCode } from '@/lib/ordreCrayons';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,14 +23,9 @@ export async function GET(req) {
       SELECT id, brand_id, color_code, color_name, hex_value 
       FROM marker_colors 
       WHERE brand_id = ${brandId}
-      ORDER BY
-        -- Codes avec lettres d'abord (A, B, R, RA…), classés par lettres puis par numéro (« A9 » avant « A10 »), puis les codes en chiffres seulement.
-        (color_code ~ '^[0-9]'), lower(regexp_replace(color_code, '[0-9].*$', '')),
-        nullif(substring(color_code from '([0-9]+)[^0-9]*$'), '')::bigint NULLS LAST,
-        color_code, id
     `;
 
-    return NextResponse.json({ colors: colors || [] });
+    return NextResponse.json({ colors: trierParCode(colors || []) });
   } catch (err) {
     console.error('Erreur API Colors :', err);
     return NextResponse.json({ error: 'Erreur du serveur, réessaie.', colors: [] }, { status: 500 });

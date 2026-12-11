@@ -23,8 +23,8 @@ export async function GET(req) {
       FROM marker_colors 
       WHERE brand_id = ${brandId}
       ORDER BY
-        -- Ordre croissant des numéros (« 9 » avant « 10 »), les lettres du préfixe d'abord (« BG-265 »).
-        regexp_replace(color_code, '[0-9].*$', ''),
+        -- Codes avec lettres d'abord (A, B, R, RA…), classés par lettres puis par numéro (« A9 » avant « A10 »), puis les codes en chiffres seulement.
+        (color_code ~ '^[0-9]'), lower(regexp_replace(color_code, '[0-9].*$', '')),
         nullif(substring(color_code from '([0-9]+)[^0-9]*$'), '')::bigint NULLS LAST,
         color_code, id
     `;

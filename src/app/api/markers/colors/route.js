@@ -22,7 +22,11 @@ export async function GET(req) {
       SELECT id, brand_id, color_code, color_name, hex_value 
       FROM marker_colors 
       WHERE brand_id = ${brandId}
-      ORDER BY id ASC
+      ORDER BY
+        -- Ordre croissant des numéros (« 9 » avant « 10 »), les lettres du préfixe d'abord (« BG-265 »).
+        regexp_replace(color_code, '[0-9].*$', ''),
+        nullif(substring(color_code from '([0-9]+)[^0-9]*$'), '')::bigint NULLS LAST,
+        color_code, id
     `;
 
     return NextResponse.json({ colors: colors || [] });

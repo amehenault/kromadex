@@ -14,7 +14,10 @@ export async function GET() {
     JOIN marker_colors mc ON mc.id = r.color_id
     JOIN marker_brands mb ON mb.id = mc.brand_id
     WHERE r.user_id = ${user.id}
-    ORDER BY mb.brand_name, mb.range_name, mc.id`;
+    ORDER BY mb.brand_name, mb.range_name,
+      regexp_replace(mc.color_code, '[0-9].*$', ''),
+      nullif(substring(mc.color_code from '([0-9]+)[^0-9]*$'), '')::bigint NULLS LAST,
+      mc.color_code, mc.id`;
   return NextResponse.json({ crayons });
 }
 

@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { Users, Tag, Trophy, Mail, Grid3x3, Compass, ShieldAlert, Inbox, Tags, ClipboardCheck, Flag, Gift, Rocket, Award, BookOpen, Settings, Sparkles, ChevronRight, ArrowLeft } from 'lucide-react';
+import { Users, Tag, Trophy, Mail, Grid3x3, Compass, ShieldAlert, Inbox, Tags, ClipboardCheck, Flag, Gift, Rocket, Award, BookOpen, Settings, Sparkles, ChevronRight, ArrowLeft, Palette } from 'lucide-react';
 import Membres from './membres';
 import Titres from './titres';
 import Defis from './defis';
@@ -18,6 +18,7 @@ import Lancement from './lancement';
 import ReglageParrainage from './reglageParrainage';
 import Recompenses from './recompenses';
 import PersonnagesAdmin from './personnagesAdmin';
+import CouleursCrayons from './couleursCrayons';
 import { ChessQueen } from 'lucide-react';
 
 const ONGLETS = [
@@ -35,6 +36,7 @@ const ONGLETS = [
   { cle: 'lancement', label: 'Lancement', icone: Rocket, roles: ['admin'] },
   { cle: 'recompenses', label: 'Récompenses', icone: Award, roles: ['admin'] },
   { cle: 'tomes', label: 'Tomes et livres', icone: BookOpen, roles: ['admin'] },
+  { cle: 'crayons', label: 'Couleurs des crayons', icone: Palette, roles: ['admin'] },
 ];
 
 // Regroupées sous le bouton Activités.
@@ -135,6 +137,7 @@ export default function EspaceAdmin({ role, monId }) {
       {actif === 'reglages' && <ReglageParrainage />}
       {actif === 'recompenses' && <Recompenses />}
       {actif === 'tomes' && <TomesAdmin />}
+      {actif === 'crayons' && <CouleursCrayons />}
     </>
   );
 }

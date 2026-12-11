@@ -24,11 +24,11 @@ export async function listerObjectifs(userId) {
     UPDATE objectifs_perso o SET termine_le = now()
     WHERE o.user_id = ${userId} AND o.termine_le IS NULL AND o.tome <> '' AND o.page_no <> ''
       AND EXISTS (SELECT 1 FROM pages p WHERE p.user_id = ${userId} AND lower(trim(p.tome)) = lower(trim(o.tome))
-                    AND trim(o.page_no) = ANY(string_to_array(trim(p.page_no), '-')) AND p.created_at >= o.cree_le)
+                    AND trim(o.page_no) = ANY(string_to_array(trim(p.page_no), '-')) AND p.created_at >= o.cree_le AND p.image_b64 IS NOT NULL)
     RETURNING o.id`;
   for (const f of finis) await recompenser(userId, f.id);
   return sql`
     SELECT id, texte, tome, page_no, cree_le, termine_le FROM objectifs_perso
-    WHERE user_id = ${userId} AND (termine_le IS NULL OR termine_le > now() - interval '30 days')
-    ORDER BY termine_le IS NOT NULL, termine_le DESC, cree_le DESC`;
+    WHERE user_id = ${userId} AND termine_le IS NULL
+    ORDER BY cree_le DESC`;
 }

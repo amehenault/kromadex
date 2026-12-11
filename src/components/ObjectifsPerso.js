@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Target, Plus, Trash2, CheckCircle2, Check } from 'lucide-react';
+import { Target, Plus, Trash2, Check } from 'lucide-react';
 import ChoixTome from '@/components/ChoixTome';
 import TexteErreur from '@/components/TexteErreur';
 
@@ -36,7 +36,6 @@ export default function ObjectifsPerso({ objectifs: initiaux, bibliotheque, sans
   }
 
   const enCours = objectifs.filter((o) => !o.termine_le);
-  const accomplis = objectifs.filter((o) => o.termine_le);
   const lien = { display: 'inline-flex', alignItems: 'center', gap: '4px', minHeight: '44px', fontWeight: 700, fontSize: '0.85rem', border: 'none', background: 'transparent', cursor: 'pointer', padding: 0 };
 
   return (
@@ -70,13 +69,6 @@ export default function ObjectifsPerso({ objectifs: initiaux, bibliotheque, sans
               </button>
             </div>
           </div>
-        </div>
-      ))}
-
-      {accomplis.map((o) => (
-        <div key={o.id} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', opacity: 0.75 }}>
-          <CheckCircle2 size={20} aria-label="Accompli" style={{ flex: '0 0 auto', color: 'var(--btn)' }} />
-          <b style={{ flex: 1, minWidth: 0, fontSize: '0.92rem', overflowWrap: 'anywhere' }}>{libelle(o)}</b>
         </div>
       ))}
 

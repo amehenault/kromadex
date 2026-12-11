@@ -39,6 +39,12 @@ export async function GET(req) {
     return NextResponse.json({ personnages });
   }
 
+  // Ma fiche d'un personnage (ses couleurs), pour l'importer dans un coloriage.
+  if (vue === 'fiche') {
+    const [f] = await sql`SELECT codes FROM personnage_fiches WHERE user_id = ${moi} AND personnage_id = ${parseInt(q.get('personnage'), 10) || 0}`;
+    return NextResponse.json({ codes: f ? lireCodesPersonnage(f.codes) : [] });
+  }
+
   // Tous les personnages, pour les lier à un coloriage.
   if (vue === 'tous') {
     const personnages = await sql`

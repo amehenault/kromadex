@@ -178,6 +178,18 @@ function Groupe({ g, maj, retirer, enExport, colonnes = 2, changerCode, codePour
     return code ? { ...r, [k]: v, num: code.num, hex: code.hex } : { ...r, [k]: v };
   }) });
 
+  // Lier un personnage : si la sous-catégorie est vide (ou n'a que des lettres/numéros), ses couleurs sont importées
+  // depuis sa fiche, sans lettre ni numéro, à placer à la main.
+  const lierPersonnage = async (p) => {
+    const vierge = g.rows.every((r) => !String(r.label || '').trim() && !String(r.num || '').trim());
+    if (!p || !vierge) { maj({ ...g, personnage: p }); return; }
+    const d = await fetch(`/api/personnages?vue=fiche&personnage=${encodeURIComponent(p.id)}`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+    const rows = (Array.isArray(d.codes) ? d.codes : []).flatMap((x) => x?.rows || [])
+      .filter((r) => String(r.num || '').trim() || String(r.label || '').trim())
+      .map((r) => ({ id: uid(), label: r.label || '', sym: '', num: r.num || '', hex: r.hex || '' }));
+    maj({ ...g, personnage: p, rows: rows.length ? rows : g.rows });
+  };
+
   const ajouter = () => {
     const sym = suivant(g.rows.at(-1)?.sym);
     const code = codePour(sym);
@@ -265,7 +277,7 @@ function Groupe({ g, maj, retirer, enExport, colonnes = 2, changerCode, codePour
         )}
         <button type="button" className="retirer" aria-label="Retirer la sous-catégorie" onClick={retirer}><X size={14} aria-hidden="true" /></button>
       </div>
-      {!enExport && <div style={{ display: 'flex', margin: '4px 0 6px' }}><PersonnageSection valeur={g.personnage || null} onChange={(p) => maj({ ...g, personnage: p })} /></div>}
+      {!enExport && <div style={{ display: 'flex', margin: '4px 0 6px' }}><PersonnageSection valeur={g.personnage || null} onChange={lierPersonnage} /></div>}
 
       <div className="grille-codes-deux-colonnes">
         {colonnesCodes.map((liste, c) => (

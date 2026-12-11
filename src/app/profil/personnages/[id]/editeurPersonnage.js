@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Crop, X, Plus, Check, AlertTriangle, Trash2, SlidersHorizontal, Eye, EyeOff, FolderInput, Copy } from 'lucide-react';
+import { ArrowLeft, Crop, X, Plus, Check, AlertTriangle, Trash2, SlidersHorizontal, Eye, EyeOff, FolderInput, Copy, GripVertical } from 'lucide-react';
 import Feuille from '@/components/Feuille';
 import { ChampCodeCouleur } from '@/components/Editor';
 import Recadrage from '@/components/Recadrage';
@@ -13,20 +13,14 @@ import { Glyph } from '@/components/SymbolPicker';
 import { useGardeQuitter } from '@/components/GardeQuitter';
 import { useAccord } from '@/components/Genre';
 import { compresserImage } from '@/lib/compressionImage';
-import { ajouterCouleurs, lignesDe, enGroupes, GROUPES, ordonner } from '@/lib/couleursPersonnage';
+import { ajouterCouleurs, lignesDe, enGroupes, GROUPES, placer } from '@/lib/couleursPersonnage';
 import { BandeCouleurs, MemoNumeros, OuLeRetrouver, symboleDans, imagePersonnage, nomColoriage, pourPersonnage, sectionsDuPersonnage } from '@/components/Personnage';
 
 const uid = () => crypto.randomUUID();
 const ligneVide = (groupe) => ({ id: uid(), label: '', num: '', hex: '', groupe });
 
-// Range chaque groupe automatiquement (partie par partie, de la plus pâle à la plus foncée), sans changer l'ordre des groupes.
-function ranger(lignes) {
-  const parGroupe = new Map(GROUPES.map((g) => [g, ordonner(lignes.filter((r) => r.groupe === g))]));
-  return lignes.map((r) => (parGroupe.get(r.groupe) || [r]).shift() || r);
-}
-
 function normaliser(codes) {
-  return ranger(lignesDe(codes)).map((r) => ({ id: r.id || uid(), label: r.label || '', num: r.num || '', hex: r.hex || '', groupe: r.groupe }));
+  return lignesDe(codes).map((r) => ({ id: r.id || uid(), label: r.label || '', num: r.num || '', hex: r.hex || '', groupe: r.groupe }));
 }
 
 // Couleurs rangées par groupe : utilisation (ex. « Pelage »), puis le code du crayon et le groupe.
@@ -34,12 +28,38 @@ function normaliser(codes) {
 // Avec « autres » (groupe -> combinaisons), les combinaisons des autres s'affichent sous les miennes dans chaque groupe.
 function Couleurs({ lignes, setLignes, coloriage, autres }) {
   const setRow = (id, champs) => setLignes((l) => l.map((r) => (r.id === id ? { ...r, ...champs } : r)));
-  // Quand on a fini d'écrire une utilisation, la couleur se range toute seule dans son groupe.
-  const trier = () => setLignes((l) => ranger(l));
+  // Quand on a changé une utilisation, la couleur se place avec celles de la même partie (sans toucher aux autres).
+  const labelAuFocus = useRef('');
+  const trier = (r) => { if (r.label !== labelAuFocus.current) setLignes((l) => placer(l, r.id)); };
   // Déplacer une couleur dans une autre catégorie, ou la copier pour qu'elle apparaisse aussi dans une autre.
   const [aClasser, setAClasser] = useState(null);
-  const deplacerVers = (r, g) => { setLignes((l) => ranger(l.map((x) => (x.id === r.id ? { ...x, groupe: g } : x)))); setAClasser(null); };
-  const dupliquerDans = (r, g) => { setLignes((l) => ranger([...l, { ...r, id: uid(), groupe: g }])); setAClasser(null); };
+  const deplacerVers = (r, g) => { setLignes((l) => placer([...l.filter((x) => x.id !== r.id), { ...r, groupe: g }], r.id)); setAClasser(null); };
+  const dupliquerDans = (r, g) => { const id = uid(); setLignes((l) => placer([...l, { ...r, id, groupe: g }], id)); setAClasser(null); };
+
+  // Glisser une couleur avec la poignée (au doigt ou à la souris) pour changer son ordre dans son groupe.
+  const [glisseId, setGlisseId] = useState(null);
+  function debutGlisser(e, r) {
+    e.preventDefault();
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    setGlisseId(r.id);
+  }
+  function glisser(e) {
+    if (!glisseId) return;
+    if (e.clientY < 70) window.scrollBy(0, -14);
+    else if (e.clientY > window.innerHeight - 70) window.scrollBy(0, 14);
+    const cible = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-ligne]')?.dataset.ligne;
+    if (!cible || cible === glisseId) return;
+    setLignes((l) => {
+      const ia = l.findIndex((x) => x.id === glisseId);
+      const ib = l.findIndex((x) => x.id === cible);
+      if (ia < 0 || ib < 0 || l[ia].groupe !== l[ib].groupe) return l;
+      const copie = [...l];
+      const [a] = copie.splice(ia, 1);
+      copie.splice(ib, 0, a);
+      return copie;
+    });
+  }
+  const finGlisser = () => setGlisseId(null);
   const retirerLigne = (r) => { if ((!r.num && !r.label) || window.confirm('Retirer cette couleur ?')) setLignes((l) => l.filter((x) => x.id !== r.id)); };
   const ajouter = (groupe) => setLignes((l) => [...l, ligneVide(groupe)]);
   const aDesAutres = (g) => (autres?.get(g) || []).length > 0;
@@ -59,7 +79,14 @@ function Couleurs({ lignes, setLignes, coloriage, autres }) {
             {rows.map((r, i) => {
               const sym = coloriage ? symboleDans(coloriage, r.num) : null;
               return (
-                <div key={r.id} style={{ display: 'flex', gap: '6px', alignItems: 'flex-start', borderTop: '1px solid var(--bordure-carte)', paddingTop: '8px' }}>
+                <div key={r.id} data-ligne={r.id} style={{ display: 'flex', gap: '6px', alignItems: 'flex-start', borderTop: '1px solid var(--bordure-carte)', paddingTop: '8px',
+                  ...(glisseId === r.id ? { background: 'var(--accent-doux)', borderRadius: 'var(--rayon-s)', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' } : {}) }}>
+                  {rows.length > 1 && (
+                    <button type="button" className="poignee" aria-label="Glisser pour changer l’ordre" title="Glisser pour changer l’ordre"
+                      onPointerDown={(e) => debutGlisser(e, r)} onPointerMove={glisser} onPointerUp={finGlisser} onPointerCancel={finGlisser}>
+                      <GripVertical size={18} aria-hidden="true" />
+                    </button>
+                  )}
                   {coloriage && (
                     <span title={sym ? 'Numéro dans ce coloriage' : 'Pas dans ce coloriage'} style={{
                       flex: '0 0 auto', minWidth: '34px', height: '34px', marginTop: '4px', borderRadius: 'var(--rayon-s)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
@@ -69,7 +96,7 @@ function Couleurs({ lignes, setLignes, coloriage, autres }) {
                   )}
                   <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '4px' }}>
                     <input placeholder="Utilisation (ex: Pelage, ombre pelage)" aria-label="Utilisation de la couleur" maxLength={100}
-                      value={r.label} onChange={(e) => setRow(r.id, { label: e.target.value })} onBlur={trier} style={{ margin: 0, width: '100%' }} />
+                      value={r.label} onFocus={() => { labelAuFocus.current = r.label; }} onChange={(e) => setRow(r.id, { label: e.target.value })} onBlur={() => trier(r)} style={{ margin: 0, width: '100%' }} />
                     <ChampCodeCouleur value={r.num} hex={r.hex} label={r.label} onChange={(num, hex) => setRow(r.id, { num, hex })} />
                   </div>
                   <div className="actions-code">
@@ -151,7 +178,7 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
     for (const e of ensembles) {
       const toutes = lignesDe(e.codes).filter((r) => r.num || r.label);
       for (const g of GROUPES) {
-        const l = ordonner(toutes.filter((r) => r.groupe === g));
+        const l = toutes.filter((r) => r.groupe === g);
         if (!l.length) continue;
         if (mesCrayons) {
           const part = crayons ? partPossedee([{ rows: l }], crayons) : null;

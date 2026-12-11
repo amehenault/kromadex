@@ -74,13 +74,30 @@ export function ordonner(lignes) {
     .map((x) => x.r);
 }
 
+// Place une couleur parmi celles de la même partie de son groupe (de la plus pâle à la plus foncée),
+// sans toucher à l'ordre des autres. Sans autre couleur de la même partie, elle reste où elle est.
+export function placer(lignes, id) {
+  const r = lignes.find((x) => x.id === id);
+  if (!r || !String(r.label || '').trim()) return lignes;
+  const reste = lignes.filter((x) => x !== r);
+  const p = partieDe(r.label);
+  const n = nuance(r.label);
+  const soeurs = reste.filter((x) => x.groupe === r.groupe && String(x.label || '').trim() && partieDe(x.label) === p);
+  if (!soeurs.length) return lignes;
+  const avant = [...soeurs].reverse().find((x) => nuance(x.label) <= n);
+  const i = avant ? reste.indexOf(avant) + 1 : reste.indexOf(soeurs[0]);
+  return [...reste.slice(0, i), r, ...reste.slice(i)];
+}
+
+// Les couleurs gardent l'ordre choisi par la personne.
 export const enGroupes = (lignes) => GROUPES
-  .map((name, i) => ({ id: `groupe-${i}`, name, rows: ordonner(lignes.filter((r) => (GROUPES.includes(r.groupe) ? r.groupe : AUTRES) === name)).map(({ groupe, ...r }) => r) }))
+  .map((name, i) => ({ id: `groupe-${i}`, name, rows: lignes.filter((r) => (GROUPES.includes(r.groupe) ? r.groupe : AUTRES) === name).map(({ groupe, ...r }) => r) }))
   .filter((g) => g.rows.length);
 
 // Ajoute les couleurs d'un coloriage : seulement celles qui ont une utilisation, sans doublon de code.
+// Chacune est placée avec les couleurs de la même partie, sans changer l'ordre des autres.
 export function ajouterCouleurs(lignes, nouvelles, nouvelId) {
-  const resultat = [...lignes];
+  let resultat = [...lignes];
   const deja = new Set(resultat.map((r) => normeCode(r.num)).filter(Boolean));
   let ajoutees = 0;
   for (const r of nouvelles) {
@@ -88,7 +105,8 @@ export function ajouterCouleurs(lignes, nouvelles, nouvelId) {
     const label = String(r.label || '').trim();
     if (!n || !label || deja.has(n)) continue;
     deja.add(n);
-    resultat.push({ id: nouvelId(), label, num: r.num, hex: estHex(r.hex) ? r.hex : '', groupe: groupePour(label) });
+    const id = nouvelId();
+    resultat = placer([...resultat, { id, label, num: r.num, hex: estHex(r.hex) ? r.hex : '', groupe: groupePour(label) }], id);
     ajoutees += 1;
   }
   return { lignes: resultat, ajoutees };

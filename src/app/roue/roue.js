@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Dices, Compass, BookOpen, Pencil, Map, Check, Search, ChevronRight } from 'lucide-react';
+import { ArrowLeft, Dices, Compass, BookOpen, Pencil, Map, Check, Search, Plus, X } from 'lucide-react';
 import AvisPagesCozy from '@/components/AvisPagesCozy';
 import { TYPES_COLORIAGE } from '@/lib/typesColoriage';
 
@@ -18,7 +18,7 @@ export default function Roue({ tomes }) {
   const [tirage, setTirage] = useState(null);
   const [enQuete, setEnQuete] = useState(false);
   const [mode, setMode] = useState('libre');
-  const [tomeChoisi, setTomeChoisi] = useState('');
+  const [choisis, setChoisis] = useState([]);
   const [typeChoisi, setTypeChoisi] = useState('');
   const [typeLibre, setTypeLibre] = useState('tous');
   const [recherche, setRecherche] = useState('');
@@ -45,10 +45,16 @@ export default function Roue({ tomes }) {
       }
       tome = auHasard(admissibles);
     } else {
-      tome = tomes.find((t) => t.nom === tomeChoisi);
-      if (!tome) { setMessage(typeChoisi === 'cozy' ? 'Choisis un livre.' : 'Choisis un tome.'); return; }
-      if (!tome.total) { setMessage("Le nombre de coloriages de ce tome est inconnu : la Roue ne peut pas choisir de page."); return; }
-      if (!pagesLibres(tome).length) { setMessage('Toutes les pages de ce tome sont déjà faites. Bravo !'); return; }
+      const selection = tomes.filter((t) => choisis.includes(t.nom));
+      if (!selection.length) { setMessage('Choisis au moins un tome ou livre.'); return; }
+      const possibles = selection.filter((t) => pagesLibres(t).length > 0);
+      if (!possibles.length) {
+        if (selection.length > 1) setMessage("Aucun des tomes choisis n'a de page libre connue : soit tout est colorié, soit le nombre de coloriages est inconnu.");
+        else if (!selection[0].total) setMessage("Le nombre de coloriages de ce tome est inconnu : la Roue ne peut pas choisir de page.");
+        else setMessage('Toutes les pages de ce tome sont déjà faites. Bravo !');
+        return;
+      }
+      tome = auHasard(possibles);
     }
     const page = auHasard(pagesLibres(tome));
     setTourne(true);
@@ -71,11 +77,17 @@ export default function Roue({ tomes }) {
     router.push(`/pages/new?tome=${encodeURIComponent(resultat.tome.nom)}&page=${resultat.page}`);
   }
 
-  const tome = tomes.find((t) => t.nom === tomeChoisi);
+  const MAX_CHOISIS = 10;
+  const selection = choisis.map((nom) => tomes.find((t) => t.nom === nom)).filter(Boolean);
+  const plein = choisis.length >= MAX_CHOISIS;
+  const basculer = (nom) => {
+    setResultat(null); setMessage('');
+    setChoisis((c) => (c.includes(nom) ? c.filter((x) => x !== nom) : c.length >= MAX_CHOISIS ? c : [...c, nom]));
+  };
   const motTome = typeChoisi === 'cozy' ? 'livre' : 'tome';
   const q = recherche.trim().toLowerCase();
   const listeTomes = tomes
-    .filter((t) => (t.type || 'autre') === typeChoisi && (!q || t.nom.toLowerCase().includes(q)))
+    .filter((t) => (t.type || 'autre') === typeChoisi && !choisis.includes(t.nom) && (!q || t.nom.toLowerCase().includes(q)))
     .sort((a, b) => a.nom.localeCompare(b.nom, 'fr', { numeric: true }));
   const libres = (t) => {
     if (!t.total) return 'Nombre de coloriages inconnu';
@@ -84,7 +96,9 @@ export default function Roue({ tomes }) {
   };
   const CarteTome = ({ t, actif }) => (
     <button type="button" className={actif ? 'deroulant-choix actif' : 'deroulant-choix'} aria-pressed={Boolean(actif)}
-      onClick={() => { setTomeChoisi(t.nom); setResultat(null); setMessage(''); }}>
+      aria-label={actif ? `Retirer ${t.nom} de la sélection` : `Ajouter ${t.nom} à la sélection`}
+      disabled={!actif && plein} style={!actif && plein ? { opacity: 0.5 } : undefined}
+      onClick={() => basculer(t.nom)}>
       <span style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
         <span style={{ width: '36px', flex: '0 0 auto', aspectRatio: '3 / 4', borderRadius: '6px', overflow: 'hidden', background: 'var(--carte)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           {t.couverture ? <img src={t.couverture} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'contain' }} /> : <BookOpen size={18} aria-hidden="true" />}
@@ -94,7 +108,7 @@ export default function Roue({ tomes }) {
           <small style={{ color: 'var(--texte-secondaire)' }}>{libres(t)}</small>
         </span>
       </span>
-      {actif ? <Check size={20} aria-hidden="true" style={{ flex: '0 0 auto', color: 'var(--btn)' }} /> : <ChevronRight size={20} aria-hidden="true" style={{ flex: '0 0 auto' }} />}
+      {actif ? <X size={20} aria-hidden="true" style={{ flex: '0 0 auto', color: 'var(--btn)' }} /> : <Plus size={20} aria-hidden="true" style={{ flex: '0 0 auto' }} />}
     </button>
   );
 
@@ -121,7 +135,7 @@ export default function Roue({ tomes }) {
       <p style={{ marginTop: 0, color: 'var(--texte-secondaire)', fontSize: '0.92rem' }}>
         {mode === 'libre'
           ? 'La Roue choisit un de tes tomes au hasard, puis une page que tu n’as pas encore faite.'
-          : 'Choisis ton tome, la Roue choisit une page que tu n’as pas encore faite.'}
+          : 'Choisis jusqu’à 10 tomes ou livres, la Roue en choisit un au hasard, puis une page que tu n’as pas encore faite.'}
       </p>
 
       {mode === 'libre' && typesPresents.length > 1 && (
@@ -138,25 +152,24 @@ export default function Roue({ tomes }) {
 
       {mode === 'guide' && (
         <div className="carte" style={{ display: 'flex', flexDirection: 'column', gap: '8px', margin: '0 0 var(--espace-3)' }}>
+          {selection.length > 0 && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              <b>Ta sélection ({selection.length}/{MAX_CHOISIS})</b>
+              {selection.map((t) => <CarteTome key={t.nom} t={t} actif />)}
+            </div>
+          )}
           <div style={{ display: 'grid', gridTemplateColumns: `repeat(${typesPresents.length || 1}, minmax(0, 1fr))`, gap: '6px' }}>
             {typesPresents.map((t) => (
               <button key={t.valeur} type="button" className={typeChoisi === t.valeur ? 'btn' : 'btn alt'} aria-pressed={typeChoisi === t.valeur}
-                onClick={() => { setTypeChoisi(t.valeur); setTomeChoisi(''); setRecherche(''); setResultat(null); setMessage(''); }}
+                onClick={() => { setTypeChoisi((x) => (x === t.valeur ? '' : t.valeur)); setRecherche(''); }}
                 style={{ minHeight: '48px', fontSize: '0.88rem', minWidth: 0 }}>
                 {t.label}
               </button>
             ))}
           </div>
           {!typesPresents.length && <p style={{ margin: 0, color: 'var(--texte-secondaire)' }}>Ajoute d'abord des tomes à ton profil pour que la Roue puisse choisir.</p>}
-          {typeChoisi && tome && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-              <CarteTome t={tome} actif />
-              <button type="button" className="btn alt" onClick={() => { setTomeChoisi(''); setResultat(null); setMessage(''); }} style={{ minHeight: '44px' }}>
-                Changer de {motTome}
-              </button>
-            </div>
-          )}
-          {typeChoisi && !tome && (
+          {typeChoisi && plein && <p style={{ margin: 0, color: 'var(--texte-secondaire)' }}>Tu as choisi {MAX_CHOISIS} tomes ou livres, le maximum.</p>}
+          {typeChoisi && !plein && (
             <>
               <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
                 <Search size={16} aria-hidden="true" style={{ position: 'absolute', left: '10px', color: 'var(--texte-secondaire)' }} />
@@ -169,7 +182,9 @@ export default function Roue({ tomes }) {
           )}
         </div>
       )}
-      {mode === 'guide' && !resultat && tomes.find((t) => t.nom === tomeChoisi)?.type === 'cozy' && <AvisPagesCozy tome={tomeChoisi} />}
+      {mode === 'guide' && !resultat && selection.some((t) => t.type === 'cozy') && (
+        <AvisPagesCozy tome={selection.filter((t) => t.type === 'cozy').length === 1 ? selection.find((t) => t.type === 'cozy').nom : undefined} />
+      )}
 
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '14px', margin: '10px 0 20px' }}>
         <div style={{ position: 'relative', width: 'min(70vw, 240px)', aspectRatio: '1 / 1' }}>

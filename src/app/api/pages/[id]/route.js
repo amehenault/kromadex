@@ -7,6 +7,7 @@ import { accorderXPColoriage, ajusterXPDoublePage, retirerXPColoriage } from '@/
 import { imageDuFormulaire, ErreurImage, reponseErreurImage, COTE } from '@/lib/images';
 import { verifierParrainage } from '@/lib/parrainage';
 import { lierPersonnages } from '@/lib/personnages';
+import { nomsColoriageVersFiches } from '@/lib/synchroNoms';
 
 export async function PUT(req, { params }) {
   try {
@@ -25,6 +26,7 @@ export async function PUT(req, { params }) {
     const changePalette = formData.has('palette_id');
     const paletteId = changePalette ? await lirePalette(formData, user.id) : null;
 
+    const [avant] = await sql`SELECT codes FROM pages WHERE id = ${id} AND user_id = ${user.id}`;
     const image = await imageDuFormulaire(file, { coteMax: COTE.coloriage });
     if (image) {
       const base64 = image.b64;
@@ -63,6 +65,8 @@ export async function PUT(req, { params }) {
 
     await ajusterXPDoublePage(user.id, id).catch(() => {});
     if (pub.publiee) await verifierParrainage(user.id).catch(() => {});
+    // Une couleur renommée ici est renommée aussi dans la fiche du personnage lié à sa sous-catégorie.
+    if (avant && codes) await nomsColoriageVersFiches(user.id, avant.codes, codes).catch((e) => console.error('Synchro des noms :', e));
     if (formData.has('personnages')) await lierPersonnages(user.id, id, formData.get('personnages'), formData.get('codes')).catch(() => {});
     if (changePalette) await sql`UPDATE pages SET palette_id = ${paletteId} WHERE id = ${id} AND user_id = ${user.id}`;
     if (tome) await sql`DELETE FROM user_tomes_masques WHERE user_id = ${String(user.id)} AND lower(nom) = lower(${tome})`;

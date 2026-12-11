@@ -8,6 +8,7 @@ import { lireCodesPersonnage, crayonsDe, ecrireFiche, personnagesSemblables, fus
 import { ajouterCouleurs, lignesDe, enGroupes } from '@/lib/couleursPersonnage';
 import { partPossedee, TOLERANCE_MANQUANTS } from '@/lib/possession';
 import { randomUUID } from 'node:crypto';
+import { nomsFicheVersColoriages } from '@/lib/synchroNoms';
 
 export const dynamic = 'force-dynamic';
 
@@ -222,7 +223,10 @@ export async function POST(req) {
     }
     await sql`INSERT INTO personnage_fiches (user_id, personnage_id) VALUES (${moi}, ${id}) ON CONFLICT (user_id, personnage_id) DO NOTHING`;
     await sql`UPDATE personnage_fiches SET partagee = ${f.get('partagee') === '1'} WHERE user_id = ${moi} AND personnage_id = ${id}`;
+    const [ancienne] = await sql`SELECT codes FROM personnage_fiches WHERE user_id = ${moi} AND personnage_id = ${id}`;
     await ecrireFiche(moi, id, f.get('codes'));
+    // Une couleur renommée ici est renommée aussi dans mes coloriages liés à ce personnage.
+    await nomsFicheVersColoriages(moi, id, ancienne?.codes, f.get('codes')).catch((e) => console.error('Synchro des noms :', e));
     return NextResponse.json({ ok: true, id });
   } catch (e) {
     if (e instanceof ErreurImage) return reponseErreurImage(e);

@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, AlertTriangle, CheckCircle2, ChevronRight } from 'lucide-react';
+import { ArrowLeft, AlertTriangle, CheckCircle2, ChevronRight, CalendarX, CalendarPlus, MinusCircle } from 'lucide-react';
 import NotificationsAppareil from '@/components/NotificationsAppareil';
 import { quand } from '@/lib/planificationTexte';
 
@@ -14,13 +14,25 @@ export default function ActivitesAVenir({ clePublique }) {
     fetch('/api/planification').then((r) => (r.ok ? r.json() : null)).then(setDonnees);
   }, []);
 
-  const aPlanifier = (donnees?.activites || []).filter((a) => !a.planifiee);
+  const [occupe, setOccupe] = useState('');
+  async function ignorer(a, oui) {
+    setOccupe(a.cle);
+    const r = await fetch('/api/planification', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cle: a.cle, ignorer: oui }) });
+    const d = r.ok ? await r.json().catch(() => null) : null;
+    if (d?.activites) setDonnees((x) => ({ ...x, activites: d.activites }));
+    setOccupe('');
+  }
+
+  const aPlanifier = (donnees?.activites || []).filter((a) => !a.planifiee && !a.ignoree);
+  const ignorees = (donnees?.activites || []).filter((a) => a.ignoree);
   const planifiees = (donnees?.activites || []).filter((a) => a.planifiee);
   const ligne = (a) => (
-    <Link key={a.cle} href={a.lien} className="carte"
-      style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'inherit', textDecoration: 'none', border: a.rappel ? '2px solid var(--danger)' : undefined, marginBottom: '8px' }}>
+    <div key={a.cle} className="carte" style={{ display: 'flex', flexDirection: 'column', gap: '6px', border: a.rappel ? '2px solid var(--danger)' : undefined, marginBottom: '8px', opacity: a.ignoree ? 0.7 : 1 }}>
+    <Link href={a.lien}
+      style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'inherit', textDecoration: 'none' }}>
       {a.planifiee
         ? <CheckCircle2 size={22} aria-hidden="true" style={{ flex: '0 0 auto', color: 'var(--btn)' }} />
+        : a.ignoree ? <MinusCircle size={22} aria-hidden="true" style={{ flex: '0 0 auto', color: 'var(--texte-secondaire)' }} />
         : <AlertTriangle size={22} aria-hidden="true" style={{ flex: '0 0 auto', color: a.rappel ? 'var(--danger)' : 'var(--texte-secondaire)' }} />}
       <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '2px' }}>
         <b style={{ overflowWrap: 'anywhere' }}>{a.nom}</b>
@@ -30,6 +42,13 @@ export default function ActivitesAVenir({ clePublique }) {
       </span>
       <ChevronRight size={20} aria-hidden="true" style={{ flex: '0 0 auto' }} />
     </Link>
+    {!a.planifiee && (
+      <button type="button" className="btn alt" disabled={occupe === a.cle} onClick={() => ignorer(a, !a.ignoree)}
+        style={{ alignSelf: 'flex-start', minHeight: '44px', display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.88rem' }}>
+        {a.ignoree ? <><CalendarPlus size={16} aria-hidden="true" /> Remettre à planifier</> : <><CalendarX size={16} aria-hidden="true" /> Ne pas planifier</>}
+      </button>
+    )}
+    </div>
   );
 
   return (
@@ -53,6 +72,8 @@ export default function ActivitesAVenir({ clePublique }) {
       {aPlanifier.map(ligne)}
       {planifiees.length > 0 && <h3 style={{ margin: '16px 0 8px', fontSize: '1rem' }}>Planifiées</h3>}
       {planifiees.map(ligne)}
+      {ignorees.length > 0 && <h3 style={{ margin: '16px 0 8px', fontSize: '1rem' }}>Pas planifiées</h3>}
+      {ignorees.map(ligne)}
     </div>
   );
 }

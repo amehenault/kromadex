@@ -36,7 +36,7 @@ const ONGLETS = [
   { cle: 'lancement', label: 'Lancement', icone: Rocket, roles: ['admin'] },
   { cle: 'recompenses', label: 'Récompenses', icone: Award, roles: ['admin'] },
   { cle: 'tomes', label: 'Tomes et livres', icone: BookOpen, roles: ['admin'] },
-  { cle: 'crayons', label: 'Couleurs des crayons', icone: Palette, roles: ['admin'] },
+  { cle: 'crayons', label: 'Pastilles des crayons', icone: Palette, roles: ['admin'] },
 ];
 
 // Regroupées sous le bouton Activités.

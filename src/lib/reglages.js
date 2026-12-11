@@ -3,6 +3,7 @@ import { sql } from '@/lib/db';
 // Réglages de l'appli modifiables par l'Invocatrice. Valeur par défaut si rien n'est enregistré.
 export const REGLAGES = {
   parrainage_actif: false,
+  activites_ignorees: [],
 };
 
 export async function lireReglage(cle) {

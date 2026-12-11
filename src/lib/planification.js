@@ -2,6 +2,7 @@ import { sql } from '@/lib/db';
 import { jourQuebec, ajouterJours } from '@/lib/temps';
 import { FETES, MOIS_EPOPEES, MOIS_PROPHETIES } from '@/lib/activites';
 import { texteRappel } from '@/lib/planificationTexte';
+import { lireReglage } from '@/lib/reglages';
 export { quand, texteRappel } from '@/lib/planificationTexte';
 
 export const DEBUT_RAPPELS = '2026-11-01';
@@ -15,17 +16,21 @@ const premierDuMoisSuivant = (j, n = 1) => { const d = new Date(`${j.slice(0, 7)
 export async function activitesAVenir(aujourdhui = jourQuebec()) {
   const annee = Number(aujourdhui.slice(0, 4));
   const horizon = ajouterJours(aujourdhui, 75);
-  const [defis, bingos, aventures] = await Promise.all([
+  const [defis, bingos, aventures, ignorees] = await Promise.all([
     sql`SELECT id, titre, to_char(mois, 'YYYY-MM-DD') AS mois FROM defis WHERE genre = 'officiel' AND mois >= date_trunc('month', ${aujourdhui}::date)`,
     sql`SELECT id, titre, to_char(date_trunc('month', debut), 'YYYY-MM-DD') AS mois FROM bingos WHERE debut >= date_trunc('month', ${aujourdhui}::date)`,
     sql`SELECT id, genre, titre, fete, to_char(debut, 'YYYY-MM-DD') AS debut, to_char(fin, 'YYYY-MM-DD') AS fin
         FROM aventures WHERE fin >= ${aujourdhui}::date OR extract(year FROM debut) >= ${annee}`,
+    lireReglage('activites_ignorees'),
   ]);
+  // Activités que l'Invocatrice a choisi de ne pas planifier : plus de rappel.
+  const sautees = new Set(Array.isArray(ignorees) ? ignorees : []);
   const liste = [];
   const ajouter = (x) => {
     const jours = ecart(aujourdhui, x.debut);
-    const rappel = !x.planifiee && jours <= x.preavis && aujourdhui >= DEBUT_RAPPELS;
-    if (x.debut <= horizon || rappel) liste.push({ ...x, jours, rappel });
+    const ignoree = !x.planifiee && sautees.has(x.cle);
+    const rappel = !x.planifiee && !ignoree && jours <= x.preavis && aujourdhui >= DEBUT_RAPPELS;
+    if (x.debut <= horizon || rappel) liste.push({ ...x, jours, rappel, ignoree });
   };
 
   for (const n of [0, 1]) {

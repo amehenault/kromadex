@@ -174,8 +174,13 @@ function Groupe({ g, maj, retirer, enExport, colonnes = 2, changerCode, codePour
 
   const setRow = (id, k, v) => maj({ ...g, rows: g.rows.map((r) => {
     if (r.id !== id) return r;
-    const code = k === 'sym' && !r.num ? codePour(v, id) : null;
-    return code ? { ...r, [k]: v, num: code.num, hex: code.hex } : { ...r, [k]: v };
+    if (k !== 'sym') return { ...r, [k]: v };
+    // Nouvelle lettre : elle prend le crayon déjà donné à cette lettre ailleurs dans le coloriage.
+    // Sans crayon pour cette lettre, le crayon repris de l'ancienne lettre disparaît (celui choisi pour cette ligne seulement reste).
+    const code = codePour(v, id);
+    if (code) return { ...r, sym: v, num: code.num, hex: code.hex };
+    const repris = !!r.num && codePour(r.sym, id)?.num === r.num;
+    return repris ? { ...r, sym: v, num: '', hex: '' } : { ...r, sym: v };
   }) });
 
   // Lier un personnage : si la sous-catégorie est vide (ou n'a que des lettres/numéros), ses couleurs sont importées

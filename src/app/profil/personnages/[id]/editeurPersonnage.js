@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Crop, X, Plus, Check, AlertTriangle, Trash2, SlidersHorizontal, Eye, EyeOff, FolderInput, Copy, GripVertical } from 'lucide-react';
+import { ArrowLeft, Crop, X, Plus, Check, AlertTriangle, Trash2, SlidersHorizontal, Eye, EyeOff, FolderInput, Copy, GripVertical, Paintbrush } from 'lucide-react';
 import Feuille from '@/components/Feuille';
 import { ChampCodeCouleur } from '@/components/Editor';
 import Recadrage from '@/components/Recadrage';
@@ -26,7 +26,7 @@ function normaliser(codes) {
 // Couleurs rangées par groupe : utilisation (ex. « Pelage »), puis le code du crayon et le groupe.
 // Le numéro du coloriage choisi s'affiche devant.
 // Avec « autres » (groupe -> combinaisons), les combinaisons des autres s'affichent sous les miennes dans chaque groupe.
-function Couleurs({ lignes, setLignes, coloriage, autres }) {
+function Couleurs({ lignes, setLignes, coloriage, autres, onAppliquer }) {
   const setRow = (id, champs) => setLignes((l) => l.map((r) => (r.id === id ? { ...r, ...champs } : r)));
   // Quand on a changé une utilisation, la couleur se place avec celles de la même partie (sans toucher aux autres).
   const labelAuFocus = useRef('');
@@ -113,7 +113,7 @@ function Couleurs({ lignes, setLignes, coloriage, autres }) {
             {aDesAutres(groupe) && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', borderTop: '1px solid var(--bordure-carte)', paddingTop: '8px' }}>
                 <small style={{ fontWeight: 700, color: 'var(--texte-secondaire)' }}>Combinaisons des autres</small>
-                {autres.get(groupe).map(({ e, lignes: l }) => <Combinaison key={e.fiche_id} e={e} lignes={l} />)}
+                {autres.get(groupe).map(({ e, lignes: l }) => <Combinaison key={e.fiche_id} e={e} lignes={l} onAppliquer={() => onAppliquer(e.fiche_id)} />)}
               </div>
             )}
           </section>
@@ -153,7 +153,7 @@ function Couleurs({ lignes, setLignes, coloriage, autres }) {
   );
 }
 
-export default function EditeurPersonnage({ personnage, coloriages }) {
+export default function EditeurPersonnage({ personnage, coloriages, mesColoriages = [] }) {
   const acc = useAccord();
   const [voirAutres, setVoirAutres] = useState(false);
   const [ensembles, setEnsembles] = useState(null);
@@ -197,6 +197,7 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
   const [aRecadrer, setARecadrer] = useState(null);
   const [photoOrigine, setPhotoOrigine] = useState(null);
   const [coloriage, setColoriage] = useState(null);
+  const [aAppliquer, setAAppliquer] = useState(null);
   const [busy, setBusy] = useState(false);
   const [erreur, setErreur] = useState('');
   const [enregistre, setEnregistre] = useState(false);
@@ -251,8 +252,18 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
     const r = await fetch('/api/personnages', { method: 'POST', body: fd });
     const d = await r.json().catch(() => ({}));
     setBusy(false);
-    if (!r.ok) { setErreur(d.error || `Erreur ${r.status}`); return; }
+    if (!r.ok) { setErreur(d.error || `Erreur ${r.status}`); return false; }
     setDepart(etat); setEnregistre(true);
+    return true;
+  }
+
+  // Ouvre le coloriage choisi (ou un nouveau) avec la combinaison ; mes changements sont enregistrés avant.
+  async function appliquerA(pageId) {
+    const fiche = aAppliquer;
+    setAAppliquer(null);
+    if (etat !== depart && !(await enregistrer())) return;
+    liberer();
+    window.location.href = `/pages/${pageId || 'new'}?combinaison=${encodeURIComponent(fiche)}&personnage=${personnage.id}`;
   }
 
   async function supprimer() {
@@ -368,7 +379,25 @@ export default function EditeurPersonnage({ personnage, coloriages }) {
       {voirAutres && ensembles === null && <small>Chargement du code des autres…</small>}
       {voirAutres && mesCrayons && crayons && !crayons.length && <small style={{ color: 'var(--texte-secondaire)' }}>Ajoute tes coffrets dans tes Collections (onglet Crayons) pour utiliser ce filtre.</small>}
       {voirAutres && autres && !autres.size && <small style={{ color: 'var(--texte-secondaire)' }}>{mesCrayons ? 'Aucune combinaison des autres avec tes crayons.' : 'Personne d’autre n’a encore partagé ses couleurs pour ce personnage.'}</small>}
-      <Couleurs lignes={lignes} setLignes={setLignes} coloriage={choisi} autres={autres} />
+      <Couleurs lignes={lignes} setLignes={setLignes} coloriage={choisi} autres={autres} onAppliquer={setAAppliquer} />
+      {lignes.some((r) => r.num) && (
+        <button type="button" className="btn alt" onClick={() => setAAppliquer('moi')}
+          style={{ minHeight: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+          <Paintbrush size={16} aria-hidden="true" /> Appliquer mes couleurs à un coloriage
+        </button>
+      )}
+      {aAppliquer && (
+        <Feuille titre="Appliquer à un coloriage" onFermer={() => setAAppliquer(null)}>
+          <button type="button" className="btn" onClick={() => appliquerA(null)}
+            style={{ minHeight: '48px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+            <Plus size={16} aria-hidden="true" /> Nouveau coloriage
+          </button>
+          {mesColoriages.length > 0 && (
+            <Deroulant titre="Mes coloriages" placeholder="Choisir un de mes coloriages" value="" recherche
+              onChange={(id) => appliquerA(id)} options={mesColoriages.map((c) => ({ valeur: c.id, label: nomColoriage(c), aide: c.title }))} />
+          )}
+        </Feuille>
+      )}
 
       <OuLeRetrouver coloriages={coloriages} liens />
       {!coloriages.length && <small style={{ color: 'var(--texte-secondaire)' }}>Pour lier ce personnage, ouvre un coloriage et touche « Lier un personnage ».</small>}

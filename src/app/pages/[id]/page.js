@@ -5,7 +5,30 @@ import { isId } from '@/lib/pages';
 import { listerMesTomes } from '@/lib/mesTomes';
 import { pagesDuNumero } from '@/lib/doublePage';
 import Editor from '@/components/Editor';
-import { idsDesSections } from '@/lib/personnages';
+import { idsDesSections, lireCodesPersonnage } from '@/lib/personnages';
+import { lignesDe } from '@/lib/couleursPersonnage';
+import { normeCode } from '@/lib/possession';
+
+// Combinaison d'un personnage à appliquer (la mienne ou une partagée). Chaque couleur garde le nom que je lui ai donné
+// dans ma fiche pour ce crayon, sinon celui de la combinaison, sinon le nom de sa catégorie.
+async function combinaisonAAppliquer(userId, ficheId, personnageId) {
+  const [f] = ficheId === 'moi'
+    ? await sql`SELECT personnage_id, codes FROM personnage_fiches WHERE user_id = ${userId} AND personnage_id = ${parseInt(personnageId, 10) || 0}`
+    : await sql`SELECT personnage_id, codes FROM personnage_fiches WHERE id = ${parseInt(ficheId, 10) || 0} AND (partagee OR user_id = ${userId})`;
+  if (!f) return null;
+  const [[p], [mienne]] = await Promise.all([
+    sql`SELECT id, nom FROM personnages WHERE id = ${f.personnage_id}`,
+    sql`SELECT codes FROM personnage_fiches WHERE user_id = ${userId} AND personnage_id = ${f.personnage_id}`,
+  ]);
+  if (!p) return null;
+  const mesNoms = new Map();
+  for (const r of lignesDe(lireCodesPersonnage(mienne?.codes))) {
+    if (r.num && r.label && !mesNoms.has(normeCode(r.num))) mesNoms.set(normeCode(r.num), r.label);
+  }
+  const rows = lignesDe(lireCodesPersonnage(f.codes)).filter((r) => r.num || r.label)
+    .map((r) => ({ label: mesNoms.get(normeCode(r.num)) || r.label || r.groupe, num: r.num, hex: r.hex }));
+  return rows.length ? { personnage: { id: p.id, nom: p.nom }, rows } : null;
+}
 
 export default async function Fiche({ params, searchParams }) {
   const { id } = await params;
@@ -48,8 +71,9 @@ export default async function Fiche({ params, searchParams }) {
   const idPalette = parseInt(q?.palette, 10) || page?.palette_id || null;
   const [palette] = idPalette ? await sql`
     select id, nom, couleurs from palettes where id = ${idPalette} and (user_id = ${user.id} or partagee)` : [];
+  const combinaison = q?.combinaison ? await combinaisonAAppliquer(user.id, String(q.combinaison), q.personnage).catch(() => null) : null;
   return (
     <Editor page={page} initial={initial} bibliotheque={bibliotheque} mesTypes={moi?.types_pratiques || []}
-      tomeCatalogue={tomeCatalogue || null} palette={palette || null} />
+      tomeCatalogue={tomeCatalogue || null} palette={palette || null} combinaison={combinaison} />
   );
 }

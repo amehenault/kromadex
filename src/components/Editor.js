@@ -11,7 +11,7 @@ import { useGardeQuitter } from '@/components/GardeQuitter';
 import { LETTRES, SYMBOLES } from '@/lib/symboles';
 import { TYPES_COLORIAGE } from '@/lib/typesColoriage';
 import { compresserImage } from '@/lib/compressionImage';
-import { appliquerCode, codeDuSymbole } from '@/lib/codesCouleurs';
+import { appliquerCode, codeDuSymbole, appliquerCombinaison } from '@/lib/codesCouleurs';
 import { debutDoublePage, estDoublePage, numeroDoublePage } from '@/lib/doublePage';
 import { X, Camera, AlertTriangle, Check, Crop } from 'lucide-react';
 import Deroulant from './Deroulant';
@@ -175,6 +175,8 @@ function Groupe({ g, maj, retirer, enExport, colonnes = 2, changerCode, codePour
   const setRow = (id, k, v) => maj({ ...g, rows: g.rows.map((r) => {
     if (r.id !== id) return r;
     if (k !== 'sym') return { ...r, [k]: v };
+    // Couleur sans lettre qui a déjà son crayon (importée d'un personnage) : elle le garde.
+    if (!r.sym && r.num) return { ...r, sym: v };
     // Nouvelle lettre : elle prend le crayon déjà donné à cette lettre ailleurs dans le coloriage.
     // Sans crayon pour cette lettre, le crayon repris de l'ancienne lettre disparaît (celui choisi pour cette ligne seulement reste).
     const code = codePour(v, id);
@@ -297,7 +299,7 @@ function Groupe({ g, maj, retirer, enExport, colonnes = 2, changerCode, codePour
   );
 }
 
-export default function Editor({ page, initial, bibliotheque = [], mesTypes = [], tomeCatalogue = null, palette: paletteInitiale = null }) {
+export default function Editor({ page, initial, bibliotheque = [], mesTypes = [], tomeCatalogue = null, palette: paletteInitiale = null, combinaison = null }) {
   const acc = useAccord();
   const [palette, setPalette] = useState(paletteInitiale);
   const pageRef = useRef(null);
@@ -325,6 +327,14 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
   const [enExport, setEnExport] = useState(false);
   const [motsAttente, setMotsAttente] = useState([]);
   const [enregistre, setEnregistre] = useState(false);
+  // Combinaison d'un personnage choisie depuis sa fiche : ajoutée une fois, à enregistrer comme le reste.
+  const combinaisonAppliquee = useRef(false);
+  useEffect(() => {
+    if (!combinaison || combinaisonAppliquee.current) return;
+    combinaisonAppliquee.current = true;
+    setGroupes((l) => appliquerCombinaison(l, combinaison, uid));
+    window.history.replaceState(null, '', window.location.pathname);
+  }, [combinaison]);
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get('enregistre')) {
       setEnregistre(true);

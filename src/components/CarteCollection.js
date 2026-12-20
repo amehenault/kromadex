@@ -7,19 +7,13 @@ export const RARETES = {
   precieuse: { symbole: '★', nom: 'Précieuse' },
 };
 
-// Couleurs de chaque série de cartes (palette Kromadex).
-const SERIES = {
-  coloriage: { fond: '#CDF4EA', accent: '#4BBCA1' },
-  personnage: { fond: '#DDEEFC', accent: '#6CACE0' },
-};
-
 // Carte à collectionner, façon carte à échanger : nom et statistique en haut, image encadrée,
-// bandeau d'infos, lignes de détails, numéro et symbole de rareté en bas.
+// bandeau d'infos (une couleur par rareté), lignes de détails, numéro et symbole de rareté en bas.
 export default function CarteCollection({ href, serie = 'coloriage', nom, stat, image, icone, visuel, bandeau, lignes = [], numero, total, rarete = 'commune', texte }) {
   const s = SERIES[serie] || SERIES.coloriage;
   const r = RARETES[rarete] || RARETES.commune;
   return (
-    <Link href={href} className={`carte-collection rarete-${rarete}`} style={{ '--serie-fond': s.fond, '--serie-accent': s.accent }}
+    <Link href={href} className={`carte-collection rarete-${rarete}`}
       aria-label={`${nom}, carte ${numero} sur ${total}, ${r.nom}`}>
       <span className="cc-interieur">
         <span className="cc-tete">

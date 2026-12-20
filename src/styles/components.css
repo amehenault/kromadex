@@ -828,15 +828,19 @@ html { -webkit-tap-highlight-color: transparent; }
 @keyframes holo { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
 .carte-collection {
   position: relative; display: block; min-width: 0; overflow: hidden;
-  padding: 6px; border-radius: 14px; background: #FDD871;
+  padding: 6px; border-radius: 14px; background: var(--cc-couleur);
+  --cc-couleur: #4BBCA1; --cc-pale: color-mix(in srgb, #4BBCA1 14%, #FBFBFB);
   color: var(--noir); text-decoration: none;
   transition: transform 140ms ease;
   animation: zoomer 260ms ease-out backwards;
 }
 .carte-collection:active { transform: scale(0.96) rotate(-1.5deg); }
+/* Une couleur par rareté : cadre, image, bandeau et icônes ; le centre est une version très pâle de la même couleur. */
+.carte-collection.rarete-rare { --cc-couleur: #9279C2; --cc-pale: color-mix(in srgb, #9279C2 12%, #FBFBFB); }
+.carte-collection.rarete-precieuse { --cc-couleur: #F67FA3; --cc-pale: color-mix(in srgb, #F67FA3 12%, #FBFBFB); }
 .cc-interieur {
   position: relative; display: flex; flex-direction: column; gap: 5px; min-width: 0; height: 100%;
-  padding: 6px 7px 5px; border-radius: 9px; background: var(--serie-fond);
+  padding: 6px 7px 5px; border-radius: 9px; background: var(--cc-pale);
 }
 .cc-tete { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; min-width: 0; }
 .cc-nom { font-size: 0.92rem; line-height: 1.15; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -844,12 +848,12 @@ html { -webkit-tap-highlight-color: transparent; }
 .cc-stat svg { width: 13px; height: 13px; }
 .cc-image {
   display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3;
-  overflow: hidden; background: var(--blanc); color: var(--serie-accent);
-  border: 3px solid var(--serie-accent); border-radius: 4px;
+  overflow: hidden; background: var(--blanc); color: var(--cc-couleur);
+  border: 3px solid var(--cc-couleur); border-radius: 4px;
 }
 .cc-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .cc-bandeau {
-  margin-top: -2px; padding: 2px 6px; border-radius: 4px; background: var(--serie-accent); color: var(--noir);
+  margin-top: -2px; padding: 2px 6px; border-radius: 4px; background: var(--cc-couleur); color: var(--noir);
   font-size: 0.7rem; font-style: italic; font-weight: 700; text-align: center;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
@@ -857,7 +861,7 @@ html { -webkit-tap-highlight-color: transparent; }
   display: flex; align-items: center; gap: 5px; min-width: 0; padding: 3px 0;
   border-bottom: 1px solid rgb(36 91 80 / 0.15); font-size: 0.78rem;
 }
-.cc-ligne svg { flex: 0 0 auto; width: 14px; height: 14px; color: var(--serie-accent); }
+.cc-ligne svg { flex: 0 0 auto; width: 14px; height: 14px; color: var(--cc-couleur); }
 .cc-ligne-titre { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cc-ligne > b { flex: 0 0 auto; font-family: var(--typo-code); font-weight: 400; }
 .cc-energies { display: flex; gap: 3px; flex-wrap: wrap; }
@@ -868,12 +872,7 @@ html { -webkit-tap-highlight-color: transparent; }
 .rarete-rare .cc-rarete, .cc-symbole.rarete-rare { color: #9279C2; }
 .rarete-precieuse .cc-rarete, .cc-symbole.rarete-precieuse { color: #F67FA3; }
 
-/* Rares : reflet qui passe. Précieuses : fond holographique aux couleurs de la palette, en plus du reflet. */
-.carte-collection.rarete-rare, .carte-collection.rarete-precieuse { background: linear-gradient(135deg, #FDD871, #FDE89E 40%, #FDD871 60%, #FDC3A4); }
-.carte-collection.rarete-precieuse .cc-interieur {
-  background: linear-gradient(115deg, var(--serie-fond), #FCD6E2, #E7D2F7, #DDEEFC, #CDF4EA, #FDF1C1, var(--serie-fond));
-  background-size: 300% 100%; animation: holo 6s ease-in-out infinite alternate;
-}
+/* Rares et précieuses : reflet qui passe. */
 .carte-collection.rarete-rare::after, .carte-collection.rarete-precieuse::after {
   content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
   background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.65) 50%, transparent 65%);
@@ -884,7 +883,8 @@ html { -webkit-tap-highlight-color: transparent; }
 .grille-cartes { gap: 10px; }
 .cc-legende { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.8rem; color: var(--texte-secondaire); margin: 0 0 var(--espace-2); }
 .cc-legende b { color: var(--noir); }
-.cc-symbole.rarete-commune { color: var(--noir); }
+.cc-symbole.rarete-commune { color: #4BBCA1; }
+.rarete-commune .cc-rarete { color: #4BBCA1; }
 
 /* --- TEINTES PAR SECTION (palette Kromadex) --- */
 .teinte-coloriages { --teinte: #4BBCA1; --teinte-pale: #CDF4EA; }

@@ -1,25 +1,18 @@
 'use client';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Eye, Tag } from 'lucide-react';
+import { ArrowLeft, Tag } from 'lucide-react';
 import BoutonSignaler from '@/components/BoutonSignaler';
 import FicheDetail from '@/app/communaute/ficheDetail';
 
-// Une publication de la galerie : floutée tant qu'on ne la révèle pas, pour ne rien gâcher du mystère.
+// Une publication de la galerie : l'illustration s'affiche directement, un toucher ouvre la fiche.
 function Publication({ p, onOuvrir }) {
-  const [revele, setRevele] = useState(false);
   return (
     <div className="carte" style={{ margin: 0, padding: '6px', display: 'flex', flexDirection: 'column', gap: '4px', minWidth: 0 }}>
-      <button type="button" onClick={() => (revele ? onOuvrir(p.id) : setRevele(true))}
-        aria-label={revele ? `Ouvrir ${p.title || 'ce coloriage'}` : `Révéler ${p.title || 'ce coloriage'}`}
-        style={{ all: 'unset', cursor: 'pointer', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', aspectRatio: '3 / 4', borderRadius: 'var(--rayon-s)', overflow: 'hidden', background: 'var(--bordure)' }}>
+      <button type="button" onClick={() => onOuvrir(p.id)} aria-label={`Ouvrir ${p.title || 'ce coloriage'}`}
+        style={{ all: 'unset', cursor: 'pointer', display: 'flex', aspectRatio: '3 / 4', borderRadius: 'var(--rayon-s)', overflow: 'hidden', background: 'var(--bordure)' }}>
         <img src={`/api/pages/${p.id}/image?s=${p.img_size || 0}`} alt="" loading="lazy" decoding="async"
-          style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'filter 300ms ease', filter: revele ? 'none' : 'blur(12px)', transform: revele ? 'none' : 'scale(1.12)' }} />
-        {!revele && (
-          <span style={{ position: 'absolute', display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '8px 12px', borderRadius: '999px', background: 'rgb(251 251 251 / 0.9)', fontWeight: 700, fontSize: '0.8rem' }}>
-            <Eye size={15} aria-hidden="true" /> Révéler
-          </span>
-        )}
+          style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
       </button>
       <b style={{ fontSize: '0.85rem', overflowWrap: 'anywhere', lineHeight: 1.2 }}>{p.title || 'Coloriage'}</b>
       <small style={{ color: 'var(--texte-secondaire)', overflowWrap: 'anywhere' }}>{p.pseudo || p.name}</small>

@@ -22,21 +22,21 @@ import CouleursCrayons from './couleursCrayons';
 import { ChessQueen } from 'lucide-react';
 
 const ONGLETS = [
-  { cle: 'demandes', label: 'Demandes', icone: Inbox, roles: ['admin'] },
-  { cle: 'reglages', label: 'Réglages', icone: Settings, roles: ['admin'] },
-  { cle: 'signalements', label: 'Contenu signalé', icone: Flag, roles: ['admin', 'modo'] },
-  { cle: 'personnages', label: 'Personnages', icone: ChessQueen, roles: ['admin', 'modo'] },
-  { cle: 'moderation', label: 'Modération', icone: ShieldAlert, roles: ['admin', 'modo'] },
-  { cle: 'motscles', label: 'Mots-clefs', icone: Tags, roles: ['admin', 'modo'] },
-  { cle: 'titres', label: 'Titres', icone: Tag, roles: ['admin'] },
-  { cle: 'membres', label: 'Postes', icone: Users, roles: ['admin', 'modo'] },
-  { cle: 'activites', label: 'Activités', icone: Sparkles, roles: ['admin', 'modo', 'cheffe', 'menestrel'] },
-  { cle: 'validation', label: 'Validation des bingos', icone: ClipboardCheck, roles: ['admin', 'modo'] },
-  { cle: 'missives', label: 'Missives', icone: Mail, roles: ['admin', 'modo'] },
-  { cle: 'lancement', label: 'Lancement', icone: Rocket, roles: ['admin'] },
-  { cle: 'recompenses', label: 'Récompenses', icone: Award, roles: ['admin'] },
-  { cle: 'tomes', label: 'Tomes et livres', icone: BookOpen, roles: ['admin'] },
-  { cle: 'crayons', label: 'Pastilles des crayons', icone: Palette, roles: ['admin'] },
+  { cle: 'demandes', couleur: 'lime', label: 'Demandes', icone: Inbox, roles: ['admin'] },
+  { cle: 'reglages', couleur: 'framboise', label: 'Réglages', icone: Settings, roles: ['admin'] },
+  { cle: 'signalements', couleur: 'mauve', label: 'Contenu signalé', icone: Flag, roles: ['admin', 'modo'] },
+  { cle: 'personnages', couleur: 'turquoise', label: 'Personnages', icone: ChessQueen, roles: ['admin', 'modo'] },
+  { cle: 'moderation', couleur: 'violet', label: 'Modération', icone: ShieldAlert, roles: ['admin', 'modo'] },
+  { cle: 'motscles', couleur: 'lime', label: 'Mots-clefs', icone: Tags, roles: ['admin', 'modo'] },
+  { cle: 'titres', couleur: 'framboise', label: 'Titres', icone: Tag, roles: ['admin'] },
+  { cle: 'membres', couleur: 'mauve', label: 'Postes', icone: Users, roles: ['admin', 'modo'] },
+  { cle: 'activites', couleur: 'violet', label: 'Activités', icone: Sparkles, roles: ['admin', 'modo', 'cheffe', 'menestrel'] },
+  { cle: 'validation', couleur: 'lime', label: 'Validation des bingos', icone: ClipboardCheck, roles: ['admin', 'modo'] },
+  { cle: 'missives', couleur: 'parchemin', label: 'Missives', icone: Mail, roles: ['admin', 'modo'] },
+  { cle: 'lancement', couleur: 'turquoise', label: 'Lancement', icone: Rocket, roles: ['admin'] },
+  { cle: 'recompenses', couleur: 'violet', label: 'Récompenses', icone: Award, roles: ['admin'] },
+  { cle: 'tomes', couleur: 'mauve', label: 'Tomes et livres', icone: BookOpen, roles: ['admin'] },
+  { cle: 'crayons', couleur: 'lime', label: 'Pastilles des crayons', icone: Palette, roles: ['admin'] },
 ];
 
 // Regroupées sous le bouton Activités.
@@ -83,8 +83,8 @@ export default function EspaceAdmin({ role, monId }) {
           display: 'grid', gridTemplateColumns: `repeat(${Math.min(3, onglets.length)}, minmax(0, 1fr))`, gap: '6px',
           marginBottom: 'var(--espace-3)',
         }}>
-          {onglets.map(({ cle, label, icone: Icone }) => (
-            <button key={cle} type="button" onClick={() => choisirOnglet(cle)} className={`btn${actif === cle ? ' contour-actif' : ''}`}
+          {onglets.map(({ cle, couleur, label, icone: Icone }) => (
+            <button key={cle} type="button" onClick={() => choisirOnglet(cle)} className={`btn admin-tuile admin-${couleur}${actif === cle ? ' contour-actif' : ''}`}
               aria-label={aTraiter[cle] > 0 ? `${label}, ${aTraiter[cle]} à traiter` : undefined}
               style={{
                 position: 'relative',

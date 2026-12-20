@@ -1147,3 +1147,15 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
 [class*="zone-c-"] .profil-xp-remplissage { background: var(--z) !important; }
 :where([class*="zone-c-"]) [class*="teinte-"] { --teinte-texte: var(--z-texte); --teinte-clair-texte: var(--z-clair-texte); }
 :where([class*="zone-c-"]) .btn:not(.aventure-coloree, .aventure-coloree *):not(.alt):not(.btn-corail):not(.btn-encours):not(.btn-deconnexion):not(.danger):not([class*="teinte-"]) { background-color: var(--z) !important; color: var(--z-texte); }
+
+/* --- ADMIN : tuiles unies aux couleurs des tuiles du profil (Missives en parchemin), aucune animation --- */
+.btn.admin-tuile { background-image: none !important; }
+.btn.admin-tuile::after { content: none !important; }
+.btn.admin-framboise { background-color: var(--framboise) !important; color: var(--blanc) !important; }
+.btn.admin-turquoise { background-color: var(--turquoise) !important; color: var(--blanc) !important; }
+.btn.admin-mauve { background-color: var(--mauve) !important; color: var(--blanc) !important; }
+.btn.admin-lime { background-color: var(--lime) !important; color: var(--noir) !important; }
+.btn.admin-violet { background-color: var(--violet) !important; color: var(--blanc) !important; }
+.btn.admin-parchemin { background-color: var(--parchemin-rouleau) !important; color: var(--noir) !important; }
+.admin-calme .contour-actif::before { content: none; }
+.admin-calme .btn, .admin-calme .btn::before, .admin-calme .btn::after { animation: none !important; }

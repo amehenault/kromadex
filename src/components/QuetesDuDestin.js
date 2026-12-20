@@ -2,7 +2,8 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Dices, Pencil, Trash2, CalendarPlus } from 'lucide-react';
+import { Pencil, Trash2, CalendarPlus } from 'lucide-react';
+import Dices from '@/components/DesLances';
 import { TempsRestant } from '@/components/Fuseau';
 import { XP_QUETE_DESTIN, JOURS_PROLONGATION, xpQueteDestin, peutProlonger } from '@/lib/destin';
 

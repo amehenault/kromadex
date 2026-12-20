@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
-import { Dices } from 'lucide-react';
+import Dices from '@/components/DesLances';
 import { sql } from '@/lib/db';
 import { getUser } from '@/lib/auth';
 import Library from '@/components/Library';

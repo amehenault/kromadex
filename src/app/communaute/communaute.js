@@ -33,7 +33,7 @@ export default function Communaute({ monId, integre }) {
         </div>
       )}
 
-      <div role="tablist" aria-label="Communauté" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '6px', marginBottom: 'var(--espace-3)' }}>
+      <div role="tablist" aria-label="Communauté" className="grille-degrade" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '6px', marginBottom: 'var(--espace-3)' }}>
         {ONGLETS.map(([cle, label, Icone], i) => (
           <button key={cle} type="button" role="tab" aria-selected={onglet === cle} onClick={() => setOnglet(cle)} className={`btn teinte-communaute${onglet === cle ? ' contour-actif' : ''}`}
             style={{

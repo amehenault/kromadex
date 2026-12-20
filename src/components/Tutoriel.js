@@ -2,9 +2,9 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
-  Sparkles, Star, Map, Plus, BookOpen, Dices, Users, Mail, Trophy, Grid3x3, Swords, Compass, Crown, HelpCircle, Rocket,
-  ArrowLeft, ArrowRight, X,
+  Sparkles, Star, Map, Plus, BookOpen, Users, Mail, Trophy, Grid3x3, Swords, Compass, Crown, HelpCircle, Rocket, ArrowLeft, ArrowRight, X,
 } from 'lucide-react';
+import Dices from '@/components/DesLances';
 
 const ECRANS = [
   {

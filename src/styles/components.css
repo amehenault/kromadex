@@ -964,9 +964,10 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
 }
 .btn:not(.alt):not(.btn-corail):not(.btn-encours):not(.danger):not([class*="teinte-"]) { background-color: var(--turquoise); }
 .btn.btn-corail { background-color: var(--violet); color: var(--blanc); }
-.btn.btn-encours { background-color: var(--lime); color: var(--noir); }
+.btn.btn-encours { background-color: var(--framboise); color: var(--blanc); }
 .btn[class*="teinte-"]:not(.alt) { background-color: var(--teinte); }
-.grille-degrade > .btn[class*="teinte-"] { background-color: var(--teinte) !important; color: var(--teinte-texte, var(--noir)); }
+/* Grosse case = ton plein, case moyenne (grilles) = ton clair, petite case (filtres) = ton pâle. */
+.grille-degrade > .btn[class*="teinte-"] { background-color: var(--teinte-clair) !important; color: var(--noir); }
 
 /* Tout ce qui s'affiche dans Activités (bingos, épreuves, combats…) est sur le ton pâle de la section. */
 .zone-activites { --fond-bloc: var(--section-activites-pale); --fond-carte: var(--section-activites-pale); }
@@ -999,21 +1000,36 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
 .btn.btn-encours::after { animation-delay: 0.6s; }
 @keyframes reflet-metal { 0% { transform: translateX(-110%); } 45%, 100% { transform: translateX(110%); } }
 
-/* --- DÉS : on dirait qu'ils sont brassés puis lancés --- */
-svg.lucide-dices { animation: des-lances 2.8s ease-in-out infinite; transform-origin: 50% 60%; }
-@keyframes des-lances {
+/* --- DÉS : deux dés qui se brassent, échangent leur place (mélange), puis retombent --- */
+.des-lances svg { transform-origin: 50% 50%; }
+.des-lances .de-a { animation: de-a 3.2s ease-in-out infinite; }
+.des-lances .de-b { animation: de-b 3.2s ease-in-out infinite; }
+@keyframes de-a {
   0% { transform: translate(0, 0) rotate(0deg); }
-  55%, 100% { transform: translate(0, 0) rotate(-360deg); }
-  8% { transform: translate(-2px, 0) rotate(-14deg); }
-  14% { transform: translate(2px, -1px) rotate(12deg); }
-  20% { transform: translate(-2px, 0) rotate(-10deg); }
-  26% { transform: translate(2px, 0) rotate(8deg); }
-  34% { transform: translate(0, -7px) rotate(-120deg); }
-  44% { transform: translate(0, 1px) rotate(-360deg); }
-  50% { transform: translate(0, -1px) rotate(-356deg); }
+  6% { transform: translate(-1px, -2px) rotate(-18deg); }
+  12% { transform: translate(1px, 0) rotate(14deg); }
+  18% { transform: translate(-1px, -1px) rotate(-12deg); }
+  24% { transform: translate(0, 0) rotate(0deg); }
+  38% { transform: translate(calc(var(--ecart) / 2), -6px) rotate(-180deg); }
+  50% { transform: translate(var(--ecart), 0) rotate(-360deg); }
+  62% { transform: translate(var(--ecart), 0) rotate(-360deg); }
+  76% { transform: translate(calc(var(--ecart) / 2), -4px) rotate(-540deg); }
+  88%, 100% { transform: translate(0, 0) rotate(-720deg); }
+}
+@keyframes de-b {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  6% { transform: translate(1px, -1px) rotate(16deg); }
+  12% { transform: translate(-1px, -2px) rotate(-14deg); }
+  18% { transform: translate(1px, 0) rotate(10deg); }
+  24% { transform: translate(0, 0) rotate(0deg); }
+  38% { transform: translate(calc(var(--ecart) / -2), 3px) rotate(150deg); }
+  50% { transform: translate(calc(var(--ecart) * -1), 0) rotate(270deg); }
+  62% { transform: translate(calc(var(--ecart) * -1), 0) rotate(270deg); }
+  76% { transform: translate(calc(var(--ecart) / -2), 2px) rotate(400deg); }
+  88%, 100% { transform: translate(0, 0) rotate(360deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn.btn-corail::after, .btn.btn-encours::after, svg.lucide-dices { animation: none; }
+  .btn.btn-corail::after, .btn.btn-encours::after, .des-lances svg { animation: none; }
   .btn.btn-corail::after, .btn.btn-encours::after { display: none; }
 }

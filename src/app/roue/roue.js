@@ -3,7 +3,8 @@ import CouvertureTome from '@/components/CouvertureTome';
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Dices, Compass, BookOpen, Pencil, Map, Check, Search, Plus, X } from 'lucide-react';
+import { ArrowLeft, Compass, BookOpen, Pencil, Map, Check, Search, Plus, X } from 'lucide-react';
+import Dices from '@/components/DesLances';
 import AvisPagesCozy from '@/components/AvisPagesCozy';
 import { TYPES_COLORIAGE } from '@/lib/typesColoriage';
 

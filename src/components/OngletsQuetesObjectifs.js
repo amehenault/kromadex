@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
-import { Dices, Target } from 'lucide-react';
+import { Target } from 'lucide-react';
+import Dices from '@/components/DesLances';
 import QuetesDuDestin from './QuetesDuDestin';
 import ObjectifsPerso from './ObjectifsPerso';
 

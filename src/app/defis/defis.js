@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Trophy, Grid3x3, Users, Compass, Swords, Gavel, Dices, Sparkles } from 'lucide-react';
+import { ArrowLeft, Trophy, Grid3x3, Users, Compass, Swords, Gavel, Sparkles } from 'lucide-react';
+import Dices from '@/components/DesLances';
 import CarteDefi from './carteDefi';
 import Bingo from './bingo';
 import DefisGroupe from './defisGroupe';

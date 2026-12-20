@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, Flame, CalendarCheck, Heart, MessageCircle, Users, Trophy, Grid3x3, BookOpen, Sparkles, History, Lock, Compass, Swords, Dices, Paintbrush } from 'lucide-react';
+import { ArrowLeft, Flame, CalendarCheck, Heart, MessageCircle, Users, Trophy, Grid3x3, BookOpen, Sparkles, History, Lock, Compass, Swords, Paintbrush } from 'lucide-react';
+import Dices from '@/components/DesLances';
 import { NOMS_AVENTURES } from '@/lib/activites';
 import { abonnementDe, JOURS_STATS_GRATUIT } from '@/lib/abonnement';
 import { sql } from '@/lib/db';

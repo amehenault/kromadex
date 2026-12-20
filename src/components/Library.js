@@ -236,7 +236,7 @@ export default function Library({ pages = [] }) {
         <LegendeRaretes regles={{ commune: 'difficulté 0 à 3', rare: 'difficulté 4', precieuse: 'difficulté 5' }} />
         <div className="grille grille-cartes">
           {listePropre.map((p) => (
-            <CarteCollection key={p.id} href={`/pages/${p.id}`} serie="coloriage" numero={numeros.get(p.id)} total={elements.length}
+            <CarteCollection key={p.id} href={`/pages/${p.id}`} serie="coloriage" numero={p.page_no || numeros.get(p.id)} total={p.page_no ? p.nb_pages : elements.length}
               rarete={p.difficulty >= 5 ? 'precieuse' : p.difficulty >= 4 ? 'rare' : 'commune'}
               nom={p.title || p.titre || 'Sans titre'}
               stat={p.difficulty > 0 ? <><Star aria-label="Difficulté" fill="currentColor" /> {p.difficulty}</> : null}

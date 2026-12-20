@@ -13,7 +13,7 @@ export default function CarteCollection({ href, serie = 'coloriage', nom, stat, 
   const r = RARETES[rarete] || RARETES.commune;
   return (
     <Link href={href} className={`carte-collection rarete-${rarete}`}
-      aria-label={`${nom}, carte ${numero} sur ${total}, ${r.nom}`}>
+      aria-label={`${nom}, ${serie === 'coloriage' ? 'page' : 'carte'} ${numero}${total ? ` sur ${total}` : ''}, ${r.nom}`}>
       <span className="cc-interieur">
         <span className="cc-tete">
           <b className="cc-nom">{nom}</b>
@@ -30,7 +30,7 @@ export default function CarteCollection({ href, serie = 'coloriage', nom, stat, 
         ))}
         {texte && <span className="cc-texte">{texte}</span>}
         <span className="cc-pied">
-          <span>{numero}/{total}</span>
+          <span>{total ? `${numero}/${total}` : numero}</span>
           <span className="cc-rarete" aria-hidden="true">{r.symbole}</span>
         </span>
       </span>

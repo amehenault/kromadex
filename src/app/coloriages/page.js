@@ -14,6 +14,8 @@ export default async function MesColoriages() {
 
   const pages = await sql`
     SELECT p.id, p.title, p.tome, p.page_no, p.memo, p.codes, p.difficulty, p.rating, p.image_type IS NOT NULL AS has_image, OCTET_LENGTH(p.image_b64) AS img_size,
+           COALESCE((SELECT t.nb_pages FROM tomes_perso t WHERE t.user_id = ${String(user.id)} AND lower(t.nom) = lower(p.tome) AND t.nb_pages > 0 LIMIT 1),
+                    (SELECT c.nb_pages FROM tome_catalog c WHERE lower(c.nom) = lower(p.tome) AND c.nb_pages > 0 LIMIT 1)) AS nb_pages,
            p.mots_cles || ARRAY(
              SELECT m.mot FROM mots_cles m JOIN tome_catalog c ON c.id = m.tome_id
              WHERE lower(c.nom) = lower(p.tome) AND (m.page_no = ANY(string_to_array(p.page_no, '-')) OR m.page_no = '')) AS mots

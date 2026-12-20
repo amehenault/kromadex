@@ -232,7 +232,7 @@ export default function Palettes() {
           {suggestions.map((p, i) => {
             const enPacks = { ...p, packs: packsChoisis, ...themeSuggestion };
             return (
-              <div key={i} className="carte" style={{ display: 'flex', flexDirection: 'column', gap: '8px', margin: 0 }}>
+              <div key={i} className="carte carte-palette" style={{ display: 'flex', flexDirection: 'column', gap: '8px', margin: 0 }}>
                 <b style={{ textTransform: 'capitalize' }}>{p.nom}</b>
                 <Bandes couleurs={p.couleurs} />
                 <Codes codes={codesPour(p.couleurs, packsChoisis, crayons)} nomsPacks={nomsDe(packsChoisis)} />
@@ -258,7 +258,7 @@ export default function Palettes() {
           {!mes.length && <p style={{ color: 'var(--texte-secondaire)', margin: 0 }}>Aucune palette enregistrée pour l’instant.</p>}
           {mes.length > 0 && !filtrer(mes).length && <p style={{ color: 'var(--texte-secondaire)', margin: 0 }}>Aucune palette {nomFiltre} pour l’instant.</p>}
           {filtrer(mes).map((p) => (
-            <div key={p.id} className="carte" style={{ display: 'flex', flexDirection: 'column', gap: '8px', margin: 0 }}>
+            <div key={p.id} className="carte carte-palette" style={{ display: 'flex', flexDirection: 'column', gap: '8px', margin: 0 }}>
               <b style={{ overflowWrap: 'anywhere' }}>{p.nom || 'Sans titre'}{p.partagee ? ', partagée' : ''}</b>
               <Etiquettes p={p} />
               <Bandes couleurs={p.couleurs} />
@@ -286,7 +286,7 @@ export default function Palettes() {
           {!communaute.length && <p style={{ color: 'var(--texte-secondaire)', margin: 0 }}>Aucune palette partagée pour l’instant. Partage la tienne depuis Mes palettes.</p>}
           {communaute.length > 0 && !filtrer(communaute).length && <p style={{ color: 'var(--texte-secondaire)', margin: 0 }}>Aucune palette {nomFiltre} partagée pour l’instant.</p>}
           {filtrer(communaute).map((p) => (
-            <div key={p.id} className="carte" style={{ display: 'flex', flexDirection: 'column', gap: '8px', margin: 0 }}>
+            <div key={p.id} className="carte carte-palette" style={{ display: 'flex', flexDirection: 'column', gap: '8px', margin: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Link href={`/membre/${p.auteur_id}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'inherit', flex: 1, minWidth: 0, minHeight: '44px' }}>
                   <Avatar x={{ user_id: p.auteur_id, a_avatar: p.a_avatar, avatar_maj: p.avatar_maj }} taille={28} />

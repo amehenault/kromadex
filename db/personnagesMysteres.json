@@ -1,0 +1,5900 @@
+[
+ {
+  "nom": "Abu",
+  "univers": "Aladdin",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 203,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Aladdin",
+  "univers": "Aladdin",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 95,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Génie",
+  "univers": "Aladdin",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Iago",
+  "univers": "Aladdin",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Jafar",
+  "univers": "Aladdin",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 66,
+    "source": "nomme"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 95,
+    "source": "nomme"
+   },
+   {
+    "id": 249,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Jasmine",
+  "univers": "Aladdin",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 82,
+    "source": "nomme"
+   },
+   {
+    "id": 105,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Le Sultan",
+  "univers": "Aladdin",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Le Tapis",
+  "univers": "Aladdin",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Rajah",
+  "univers": "Aladdin",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Alice",
+  "univers": "Alice au pays des merveilles",
+  "livres": [
+   {
+    "id": 3,
+    "source": "nomme"
+   },
+   {
+    "id": 69,
+    "source": "film"
+   },
+   {
+    "id": 70,
+    "source": "film"
+   },
+   {
+    "id": 75,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "La Reine de cœur",
+  "univers": "Alice au pays des merveilles",
+  "livres": [
+   {
+    "id": 69,
+    "source": "film"
+   },
+   {
+    "id": 70,
+    "source": "film"
+   },
+   {
+    "id": 75,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Le Chapelier fou",
+  "univers": "Alice au pays des merveilles",
+  "livres": [
+   {
+    "id": 69,
+    "source": "film"
+   },
+   {
+    "id": 70,
+    "source": "film"
+   },
+   {
+    "id": 75,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Le Chat du Cheshire",
+  "univers": "Alice au pays des merveilles",
+  "livres": [
+   {
+    "id": 69,
+    "source": "film"
+   },
+   {
+    "id": 70,
+    "source": "film"
+   },
+   {
+    "id": 75,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Le Lapin blanc",
+  "univers": "Alice au pays des merveilles",
+  "livres": [
+   {
+    "id": 69,
+    "source": "film"
+   },
+   {
+    "id": 70,
+    "source": "film"
+   },
+   {
+    "id": 75,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Anastasia",
+  "univers": "Anastasia",
+  "livres": [
+   {
+    "id": 149,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Bartok",
+  "univers": "Anastasia",
+  "livres": [
+   {
+    "id": 149,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Dimitri",
+  "univers": "Anastasia",
+  "livres": [
+   {
+    "id": 149,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Raspoutine",
+  "univers": "Anastasia",
+  "livres": [
+   {
+    "id": 149,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Abraracourcix",
+  "univers": "Astérix",
+  "livres": [
+   {
+    "id": 158,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Assurancetourix",
+  "univers": "Astérix",
+  "livres": [
+   {
+    "id": 158,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Astérix",
+  "univers": "Astérix",
+  "livres": [
+   {
+    "id": 158,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Falbala",
+  "univers": "Astérix",
+  "livres": [
+   {
+    "id": 158,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Idéfix",
+  "univers": "Astérix",
+  "livres": [
+   {
+    "id": 158,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Jules César",
+  "univers": "Astérix",
+  "livres": [
+   {
+    "id": 158,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Obélix",
+  "univers": "Astérix",
+  "livres": [
+   {
+    "id": 158,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Panoramix",
+  "univers": "Astérix",
+  "livres": [
+   {
+    "id": 158,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Kida",
+  "univers": "Atlantide, l'empire perdu",
+  "livres": [
+   {
+    "id": 90,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Milo",
+  "univers": "Atlantide, l'empire perdu",
+  "livres": [
+   {
+    "id": 90,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Bambi",
+  "univers": "Bambi",
+  "livres": [
+   {
+    "id": 4,
+    "source": "nomme"
+   },
+   {
+    "id": 286,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Panpan",
+  "univers": "Bambi",
+  "livres": [
+   {
+    "id": 50,
+    "source": "nomme"
+   },
+   {
+    "id": 100,
+    "source": "nomme"
+   },
+   {
+    "id": 126,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Barbie",
+  "univers": "Barbie",
+  "livres": [
+   {
+    "id": 160,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Ken",
+  "univers": "Barbie",
+  "livres": [
+   {
+    "id": 160,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Atchoum",
+  "univers": "Blanche-Neige et les Sept Nains",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Blanche-Neige",
+  "univers": "Blanche-Neige et les Sept Nains",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 60,
+    "source": "nomme"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 82,
+    "source": "nomme"
+   },
+   {
+    "id": 88,
+    "source": "nomme"
+   },
+   {
+    "id": 89,
+    "source": "nomme"
+   },
+   {
+    "id": 108,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Dormeur",
+  "univers": "Blanche-Neige et les Sept Nains",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Grincheux",
+  "univers": "Blanche-Neige et les Sept Nains",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Joyeux",
+  "univers": "Blanche-Neige et les Sept Nains",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "La Méchante Reine",
+  "univers": "Blanche-Neige et les Sept Nains",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 193,
+    "source": "nomme"
+   },
+   {
+    "id": 249,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Prof",
+  "univers": "Blanche-Neige et les Sept Nains",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Simplet",
+  "univers": "Blanche-Neige et les Sept Nains",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Timide",
+  "univers": "Blanche-Neige et les Sept Nains",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Bill",
+  "univers": "Boule et Bill",
+  "livres": [
+   {
+    "id": 49,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Boule",
+  "univers": "Boule et Bill",
+  "livres": [
+   {
+    "id": 49,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Caroline",
+  "univers": "Boule et Bill",
+  "livres": [
+   {
+    "id": 49,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Flash McQueen",
+  "univers": "Cars",
+  "livres": [
+   {
+    "id": 67,
+    "source": "nomme"
+   },
+   {
+    "id": 83,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Martin",
+  "univers": "Cars",
+  "livres": [
+   {
+    "id": 83,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Cendrillon",
+  "univers": "Cendrillon",
+  "livres": [
+   {
+    "id": 56,
+    "source": "nomme"
+   },
+   {
+    "id": 75,
+    "source": "film"
+   },
+   {
+    "id": 88,
+    "source": "nomme"
+   },
+   {
+    "id": 89,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Gus",
+  "univers": "Cendrillon",
+  "livres": [
+   {
+    "id": 75,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Jaq",
+  "univers": "Cendrillon",
+  "livres": [
+   {
+    "id": 75,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "La Fée Marraine",
+  "univers": "Cendrillon",
+  "livres": [
+   {
+    "id": 75,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Le Prince Charmant",
+  "univers": "Cendrillon",
+  "livres": [
+   {
+    "id": 75,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Lucifer",
+  "univers": "Cendrillon",
+  "livres": [
+   {
+    "id": 54,
+    "source": "nomme"
+   },
+   {
+    "id": 75,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Miguel",
+  "univers": "Coco",
+  "livres": [
+   {
+    "id": 53,
+    "source": "nomme"
+   },
+   {
+    "id": 87,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Astrid",
+  "univers": "Dragons",
+  "livres": [
+   {
+    "id": 186,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Bouledogre",
+  "univers": "Dragons",
+  "livres": [
+   {
+    "id": 186,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Harold",
+  "univers": "Dragons",
+  "livres": [
+   {
+    "id": 186,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Kognedur",
+  "univers": "Dragons",
+  "livres": [
+   {
+    "id": 186,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Kranedur",
+  "univers": "Dragons",
+  "livres": [
+   {
+    "id": 186,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Krokmou",
+  "univers": "Dragons",
+  "livres": [
+   {
+    "id": 186,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Rustik",
+  "univers": "Dragons",
+  "livres": [
+   {
+    "id": 186,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Stoïck",
+  "univers": "Dragons",
+  "livres": [
+   {
+    "id": 186,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Varek",
+  "univers": "Dragons",
+  "livres": [
+   {
+    "id": 186,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Dumbo",
+  "univers": "Dumbo",
+  "livres": [
+   {
+    "id": 3,
+    "source": "nomme"
+   },
+   {
+    "id": 4,
+    "source": "nomme"
+   },
+   {
+    "id": 54,
+    "source": "nomme"
+   },
+   {
+    "id": 100,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Barley",
+  "univers": "En avant",
+  "livres": [
+   {
+    "id": 84,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Ian",
+  "univers": "En avant",
+  "livres": [
+   {
+    "id": 84,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "La Manticore",
+  "univers": "En avant",
+  "livres": [
+   {
+    "id": 58,
+    "source": "nomme"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Abuela Alma",
+  "univers": "Encanto",
+  "livres": [
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 67,
+    "source": "film"
+   },
+   {
+    "id": 86,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Bruno",
+  "univers": "Encanto",
+  "livres": [
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 67,
+    "source": "film"
+   },
+   {
+    "id": 86,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Isabela",
+  "univers": "Encanto",
+  "livres": [
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 67,
+    "source": "film"
+   },
+   {
+    "id": 86,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Luisa",
+  "univers": "Encanto",
+  "livres": [
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 67,
+    "source": "film"
+   },
+   {
+    "id": 86,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Mirabel",
+  "univers": "Encanto",
+  "livres": [
+   {
+    "id": 3,
+    "source": "nomme"
+   },
+   {
+    "id": 51,
+    "source": "nomme"
+   },
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 66,
+    "source": "nomme"
+   },
+   {
+    "id": 67,
+    "source": "film"
+   },
+   {
+    "id": 86,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Kenai",
+  "univers": "Frère des ours",
+  "livres": [
+   {
+    "id": 64,
+    "source": "film"
+   },
+   {
+    "id": 76,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Koda",
+  "univers": "Frère des ours",
+  "livres": [
+   {
+    "id": 64,
+    "source": "film"
+   },
+   {
+    "id": 76,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Hadès",
+  "univers": "Hercule",
+  "livres": [
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 199,
+    "source": "nomme"
+   },
+   {
+    "id": 205,
+    "source": "film"
+   },
+   {
+    "id": 249,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Hercule",
+  "univers": "Hercule",
+  "livres": [
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 205,
+    "source": "film"
+   },
+   {
+    "id": 6156,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Mégara",
+  "univers": "Hercule",
+  "livres": [
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 205,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Panique",
+  "univers": "Hercule",
+  "livres": [
+   {
+    "id": 58,
+    "source": "nomme"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 205,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Pégase",
+  "univers": "Hercule",
+  "livres": [
+   {
+    "id": 50,
+    "source": "nomme"
+   },
+   {
+    "id": 56,
+    "source": "nomme"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 205,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Peine",
+  "univers": "Hercule",
+  "livres": [
+   {
+    "id": 58,
+    "source": "nomme"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 205,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Philoctète",
+  "univers": "Hercule",
+  "livres": [
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 205,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Kronk",
+  "univers": "Kuzco, l'empereur mégalo",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 95,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Kuzco",
+  "univers": "Kuzco, l'empereur mégalo",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 95,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Pacha",
+  "univers": "Kuzco, l'empereur mégalo",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Yzma",
+  "univers": "Kuzco, l'empereur mégalo",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Diego",
+  "univers": "L'Âge de glace",
+  "livres": [
+   {
+    "id": 214,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Manny",
+  "univers": "L'Âge de glace",
+  "livres": [
+   {
+    "id": 214,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Scrat",
+  "univers": "L'Âge de glace",
+  "livres": [
+   {
+    "id": 214,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Sid",
+  "univers": "L'Âge de glace",
+  "livres": [
+   {
+    "id": 214,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Aurore",
+  "univers": "La Belle au bois dormant",
+  "livres": [
+   {
+    "id": 5,
+    "source": "nomme"
+   },
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 82,
+    "source": "nomme"
+   },
+   {
+    "id": 86,
+    "source": "nomme"
+   },
+   {
+    "id": 88,
+    "source": "nomme"
+   },
+   {
+    "id": 89,
+    "source": "nomme"
+   },
+   {
+    "id": 199,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Flora",
+  "univers": "La Belle au bois dormant",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Le Prince Philippe",
+  "univers": "La Belle au bois dormant",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 78,
+    "source": "nomme"
+   },
+   {
+    "id": 87,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Maléfique",
+  "univers": "La Belle au bois dormant",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 58,
+    "source": "nomme"
+   },
+   {
+    "id": 60,
+    "source": "nomme"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 249,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Pâquerette",
+  "univers": "La Belle au bois dormant",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Pimprenelle",
+  "univers": "La Belle au bois dormant",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Belle",
+  "univers": "La Belle et la Bête",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 51,
+    "source": "nomme"
+   },
+   {
+    "id": 60,
+    "source": "nomme"
+   },
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 88,
+    "source": "nomme"
+   },
+   {
+    "id": 95,
+    "source": "nomme"
+   },
+   {
+    "id": 129,
+    "source": "nomme"
+   },
+   {
+    "id": 215,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Big Ben",
+  "univers": "La Belle et la Bête",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 215,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Gaston",
+  "univers": "La Belle et la Bête",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 95,
+    "source": "nomme"
+   },
+   {
+    "id": 215,
+    "source": "titre"
+   },
+   {
+    "id": 249,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "La Bête",
+  "univers": "La Belle et la Bête",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 87,
+    "source": "nomme"
+   },
+   {
+    "id": 129,
+    "source": "nomme"
+   },
+   {
+    "id": 215,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Le Fou",
+  "univers": "La Belle et la Bête",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 215,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Lumière",
+  "univers": "La Belle et la Bête",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 215,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Maurice",
+  "univers": "La Belle et la Bête",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 215,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Mrs Samovar",
+  "univers": "La Belle et la Bête",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 215,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Zip",
+  "univers": "La Belle et la Bête",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 215,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Clochard",
+  "univers": "La Belle et le Clochard",
+  "livres": [
+   {
+    "id": 57,
+    "source": "nomme"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 75,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Lady",
+  "univers": "La Belle et le Clochard",
+  "livres": [
+   {
+    "id": 57,
+    "source": "nomme"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 75,
+    "source": "film"
+   },
+   {
+    "id": 94,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Ariel",
+  "univers": "La Petite Sirène",
+  "livres": [
+   {
+    "id": 3,
+    "source": "nomme"
+   },
+   {
+    "id": 64,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 77,
+    "source": "nomme"
+   },
+   {
+    "id": 88,
+    "source": "nomme"
+   },
+   {
+    "id": 90,
+    "source": "film"
+   },
+   {
+    "id": 105,
+    "source": "nomme"
+   },
+   {
+    "id": 217,
+    "source": "titre"
+   },
+   {
+    "id": 220,
+    "source": "nomme"
+   },
+   {
+    "id": 280,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Éric",
+  "univers": "La Petite Sirène",
+  "livres": [
+   {
+    "id": 64,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 67,
+    "source": "nomme"
+   },
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 77,
+    "source": "nomme"
+   },
+   {
+    "id": 90,
+    "source": "film"
+   },
+   {
+    "id": 217,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Eurêka",
+  "univers": "La Petite Sirène",
+  "livres": [
+   {
+    "id": 64,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 90,
+    "source": "film"
+   },
+   {
+    "id": 217,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Flotsam",
+  "univers": "La Petite Sirène",
+  "livres": [
+   {
+    "id": 64,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 90,
+    "source": "film"
+   },
+   {
+    "id": 217,
+    "source": "titre"
+   },
+   {
+    "id": 249,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Jetsam",
+  "univers": "La Petite Sirène",
+  "livres": [
+   {
+    "id": 64,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 90,
+    "source": "film"
+   },
+   {
+    "id": 217,
+    "source": "titre"
+   },
+   {
+    "id": 249,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Le Roi Triton",
+  "univers": "La Petite Sirène",
+  "livres": [
+   {
+    "id": 64,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 90,
+    "source": "film"
+   },
+   {
+    "id": 217,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Polochon",
+  "univers": "La Petite Sirène",
+  "livres": [
+   {
+    "id": 64,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 90,
+    "source": "film"
+   },
+   {
+    "id": 217,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Sébastien",
+  "univers": "La Petite Sirène",
+  "livres": [
+   {
+    "id": 64,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 90,
+    "source": "film"
+   },
+   {
+    "id": 217,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Ursula",
+  "univers": "La Petite Sirène",
+  "livres": [
+   {
+    "id": 64,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 90,
+    "source": "film"
+   },
+   {
+    "id": 217,
+    "source": "titre"
+   },
+   {
+    "id": 249,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Jim Hawkins",
+  "univers": "La Planète au trésor",
+  "livres": [
+   {
+    "id": 66,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Louis",
+  "univers": "La Princesse et la Grenouille",
+  "livres": [
+   {
+    "id": 75,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Naveen",
+  "univers": "La Princesse et la Grenouille",
+  "livres": [
+   {
+    "id": 75,
+    "source": "film"
+   },
+   {
+    "id": 87,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Ray",
+  "univers": "La Princesse et la Grenouille",
+  "livres": [
+   {
+    "id": 75,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Tiana",
+  "univers": "La Princesse et la Grenouille",
+  "livres": [
+   {
+    "id": 3,
+    "source": "nomme"
+   },
+   {
+    "id": 75,
+    "source": "film"
+   },
+   {
+    "id": 82,
+    "source": "nomme"
+   },
+   {
+    "id": 88,
+    "source": "nomme"
+   },
+   {
+    "id": 89,
+    "source": "nomme"
+   },
+   {
+    "id": 280,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Anna",
+  "univers": "La Reine des Neiges",
+  "livres": [
+   {
+    "id": 3,
+    "source": "nomme"
+   },
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 70,
+    "source": "film"
+   },
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 78,
+    "source": "film"
+   },
+   {
+    "id": 6156,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Elsa",
+  "univers": "La Reine des Neiges",
+  "livres": [
+   {
+    "id": 51,
+    "source": "nomme"
+   },
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 63,
+    "source": "nomme"
+   },
+   {
+    "id": 70,
+    "source": "film"
+   },
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 78,
+    "source": "film"
+   },
+   {
+    "id": 6156,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Hans",
+  "univers": "La Reine des Neiges",
+  "livres": [
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 70,
+    "source": "film"
+   },
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 78,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Kristoff",
+  "univers": "La Reine des Neiges",
+  "livres": [
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 70,
+    "source": "film"
+   },
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 78,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Olaf",
+  "univers": "La Reine des Neiges",
+  "livres": [
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 63,
+    "source": "nomme"
+   },
+   {
+    "id": 70,
+    "source": "film"
+   },
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 78,
+    "source": "film"
+   },
+   {
+    "id": 286,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Sven",
+  "univers": "La Reine des Neiges",
+  "livres": [
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 70,
+    "source": "film"
+   },
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 78,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Carl",
+  "univers": "Là-haut",
+  "livres": [
+   {
+    "id": 53,
+    "source": "film"
+   },
+   {
+    "id": 83,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   },
+   {
+    "id": 129,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Doug",
+  "univers": "Là-haut",
+  "livres": [
+   {
+    "id": 53,
+    "source": "film"
+   },
+   {
+    "id": 83,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Ellie",
+  "univers": "Là-haut",
+  "livres": [
+   {
+    "id": 51,
+    "source": "nomme"
+   },
+   {
+    "id": 53,
+    "source": "film"
+   },
+   {
+    "id": 83,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   },
+   {
+    "id": 129,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Russell",
+  "univers": "Là-haut",
+  "livres": [
+   {
+    "id": 53,
+    "source": "film"
+   },
+   {
+    "id": 83,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Frollo",
+  "univers": "Le Bossu de Notre-Dame",
+  "livres": [
+   {
+    "id": 66,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Bagheera",
+  "univers": "Le Livre de la jungle",
+  "livres": [
+   {
+    "id": 5,
+    "source": "nomme"
+   },
+   {
+    "id": 55,
+    "source": "nomme"
+   },
+   {
+    "id": 69,
+    "source": "film"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 110,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Baloo",
+  "univers": "Le Livre de la jungle",
+  "livres": [
+   {
+    "id": 69,
+    "source": "film"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 78,
+    "source": "nomme"
+   },
+   {
+    "id": 110,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Kaa",
+  "univers": "Le Livre de la jungle",
+  "livres": [
+   {
+    "id": 5,
+    "source": "nomme"
+   },
+   {
+    "id": 69,
+    "source": "film"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 108,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Le Roi Louie",
+  "univers": "Le Livre de la jungle",
+  "livres": [
+   {
+    "id": 69,
+    "source": "film"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Mowgli",
+  "univers": "Le Livre de la jungle",
+  "livres": [
+   {
+    "id": 69,
+    "source": "film"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 107,
+    "source": "nomme"
+   },
+   {
+    "id": 6157,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Shere Khan",
+  "univers": "Le Livre de la jungle",
+  "livres": [
+   {
+    "id": 55,
+    "source": "nomme"
+   },
+   {
+    "id": 69,
+    "source": "film"
+   },
+   {
+    "id": 74,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Dory",
+  "univers": "Le Monde de Nemo",
+  "livres": [
+   {
+    "id": 54,
+    "source": "nomme"
+   },
+   {
+    "id": 64,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Marin",
+  "univers": "Le Monde de Nemo",
+  "livres": [
+   {
+    "id": 64,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Nemo",
+  "univers": "Le Monde de Nemo",
+  "livres": [
+   {
+    "id": 50,
+    "source": "nomme"
+   },
+   {
+    "id": 64,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   },
+   {
+    "id": 90,
+    "source": "nomme"
+   },
+   {
+    "id": 107,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Kiara",
+  "univers": "Le Roi Lion",
+  "livres": [
+   {
+    "id": 69,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 218,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Kovu",
+  "univers": "Le Roi Lion",
+  "livres": [
+   {
+    "id": 69,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 218,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Mufasa",
+  "univers": "Le Roi Lion",
+  "livres": [
+   {
+    "id": 69,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 218,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Nala",
+  "univers": "Le Roi Lion",
+  "livres": [
+   {
+    "id": 4,
+    "source": "nomme"
+   },
+   {
+    "id": 69,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 218,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Pumbaa",
+  "univers": "Le Roi Lion",
+  "livres": [
+   {
+    "id": 69,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 218,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Rafiki",
+  "univers": "Le Roi Lion",
+  "livres": [
+   {
+    "id": 69,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 218,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Scar",
+  "univers": "Le Roi Lion",
+  "livres": [
+   {
+    "id": 69,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 218,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Simba",
+  "univers": "Le Roi Lion",
+  "livres": [
+   {
+    "id": 3,
+    "source": "nomme"
+   },
+   {
+    "id": 4,
+    "source": "nomme"
+   },
+   {
+    "id": 50,
+    "source": "nomme"
+   },
+   {
+    "id": 68,
+    "source": "nomme"
+   },
+   {
+    "id": 69,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 97,
+    "source": "nomme"
+   },
+   {
+    "id": 105,
+    "source": "nomme"
+   },
+   {
+    "id": 218,
+    "source": "titre"
+   },
+   {
+    "id": 6157,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Timon",
+  "univers": "Le Roi Lion",
+  "livres": [
+   {
+    "id": 69,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 97,
+    "source": "nomme"
+   },
+   {
+    "id": 218,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Zazu",
+  "univers": "Le Roi Lion",
+  "livres": [
+   {
+    "id": 69,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 218,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Arlo",
+  "univers": "Le Voyage d'Arlo",
+  "livres": [
+   {
+    "id": 66,
+    "source": "nomme"
+   },
+   {
+    "id": 83,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Spot",
+  "univers": "Le Voyage d'Arlo",
+  "livres": [
+   {
+    "id": 83,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Cruella d'Enfer",
+  "univers": "Les 101 Dalmatiens",
+  "livres": [
+   {
+    "id": 60,
+    "source": "nomme"
+   },
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 69,
+    "source": "film"
+   },
+   {
+    "id": 199,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Perdita",
+  "univers": "Les 101 Dalmatiens",
+  "livres": [
+   {
+    "id": 57,
+    "source": "nomme"
+   },
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 69,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Pongo",
+  "univers": "Les 101 Dalmatiens",
+  "livres": [
+   {
+    "id": 57,
+    "source": "nomme"
+   },
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 69,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Berlioz",
+  "univers": "Les Aristochats",
+  "livres": [
+   {
+    "id": 55,
+    "source": "nomme"
+   },
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 75,
+    "source": "film"
+   },
+   {
+    "id": 78,
+    "source": "film"
+   },
+   {
+    "id": 92,
+    "source": "film"
+   },
+   {
+    "id": 205,
+    "source": "film"
+   },
+   {
+    "id": 220,
+    "source": "film"
+   },
+   {
+    "id": 6156,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Duchesse",
+  "univers": "Les Aristochats",
+  "livres": [
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 75,
+    "source": "film"
+   },
+   {
+    "id": 78,
+    "source": "film"
+   },
+   {
+    "id": 92,
+    "source": "film"
+   },
+   {
+    "id": 205,
+    "source": "film"
+   },
+   {
+    "id": 220,
+    "source": "film"
+   },
+   {
+    "id": 6156,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Marie",
+  "univers": "Les Aristochats",
+  "livres": [
+   {
+    "id": 55,
+    "source": "nomme"
+   },
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 75,
+    "source": "film"
+   },
+   {
+    "id": 78,
+    "source": "film"
+   },
+   {
+    "id": 92,
+    "source": "film"
+   },
+   {
+    "id": 100,
+    "source": "nomme"
+   },
+   {
+    "id": 205,
+    "source": "film"
+   },
+   {
+    "id": 220,
+    "source": "film"
+   },
+   {
+    "id": 6156,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Thomas O'Malley",
+  "univers": "Les Aristochats",
+  "livres": [
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 75,
+    "source": "film"
+   },
+   {
+    "id": 78,
+    "source": "film"
+   },
+   {
+    "id": 92,
+    "source": "film"
+   },
+   {
+    "id": 205,
+    "source": "film"
+   },
+   {
+    "id": 220,
+    "source": "film"
+   },
+   {
+    "id": 6156,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Toulouse",
+  "univers": "Les Aristochats",
+  "livres": [
+   {
+    "id": 55,
+    "source": "nomme"
+   },
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 75,
+    "source": "film"
+   },
+   {
+    "id": 78,
+    "source": "film"
+   },
+   {
+    "id": 92,
+    "source": "film"
+   },
+   {
+    "id": 205,
+    "source": "film"
+   },
+   {
+    "id": 220,
+    "source": "film"
+   },
+   {
+    "id": 6156,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Edna Mode",
+  "univers": "Les Indestructibles",
+  "livres": [
+   {
+    "id": 53,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 83,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   },
+   {
+    "id": 87,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Elastigirl",
+  "univers": "Les Indestructibles",
+  "livres": [
+   {
+    "id": 53,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 83,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   },
+   {
+    "id": 87,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Flèche",
+  "univers": "Les Indestructibles",
+  "livres": [
+   {
+    "id": 53,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 83,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   },
+   {
+    "id": 87,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Frozone",
+  "univers": "Les Indestructibles",
+  "livres": [
+   {
+    "id": 53,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 83,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   },
+   {
+    "id": 87,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Jack-Jack",
+  "univers": "Les Indestructibles",
+  "livres": [
+   {
+    "id": 53,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 83,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   },
+   {
+    "id": 87,
+    "source": "film"
+   },
+   {
+    "id": 6156,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "M. Indestructible",
+  "univers": "Les Indestructibles",
+  "livres": [
+   {
+    "id": 53,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 83,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   },
+   {
+    "id": 87,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Violette",
+  "univers": "Les Indestructibles",
+  "livres": [
+   {
+    "id": 53,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 83,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   },
+   {
+    "id": 87,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Ralph",
+  "univers": "Les Mondes de Ralph",
+  "livres": [
+   {
+    "id": 66,
+    "source": "nomme"
+   },
+   {
+    "id": 70,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Vanellope",
+  "univers": "Les Mondes de Ralph",
+  "livres": [
+   {
+    "id": 4,
+    "source": "nomme"
+   },
+   {
+    "id": 70,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Azraël",
+  "univers": "Les Schtroumpfs",
+  "livres": [
+   {
+    "id": 43,
+    "source": "titre"
+   },
+   {
+    "id": 287,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Gargamel",
+  "univers": "Les Schtroumpfs",
+  "livres": [
+   {
+    "id": 43,
+    "source": "titre"
+   },
+   {
+    "id": 287,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Grand Schtroumpf",
+  "univers": "Les Schtroumpfs",
+  "livres": [
+   {
+    "id": 43,
+    "source": "titre"
+   },
+   {
+    "id": 287,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Schtroumpf à lunettes",
+  "univers": "Les Schtroumpfs",
+  "livres": [
+   {
+    "id": 43,
+    "source": "titre"
+   },
+   {
+    "id": 287,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Schtroumpf costaud",
+  "univers": "Les Schtroumpfs",
+  "livres": [
+   {
+    "id": 43,
+    "source": "titre"
+   },
+   {
+    "id": 287,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Schtroumpf grognon",
+  "univers": "Les Schtroumpfs",
+  "livres": [
+   {
+    "id": 43,
+    "source": "titre"
+   },
+   {
+    "id": 287,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Schtroumpfette",
+  "univers": "Les Schtroumpfs",
+  "livres": [
+   {
+    "id": 43,
+    "source": "titre"
+   },
+   {
+    "id": 287,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Angel",
+  "univers": "Lilo & Stitch",
+  "livres": [
+   {
+    "id": 7,
+    "source": "titre"
+   },
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 139,
+    "source": "nomme"
+   },
+   {
+    "id": 238,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Jumba",
+  "univers": "Lilo & Stitch",
+  "livres": [
+   {
+    "id": 7,
+    "source": "titre"
+   },
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 238,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Lilo",
+  "univers": "Lilo & Stitch",
+  "livres": [
+   {
+    "id": 3,
+    "source": "nomme"
+   },
+   {
+    "id": 4,
+    "source": "nomme"
+   },
+   {
+    "id": 7,
+    "source": "titre"
+   },
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 66,
+    "source": "nomme"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 86,
+    "source": "nomme"
+   },
+   {
+    "id": 97,
+    "source": "nomme"
+   },
+   {
+    "id": 108,
+    "source": "nomme"
+   },
+   {
+    "id": 139,
+    "source": "nomme"
+   },
+   {
+    "id": 238,
+    "source": "titre"
+   },
+   {
+    "id": 6157,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Nani",
+  "univers": "Lilo & Stitch",
+  "livres": [
+   {
+    "id": 7,
+    "source": "titre"
+   },
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 238,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Pikly",
+  "univers": "Lilo & Stitch",
+  "livres": [
+   {
+    "id": 7,
+    "source": "titre"
+   },
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 238,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Stitch",
+  "univers": "Lilo & Stitch",
+  "livres": [
+   {
+    "id": 7,
+    "source": "titre"
+   },
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 63,
+    "source": "nomme"
+   },
+   {
+    "id": 65,
+    "source": "film"
+   },
+   {
+    "id": 71,
+    "source": "film"
+   },
+   {
+    "id": 72,
+    "source": "film"
+   },
+   {
+    "id": 73,
+    "source": "film"
+   },
+   {
+    "id": 86,
+    "source": "nomme"
+   },
+   {
+    "id": 97,
+    "source": "nomme"
+   },
+   {
+    "id": 113,
+    "source": "nomme"
+   },
+   {
+    "id": 139,
+    "source": "nomme"
+   },
+   {
+    "id": 238,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Bip Bip",
+  "univers": "Looney Tunes",
+  "livres": [
+   {
+    "id": 29,
+    "source": "titre"
+   },
+   {
+    "id": 239,
+    "source": "titre"
+   },
+   {
+    "id": 240,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Bugs Bunny",
+  "univers": "Looney Tunes",
+  "livres": [
+   {
+    "id": 29,
+    "source": "titre"
+   },
+   {
+    "id": 239,
+    "source": "titre"
+   },
+   {
+    "id": 240,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Daffy Duck",
+  "univers": "Looney Tunes",
+  "livres": [
+   {
+    "id": 29,
+    "source": "titre"
+   },
+   {
+    "id": 239,
+    "source": "titre"
+   },
+   {
+    "id": 240,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Grosminet",
+  "univers": "Looney Tunes",
+  "livres": [
+   {
+    "id": 29,
+    "source": "titre"
+   },
+   {
+    "id": 239,
+    "source": "titre"
+   },
+   {
+    "id": 240,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Porky Pig",
+  "univers": "Looney Tunes",
+  "livres": [
+   {
+    "id": 29,
+    "source": "titre"
+   },
+   {
+    "id": 239,
+    "source": "titre"
+   },
+   {
+    "id": 240,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Speedy Gonzales",
+  "univers": "Looney Tunes",
+  "livres": [
+   {
+    "id": 29,
+    "source": "titre"
+   },
+   {
+    "id": 239,
+    "source": "titre"
+   },
+   {
+    "id": 240,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Taz",
+  "univers": "Looney Tunes",
+  "livres": [
+   {
+    "id": 29,
+    "source": "titre"
+   },
+   {
+    "id": 239,
+    "source": "titre"
+   },
+   {
+    "id": 240,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Titi",
+  "univers": "Looney Tunes",
+  "livres": [
+   {
+    "id": 29,
+    "source": "titre"
+   },
+   {
+    "id": 239,
+    "source": "titre"
+   },
+   {
+    "id": 240,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Vil Coyote",
+  "univers": "Looney Tunes",
+  "livres": [
+   {
+    "id": 29,
+    "source": "titre"
+   },
+   {
+    "id": 239,
+    "source": "titre"
+   },
+   {
+    "id": 240,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Luca",
+  "univers": "Luca",
+  "livres": [
+   {
+    "id": 66,
+    "source": "nomme"
+   },
+   {
+    "id": 68,
+    "source": "nomme"
+   },
+   {
+    "id": 108,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Marsupilami",
+  "univers": "Marsupilami",
+  "livres": [
+   {
+    "id": 33,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Arthur",
+  "univers": "Merlin l'Enchanteur",
+  "livres": [
+   {
+    "id": 63,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Merlin",
+  "univers": "Merlin l'Enchanteur",
+  "livres": [
+   {
+    "id": 193,
+    "source": "nomme"
+   },
+   {
+    "id": 199,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Clarabelle",
+  "univers": "Mickey et ses amis",
+  "livres": [
+   {
+    "id": 253,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Daisy",
+  "univers": "Mickey et ses amis",
+  "livres": [
+   {
+    "id": 79,
+    "source": "titre"
+   },
+   {
+    "id": 253,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Dingo",
+  "univers": "Mickey et ses amis",
+  "livres": [
+   {
+    "id": 79,
+    "source": "titre"
+   },
+   {
+    "id": 253,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Donald",
+  "univers": "Mickey et ses amis",
+  "livres": [
+   {
+    "id": 79,
+    "source": "titre"
+   },
+   {
+    "id": 107,
+    "source": "nomme"
+   },
+   {
+    "id": 253,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Flagada Jones",
+  "univers": "Mickey et ses amis",
+  "livres": [
+   {
+    "id": 253,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Max",
+  "univers": "Mickey et ses amis",
+  "livres": [
+   {
+    "id": 57,
+    "source": "nomme"
+   },
+   {
+    "id": 253,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Mickey",
+  "univers": "Mickey et ses amis",
+  "livres": [
+   {
+    "id": 63,
+    "source": "nomme"
+   },
+   {
+    "id": 66,
+    "source": "nomme"
+   },
+   {
+    "id": 79,
+    "source": "titre"
+   },
+   {
+    "id": 126,
+    "source": "nomme"
+   },
+   {
+    "id": 253,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Minnie",
+  "univers": "Mickey et ses amis",
+  "livres": [
+   {
+    "id": 79,
+    "source": "titre"
+   },
+   {
+    "id": 126,
+    "source": "nomme"
+   },
+   {
+    "id": 253,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Pat Hibulaire",
+  "univers": "Mickey et ses amis",
+  "livres": [
+   {
+    "id": 79,
+    "source": "titre"
+   },
+   {
+    "id": 253,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Picsou",
+  "univers": "Mickey et ses amis",
+  "livres": [
+   {
+    "id": 79,
+    "source": "titre"
+   },
+   {
+    "id": 253,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Pluto",
+  "univers": "Mickey et ses amis",
+  "livres": [
+   {
+    "id": 57,
+    "source": "nomme"
+   },
+   {
+    "id": 63,
+    "source": "nomme"
+   },
+   {
+    "id": 79,
+    "source": "titre"
+   },
+   {
+    "id": 253,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Riri, Fifi et Loulou",
+  "univers": "Mickey et ses amis",
+  "livres": [
+   {
+    "id": 79,
+    "source": "titre"
+   },
+   {
+    "id": 107,
+    "source": "nomme"
+   },
+   {
+    "id": 253,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Tic et Tac",
+  "univers": "Mickey et ses amis",
+  "livres": [
+   {
+    "id": 79,
+    "source": "titre"
+   },
+   {
+    "id": 110,
+    "source": "nomme"
+   },
+   {
+    "id": 253,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Zaza",
+  "univers": "Mickey et ses amis",
+  "livres": [
+   {
+    "id": 253,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Bob",
+  "univers": "Monstres & Cie",
+  "livres": [
+   {
+    "id": 53,
+    "source": "nomme"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   },
+   {
+    "id": 87,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Bouh",
+  "univers": "Monstres & Cie",
+  "livres": [
+   {
+    "id": 4,
+    "source": "nomme"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Sulli",
+  "univers": "Monstres & Cie",
+  "livres": [
+   {
+    "id": 53,
+    "source": "nomme"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   },
+   {
+    "id": 87,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Cri-Kee",
+  "univers": "Mulan",
+  "livres": [
+   {
+    "id": 76,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Khan",
+  "univers": "Mulan",
+  "livres": [
+   {
+    "id": 56,
+    "source": "nomme"
+   },
+   {
+    "id": 76,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Mulan",
+  "univers": "Mulan",
+  "livres": [
+   {
+    "id": 51,
+    "source": "nomme"
+   },
+   {
+    "id": 56,
+    "source": "nomme"
+   },
+   {
+    "id": 63,
+    "source": "nomme"
+   },
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 88,
+    "source": "nomme"
+   },
+   {
+    "id": 92,
+    "source": "nomme"
+   },
+   {
+    "id": 126,
+    "source": "nomme"
+   },
+   {
+    "id": 199,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Mushu",
+  "univers": "Mulan",
+  "livres": [
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 93,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Shang",
+  "univers": "Mulan",
+  "livres": [
+   {
+    "id": 76,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Applejack",
+  "univers": "My Little Pony",
+  "livres": [
+   {
+    "id": 256,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Fluttershy",
+  "univers": "My Little Pony",
+  "livres": [
+   {
+    "id": 256,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Pinkie Pie",
+  "univers": "My Little Pony",
+  "livres": [
+   {
+    "id": 256,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Rainbow Dash",
+  "univers": "My Little Pony",
+  "livres": [
+   {
+    "id": 256,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Rarity",
+  "univers": "My Little Pony",
+  "livres": [
+   {
+    "id": 256,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Spike",
+  "univers": "My Little Pony",
+  "livres": [
+   {
+    "id": 256,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Twilight Sparkle",
+  "univers": "My Little Pony",
+  "livres": [
+   {
+    "id": 256,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Oliver",
+  "univers": "Oliver et Compagnie",
+  "livres": [
+   {
+    "id": 3,
+    "source": "nomme"
+   },
+   {
+    "id": 55,
+    "source": "nomme"
+   },
+   {
+    "id": 110,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Capitaine Crochet",
+  "univers": "Peter Pan",
+  "livres": [
+   {
+    "id": 70,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Fée Clochette",
+  "univers": "Peter Pan",
+  "livres": [
+   {
+    "id": 70,
+    "source": "film"
+   },
+   {
+    "id": 93,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Peter Pan",
+  "univers": "Peter Pan",
+  "livres": [
+   {
+    "id": 70,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Wendy",
+  "univers": "Peter Pan",
+  "livres": [
+   {
+    "id": 70,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Figaro",
+  "univers": "Pinocchio",
+  "livres": [
+   {
+    "id": 64,
+    "source": "film"
+   },
+   {
+    "id": 108,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Geppetto",
+  "univers": "Pinocchio",
+  "livres": [
+   {
+    "id": 64,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Jiminy Cricket",
+  "univers": "Pinocchio",
+  "livres": [
+   {
+    "id": 64,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "La Fée Bleue",
+  "univers": "Pinocchio",
+  "livres": [
+   {
+    "id": 64,
+    "source": "film"
+   },
+   {
+    "id": 193,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Pinocchio",
+  "univers": "Pinocchio",
+  "livres": [
+   {
+    "id": 64,
+    "source": "film"
+   },
+   {
+    "id": 203,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Flit",
+  "univers": "Pocahontas",
+  "livres": [
+   {
+    "id": 205,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "John Smith",
+  "univers": "Pocahontas",
+  "livres": [
+   {
+    "id": 205,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Meeko",
+  "univers": "Pocahontas",
+  "livres": [
+   {
+    "id": 205,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Pocahontas",
+  "univers": "Pocahontas",
+  "livres": [
+   {
+    "id": 88,
+    "source": "nomme"
+   },
+   {
+    "id": 205,
+    "source": "film"
+   },
+   {
+    "id": 220,
+    "source": "nomme"
+   },
+   {
+    "id": 286,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Bulbizarre",
+  "univers": "Pokémon",
+  "livres": [
+   {
+    "id": 40,
+    "source": "titre"
+   },
+   {
+    "id": 276,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Carapuce",
+  "univers": "Pokémon",
+  "livres": [
+   {
+    "id": 40,
+    "source": "titre"
+   },
+   {
+    "id": 276,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Évoli",
+  "univers": "Pokémon",
+  "livres": [
+   {
+    "id": 40,
+    "source": "titre"
+   },
+   {
+    "id": 276,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Mewtwo",
+  "univers": "Pokémon",
+  "livres": [
+   {
+    "id": 40,
+    "source": "titre"
+   },
+   {
+    "id": 276,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Pikachu",
+  "univers": "Pokémon",
+  "livres": [
+   {
+    "id": 40,
+    "source": "titre"
+   },
+   {
+    "id": 276,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Rondoudou",
+  "univers": "Pokémon",
+  "livres": [
+   {
+    "id": 40,
+    "source": "titre"
+   },
+   {
+    "id": 276,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Ronflex",
+  "univers": "Pokémon",
+  "livres": [
+   {
+    "id": 40,
+    "source": "titre"
+   },
+   {
+    "id": 276,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Salamèche",
+  "univers": "Pokémon",
+  "livres": [
+   {
+    "id": 40,
+    "source": "titre"
+   },
+   {
+    "id": 276,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Flynn Rider",
+  "univers": "Raiponce",
+  "livres": [
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 69,
+    "source": "film"
+   },
+   {
+    "id": 70,
+    "source": "film"
+   },
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 77,
+    "source": "nomme"
+   },
+   {
+    "id": 87,
+    "source": "nomme"
+   },
+   {
+    "id": 283,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Maximus",
+  "univers": "Raiponce",
+  "livres": [
+   {
+    "id": 56,
+    "source": "nomme"
+   },
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 69,
+    "source": "film"
+   },
+   {
+    "id": 70,
+    "source": "film"
+   },
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 283,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Mère Gothel",
+  "univers": "Raiponce",
+  "livres": [
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 69,
+    "source": "film"
+   },
+   {
+    "id": 70,
+    "source": "film"
+   },
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 283,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Pascal",
+  "univers": "Raiponce",
+  "livres": [
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 69,
+    "source": "film"
+   },
+   {
+    "id": 70,
+    "source": "film"
+   },
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 283,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Raiponce",
+  "univers": "Raiponce",
+  "livres": [
+   {
+    "id": 61,
+    "source": "film"
+   },
+   {
+    "id": 69,
+    "source": "film"
+   },
+   {
+    "id": 70,
+    "source": "film"
+   },
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 77,
+    "source": "nomme"
+   },
+   {
+    "id": 88,
+    "source": "nomme"
+   },
+   {
+    "id": 199,
+    "source": "nomme"
+   },
+   {
+    "id": 283,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Linguini",
+  "univers": "Ratatouille",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 83,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Rémy",
+  "univers": "Ratatouille",
+  "livres": [
+   {
+    "id": 8,
+    "source": "film"
+   },
+   {
+    "id": 83,
+    "source": "film"
+   },
+   {
+    "id": 110,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Raya",
+  "univers": "Raya et le dernier dragon",
+  "livres": [
+   {
+    "id": 60,
+    "source": "nomme"
+   },
+   {
+    "id": 89,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Angus",
+  "univers": "Rebelle",
+  "livres": [
+   {
+    "id": 64,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Merida",
+  "univers": "Rebelle",
+  "livres": [
+   {
+    "id": 5,
+    "source": "nomme"
+   },
+   {
+    "id": 64,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   },
+   {
+    "id": 203,
+    "source": "nomme"
+   },
+   {
+    "id": 286,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Belle Marianne",
+  "univers": "Robin des Bois",
+  "livres": [
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 75,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Frère Tuck",
+  "univers": "Robin des Bois",
+  "livres": [
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 75,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Petit Jean",
+  "univers": "Robin des Bois",
+  "livres": [
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 75,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Prince Jean",
+  "univers": "Robin des Bois",
+  "livres": [
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 75,
+    "source": "film"
+   },
+   {
+    "id": 110,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Robin des Bois",
+  "univers": "Robin des Bois",
+  "livres": [
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 75,
+    "source": "film"
+   },
+   {
+    "id": 105,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Triste Sire",
+  "univers": "Robin des Bois",
+  "livres": [
+   {
+    "id": 74,
+    "source": "film"
+   },
+   {
+    "id": 75,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Rouky",
+  "univers": "Rox et Rouky",
+  "livres": [
+   {
+    "id": 69,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Rox",
+  "univers": "Rox et Rouky",
+  "livres": [
+   {
+    "id": 3,
+    "source": "nomme"
+   },
+   {
+    "id": 69,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Daphné",
+  "univers": "Scooby-Doo",
+  "livres": [
+   {
+    "id": 44,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Fred",
+  "univers": "Scooby-Doo",
+  "livres": [
+   {
+    "id": 44,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Sammy",
+  "univers": "Scooby-Doo",
+  "livres": [
+   {
+    "id": 44,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Scooby-Doo",
+  "univers": "Scooby-Doo",
+  "livres": [
+   {
+    "id": 44,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Véra",
+  "univers": "Scooby-Doo",
+  "livres": [
+   {
+    "id": 44,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "C-3PO",
+  "univers": "Star Wars",
+  "livres": [
+   {
+    "id": 293,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Chewbacca",
+  "univers": "Star Wars",
+  "livres": [
+   {
+    "id": 293,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Dark Vador",
+  "univers": "Star Wars",
+  "livres": [
+   {
+    "id": 293,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Grogu",
+  "univers": "Star Wars",
+  "livres": [
+   {
+    "id": 293,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Han Solo",
+  "univers": "Star Wars",
+  "livres": [
+   {
+    "id": 293,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Luke Skywalker",
+  "univers": "Star Wars",
+  "livres": [
+   {
+    "id": 293,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Princesse Leia",
+  "univers": "Star Wars",
+  "livres": [
+   {
+    "id": 293,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "R2-D2",
+  "univers": "Star Wars",
+  "livres": [
+   {
+    "id": 293,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Yoda",
+  "univers": "Star Wars",
+  "livres": [
+   {
+    "id": 293,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Taram",
+  "univers": "Taram et le Chaudron magique",
+  "livres": [
+   {
+    "id": 66,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Alex",
+  "univers": "Totally Spies",
+  "livres": [
+   {
+    "id": 46,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Clover",
+  "univers": "Totally Spies",
+  "livres": [
+   {
+    "id": 46,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Jerry",
+  "univers": "Totally Spies",
+  "livres": [
+   {
+    "id": 46,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Sam",
+  "univers": "Totally Spies",
+  "livres": [
+   {
+    "id": 46,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Bayonne",
+  "univers": "Toy Story",
+  "livres": [
+   {
+    "id": 64,
+    "source": "film"
+   },
+   {
+    "id": 83,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Buzz l'Éclair",
+  "univers": "Toy Story",
+  "livres": [
+   {
+    "id": 53,
+    "source": "nomme"
+   },
+   {
+    "id": 64,
+    "source": "film"
+   },
+   {
+    "id": 83,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   },
+   {
+    "id": 93,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Jessie",
+  "univers": "Toy Story",
+  "livres": [
+   {
+    "id": 64,
+    "source": "film"
+   },
+   {
+    "id": 83,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Rex",
+  "univers": "Toy Story",
+  "livres": [
+   {
+    "id": 64,
+    "source": "film"
+   },
+   {
+    "id": 83,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Woody",
+  "univers": "Toy Story",
+  "livres": [
+   {
+    "id": 64,
+    "source": "film"
+   },
+   {
+    "id": 83,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   },
+   {
+    "id": 93,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Hei Hei",
+  "univers": "Vaiana",
+  "livres": [
+   {
+    "id": 90,
+    "source": "film"
+   },
+   {
+    "id": 91,
+    "source": "titre"
+   },
+   {
+    "id": 309,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Maui",
+  "univers": "Vaiana",
+  "livres": [
+   {
+    "id": 90,
+    "source": "film"
+   },
+   {
+    "id": 91,
+    "source": "titre"
+   },
+   {
+    "id": 309,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Pua",
+  "univers": "Vaiana",
+  "livres": [
+   {
+    "id": 90,
+    "source": "film"
+   },
+   {
+    "id": 91,
+    "source": "titre"
+   },
+   {
+    "id": 309,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Vaiana",
+  "univers": "Vaiana",
+  "livres": [
+   {
+    "id": 66,
+    "source": "nomme"
+   },
+   {
+    "id": 88,
+    "source": "nomme"
+   },
+   {
+    "id": 89,
+    "source": "nomme"
+   },
+   {
+    "id": 90,
+    "source": "film"
+   },
+   {
+    "id": 91,
+    "source": "titre"
+   },
+   {
+    "id": 92,
+    "source": "nomme"
+   },
+   {
+    "id": 108,
+    "source": "nomme"
+   },
+   {
+    "id": 280,
+    "source": "nomme"
+   },
+   {
+    "id": 309,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Colère",
+  "univers": "Vice-Versa",
+  "livres": [
+   {
+    "id": 53,
+    "source": "film"
+   },
+   {
+    "id": 83,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Dégoût",
+  "univers": "Vice-Versa",
+  "livres": [
+   {
+    "id": 53,
+    "source": "film"
+   },
+   {
+    "id": 83,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Joie",
+  "univers": "Vice-Versa",
+  "livres": [
+   {
+    "id": 53,
+    "source": "film"
+   },
+   {
+    "id": 83,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Peur",
+  "univers": "Vice-Versa",
+  "livres": [
+   {
+    "id": 53,
+    "source": "film"
+   },
+   {
+    "id": 83,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Tristesse",
+  "univers": "Vice-Versa",
+  "livres": [
+   {
+    "id": 53,
+    "source": "film"
+   },
+   {
+    "id": 83,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   }
+  ]
+ },
+ {
+  "nom": "Volt",
+  "univers": "Volt, star malgré lui",
+  "livres": [
+   {
+    "id": 53,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "EVE",
+  "univers": "WALL-E",
+  "livres": [
+   {
+    "id": 83,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   },
+   {
+    "id": 129,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "WALL-E",
+  "univers": "WALL-E",
+  "livres": [
+   {
+    "id": 68,
+    "source": "nomme"
+   },
+   {
+    "id": 83,
+    "source": "film"
+   },
+   {
+    "id": 84,
+    "source": "film"
+   },
+   {
+    "id": 129,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Bourriquet",
+  "univers": "Winnie l'Ourson",
+  "livres": [
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 141,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Coco Lapin",
+  "univers": "Winnie l'Ourson",
+  "livres": [
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 141,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Jean-Christophe",
+  "univers": "Winnie l'Ourson",
+  "livres": [
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 141,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Petit Gourou",
+  "univers": "Winnie l'Ourson",
+  "livres": [
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 141,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Porcinet",
+  "univers": "Winnie l'Ourson",
+  "livres": [
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 113,
+    "source": "nomme"
+   },
+   {
+    "id": 141,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Tigrou",
+  "univers": "Winnie l'Ourson",
+  "livres": [
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 141,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Winnie",
+  "univers": "Winnie l'Ourson",
+  "livres": [
+   {
+    "id": 76,
+    "source": "film"
+   },
+   {
+    "id": 113,
+    "source": "nomme"
+   },
+   {
+    "id": 141,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Aisha",
+  "univers": "Winx Club",
+  "livres": [
+   {
+    "id": 313,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Bloom",
+  "univers": "Winx Club",
+  "livres": [
+   {
+    "id": 313,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Flora",
+  "univers": "Winx Club",
+  "livres": [
+   {
+    "id": 313,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Musa",
+  "univers": "Winx Club",
+  "livres": [
+   {
+    "id": 313,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Stella",
+  "univers": "Winx Club",
+  "livres": [
+   {
+    "id": 313,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Tecna",
+  "univers": "Winx Club",
+  "livres": [
+   {
+    "id": 313,
+    "source": "titre"
+   }
+  ]
+ },
+ {
+  "nom": "Asha",
+  "univers": "Wish",
+  "livres": [
+   {
+    "id": 51,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Judy Hopps",
+  "univers": "Zootopie",
+  "livres": [
+   {
+    "id": 70,
+    "source": "film"
+   },
+   {
+    "id": 110,
+    "source": "nomme"
+   }
+  ]
+ },
+ {
+  "nom": "Nick Wilde",
+  "univers": "Zootopie",
+  "livres": [
+   {
+    "id": 70,
+    "source": "film"
+   }
+  ]
+ }
+]

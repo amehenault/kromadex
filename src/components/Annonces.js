@@ -74,7 +74,7 @@ export default function Annonces() {
         const Icone = ICONES_AVENTURES[a.genre] || Compass;
         const type = NOMS_AVENTURES[a.genre]?.singulier || 'aventure';
         return (
-          <Link key={a.id} href="/aventures" className={TEINTES_AVENTURES[a.genre] || 'teinte-epopee'} style={{ ...carte, textDecoration: 'none', color: 'inherit' }}>
+          <Link key={a.id} href="/aventures" className={`${TEINTES_AVENTURES[a.genre] || 'teinte-epopee'}${a.genre === 'expedition' ? ' carte-routiere' : ''}`} style={{ ...carte, textDecoration: 'none', color: 'inherit' }}>
             <Icone size={20} aria-hidden="true" style={{ flex: '0 0 auto', marginTop: '2px' }} />
             <div style={{ minWidth: 0 }}>
               <span style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '4px 8px', marginBottom: '4px' }}>

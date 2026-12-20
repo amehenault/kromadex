@@ -146,10 +146,18 @@ export default function Combats({ inviter, integre }) {
         <>
           <small style={{ display: 'flex', gap: '6px', alignItems: 'flex-start', color: 'var(--texte-secondaire)' }}>
             <Gift size={16} aria-hidden="true" style={{ flex: '0 0 auto', color: 'var(--btn)', marginTop: '1px' }} />
-            <span>
-              Duel : {XP_COMBATS.duel.participation} XP chacun, +{XP_COMBATS.duel.victoire} XP pour la victoire, Épée chromatique après {VICTOIRES_EPEE} victoires.
-              Joute : {XP_COMBATS.joute.participation} XP chacun, +{XP_COMBATS.joute.victoire} XP et une joute par victoire, titre Expert de la joute après {VICTOIRES_EXPERT_JOUTE} victoires.
-              {` ${COMBATS.joursSoumission} jours pour soumettre les coloriages, puis ${COMBATS.joursVerdict} jours de verdict.`}
+            <span style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+              <b>Duel</b>
+              <span>{XP_COMBATS.duel.participation} XP chacun</span>
+              <span>+{XP_COMBATS.duel.victoire} XP pour la victoire</span>
+              <span>Épée chromatique après {VICTOIRES_EPEE} victoires</span>
+              <b style={{ marginTop: '6px' }}>Joute</b>
+              <span>{XP_COMBATS.joute.participation} XP chacun</span>
+              <span>+{XP_COMBATS.joute.victoire} XP et une joute par victoire</span>
+              <span>Titre Expert de la joute après {VICTOIRES_EXPERT_JOUTE} victoires</span>
+              <b style={{ marginTop: '6px' }}>Délais</b>
+              <span>{COMBATS.joursSoumission} jours pour soumettre les coloriages</span>
+              <span>Puis {COMBATS.joursVerdict} jours de verdict</span>
             </span>
           </small>
           <button type="button" className="btn" onClick={() => setForm({ genre: 'duel', categorie: 'mystere', themeType: 'couleur', theme: '', inviteId: '' })}

@@ -51,7 +51,12 @@ export default function Tournois() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
       <small style={{ display: 'flex', gap: '6px', alignItems: 'flex-start', color: 'var(--texte-secondaire)' }}>
         <Gift size={16} aria-hidden="true" style={{ flex: '0 0 auto', color: 'var(--btn)', marginTop: '1px' }} />
-        <span>{XP_TOURNOI.participation} XP de participation, +{XP_TOURNOI.ronde} XP par ronde remportée, +{XP_TOURNOI.finale} XP pour les finalistes, +{XP_TOURNOI.victoire} XP et l’Insigne du tournoi pour la victoire.</span>
+        <span style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+          <span>{XP_TOURNOI.participation} XP de participation</span>
+          <span>+{XP_TOURNOI.ronde} XP par ronde remportée</span>
+          <span>+{XP_TOURNOI.finale} XP pour les finalistes</span>
+          <span>+{XP_TOURNOI.victoire} XP et l’Insigne du tournoi pour la victoire</span>
+        </span>
       </small>
 
       {creation && (

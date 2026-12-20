@@ -541,7 +541,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
               </div>
 
               {doublePossible && (
-                <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer' }}>
+                <label style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '10px', cursor: 'pointer', textAlign: 'left' }}>
                   <input type="checkbox" checked={double} onChange={(e) => choisirDouble(e.target.checked)} style={{ width: '22px', height: '22px', margin: 0, flex: '0 0 auto' }} />
                   <span style={{ minWidth: 0 }}>
                     <b>Double page</b>

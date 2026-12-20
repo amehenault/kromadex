@@ -746,9 +746,11 @@ div.vide {
 .deroulant {
   display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-width: 0;
   min-height: var(--cible-tactile); margin: var(--espace-1) 0 var(--espace-2); padding: 6px 10px; box-sizing: border-box;
-  background: var(--blanc); color: var(--texte); font: inherit; font-size: 1rem; font-weight: 400; text-align: left;
+  background: var(--accent-doux); color: var(--texte); font: inherit; font-size: 1rem; font-weight: 400; text-align: left;
   border: 1px solid var(--bordure); border-radius: var(--rayon-s); cursor: pointer;
 }
+/* Dans un bloc coloré : blanc, comme les champs. */
+.carte .deroulant, .tuile .deroulant { background: var(--blanc); }
 .deroulant:disabled { opacity: 0.55; cursor: not-allowed; }
 .deroulant.compact { margin: 0; font-size: 0.82rem; padding: 4px 6px; }
 .deroulant-valeur { min-width: 0; overflow-wrap: anywhere; }

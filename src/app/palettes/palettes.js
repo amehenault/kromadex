@@ -145,12 +145,12 @@ export default function Palettes() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
       <b>Pack de crayons à utiliser</b>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-        <button type="button" className={`btn${!valeur.length ? ' contour-actif' : ''}`} aria-pressed={!valeur.length} onClick={() => onChange([])}
+        <button type="button" className={!valeur.length ? 'btn contour-actif' : 'btn alt'} aria-pressed={!valeur.length} onClick={() => onChange([])}
           style={{ width: '100%', justifyContent: 'flex-start', minHeight: '48px', fontSize: '0.9rem', padding: '10px 14px' }}>Sans coffrets de crayons</button>
         {packs.map((p) => {
           const actif = valeur.includes(p.id);
           return (
-            <button key={p.id} type="button" className={`btn${actif ? ' contour-actif' : ''}`} aria-pressed={actif}
+            <button key={p.id} type="button" className={actif ? 'btn contour-actif' : 'btn alt'} aria-pressed={actif}
               onClick={() => onChange(actif ? valeur.filter((x) => x !== p.id) : [...valeur, p.id])}
               style={{ width: '100%', justifyContent: 'flex-start', minHeight: '48px', fontSize: '0.9rem', padding: '10px 14px', textAlign: 'left', whiteSpace: 'normal', overflowWrap: 'anywhere' }}>
               {nomPack(p)}

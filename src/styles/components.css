@@ -1120,7 +1120,7 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
 .zone-c-framboise { --z: var(--framboise); --z-clair: var(--framboise-clair); --z-pale: var(--framboise-pale); --z-texte: var(--blanc); --z-clair-texte: var(--noir); --z-accent: var(--framboise); }
 .zone-c-turquoise { --z: var(--turquoise); --z-clair: var(--turquoise-clair); --z-pale: var(--turquoise-pale); --z-texte: var(--blanc); --z-clair-texte: var(--noir); --z-accent: var(--turquoise); }
 .zone-c-mauve { --z: var(--mauve); --z-clair: var(--mauve-clair); --z-pale: var(--mauve-pale); --z-texte: var(--blanc); --z-clair-texte: var(--blanc); --z-accent: var(--mauve); }
-.zone-c-lime { --z: var(--lime); --z-clair: var(--lime-clair); --z-pale: var(--lime-pale); --z-texte: var(--noir); --z-clair-texte: var(--noir); --z-accent: var(--gris); }
+.zone-c-lime { --z-alt-carte: var(--lime-clair); --z: var(--lime); --z-clair: var(--lime-clair); --z-pale: var(--lime-pale); --z-texte: var(--noir); --z-clair-texte: var(--noir); --z-accent: var(--gris); }
 .zone-c-violet { --z: var(--violet); --z-clair: var(--violet-clair); --z-pale: var(--violet-pale); --z-texte: var(--blanc); --z-clair-texte: var(--blanc); --z-accent: var(--violet); }
 [class*="zone-c-"] {
   --section-communaute: var(--z); --section-communaute-clair: var(--z-clair); --section-communaute-pale: var(--z-pale);
@@ -1138,5 +1138,8 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
 [class*="zone-c-"] .btn.btn::after { content: none; }
 /* Le bouton d'action principal (framboise ailleurs) prend la couleur de la page. */
 [class*="zone-c-"] .btn.btn-corail { background-color: var(--z); color: var(--z-texte); }
+/* Dans un bloc pâle : boutons pâles et champs en blanc, sauf sur le vert où le blanc ne ressort pas (vert clair). */
+[class*="zone-c-"] .carte .btn.alt:not([class*="teinte-"]), [class*="zone-c-"] .carte .deroulant,
+[class*="zone-c-"] .carte input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]), [class*="zone-c-"] .carte select, [class*="zone-c-"] .carte textarea { background-color: var(--z-alt-carte, var(--blanc)) !important; }
 :where([class*="zone-c-"]) [class*="teinte-"] { --teinte-texte: var(--z-texte); --teinte-clair-texte: var(--z-clair-texte); }
 :where([class*="zone-c-"]) .btn:not(.aventure-coloree, .aventure-coloree *):not(.alt):not(.btn-corail):not(.btn-encours):not(.btn-deconnexion):not(.danger):not([class*="teinte-"]) { background-color: var(--z) !important; color: var(--z-texte); }

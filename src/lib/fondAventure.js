@@ -25,6 +25,6 @@ export function couleursPage(a) {
     '--av': c, '--av-pale': pale, '--av-clair': clair, '--av-moyen': moyen, '--av-fonce': fonce,
     '--av-tres-pale': tresPale, '--boite-claire': tresPale,
     '--fond-bloc': c, '--fond-carte': c, '--accent-doux': tresPale, '--btn': fonce, '--accent-primaire': fonce,
-    '--couleur-principale': clair, '--danger': fonce, '--av-intermediaire': moyen,
+    '--couleur-principale': clair, '--couleur-secondaire': fonce, '--danger': fonce, '--av-intermediaire': moyen,
   };
 }

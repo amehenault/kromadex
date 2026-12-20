@@ -106,9 +106,9 @@
   --section-communaute-clair: var(--turquoise-clair);
   --section-communaute-pale: var(--turquoise-pale);
 
-  --section-activites: var(--framboise);         /* tout ce qui est dans Activités */
-  --section-activites-clair: var(--framboise-clair);
-  --section-activites-pale: var(--framboise-pale);
+  --section-activites: var(--violet);         /* tout ce qui est dans Activités */
+  --section-activites-clair: var(--violet-clair);
+  --section-activites-pale: var(--violet-pale);
 
   --section-coloriages: var(--turquoise);
   --section-coloriages-clair: var(--turquoise-clair);

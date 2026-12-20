@@ -51,7 +51,8 @@ export default function Defis({ monId, integre }) {
   }
 
   const ONGLETS = [['mois', 'Épreuves', Trophy], ['groupe', 'Épreuves de groupe', Users], ['bingos', 'Bingos', Grid3x3], ['aventures', 'Aventures', Compass], ['combats', 'Combats', Swords], ['roue', 'Roue du Destin', Dices, '/roue']];
-  const pastilleDe = (cle) => (SORTE_DE[cle] && nonVues[SORTE_DE[cle]] > 0);
+  const COULEUR_TUILE = { mois: 'epreuves', groupe: 'groupe', bingos: 'bingos', aventures: 'aventures', combats: 'combats', roue: 'roue' };
+  const pastilleDe =(cle) => (SORTE_DE[cle] && nonVues[SORTE_DE[cle]] > 0);
   const totalNonVues = nonVues.epreuves + nonVues.bingos + nonVues.aventures;
   const duMois = (donnees?.defis || []).filter((d) => role === 'tous' || ROLE_DU_GENRE[d.genre] === role);
   const groupe = (donnees?.defis || []).filter((d) => d.genre === 'groupe');
@@ -88,16 +89,17 @@ export default function Defis({ monId, integre }) {
         {totalNonVues > 0 && <span className="pastille" aria-label="Nouveautés" style={{ position: 'absolute', top: 8, right: 10 }} />}
       </button>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '6px', marginBottom: 'var(--espace-3)' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '10px', marginBottom: 'var(--espace-3)' }}>
         {ONGLETS.map(([cle, label, Icone, lien], i) => {
-          const style = { position: 'relative', gridColumn: i === ONGLETS.length - 1 && ONGLETS.length % 2 ? '1 / -1' : undefined, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '2px', minHeight: '54px', padding: '6px 4px', fontSize: '0.85rem', minWidth: 0 };
+          const style = { '--tuile': `var(--tuile-${COULEUR_TUILE[cle]})`, gridColumn: i === ONGLETS.length - 1 && ONGLETS.length % 2 ? '1 / -1' : undefined };
           return lien
-            ? <Link key={cle} href={lien} className="btn alt" style={style}><Icone size={18} aria-hidden="true" /> {label}</Link>
+            ? <Link key={cle} href={lien} className="tuile" style={style}><Icone aria-hidden="true" /> {label}</Link>
             : (
-              <button key={cle} type="button" onClick={() => ouvrir(cle)} className={onglet === cle ? 'btn' : 'btn alt'} style={style}
-                aria-label={pastilleDe(cle) ? `${label}, nouveautés à voir` : undefined}>
-                <Icone size={18} /> {label} ({NOMBRES[cle] ?? 0})
-                {pastilleDe(cle) && <span className="pastille" aria-hidden="true" style={{ position: 'absolute', top: 6, right: 6 }} />}
+              <button key={cle} type="button" onClick={() => ouvrir(cle)} className={onglet === cle ? 'tuile actif' : 'tuile'} style={style}
+                aria-pressed={onglet === cle} aria-label={`${label}, ${NOMBRES[cle] ?? 0} en cours${pastilleDe(cle) ? ', nouveautés à voir' : ''}`}>
+                <Icone aria-hidden="true" /> {label}
+                <span className="tuile-nombre" aria-hidden="true">{NOMBRES[cle] ?? 0}</span>
+                {pastilleDe(cle) && <span className="pastille" aria-hidden="true" style={{ position: 'absolute', top: 8, right: 8 }} />}
               </button>
             );
         })}

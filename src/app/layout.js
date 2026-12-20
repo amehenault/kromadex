@@ -1,3 +1,4 @@
+import { Fredoka } from 'next/font/google';
 import '@/styles/root.css';
 import '@/styles/base.css';
 import '@/styles/components.css';
@@ -15,7 +16,9 @@ import { getUser } from '@/lib/auth';
 import { sql } from '@/lib/db';
 import { noterConnexion } from '@/lib/series';
 
-export const metadata = { 
+const fredoka = Fredoka({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--typo-titre', display: 'swap' });
+
+export const metadata = {
   title: 'Kromadex', 
   manifest: '/manifest.webmanifest', 
   appleWebApp: { capable: true, title: 'Kromadex' },
@@ -39,7 +42,7 @@ export default async function Layout({ children }) {
   const [a] = user ? await sql`SELECT avatar_maj, avatar_b64 IS NOT NULL AS a_avatar, pays, genre FROM users WHERE id = ${user.id}` : [];
   const avatar = a?.a_avatar ? `/api/user/avatar?v=${new Date(a.avatar_maj).getTime()}` : null;
   return (
-    <html lang="fr">
+    <html lang="fr" className={fredoka.variable}>
       <body>
         <FuseauProvider fuseau={fuseauDuPays(a?.pays)}>
           <GenreProvider genre={a?.genre}>

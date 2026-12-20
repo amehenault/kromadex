@@ -117,7 +117,7 @@ export default function Recadrage({ source, ratio = 3 / 4, coteMax = 1400, onVal
     canvas.height = sortieH;
     const ctx = canvas.getContext('2d');
     // Fond blanc : les images sans fond (PNG transparents) ne deviennent pas noires en JPEG.
-    ctx.fillStyle = '#FFF5E4';
+    ctx.fillStyle = '#F7F3EA';
     ctx.fillRect(0, 0, sortieL, sortieH);
     ctx.drawImage(img, vue.cx - l / 2, vue.cy - h / 2, l, h, 0, 0, sortieL, sortieH);
     const blob = await new Promise((ok) => canvas.toBlob(ok, 'image/jpeg', 0.85));

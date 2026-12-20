@@ -8,7 +8,7 @@ export async function compresserImage(fichier, coteMax = 1600, qualite = 0.82) {
     canvas.height = Math.round(bitmap.height * k);
     const ctx = canvas.getContext('2d');
     // Le JPEG n'a pas de transparence : sans fond, les parties transparentes deviendraient noires.
-    ctx.fillStyle = '#FFF5E4';
+    ctx.fillStyle = '#F7F3EA';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
     bitmap.close?.();

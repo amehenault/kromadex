@@ -157,7 +157,7 @@ export default function CarteDefi({ defi: d, onChange, monId, onModifier }) {
               <img src={image(f)} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               {f.a_moi && !termine && (
                 <button type="button" onClick={() => retirerEnvoi(f)} aria-label="Retirer mon coloriage"
-                  style={{ position: 'absolute', top: 4, right: 4, width: 36, height: 36, borderRadius: '50%', border: 'none', background: 'rgb(255 245 228 / 0.9)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
+                  style={{ position: 'absolute', top: 4, right: 4, width: 36, height: 36, borderRadius: '50%', border: 'none', background: 'rgb(247 243 234 / 0.9)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
                   <Trash2 size={16} aria-hidden="true" />
                 </button>
               )}

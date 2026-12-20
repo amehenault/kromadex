@@ -103,8 +103,8 @@ export default function Verdict({ activite, signalerDefi, onVote }) {
               style={{ all: 'unset', cursor: 'pointer', position: 'relative', display: 'block', aspectRatio: '1 / 1', borderRadius: 'var(--rayon-s)', overflow: 'hidden', background: 'var(--carte)',
                 outline: choisi ? '3px solid var(--btn)' : 'none', outlineOffset: '-3px' }}>
               <img src={image(f)} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              {choisi && <Check size={20} aria-hidden="true" style={{ position: 'absolute', top: 4, right: 4, color: 'var(--blanc)', filter: 'drop-shadow(0 1px 2px rgb(34 37 42 / 0.6))' }} />}
-              {f.a_moi && <small style={{ position: 'absolute', left: 0, right: 0, bottom: 0, background: 'rgb(255 245 228 / 0.85)', color: 'var(--noir)', textAlign: 'center', fontWeight: 700, fontSize: '0.7rem' }}>Mon coloriage</small>}
+              {choisi && <Check size={20} aria-hidden="true" style={{ position: 'absolute', top: 4, right: 4, color: 'var(--blanc)', filter: 'drop-shadow(0 1px 2px rgb(11 31 42 / 0.6))' }} />}
+              {f.a_moi && <small style={{ position: 'absolute', left: 0, right: 0, bottom: 0, background: 'rgb(247 243 234 / 0.85)', color: 'var(--noir)', textAlign: 'center', fontWeight: 700, fontSize: '0.7rem' }}>Mon coloriage</small>}
             </button>
           );
         })}

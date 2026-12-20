@@ -253,8 +253,8 @@ export default function CatalogueTomesPage() {
                 {!possede && (
                   <button type="button" onClick={() => basculerSouhait(Number(t.id))} className="btn alt"
                     aria-label={souhaits.has(Number(t.id)) ? `Retirer ${t.nom} de ma liste de souhaits` : `Je veux ${t.nom}`} aria-pressed={souhaits.has(Number(t.id))}
-                    style={{ flex: '0 0 auto', minWidth: '44px', minHeight: '44px', padding: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: souhaits.has(Number(t.id)) ? 'var(--corail)' : 'var(--texte-secondaire)' }}>
-                    <Heart size={18} fill={souhaits.has(Number(t.id)) ? 'var(--corail)' : 'none'} aria-hidden="true" />
+                    style={{ flex: '0 0 auto', minWidth: '44px', minHeight: '44px', padding: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: souhaits.has(Number(t.id)) ? 'var(--framboise)' : 'var(--texte-secondaire)' }}>
+                    <Heart size={18} fill={souhaits.has(Number(t.id)) ? 'var(--framboise)' : 'none'} aria-hidden="true" />
                   </button>
                 )}
               </div>

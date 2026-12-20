@@ -25,7 +25,7 @@ export function apparenceCase({ fond = '', texte = '', image = '' } = {}) {
   return {
     background: image ? `center / cover no-repeat url(${image})${fond ? `, ${fond}` : ''}` : fond || '',
     couleurTexte,
-    rectangle: avecFond ? (texteClair ? 'rgb(34 37 42 / 0.6)' : 'rgb(255 245 228 / 0.88)') : '',
+    rectangle: avecFond ? (texteClair ? 'rgb(11 31 42 / 0.6)' : 'rgb(247 243 234 / 0.88)') : '',
   };
 }
 

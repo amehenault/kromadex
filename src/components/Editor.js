@@ -90,7 +90,7 @@ function useHauteurAuto(deps) {
 }
 
 const Pastille = ({ hex }) => (hex ? (
-  <span aria-hidden="true" style={{ width: 16, height: 16, flex: '0 0 auto', borderRadius: '50%', background: hex, border: '1px solid rgb(34 37 42 / 0.15)' }} />
+  <span aria-hidden="true" style={{ width: 16, height: 16, flex: '0 0 auto', borderRadius: '50%', background: hex, border: '1px solid rgb(11 31 42 / 0.15)' }} />
 ) : null);
 
 const LARGEUR_EXPORT = { 2: 390, 3: 560, 4: 740 };
@@ -646,7 +646,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
       )}
 
       {erreur && (
-        <div style={{ background: 'var(--rose-pale)', color: 'var(--danger)', padding: '12px 16px', borderRadius: '8px', border: '1px solid var(--rose)', margin: '12px 0', fontWeight: 'bold', textAlign: 'center' }}>
+        <div style={{ background: 'var(--framboise-pale)', color: 'var(--danger)', padding: '12px 16px', borderRadius: '8px', border: '1px solid var(--framboise-clair)', margin: '12px 0', fontWeight: 'bold', textAlign: 'center' }}>
           <AlertTriangle size={16} aria-hidden="true" style={{ verticalAlign: 'middle', marginRight: '6px' }} />
           {erreur}
         </div>
@@ -657,7 +657,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
       </div>
 
       {erreur && (
-        <div role="alert" style={{ background: 'var(--rose-pale)', color: 'var(--danger)', padding: '12px 16px', borderRadius: '8px', border: '1px solid var(--rose)', margin: '12px 0 0', fontWeight: 'bold', textAlign: 'center' }}>
+        <div role="alert" style={{ background: 'var(--framboise-pale)', color: 'var(--danger)', padding: '12px 16px', borderRadius: '8px', border: '1px solid var(--framboise-clair)', margin: '12px 0 0', fontWeight: 'bold', textAlign: 'center' }}>
           <AlertTriangle size={16} aria-hidden="true" style={{ verticalAlign: 'middle', marginRight: '6px' }} />
           {erreur}
         </div>

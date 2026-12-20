@@ -57,7 +57,7 @@ export default function MissivesEpinglees({ monId, seulementEpinglees, vide, ges
                 <small style={{ color: 'var(--texte-secondaire)' }}>{date(m.cree_le)}</small>
                 <small style={{
                   fontWeight: 700, padding: '0 8px', borderRadius: '999px',
-                  background: m.lue ? 'transparent' : 'var(--corail)', color: m.lue ? 'var(--texte-secondaire)' : 'var(--noir)',
+                  background: m.lue ? 'transparent' : 'var(--framboise)', color: m.lue ? 'var(--texte-secondaire)' : 'var(--blanc)',
                 }}>{m.lue ? 'Lue' : 'Non lue'}</small>
               </span>
               <b style={{ display: 'block', overflowWrap: 'anywhere' }}>{m.titre}</b>

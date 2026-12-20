@@ -24,7 +24,7 @@ export function CodesLecture({ codes }) {
                 <span style={{ minWidth: 0, overflowWrap: 'anywhere', fontSize: '0.9rem' }}>
                   {r.label && <small style={{ display: 'block', color: 'var(--texte-secondaire)' }}>{r.label}</small>}
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                    {/^#[0-9a-f]{6}$/i.test(r.hex || '') && <span aria-hidden="true" style={{ width: 14, height: 14, flex: '0 0 auto', borderRadius: '50%', background: r.hex, border: '1px solid rgb(34 37 42 / 0.15)' }} />}
+                    {/^#[0-9a-f]{6}$/i.test(r.hex || '') && <span aria-hidden="true" style={{ width: 14, height: 14, flex: '0 0 auto', borderRadius: '50%', background: r.hex, border: '1px solid rgb(11 31 42 / 0.15)' }} />}
                     {r.num || '?'}
                   </span>
                 </span>
@@ -75,7 +75,7 @@ export default function FicheDetail({ id, onFermer, onLike }) {
   }
 
   return (
-    <div data-feuille onClick={onFermer} style={{ position: 'fixed', inset: 0, background: 'rgb(34 37 42 / 0.5)', zIndex: 1000, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
+    <div data-feuille onClick={onFermer} style={{ position: 'fixed', inset: 0, background: 'rgb(11 31 42 / 0.5)', zIndex: 1000, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
       <div onClick={(e) => e.stopPropagation()} style={{
         width: '100%', maxWidth: '560px', maxHeight: '92dvh', overflowY: 'auto', background: 'var(--fond-page)',
         borderRadius: 'var(--rayon-l) var(--rayon-l) 0 0', padding: 'var(--espace-3)',

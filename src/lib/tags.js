@@ -8,7 +8,7 @@ export const slugTag = (s) => String(s || '').normalize('NFD').replace(/[\u0300-
   .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'tag';
 
 // Couleur pâle de la palette, toujours la même pour un même tag.
-const PALES = ['#BAF1EA', '#FFD5CE', '#FFF8BE', '#DFFEBC', '#95E2E1', '#FFADA0', '#FFF491', '#CBFF90'];
+const PALES = ['#B5E3D8','#E9B8CD','#D7A4CD','#E8F1C7','#73C4B1','#D0769D','#B3A7D0','#D1E191'];
 export function couleurTag(s) {
   const c = cleTag(s);
   let h = 0;

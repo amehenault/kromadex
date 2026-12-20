@@ -1,39 +1,43 @@
 :root {
   /* =========================================================
      1. PALETTE KROMADEX
-     Les 14 couleurs de la palette, et seulement elles.
+     Les 17 couleurs de la palette, et seulement elles.
      Pour peaufiner : change la valeur ici, elle change partout.
-     Chaque famille a 3 tons : plein, clair, pâle.
+     Chaque famille a 3 tons : plein (foncé), clair, pâle.
      ========================================================= */
-  --jaune: #FFEA2C;
-  --jaune-clair: #FFF491;      /* « Jaune orangé » */
-  --jaune-pale: #FFF8BE;
+  --framboise: #B1356B;        /* « Rouge violet » */
+  --framboise-clair: #D0769D;  /* « Rose » */
+  --framboise-pale: #E9B8CD;   /* « Rose » */
 
-  --corail: #FF7F6B;
-  --rose: #FFADA0;
-  --rose-pale: #FFD5CE;
+  --mauve: #731862;            /* « Fuchsia » */
+  --mauve-clair: #AA579B;
+  --mauve-pale: #D7A4CD;
 
-  --turquoise: #40C9C6;        /* « Vert turquoise » */
-  --turquoise-clair: #95E2E1;
-  --turquoise-pale: #BAF1EA;
+  --violet: #311F5B;           /* « Bleu violet » */
+  --violet-clair: #705D9C;
+  --violet-pale: #B3A7D0;      /* « Bleu » */
 
-  --vert: #B8FF66;
-  --vert-clair: #CBFF90;       /* « Jaune vert » */
-  --vert-pale: #DFFEBC;
+  --turquoise: #339D85;        /* « Vert turquoise » */
+  --turquoise-clair: #73C4B1;
+  --turquoise-pale: #B5E3D8;
 
-  --blanc: #FFF9EE;
-  --gris: #22252A;             /* « Gris foncé » : remplace le noir */
+  --lime: #B5CD57;             /* « Jaune » */
+  --lime-clair: #D1E191;
+  --lime-pale: #E8F1C7;
+
+  --blanc: #F7F3EA;
+  --gris: #0B1F2A;             /* « Gris foncé » : remplace le noir */
 
   /* Transparences tirées de la palette (pas de nouvelles couleurs) */
-  --gris-doux: rgb(34 37 42 / 0.7);     /* textes secondaires */
-  --gris-voile: rgb(34 37 42 / 0.45);   /* fond derrière les fenêtres */
-  --blanc-voile: rgb(255 245 228 / 0.88);
+  --gris-doux: rgb(11 31 42 / 0.7);     /* textes secondaires */
+  --gris-voile: rgb(11 31 42 / 0.45);   /* fond derrière les fenêtres */
+  --blanc-voile: rgb(247 243 234 / 0.88);
 
   /* =========================================================
      2. À QUOI SERT CHAQUE COULEUR
      ========================================================= */
   --noir: var(--gris);
-  --couleur-principale: var(--corail);
+  --couleur-principale: var(--framboise);
   --couleur-secondaire: var(--turquoise);
   --accent-primaire: var(--turquoise);
   --accent-doux: var(--turquoise-pale);
@@ -50,9 +54,9 @@
   --btn-secondaire-bordure: transparent;
   --btn-secondaire-survol: var(--turquoise-clair);
 
-  --fond-navigation: var(--corail);
-  --texte-navigation: var(--gris);
-  --navigation-survol: rgb(255 245 228 / 0.22);
+  --fond-navigation: var(--framboise);
+  --texte-navigation: var(--blanc);
+  --navigation-survol: rgb(247 243 234 / 0.22);
 
   --fond-page: var(--blanc);
   --texte-principal: var(--gris);
@@ -65,24 +69,24 @@
   --bordure: transparent;                /* aucun contour dans l'app */
   --bordure-carte: transparent;
 
-  /* Alertes : il manque une couleur foncée dans la palette, le corail fait l'intérim. */
-  --danger: var(--corail);
+  /* Alertes */
+  --danger: var(--framboise);
 
   /* Rôles des membres */
   --coloriste: var(--gris);
-  --chef: var(--corail);
+  --chef: var(--framboise);
   --sentinelle: var(--turquoise);
-  --admin: var(--corail);
+  --admin: var(--violet);
 
   /* Roue du Destin : 8 parts */
-  --roue-1: var(--corail);
-  --roue-2: var(--jaune);
+  --roue-1: var(--framboise);
+  --roue-2: var(--mauve);
   --roue-3: var(--turquoise);
-  --roue-4: var(--vert);
-  --roue-5: var(--rose);
-  --roue-6: var(--jaune-clair);
+  --roue-4: var(--lime);
+  --roue-5: var(--framboise-clair);
+  --roue-6: var(--mauve-clair);
   --roue-7: var(--turquoise-clair);
-  --roue-8: var(--vert-clair);
+  --roue-8: var(--lime-clair);
 
   /* Parchemin des missives : exception permise, teintes de brun (seulement ici) */
   --parchemin-centre: #FBF0D9;
@@ -98,13 +102,13 @@
      3. COULEUR DE CHAQUE SECTION
      plein = bouton choisi (dégradé plein → clair), pâle = bouton non choisi.
      ========================================================= */
-  --section-communaute: var(--corail);
-  --section-communaute-clair: var(--rose);
-  --section-communaute-pale: var(--rose-pale);
+  --section-communaute: var(--framboise);
+  --section-communaute-clair: var(--framboise-clair);
+  --section-communaute-pale: var(--framboise-pale);
 
-  --section-activites: var(--vert);              /* tout ce qui est dans Activités */
-  --section-activites-clair: var(--vert-clair);
-  --section-activites-pale: var(--vert-pale);
+  --section-activites: var(--lime);              /* tout ce qui est dans Activités */
+  --section-activites-clair: var(--lime-clair);
+  --section-activites-pale: var(--lime-pale);
 
   --section-coloriages: var(--turquoise);
   --section-coloriages-clair: var(--turquoise-clair);
@@ -114,31 +118,31 @@
   --section-personnages-clair: var(--turquoise-clair);
   --section-personnages-pale: var(--turquoise-pale);
 
-  --section-palettes: var(--jaune);
-  --section-palettes-clair: var(--jaune-clair);
-  --section-palettes-pale: var(--jaune-pale);
+  --section-palettes: var(--mauve);
+  --section-palettes-clair: var(--mauve-clair);
+  --section-palettes-pale: var(--mauve-pale);
 
-  --section-abonnement: var(--corail);
-  --section-abonnement-clair: var(--rose);
-  --section-abonnement-pale: var(--rose-pale);
+  --section-abonnement: var(--framboise);
+  --section-abonnement-clair: var(--framboise-clair);
+  --section-abonnement-pale: var(--framboise-pale);
 
   /* Annonces de l'accueil */
-  --annonce-expedition: var(--jaune);
-  --annonce-expedition-pale: var(--jaune-pale);
-  --annonce-epopee: var(--vert);
-  --annonce-epopee-pale: var(--vert-pale);
+  --annonce-expedition: var(--mauve);
+  --annonce-expedition-pale: var(--mauve-pale);
+  --annonce-epopee: var(--violet);
+  --annonce-epopee-pale: var(--violet-pale);
   --annonce-prophetie: var(--turquoise);
   --annonce-prophetie-pale: var(--turquoise-pale);
 
   /* Cartes à collectionner : une couleur par rareté */
   --rarete-commune: var(--turquoise);
-  --rarete-rare: var(--corail);
-  --rarete-precieuse: var(--jaune);
+  --rarete-rare: var(--framboise);
+  --rarete-precieuse: var(--mauve);
 
   /* Podium : or, argent, bronze (il manque ces couleurs, la palette fait l'intérim) */
-  --podium-or: var(--jaune);
+  --podium-or: var(--mauve);
   --podium-argent: var(--turquoise-clair);
-  --podium-bronze: var(--corail);
+  --podium-bronze: var(--framboise);
 
   /* =========================================================
      4. TYPOGRAPHIE, FORMES ET ESPACEMENTS

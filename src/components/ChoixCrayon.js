@@ -92,7 +92,7 @@ export default function ChoixCrayon({ onChoisir, onFermer, onManuel, rappel }) {
                   gap: '4px', padding: '8px 4px', minHeight: '96px', minWidth: 0, textAlign: 'center',
                   background: 'var(--fond-carte)', border: '1px solid var(--bordure-carte)', borderRadius: 'var(--rayon-m)',
                 }}>
-                <span aria-hidden="true" style={{ width: 34, height: 34, borderRadius: '50%', background: c.hex || 'var(--turquoise-clair)', border: '1px solid rgb(34 37 42 / 0.15)', boxShadow: '0 2px 4px rgb(34 37 42 / 0.12)' }} />
+                <span aria-hidden="true" style={{ width: 34, height: 34, borderRadius: '50%', background: c.hex || 'var(--turquoise-clair)', border: '1px solid rgb(11 31 42 / 0.15)', boxShadow: '0 2px 4px rgb(11 31 42 / 0.12)' }} />
                 <b style={{ fontSize: '0.9rem', overflowWrap: 'anywhere', lineHeight: 1.2 }}>{c.code || c.nom}</b>
                 <small style={{ fontSize: '0.7rem', color: 'var(--texte-secondaire)', overflowWrap: 'anywhere', lineHeight: 1.2 }}>{marqueDe(c)}</small>
               </button>

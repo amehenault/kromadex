@@ -19,16 +19,16 @@ async function envoyerCourriel(email, lien) {
       subject: 'Réinitialiser ton mot de passe Kromadex',
       text: `Bonjour,\n\nPour choisir un nouveau mot de passe, ouvre ce lien (valable 1 heure) :\n${lien}\n\nSi tu n'as rien demandé, ignore ce courriel.\nUne question ? Écris-nous à ${CONTACT}\n\nKromadex`,
       html: `
-        <div style="font-family:'Trebuchet MS',Arial,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#22252A;background:#FFF5E4;border-radius:12px;">
-          <h2 style="margin:0 0 16px;color:#22252A;">Kromadex</h2>
+        <div style="font-family:'Trebuchet MS',Arial,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#0B1F2A;background:#F7F3EA;border-radius:12px;">
+          <h2 style="margin:0 0 16px;color:#0B1F2A;">Kromadex</h2>
           <p>Bonjour,</p>
           <p>Pour choisir un nouveau mot de passe, touche le bouton ci-dessous. Il est valable 1 heure.</p>
           <p style="margin:24px 0;">
-            <a href="${lien}" style="display:inline-block;background:#40C9C6;color:#22252A;font-weight:bold;text-decoration:none;padding:14px 22px;border-radius:12px;">Choisir un nouveau mot de passe</a>
+            <a href="${lien}" style="display:inline-block;background:#339D85;color:#0B1F2A;font-weight:bold;text-decoration:none;padding:14px 22px;border-radius:12px;">Choisir un nouveau mot de passe</a>
           </p>
-          <p style="font-size:13px;color:#22252A;">Si le bouton ne fonctionne pas, copie ce lien dans ton navigateur :<br><a href="${lien}" style="color:#22252A;word-break:break-all;">${lien}</a></p>
-          <p style="font-size:13px;color:#22252A;">Si tu n'as rien demandé, ignore ce courriel.</p>
-          <p style="font-size:13px;color:#22252A;">Une question ? Écris-nous à <a href="mailto:${CONTACT}" style="color:#22252A;">${CONTACT}</a></p>
+          <p style="font-size:13px;color:#0B1F2A;">Si le bouton ne fonctionne pas, copie ce lien dans ton navigateur :<br><a href="${lien}" style="color:#0B1F2A;word-break:break-all;">${lien}</a></p>
+          <p style="font-size:13px;color:#0B1F2A;">Si tu n'as rien demandé, ignore ce courriel.</p>
+          <p style="font-size:13px;color:#0B1F2A;">Une question ? Écris-nous à <a href="mailto:${CONTACT}" style="color:#0B1F2A;">${CONTACT}</a></p>
         </div>`,
     }),
   });

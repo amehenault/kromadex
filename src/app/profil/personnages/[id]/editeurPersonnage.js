@@ -81,7 +81,7 @@ function Couleurs({ lignes, setLignes, coloriage, autres, onAppliquer }) {
               const sym = coloriage ? symboleDans(coloriage, r.num) : null;
               return (
                 <div key={r.id} data-ligne={r.id} style={{ display: 'flex', gap: '6px', alignItems: 'flex-start', borderTop: '1px solid var(--bordure-carte)', paddingTop: '8px',
-                  ...(glisseId === r.id ? { background: 'var(--accent-doux)', borderRadius: 'var(--rayon-s)', boxShadow: '0 4px 12px rgb(34 37 42 / 0.15)' } : {}) }}>
+                  ...(glisseId === r.id ? { background: 'var(--accent-doux)', borderRadius: 'var(--rayon-s)', boxShadow: '0 4px 12px rgb(11 31 42 / 0.15)' } : {}) }}>
                   {rows.length > 1 && (
                     <button type="button" className="poignee" aria-label="Glisser pour changer l’ordre" title="Glisser pour changer l’ordre"
                       onPointerDown={(e) => debutGlisser(e, r)} onPointerMove={glisser} onPointerUp={finGlisser} onPointerCancel={finGlisser}>
@@ -279,7 +279,7 @@ export default function EditeurPersonnage({ personnage, coloriages, mesColoriage
         </div>
       )}
       {erreur && (
-        <div role="alert" style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'var(--rose-pale)', color: 'var(--danger)', padding: '10px 14px', borderRadius: 'var(--rayon-m)', fontWeight: 700 }}>
+        <div role="alert" style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'var(--framboise-pale)', color: 'var(--danger)', padding: '10px 14px', borderRadius: 'var(--rayon-m)', fontWeight: 700 }}>
           <AlertTriangle size={16} aria-hidden="true" /> {erreur}
         </div>
       )}

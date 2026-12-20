@@ -116,7 +116,7 @@ export default function MesTomes({ tomes }) {
   const feuille = {
     position: 'fixed',
     inset: 0,
-    background: 'rgb(34 37 42 / 0.45)',
+    background: 'rgb(11 31 42 / 0.45)',
     zIndex: 1000,
     display: 'flex',
     alignItems: 'flex-end',
@@ -139,7 +139,7 @@ export default function MesTomes({ tomes }) {
     display: 'flex',
     flexDirection: 'column',
     gap: '12px',
-    boxShadow: '0 -8px 32px rgb(34 37 42 / 0.18)',
+    boxShadow: '0 -8px 32px rgb(11 31 42 / 0.18)',
   };
 
   const titrePanneau = {
@@ -261,8 +261,8 @@ export default function MesTomes({ tomes }) {
                   height: '44px',
                   borderRadius: '50%',
                   border: 'none',
-                  background: 'rgb(255 245 228 / 0.92)',
-                  boxShadow: '0 1px 4px rgb(34 37 42 / 0.2)',
+                  background: 'rgb(247 243 234 / 0.92)',
+                  boxShadow: '0 1px 4px rgb(11 31 42 / 0.2)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',

@@ -350,9 +350,9 @@ export default function CollectionCrayonsPage() {
               height: '34px',
               borderRadius: '50%',
               background: c.hex_value || 'var(--turquoise-clair)',
-              border: '1px solid rgb(34 37 42 / 0.15)',
+              border: '1px solid rgb(11 31 42 / 0.15)',
               marginBottom: '6px',
-              boxShadow: '0 2px 4px rgb(34 37 42 / 0.12)'
+              boxShadow: '0 2px 4px rgb(11 31 42 / 0.12)'
             }} />
 
             <b style={{ fontSize: '0.95rem', color: 'var(--noir)', letterSpacing: '0.5px' }}>
@@ -367,7 +367,7 @@ export default function CollectionCrayonsPage() {
         return (
           <Feuille titre="Crayons à racheter" onFermer={() => setCouleurTouchee(null)}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <span aria-hidden="true" style={{ width: '40px', height: '40px', flex: '0 0 auto', borderRadius: '50%', background: couleurTouchee.hex_value || 'var(--turquoise-clair)', border: '1px solid rgb(34 37 42 / 0.15)' }} />
+              <span aria-hidden="true" style={{ width: '40px', height: '40px', flex: '0 0 auto', borderRadius: '50%', background: couleurTouchee.hex_value || 'var(--turquoise-clair)', border: '1px solid rgb(11 31 42 / 0.15)' }} />
               <span style={{ minWidth: 0 }}>
                 <b style={{ display: 'block' }}>{couleurTouchee.color_code}</b>
                 {couleurTouchee.color_name && <small style={{ color: 'var(--texte-secondaire)', overflowWrap: 'anywhere' }}>{couleurTouchee.color_name}</small>}
@@ -402,7 +402,7 @@ export default function CollectionCrayonsPage() {
               {liste.map((c) => (
                 <div key={c.id} className="deroulant-choix" style={{ cursor: 'default' }}>
                   <span style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
-                    <span aria-hidden="true" style={{ width: '30px', height: '30px', flex: '0 0 auto', borderRadius: '50%', background: c.hex || 'var(--turquoise-clair)', border: '1px solid rgb(34 37 42 / 0.15)' }} />
+                    <span aria-hidden="true" style={{ width: '30px', height: '30px', flex: '0 0 auto', borderRadius: '50%', background: c.hex || 'var(--turquoise-clair)', border: '1px solid rgb(11 31 42 / 0.15)' }} />
                     <span style={{ minWidth: 0 }}>
                       <b style={{ display: 'block' }}>{c.code}</b>
                       {c.nom && <small style={{ color: 'var(--texte-secondaire)', overflowWrap: 'anywhere' }}>{c.nom}</small>}
@@ -426,7 +426,7 @@ export default function CollectionCrayonsPage() {
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgb(34 37 42 / 0.5)',
+            background: 'rgb(11 31 42 / 0.5)',
             display: 'flex',
             alignItems: 'flex-end',
             justifyContent: 'center',
@@ -554,8 +554,8 @@ export default function CollectionCrayonsPage() {
                                 aria-label={voulu ? `Retirer ${b.range_name} de ma liste de souhaits` : `Je veux ${b.range_name}`} aria-pressed={voulu}
                                 style={{ flex: '0 0 auto', minWidth: '44px', minHeight: '44px', borderRadius: '8px', cursor: 'pointer',
                                   border: '1px solid var(--bordure-carte)', background: 'var(--carte)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                                  color: voulu ? 'var(--corail)' : 'var(--texte-secondaire)' }}>
-                                <Heart size={18} fill={voulu ? 'var(--corail)' : 'none'} aria-hidden="true" />
+                                  color: voulu ? 'var(--framboise)' : 'var(--texte-secondaire)' }}>
+                                <Heart size={18} fill={voulu ? 'var(--framboise)' : 'none'} aria-hidden="true" />
                               </button>
                             )}
                             </div>

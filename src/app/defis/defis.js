@@ -94,7 +94,7 @@ export default function Defis({ monId, integre }) {
         <Gavel size={20} aria-hidden="true" /> Verdicts à rendre{aVoter ? ` (${aVoter})` : ''}
       </button>
 
-      <button type="button" onClick={() => setOnglet('encours')} aria-pressed={onglet === 'encours'} className={`btn btn-jaune-turquoise${onglet === 'encours' ? ' contour-actif' : ''}`}
+      <button type="button" onClick={() => setOnglet('encours')} aria-pressed={onglet === 'encours'} className={`btn btn-encours${onglet === 'encours' ? ' contour-actif' : ''}`}
         style={{ position: 'relative', width: '100%', minHeight: '52px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginBottom: '6px', border: 'none' }}>
         <Sparkles size={20} aria-hidden="true" /> Activités en cours
         {totalNonVues > 0 && <span className="pastille" aria-label="Nouveautés" style={{ position: 'absolute', top: 8, right: 10 }} />}

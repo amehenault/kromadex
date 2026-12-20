@@ -55,7 +55,7 @@ export default function AvecMesCrayons({ codes }) {
   }
 
   const nb = (e) => resultat.lignes.filter((l) => l.etat === e).length;
-  const pastille = (hex) => <span aria-hidden="true" style={{ width: 16, height: 16, flex: '0 0 auto', borderRadius: '50%', background: estHex(hex) ? hex : 'transparent', border: '1px solid rgb(34 37 42 / 0.15)' }} />;
+  const pastille = (hex) => <span aria-hidden="true" style={{ width: 16, height: 16, flex: '0 0 auto', borderRadius: '50%', background: estHex(hex) ? hex : 'transparent', border: '1px solid rgb(11 31 42 / 0.15)' }} />;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '10px 12px', borderRadius: 'var(--rayon-m)', background: 'var(--accent-doux)' }}>

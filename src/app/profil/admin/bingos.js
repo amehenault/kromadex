@@ -148,7 +148,7 @@ export default function Bingos({ role }) {
           <small style={aide}>Avec une couleur ou une image de fond, le texte de la case s’affiche toujours sur un rectangle pour rester lisible.</small>
         </div>
         {couleur && (
-          <ChoixCouleur valeur={styleCase(caseActive)[couleur] || (couleur === 'texte' ? 'var(--gris)' : 'var(--corail)')}
+          <ChoixCouleur valeur={styleCase(caseActive)[couleur] || (couleur === 'texte' ? 'var(--gris)' : 'var(--framboise)')}
             onFermer={() => setCouleur(null)}
             onChoisir={(hex) => { changerStyle(caseActive, couleur, hex); setCouleur(null); }} />
         )}

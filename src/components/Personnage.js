@@ -26,7 +26,7 @@ export function Pastille({ hex, taille = 18 }) {
     <span aria-hidden="true" style={{
       width: taille, height: taille, flex: '0 0 auto', borderRadius: '50%',
       background: estHex(hex) ? hex : 'repeating-linear-gradient(45deg, var(--carte), var(--carte) 3px, transparent 3px, transparent 6px)',
-      border: '1px solid rgb(34 37 42 / 0.15)',
+      border: '1px solid rgb(11 31 42 / 0.15)',
     }} />
   );
 }

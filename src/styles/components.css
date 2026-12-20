@@ -393,7 +393,7 @@
   place-items: center;
 }
 
-.voile { position: fixed; inset: 0; z-index: 1000; background: rgb(34 37 42 / 0.4); display: flex; align-items: flex-end; }
+.voile { position: fixed; inset: 0; z-index: 1000; background: rgb(11 31 42 / 0.4); display: flex; align-items: flex-end; }
 .tiroir { width: 100%; max-height: 70vh; overflow: auto; background: var(--carte); border-radius: var(--rayon-l) var(--rayon-l) 0 0; padding: var(--espace-3) var(--espace-3) calc(var(--espace-3) + env(safe-area-inset-bottom)); }
 .onglets { display: flex; gap: var(--espace-1); margin-bottom: var(--espace-3); }
 .onglets button { flex: 1; min-height: var(--cible-tactile); border: 1px solid var(--trait); border-radius: var(--rayon-s); background: var(--blanc); color: var(--texte); font: inherit; cursor: pointer; }
@@ -545,8 +545,8 @@
 }
 
 .profil-acces > .profil-acces-admin:not(:disabled):hover {
-  background: var(--rose);
-  border-color: var(--rose);
+  background: var(--framboise-clair);
+  border-color: var(--framboise-clair);
   color: var(--noir);
 }
 
@@ -561,15 +561,15 @@
   height: 16px;
   margin: 8px 0 6px;
   overflow: hidden;
-  border: 3px solid var(--jaune);
+  border: 3px solid var(--mauve);
   border-radius: 999px;
-  background: var(--jaune-pale);
+  background: var(--mauve-pale);
 }
 
 .profil-xp-remplissage {
   height: 100%;
   border-radius: inherit;
-  background: var(--jaune);
+  background: var(--mauve);
 }
 
 .profil-xp-restant {
@@ -584,8 +584,8 @@
 }
 
 .btn.btn-corail:not(:disabled):hover {
-  background: var(--rose);
-  border-color: var(--rose);
+  background: var(--framboise-clair);
+  border-color: var(--framboise-clair);
 }
 
 .edition-profil > .carte {
@@ -690,15 +690,15 @@ div.vide {
   justify-self: center; min-height: 52px; min-width: 72px; padding: 4px 10px; border-radius: var(--rayon-m);
   color: var(--blanc); text-decoration: none; font-size: 0.8rem; font-weight: 700;
 }
-.menu-bas-lien.actif { background: rgb(255 245 228 / 0.18); }
-.menu-bas-lien:hover { background: rgb(255 245 228 / 0.18); }
+.menu-bas-lien.actif { background: rgb(247 243 234 / 0.18); }
+.menu-bas-lien:hover { background: rgb(247 243 234 / 0.18); }
 .menu-bas-plus {
   display: flex; align-items: center; justify-content: center;
   width: 64px; height: 64px; margin-top: -30px; border-radius: 50%;
-  background: var(--couleur-principale); color: var(--noir);
+  background: var(--couleur-principale); color: var(--blanc);
   border: 2.5px solid var(--gris); box-shadow: none; text-decoration: none;
 }
-.menu-bas-plus:hover { background: var(--rose); }
+.menu-bas-plus:hover { background: var(--framboise-clair); }
 
 .pastille {
   display: inline-block; flex: 0 0 auto;
@@ -726,7 +726,7 @@ div.vide {
 
 /* --- FENÊTRES DU BAS --- */
 .fond-feuille {
-  position: fixed; inset: 0; z-index: 1000; background: rgb(34 37 42 / 0.45);
+  position: fixed; inset: 0; z-index: 1000; background: rgb(11 31 42 / 0.45);
   display: flex; align-items: flex-end; justify-content: center;
 }
 .feuille {
@@ -836,8 +836,8 @@ html { -webkit-tap-highlight-color: transparent; }
 }
 .carte-collection:active { transform: scale(0.96) rotate(-1.5deg); }
 /* Une couleur par rareté : cadre, image, bandeau et icônes ; le centre est une version très pâle de la même couleur. */
-.carte-collection.rarete-rare { --cc-couleur: var(--rarete-rare); --cc-pale: color-mix(in srgb, var(--rarete-rare) 12%, var(--blanc)); }
-.carte-collection.rarete-precieuse { --cc-couleur: var(--rarete-precieuse); --cc-pale: color-mix(in srgb, var(--rarete-precieuse) 12%, var(--blanc)); }
+.carte-collection.rarete-rare { --cc-texte: var(--blanc); --cc-couleur: var(--rarete-rare); --cc-pale: color-mix(in srgb, var(--rarete-rare) 12%, var(--blanc)); }
+.carte-collection.rarete-precieuse { --cc-texte: var(--blanc); --cc-couleur: var(--rarete-precieuse); --cc-pale: color-mix(in srgb, var(--rarete-precieuse) 12%, var(--blanc)); }
 .cc-interieur {
   position: relative; display: flex; flex-direction: column; gap: 5px; min-width: 0; height: 100%;
   padding: 6px 7px 5px; border-radius: 9px; background: var(--cc-pale);
@@ -853,19 +853,19 @@ html { -webkit-tap-highlight-color: transparent; }
 }
 .cc-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .cc-bandeau {
-  margin-top: -2px; padding: 2px 6px; border-radius: 4px; background: var(--cc-couleur); color: var(--noir);
+  margin-top: -2px; padding: 2px 6px; border-radius: 4px; background: var(--cc-couleur); color: var(--cc-texte, var(--noir));
   font-size: 0.7rem; font-style: italic; font-weight: 700; text-align: center;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .cc-ligne {
   display: flex; align-items: center; gap: 5px; min-width: 0; padding: 3px 0;
-  border-bottom: 1px solid rgb(34 37 42 / 0.15); font-size: 0.78rem;
+  border-bottom: 1px solid rgb(11 31 42 / 0.15); font-size: 0.78rem;
 }
 .cc-ligne svg { flex: 0 0 auto; width: 14px; height: 14px; color: var(--cc-couleur); }
 .cc-ligne-titre { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cc-ligne > b { flex: 0 0 auto; font-family: var(--typo-code); font-weight: 400; }
 .cc-energies { display: flex; gap: 3px; flex-wrap: wrap; }
-.cc-energies > i { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgb(34 37 42 / 0.15); }
+.cc-energies > i { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgb(11 31 42 / 0.15); }
 .cc-texte { font-size: 0.72rem; font-style: italic; color: var(--texte-secondaire); line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cc-pied { display: flex; justify-content: space-between; align-items: center; margin-top: auto; font-family: var(--typo-code); font-size: 0.72rem; }
 .cc-rarete, .cc-symbole { font-size: 0.85rem; line-height: 1; }
@@ -875,7 +875,7 @@ html { -webkit-tap-highlight-color: transparent; }
 /* Rares et précieuses : reflet qui passe. */
 .carte-collection.rarete-rare::after, .carte-collection.rarete-precieuse::after {
   content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
-  background: linear-gradient(110deg, transparent 35%, rgb(255 245 228 / 0.65) 50%, transparent 65%);
+  background: linear-gradient(110deg, transparent 35%, rgb(247 243 234 / 0.65) 50%, transparent 65%);
   transform: translateX(-130%); animation: reflet 1200ms ease-in-out 350ms backwards;
 }
 .carte-collection.rarete-rare:active::after, .carte-collection.rarete-precieuse:active::after { animation: reflet 700ms ease-in-out; }
@@ -887,19 +887,19 @@ html { -webkit-tap-highlight-color: transparent; }
 
 /* --- TEINTES PAR SECTION (palette Kromadex) --- */
 /* Les couleurs viennent de la partie 3 de root.css (COULEUR DE CHAQUE SECTION). */
-.teinte-communaute { --teinte: var(--section-communaute); --teinte-clair: var(--section-communaute-clair); --teinte-pale: var(--section-communaute-pale); }
+.teinte-communaute { --teinte-texte: var(--blanc); --teinte: var(--section-communaute); --teinte-clair: var(--section-communaute-clair); --teinte-pale: var(--section-communaute-pale); }
 .teinte-activites, .teinte-aventures, .teinte-combats { --teinte: var(--section-activites); --teinte-clair: var(--section-activites-clair); --teinte-pale: var(--section-activites-pale); }
 .teinte-coloriages { --teinte: var(--section-coloriages); --teinte-clair: var(--section-coloriages-clair); --teinte-pale: var(--section-coloriages-pale); }
 .teinte-personnages { --teinte: var(--section-personnages); --teinte-clair: var(--section-personnages-clair); --teinte-pale: var(--section-personnages-pale); }
-.teinte-defis { --teinte: var(--section-palettes); --teinte-clair: var(--section-palettes-clair); --teinte-pale: var(--section-palettes-pale); }
-.teinte-corail { --teinte: var(--section-abonnement); --teinte-clair: var(--section-abonnement-clair); --teinte-pale: var(--section-abonnement-pale); }
+.teinte-defis { --teinte-texte: var(--blanc); --teinte: var(--section-palettes); --teinte-clair: var(--section-palettes-clair); --teinte-pale: var(--section-palettes-pale); }
+.teinte-corail { --teinte-texte: var(--blanc); --teinte: var(--section-abonnement); --teinte-clair: var(--section-abonnement-clair); --teinte-pale: var(--section-abonnement-pale); }
 .btn.alt[class*="teinte-"], .profil-acces > .profil-acces-lien[class*="teinte-"] {
   background-color: var(--teinte-pale) !important; border: none; color: var(--noir);
 }
 .btn.alt[class*="teinte-"]:not(:disabled):hover, .profil-acces > .profil-acces-lien[class*="teinte-"]:not(:disabled):hover {
   background-color: var(--teinte) !important;
 }
-.btn[class*="teinte-"]:not(.alt) { background: var(--teinte); border: none; color: var(--noir); }
+.btn[class*="teinte-"]:not(.alt) { background: var(--teinte); border: none; color: var(--teinte-texte, var(--noir)); }
 /* Bloc de couleur pleine pâle (sans contour), aux couleurs d'une section. */
 .carte[class*="teinte-"] { background: var(--teinte-pale); }
 
@@ -919,13 +919,13 @@ html { -webkit-tap-highlight-color: transparent; }
 input[type="checkbox"], input[type="radio"], input[type="range"], input[type="color"], input[type="file"] { background-color: transparent !important; }
 
 /* --- ANNONCES : une couleur par sorte --- */
-.teinte-expedition { --teinte: var(--annonce-expedition); --teinte-pale: var(--annonce-expedition-pale); }
-.teinte-epopee { --teinte: var(--annonce-epopee); --teinte-pale: var(--annonce-epopee-pale); }
+.teinte-expedition { --teinte-texte: var(--blanc); --teinte: var(--annonce-expedition); --teinte-pale: var(--annonce-expedition-pale); }
+.teinte-epopee { --teinte-texte: var(--blanc); --teinte: var(--annonce-epopee); --teinte-pale: var(--annonce-epopee-pale); }
 .teinte-prophetie { --teinte: var(--annonce-prophetie); --teinte-pale: var(--annonce-prophetie-pale); }
 .teinte-aide { --teinte: var(--turquoise); --teinte-pale: var(--turquoise-pale); }
-.teinte-alerte { --teinte: var(--corail); --teinte-pale: var(--rose-pale); }
-.etiquette-teinte { display: inline-block; padding: 1px 10px; border-radius: 999px; background: var(--teinte); color: var(--noir); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; font-size: 0.72rem; }
-.bouton-teinte { display: inline-flex; align-items: center; min-height: 36px; margin-top: 6px; padding: 4px 14px; border-radius: 999px; background: var(--teinte); color: var(--noir); font-weight: 700; font-size: 0.85rem; }
+.teinte-alerte { --teinte-texte: var(--blanc); --teinte: var(--framboise); --teinte-pale: var(--framboise-pale); }
+.etiquette-teinte { display: inline-block; padding: 1px 10px; border-radius: 999px; background: var(--teinte); color: var(--teinte-texte, var(--noir)); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; font-size: 0.72rem; }
+.bouton-teinte { display: inline-flex; align-items: center; min-height: 36px; margin-top: 6px; padding: 4px 14px; border-radius: 999px; background: var(--teinte); color: var(--teinte-texte, var(--noir)); font-weight: 700; font-size: 0.85rem; }
 
 /* --- MISSIVES : parchemin qui se déroule ---
    Papier crème au centre, bords brûlés, côtés ondulés et rouleaux arrondis en haut et en bas.
@@ -955,11 +955,11 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
    Toujours deux couleurs franches. Les boutons de section (Communauté, Activités) restent unis.
    Grille d'Activités : même intensité partout ; colonne de gauche vert pomme → turquoise,
    colonne de droite turquoise → vert pomme, pour que le dégradé coule d'une colonne à l'autre. */
-.btn:not(.alt):not(.btn-corail):not(.btn-jaune-turquoise):not(.danger):not([class*="teinte-"]) { background: linear-gradient(100deg, var(--vert), var(--turquoise)); }
-.btn.btn-corail { background: linear-gradient(100deg, var(--corail), var(--jaune)); }
-.btn.btn-jaune-turquoise { background: linear-gradient(100deg, var(--jaune), var(--turquoise)); }
-.grille-degrade > .btn[class*="teinte-"]:nth-child(odd) { background-image: linear-gradient(100deg, var(--vert), var(--turquoise)); }
-.grille-degrade > .btn[class*="teinte-"]:nth-child(even) { background-image: linear-gradient(100deg, var(--turquoise), var(--vert)); }
+.btn:not(.alt):not(.btn-corail):not(.btn-encours):not(.danger):not([class*="teinte-"]) { background: linear-gradient(100deg, var(--lime), var(--turquoise)); }
+.btn.btn-corail { background: linear-gradient(100deg, var(--framboise), var(--mauve)); color: var(--blanc); }
+.btn.btn-encours { background: linear-gradient(100deg, var(--mauve), var(--turquoise)); color: var(--blanc); }
+.grille-degrade > .btn[class*="teinte-"]:nth-child(odd) { background-image: linear-gradient(100deg, var(--lime), var(--turquoise)); }
+.grille-degrade > .btn[class*="teinte-"]:nth-child(even) { background-image: linear-gradient(100deg, var(--turquoise), var(--lime)); }
 
 /* Page active : contour gris foncé (trait intérieur, ne change pas la taille du bouton). */
 .contour-actif { outline: 2.5px solid var(--gris); outline-offset: -2.5px; }

@@ -33,8 +33,15 @@ export async function GET(req) {
   if (vue === 'mes') {
     const personnages = await sql`
       SELECT p.id, p.nom, p.univers, p.maj_le, EXISTS (SELECT 1 FROM page_personnages ppv JOIN pages pgv ON pgv.id = ppv.page_id WHERE ppv.personnage_id = p.id AND pgv.publiee AND pgv.image_b64 IS NOT NULL) AS a_image, f.id AS fiche_id, f.codes, f.partagee,
-             (SELECT count(*)::int FROM page_personnages pp JOIN pages pg ON pg.id = pp.page_id WHERE pp.personnage_id = p.id AND pg.user_id = ${moi}) AS nb_coloriages
+             (SELECT count(*)::int FROM page_personnages pp JOIN pages pg ON pg.id = pp.page_id WHERE pp.personnage_id = p.id AND pg.user_id = ${moi}) AS nb_coloriages,
+             d.page_no, d.nb_pages
       FROM personnage_fiches f JOIN personnages p ON p.id = f.personnage_id
+      -- Le coloriage montré sur la carte (dernier publié) : son numéro de page et le nombre de pages de son tome.
+      LEFT JOIN LATERAL (
+        SELECT pg.page_no, (SELECT c.nb_pages FROM tome_catalog c WHERE lower(c.nom) = lower(pg.tome) AND c.nb_pages > 0 LIMIT 1) AS nb_pages
+        FROM page_personnages pp JOIN pages pg ON pg.id = pp.page_id
+        WHERE pp.personnage_id = p.id AND pg.publiee AND pg.image_b64 IS NOT NULL
+        ORDER BY pg.publiee_le DESC NULLS LAST, pg.created_at DESC LIMIT 1) d ON true
       WHERE f.user_id = ${moi} ORDER BY lower(p.nom)`;
     return NextResponse.json({ personnages });
   }

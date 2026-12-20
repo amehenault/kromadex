@@ -86,7 +86,7 @@ export default function MesPersonnages() {
       {liste?.length > 0 && <LegendeRaretes regles={{ commune: 'moins de 3 coloriages', rare: '3 coloriages ou plus', precieuse: '10 coloriages ou plus' }} />}
       <div className="grille-personnages grille-cartes">
         {visibles.map((p) => (
-          <CarteCollection key={p.id} href={`/profil/personnages/${p.id}`} serie="personnage" numero={numeros.get(p.id)} total={liste.length}
+          <CarteCollection key={p.id} href={`/profil/personnages/${p.id}`} serie="personnage" numero={p.page_no || numeros.get(p.id)} total={p.page_no ? p.nb_pages : liste.length}
             rarete={p.nb_coloriages >= 10 ? 'precieuse' : p.nb_coloriages >= 3 ? 'rare' : 'commune'}
             nom={p.nom} stat={<><Palette aria-label="Couleurs" /> {nbCouleurs(p.codes)}</>}
             visuel={<VignetteTag tag={p} ratio="4 / 3" style={{ borderRadius: 0 }} />}

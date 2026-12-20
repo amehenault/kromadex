@@ -1009,7 +1009,7 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
 .btn[class*="teinte-"]:not(.alt) .des-lances { --fond-sous-des: var(--teinte); }
 .btn.alt .des-lances { --fond-sous-des: var(--btn-secondaire-fond); }
 .btn.alt[class*="teinte-"] .des-lances { --fond-sous-des: var(--teinte-pale); }
-.grille-degrade > .btn[class*="teinte-"] .des-lances { --fond-sous-des: var(--teinte-clair); }
+.grille-degrade > .btn[class*="teinte-"] .des-lances { --fond-sous-des: var(--teinte-pale); }
 .des-lances .de-a { animation: de-a 3.2s ease-in-out infinite; }
 .des-lances .de-b { animation: de-b 3.2s ease-in-out infinite; }
 @keyframes de-a {

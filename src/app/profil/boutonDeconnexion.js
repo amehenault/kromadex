@@ -29,7 +29,7 @@ export default function BoutonDeconnexion() {
   }
   return (
     <>
-      <button type="button" className="btn btn-corail" onClick={sortir} disabled={occupe}
+      <button type="button" className="btn btn-deconnexion" onClick={sortir} disabled={occupe}
         style={{ display: 'flex', width: '100%', minHeight: '52px', boxSizing: 'border-box', gap: '8px', fontWeight: 700, marginBottom: 'var(--espace-2)' }}>
         <LogOut size={20} aria-hidden="true" />
         <span>{occupe ? 'Déconnexion…' : 'Déconnexion'}</span>

@@ -516,7 +516,7 @@ export default async function ProfilPage() {
           {nonLus.missives + nonLus.sondages > 0 && <span className="pastille" aria-hidden="true" />}
         </Link>}
 
-        <Link href="/profil/collection" className="btn profil-acces-lien teinte-coloriages profil-acces-long">
+        <Link href="/profil/collection" className="btn profil-acces-lien teinte-coloriages">
           <span className="profil-acces-icones" aria-hidden="true">
             <BookOpen size={22} />
             <Pencil size={22} />
@@ -534,10 +534,10 @@ export default async function ProfilPage() {
           <span>Personnages</span>
         </Link>
 
-        {role !== 'admin' && (
-          <Link href="/quetes" className="btn profil-acces-lien teinte-aventures">
-            <Map size={22} aria-hidden="true" />
-            <span>Quêtes</span>
+        {faitCozy(profile?.types_pratiques) && (
+          <Link href="/palettes" className="btn profil-acces-lien teinte-defis">
+            <Paintbrush size={22} aria-hidden="true" />
+            <span>Palettes de couleurs</span>
           </Link>
         )}
 
@@ -553,12 +553,13 @@ export default async function ProfilPage() {
           {nonLus.invitations > 0 && <span className="pastille" aria-hidden="true" />}
         </Link>
 
-        {faitCozy(profile?.types_pratiques) && (
-          <Link href="/palettes" className="btn profil-acces-lien teinte-defis">
-            <Paintbrush size={22} aria-hidden="true" />
-            <span>Palettes de couleurs</span>
+        {role !== 'admin' && (
+          <Link href="/quetes" className="btn profil-acces-lien teinte-aventures">
+            <Map size={22} aria-hidden="true" />
+            <span>Quêtes</span>
           </Link>
         )}
+
       </div>
 
       <BoutonDeconnexion />

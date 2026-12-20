@@ -952,8 +952,10 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
 .btn:nth-child(5n+3) { --metal-pos: 40% 90%; }
 .btn:nth-child(5n+4) { --metal-pos: 95% 10%; }
 .btn:nth-child(5n) { --metal-pos: 5% 75%; }
-.btn:not(.alt):not(.btn-corail):not(.btn-encours):not(.danger):not([class*="teinte-"]) { background-color: var(--turquoise); }
+.btn:not(.alt):not(.btn-corail):not(.btn-encours):not(.btn-deconnexion):not(.danger):not([class*="teinte-"]) { background-color: var(--turquoise); }
 .btn.btn-corail { background-color: var(--framboise); color: var(--blanc); }
+/* Déconnexion : seul bouton gris foncé, uni, sans texture ni animation. */
+.btn.btn-deconnexion { background-color: var(--gris); background-image: none !important; color: var(--blanc); }
 .btn.btn-encours { background-color: var(--ocre-clair); color: var(--noir); }
 .btn[class*="teinte-"]:not(.alt) { background-color: var(--teinte); }
 /* Grosse case = ton plein, case moyenne (grilles) = ton clair, petite case (filtres) = ton pâle. */

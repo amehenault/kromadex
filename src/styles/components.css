@@ -1002,6 +1002,8 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
 
 /* --- DÉS : deux dés qui se brassent, échangent leur place (mélange), puis retombent --- */
 .des-lances svg { transform-origin: 50% 50%; }
+/* Chaque dé a un fond uni : quand ils se croisent, celui de devant cache celui de derrière. */
+.des-lances svg rect { fill: var(--blanc); }
 .des-lances .de-a { animation: de-a 3.2s ease-in-out infinite; }
 .des-lances .de-b { animation: de-b 3.2s ease-in-out infinite; }
 @keyframes de-a {

@@ -89,7 +89,7 @@ export default function Annonces() {
         );
       })}
       {missives.length > 0 && (
-        <Link href={`/missives#missive-${missives[0].id}`} className="parchemin" style={{ ...carte, background: undefined, textDecoration: 'none', color: 'inherit' }}>
+        <Link href={`/missives#missive-${missives[0].id}`} className="parchemin" style={{ ...carte, background: undefined, padding: undefined, borderRadius: undefined, textDecoration: 'none', color: 'inherit' }}>
           <Mail size={20} style={{ flex: '0 0 auto', marginTop: '2px' }} />
           <div style={{ minWidth: 0 }}>
             <b style={{ display: 'block' }}>

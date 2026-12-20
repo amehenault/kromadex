@@ -931,16 +931,20 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
 .teinte-alerte .etiquette-teinte, .teinte-epopee .etiquette-teinte { color: var(--blanc); }
 .bouton-teinte { display: inline-flex; align-items: center; min-height: 36px; margin-top: 6px; padding: 4px 14px; border-radius: 999px; background: var(--teinte); color: var(--noir); font-weight: 700; font-size: 0.85rem; }
 
-/* --- MISSIVES : parchemin qui se déroule --- */
-@keyframes derouler { from { clip-path: inset(-10px -10px calc(100% - 4px) -10px); } to { clip-path: inset(-10px -10px -10px -10px); } }
+/* --- MISSIVES : parchemin qui se déroule ---
+   Papier crème au centre, bords brûlés, côtés ondulés (masque SVG) et rouleaux en haut et en bas. */
+@keyframes derouler { from { clip-path: inset(0 0 calc(100% - 22px) 0); } to { clip-path: inset(0 0 0 0); } }
 .parchemin {
-  position: relative; margin: 10px 6px; padding: 18px 14px 16px; border-radius: 4px;
-  background: linear-gradient(180deg, #FDF4D0 0%, #FDF4D0 55%, #FDD4BC 100%); color: var(--noir);
-  animation: derouler 650ms ease-out backwards;
+  position: relative; margin: 10px 0; padding: 30px 26px 30px; border-radius: 0; color: var(--noir);
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 50%, #FFFDF7 0%, #FCF6E8 45%, #F3E3C4 75%, #DDBB8A 92%, #A97C4C 100%);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M0%2C0%20H100%20V9%20C97%2C16%2099%2C24%2097%2C32%20C95%2C40%2099%2C48%2097.5%2C56%20C96%2C64%2099%2C72%2097%2C80%20C96%2C85%2099%2C88%20100%2C91%20V100%20H0%20V91%20C1%2C87%203%2C84%202%2C78%20C0.5%2C70%203.5%2C62%202%2C54%20C0.5%2C46%203.5%2C38%202%2C30%20C0.5%2C22%203%2C15%200%2C9%20Z'%2F%3E%3C%2Fsvg%3E") 0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M0%2C0%20H100%20V9%20C97%2C16%2099%2C24%2097%2C32%20C95%2C40%2099%2C48%2097.5%2C56%20C96%2C64%2099%2C72%2097%2C80%20C96%2C85%2099%2C88%20100%2C91%20V100%20H0%20V91%20C1%2C87%203%2C84%202%2C78%20C0.5%2C70%203.5%2C62%202%2C54%20C0.5%2C46%203.5%2C38%202%2C30%20C0.5%2C22%203%2C15%200%2C9%20Z'%2F%3E%3C%2Fsvg%3E") 0 0 / 100% 100% no-repeat;
+  animation: derouler 700ms ease-out backwards;
 }
 .parchemin::before, .parchemin::after {
-  content: ''; position: absolute; left: -6px; right: -6px; height: 14px; border-radius: 999px;
-  background: linear-gradient(180deg, #FDC3A4, #FFA17A);
+  content: ''; position: absolute; left: 0; right: 0; height: 20px; border-radius: 10px;
+  background: linear-gradient(180deg, #FBF1DC 0%, #EBD3A9 45%, #C9A06B 80%, #A97C4C 100%);
 }
-.parchemin::before { top: -7px; }
-.parchemin::after { bottom: -7px; }
+.parchemin::before { top: 0; }
+.parchemin::after { bottom: 0; transform: scaleY(-1); }

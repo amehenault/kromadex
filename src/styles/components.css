@@ -1086,11 +1086,11 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
    (Les tons clairs sont réservés aux sous-boutons de l'accueil.) */
 /* Chaque tuile a sa couleur, et la page qu'elle ouvre garde la même (zone-c-… dans le layout de la page).
    Placées pour que deux tuiles voisines, côte à côte ou l'une sous l'autre, n'aient jamais la même couleur. */
-.profil-acces > .tuile-framboise { background-color: var(--framboise) !important; color: var(--blanc) !important; }
-.profil-acces > .tuile-turquoise { background-color: var(--turquoise) !important; color: var(--blanc) !important; }
-.profil-acces > .tuile-mauve { background-color: var(--mauve) !important; color: var(--blanc) !important; }
-.profil-acces > .tuile-lime { background-color: var(--lime) !important; color: var(--noir) !important; }
-.profil-acces > .tuile-violet { background-color: var(--violet) !important; color: var(--blanc) !important; }
+.profil-acces > .profil-acces-lien.tuile-framboise { background-color: var(--framboise) !important; color: var(--blanc) !important; }
+.profil-acces > .profil-acces-lien.tuile-turquoise { background-color: var(--turquoise) !important; color: var(--blanc) !important; }
+.profil-acces > .profil-acces-lien.tuile-mauve { background-color: var(--mauve) !important; color: var(--blanc) !important; }
+.profil-acces > .profil-acces-lien.tuile-lime { background-color: var(--lime) !important; color: var(--noir) !important; }
+.profil-acces > .profil-acces-lien.tuile-violet { background-color: var(--violet) !important; color: var(--blanc) !important; }
 .profil-acces > .profil-acces-admin { background-color: var(--ocre) !important; color: var(--noir) !important; }
 .profil-acces > .profil-acces-plein { background-color: var(--ocre-clair) !important; color: var(--noir) !important; }
 

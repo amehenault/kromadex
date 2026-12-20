@@ -63,7 +63,7 @@ export default async function TomePage({ searchParams }) {
           <b style={{ fontSize: '1.4rem' }}>{faites}{total ? ` / ${total}` : ''}</b>
           <span style={{ color: 'var(--texte-secondaire)' }}>{cat?.type === 'mystere' ? ' coloriages faits' : ' pages coloriées'}</span>
           {total ? (
-            <div style={{ height: '10px', borderRadius: '999px', background: 'var(--carte)', overflow: 'hidden', marginTop: '8px' }}>
+            <div style={{ height: '10px', borderRadius: '999px', background: 'rgb(11 31 42 / 0.15)', overflow: 'hidden', marginTop: '8px' }}>
               <div style={{ width: `${pct}%`, height: '100%', background: pct >= 100 ? 'var(--btn-save)' : 'var(--btn)' }} />
             </div>
           ) : (

@@ -62,8 +62,8 @@ export default async function QuetesPage() {
                   <small style={{ display: 'block', color: 'var(--texte-secondaire)' }}>{q.description}</small>
                   {!q.terminee && q.objectif > 1 && (
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px' }}>
-                      <div style={{ flex: 1, height: '6px', borderRadius: '999px', background: 'var(--carte)', overflow: 'hidden' }}>
-                        <div style={{ width: `${Math.round((q.valeur / q.objectif) * 100)}%`, height: '100%', background: 'var(--btn)' }} />
+                      <div style={{ flex: 1, height: '8px', borderRadius: '999px', background: 'rgb(11 31 42 / 0.15)', overflow: 'hidden' }}>
+                        <div style={{ width: `${Math.round((q.valeur / q.objectif) * 100)}%`, height: '100%', background: 'var(--z, var(--btn))' }} />
                       </div>
                       <small style={{ flex: '0 0 auto', color: 'var(--texte-secondaire)' }}>{q.valeur} / {q.objectif}</small>
                     </div>

@@ -9,6 +9,7 @@ import DefisGroupe from './defisGroupe';
 import ListeAventures from '@/app/aventures/liste';
 import Combats from '@/app/combats/combats';
 import VerdictsARendre from './verdictsARendre';
+import Retour from '@/components/Retour';
 
 const ROLE_DU_GENRE = { officiel: 'admin', modo: 'modo', cheffe: 'cheffe', menestrel: 'menestrel', groupe: 'communaute' };
 const FILTRES_ROLE = [['tous', 'Toutes'], ['admin', 'Invocatrice'], ['modo', 'Sentinelles'], ['cheffe', 'Cheffes'], ['menestrel', 'Ménestrelles'], ['communaute', 'Communauté']];
@@ -81,9 +82,9 @@ export default function Defis({ monId, integre }) {
     <div className="zone-activites" style={{ maxWidth: 'var(--largeur-max)', margin: '0 auto', padding: integre ? 0 : 'var(--espace-3)' }}>
       {!integre && (
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: 'var(--espace-3)' }}>
-          <Link href="/" className="btn alt teinte-activites" aria-label="Retour à l'accueil" style={{ display: 'inline-flex', alignItems: 'center' }}>
+          <Retour href="/" className="btn alt teinte-activites" aria-label="Retour à l'accueil" style={{ display: 'inline-flex', alignItems: 'center' }}>
             <ArrowLeft size={16} />
-          </Link>
+          </Retour>
           <h2 style={{ margin: 0, fontSize: '1.2rem' }}>Activités</h2>
         </div>
       )}

@@ -9,6 +9,7 @@ import { pagesDuNumero, debutDoublePage } from '@/lib/doublePage';
 import NbPagesCozy from './nbPagesCozy';
 import MotsCles from './motsCles';
 import ActionsTome from './actionsTome';
+import Retour from '@/components/Retour';
 
 export const dynamic = 'force-dynamic';
 
@@ -48,9 +49,9 @@ export default async function TomePage({ searchParams }) {
   return (
     <div className="contenu" style={{ maxWidth: 'var(--largeur-max)', margin: '0 auto', padding: 'var(--espace-3)' }}>
       <div className="barre" style={{ marginBottom: 'var(--espace-3)', display: 'flex', alignItems: 'center', gap: '10px' }}>
-        <Link href="/profil" className="btn alt" aria-label="Retour au profil" style={{ display: 'inline-flex', alignItems: 'center' }}>
+        <Retour href="/profil" className="btn alt" aria-label="Retour au profil" style={{ display: 'inline-flex', alignItems: 'center' }}>
           <ArrowLeft size={16} />
-        </Link>
+        </Retour>
         <h2 style={{ margin: 0, fontSize: '1.15rem' }}>{titre}</h2>
       </div>
 

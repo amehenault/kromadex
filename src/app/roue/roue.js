@@ -1,12 +1,12 @@
 'use client';
 import CouvertureTome from '@/components/CouvertureTome';
 import { useState } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, Compass, BookOpen, Pencil, Map, Check, Search, Plus, X } from 'lucide-react';
 import Dices from '@/components/DesLances';
 import AvisPagesCozy from '@/components/AvisPagesCozy';
 import { TYPES_COLORIAGE } from '@/lib/typesColoriage';
+import Retour from '@/components/Retour';
 
 const auHasard = (liste) => liste[Math.floor(Math.random() * liste.length)];
 const pagesLibres = (t) => {
@@ -124,9 +124,9 @@ export default function Roue({ tomes }) {
   return (
     <div className="zone-activites" style={{ maxWidth: 'var(--largeur-max)', margin: '0 auto', padding: 'var(--espace-3)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: 'var(--espace-3)' }}>
-        <Link href="/coloriages" className="btn alt teinte-activites" aria-label="Retour à mes coloriages" style={{ display: 'inline-flex', alignItems: 'center' }}>
+        <Retour href="/coloriages" className="btn alt teinte-activites" aria-label="Retour à mes coloriages" style={{ display: 'inline-flex', alignItems: 'center' }}>
           <ArrowLeft size={16} aria-hidden="true" />
-        </Link>
+        </Retour>
         <h2 style={{ margin: 0, fontSize: '1.2rem' }}>Roue du Destin</h2>
       </div>
 

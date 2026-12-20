@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { ArrowLeft, Swords, Plus, Trophy, Image as ImageIcon, Gift, Crown, Users } from 'lucide-react';
 import { Avatar, nomAuteur } from '@/app/communaute/outils';
 import { TempsRestant } from '@/components/Fuseau';
@@ -13,6 +12,7 @@ import Tournois from './tournois';
 import Pseudo from '@/components/Pseudo';
 import TexteErreur from '@/components/TexteErreur';
 import Deroulant from '@/components/Deroulant';
+import Retour from '@/components/Retour';
 
 const nomTheme = (v) => THEMES_JOUTE.find((t) => t.valeur === v)?.label || '';
 const libelleTheme = (c) => (c.theme_type === 'libre' ? 'Thème libre' : `${nomTheme(c.theme_type)} : ${c.theme}`);
@@ -127,9 +127,9 @@ export default function Combats({ inviter, integre }) {
     <div className="zone-activites" style={{ maxWidth: 'var(--largeur-max)', margin: '0 auto', padding: integre ? 0 : 'var(--espace-3)' }}>
       {!integre && (
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: 'var(--espace-3)' }}>
-          <Link href="/profil" className="btn alt teinte-activites" aria-label="Retour au profil" style={{ display: 'inline-flex', alignItems: 'center' }}>
+          <Retour href="/profil" className="btn alt teinte-activites" aria-label="Retour au profil" style={{ display: 'inline-flex', alignItems: 'center' }}>
             <ArrowLeft size={16} aria-hidden="true" />
-          </Link>
+          </Retour>
           <h2 style={{ margin: 0, fontSize: '1.2rem' }}>Combats</h2>
         </div>
       )}

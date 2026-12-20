@@ -9,6 +9,8 @@ import XPGagnes from '@/components/XPGagnes';
 import ReabonnementNotifications from '@/components/ReabonnementNotifications';
 import { pushActif } from '@/lib/push';
 import SansZoom from '@/components/SansZoom';
+import { Suspense } from 'react';
+import { SuiviNavigation } from '@/components/Retour';
 import { FuseauProvider } from '@/components/Fuseau';
 import { GenreProvider } from '@/components/Genre';
 import { fuseauDuPays } from '@/lib/pays';
@@ -45,6 +47,7 @@ export default async function Layout({ children }) {
         <FuseauProvider fuseau={fuseauDuPays(a?.pays)}>
           <GenreProvider genre={a?.genre}>
             <SansZoom />
+            <Suspense fallback={null}><SuiviNavigation /></Suspense>
             <Header />
             <main className={user ? 'contenu avec-menu-bas' : 'contenu'}>{children}<MentionLegale /></main>
             {user && <MenuBas avatar={avatar} />}

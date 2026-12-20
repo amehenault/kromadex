@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, Search, Plus, Palette, BookOpen } from 'lucide-react';
 import Feuille from '@/components/Feuille';
@@ -11,6 +10,7 @@ import CarteCollection, { LegendeRaretes } from '@/components/CarteCollection';
 const hexDe = (codes) => [...new Set((Array.isArray(codes) ? codes : []).flatMap((g) => (g.rows || []).map((r) => r.hex)).filter((h) => /^#[0-9a-f]{6}$/i.test(h || '')))];
 import { Semblables, chercherSemblables } from '@/components/LierPersonnages';
 import RechercherPersonnage from './rechercherPersonnage';
+import Retour from '@/components/Retour';
 
 // TEST TEMPORAIRE (à retirer avant de pousser) : pour voir les cartes rare et précieuse.
 const TEST_RARETE = { Bouledogre: 'rare', 'Flynn Rider': 'precieuse' };
@@ -60,9 +60,9 @@ export default function MesPersonnages() {
   return (
     <div style={{ maxWidth: 'var(--largeur-max)', margin: '0 auto', padding: 'var(--espace-3)', display: 'flex', flexDirection: 'column', gap: '10px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-        <Link href="/profil/collection" className="btn alt" aria-label="Retour aux collections" style={{ display: 'inline-flex', alignItems: 'center' }}>
+        <Retour href="/profil/collection" className="btn alt" aria-label="Retour aux collections" style={{ display: 'inline-flex', alignItems: 'center' }}>
           <ArrowLeft size={16} aria-hidden="true" />
-        </Link>
+        </Retour>
         <h2 style={{ margin: 0, fontSize: '1.2rem' }}>Personnages</h2>
       </div>
       <small style={{ color: 'var(--texte-secondaire)' }}>Note les couleurs de tes personnages pour les retrouver d’un coloriage à l’autre.</small>

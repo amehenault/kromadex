@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, HelpCircle, Bug, BookOpen, Palette, Lightbulb, Send, PlayCircle, Info, BookX } from 'lucide-react';
 import { TYPES_DEMANDE, nomType, nomStatut, JOURS_ARCHIVES } from '@/lib/demandes';
+import Retour from '@/components/Retour';
 
 const ICONES = { question: HelpCircle, bug: Bug, erreur_tome: BookX, erreur_crayons: Palette, tome: BookOpen, crayons: Palette, fonctionnalite: Lightbulb };
 const AIDE_TEXTE = {
@@ -53,9 +54,9 @@ export default function AideClient() {
   return (
     <div style={{ maxWidth: '600px', margin: '0 auto', padding: 'var(--espace-3)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: 'var(--espace-3)' }}>
-        <Link href="/profil" className="btn alt" aria-label="Retour au profil" style={{ display: 'inline-flex', alignItems: 'center' }}>
+        <Retour href="/profil" className="btn alt" aria-label="Retour au profil" style={{ display: 'inline-flex', alignItems: 'center' }}>
           <ArrowLeft size={16} />
-        </Link>
+        </Retour>
         <h2 style={{ margin: 0, fontSize: '1.2rem' }}>Aide</h2>
       </div>
 

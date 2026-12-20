@@ -1,6 +1,5 @@
 'use client';
 import { useState } from 'react';
-import Link from 'next/link';
 import { ArrowLeft, Newspaper, HelpCircle, Brush, Images, Palette, Trophy } from 'lucide-react';
 import { ChessQueen as IconePersonnage } from 'lucide-react';
 import FilActualites from './filActualites';
@@ -8,6 +7,7 @@ import Publications from './publications';
 import Termines from './termines';
 import CodesCouleurs from './codesCouleurs';
 import Personnages from './personnages';
+import Retour from '@/components/Retour';
 
 const ONGLETS = [
   ['fil', 'Fil d’actualités', Newspaper],
@@ -26,9 +26,9 @@ export default function Communaute({ monId, integre }) {
     <div className="zone-communaute" style={{ maxWidth: 'var(--largeur-max)', margin: '0 auto', padding: integre ? 0 : 'var(--espace-3)' }}>
       {!integre && (
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: 'var(--espace-3)' }}>
-          <Link href="/" className="btn alt teinte-communaute" aria-label="Retour à l'accueil" style={{ display: 'inline-flex', alignItems: 'center' }}>
+          <Retour href="/" className="btn alt teinte-communaute" aria-label="Retour à l'accueil" style={{ display: 'inline-flex', alignItems: 'center' }}>
             <ArrowLeft size={16} />
-          </Link>
+          </Retour>
           <h2 style={{ margin: 0, fontSize: '1.2rem' }}>Communauté</h2>
         </div>
       )}

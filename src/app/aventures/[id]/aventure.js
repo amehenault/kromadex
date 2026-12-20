@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, Compass, Shield, Sparkles, Lock, Check, Gift, KeyRound, Swords, Image as ImageIcon, Trophy, Eye, RotateCcw, Footprints, BookOpen, ChevronUp, ChevronDown, Info } from 'lucide-react';
 import { TempsRestant } from '@/components/Fuseau';
@@ -11,6 +10,7 @@ import { FETES, NOMS_AVENTURES, DEGATS, XP_EPOPEE, XP_PROPHETIE } from '@/lib/ac
 import TexteErreur from '@/components/TexteErreur';
 import NombreParticipants from '@/components/NombreParticipants';
 import { imageRecompense } from '@/lib/recompenses';
+import Retour from '@/components/Retour';
 
 const ICONES = { expedition: Compass, epopee: Shield, prophetie: Sparkles };
 const jour = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('fr-CA', { day: 'numeric', month: 'long' });
@@ -254,9 +254,9 @@ export default function Aventure({ id, test: modeTest = false }) {
   return (
     <div className={a.couleur ? 'zone-activites aventure-coloree' : 'zone-activites'} style={{ ...couleursPage(a), maxWidth: 'var(--largeur-max)', margin: '0 auto', padding: 'var(--espace-3)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: 'var(--espace-3)' }}>
-        <Link href={a.test ? '/profil/admin' : '/aventures'} className={a.couleur ? 'btn alt' : 'btn alt teinte-activites'} aria-label={a.test ? 'Retour à l’Espace de l’Invocatrice' : 'Retour aux aventures'} style={{ display: 'inline-flex', alignItems: 'center', ...(a.couleur ? { backgroundColor: a.couleur } : {}) }}>
+        <Retour href={a.test ? '/profil/admin' : '/aventures'} className={a.couleur ? 'btn alt' : 'btn alt teinte-activites'} aria-label={a.test ? 'Retour à l’Espace de l’Invocatrice' : 'Retour aux aventures'} style={{ display: 'inline-flex', alignItems: 'center', ...(a.couleur ? { backgroundColor: a.couleur } : {}) }}>
           <ArrowLeft size={16} aria-hidden="true" />
-        </Link>
+        </Retour>
         <h2 style={{ margin: 0, fontSize: '1.2rem', minWidth: 0, overflowWrap: 'anywhere' }}>{a.titre}</h2>
       </div>
       {a.test && (

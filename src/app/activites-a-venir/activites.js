@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowLeft, AlertTriangle, CheckCircle2, ChevronRight, CalendarX, CalendarPlus, MinusCircle } from 'lucide-react';
 import NotificationsAppareil from '@/components/NotificationsAppareil';
 import { quand } from '@/lib/planificationTexte';
+import Retour from '@/components/Retour';
 
 const jour = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('fr-CA', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -54,9 +55,9 @@ export default function ActivitesAVenir({ clePublique }) {
   return (
     <div style={{ maxWidth: 'var(--largeur-max)', margin: '0 auto', padding: 'var(--espace-3)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: 'var(--espace-3)' }}>
-        <Link href="/profil" className="btn alt" aria-label="Retour au profil" style={{ display: 'inline-flex', alignItems: 'center' }}>
+        <Retour href="/profil" className="btn alt" aria-label="Retour au profil" style={{ display: 'inline-flex', alignItems: 'center' }}>
           <ArrowLeft size={16} aria-hidden="true" />
-        </Link>
+        </Retour>
         <h2 style={{ margin: 0, fontSize: '1.2rem' }}>Activités à venir</h2>
       </div>
       <p style={{ marginTop: 0, color: 'var(--texte-secondaire)', fontSize: '0.9rem' }}>

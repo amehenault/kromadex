@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowLeft, BookOpen, Pencil, Heart, ArrowLeftRight } from 'lucide-react';
 import { ChessQueen as IconePersonnage } from 'lucide-react';
 import { VALEURS_TYPES, nomCollections, nomMesTomes } from '@/lib/typesColoriage';
+import Retour from '@/components/Retour';
 
 export default function OngletsCollections({ actif, visibles: visiblesDonnes }) {
   const [lus, setLus] = useState(VALEURS_TYPES);
@@ -26,9 +27,9 @@ export default function OngletsCollections({ actif, visibles: visiblesDonnes }) 
   return (
     <div style={{ marginBottom: 'var(--espace-3)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-        <Link href="/profil" className="btn alt" aria-label="Retour au profil" style={{ display: 'inline-flex', alignItems: 'center', flex: '0 0 auto' }}>
+        <Retour href="/profil" className="btn alt" aria-label="Retour au profil" style={{ display: 'inline-flex', alignItems: 'center', flex: '0 0 auto' }}>
           <ArrowLeft size={16} aria-hidden="true" />
-        </Link>
+        </Retour>
         <h2 style={{ margin: 0, fontSize: '1.15rem', minWidth: 0, overflowWrap: 'anywhere' }}>{nomCollections(visibles)}</h2>
       </div>
       <nav aria-label="Collections" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '6px' }}>

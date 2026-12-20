@@ -1,6 +1,5 @@
 'use client';
 import { useState } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, Bell, Award, Trash2 } from 'lucide-react';
 import NotificationsAppareil from '@/components/NotificationsAppareil';
@@ -11,6 +10,7 @@ import Acces from '@/app/profil/edit/acces';
 import ChoixCadre from '@/components/ChoixCadre';
 import { useAccord } from '@/components/Genre';
 import Deroulant from '@/components/Deroulant';
+import Retour from '@/components/Retour';
 
 const enregistrer = (corps) => fetch('/api/user/parametres', {
   method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps),
@@ -24,9 +24,9 @@ export function PageParametres({ titre, retour = '/parametres', children }) {
   return (
     <div className="contenu edition-profil" style={{ maxWidth: '500px', margin: '0 auto', padding: 'var(--espace-3)' }}>
       <div style={{ marginBottom: 'var(--espace-3)', display: 'flex', alignItems: 'center', gap: '10px' }}>
-        <Link href={retour} className="btn alt" aria-label={retour === '/profil' ? 'Retour au profil' : 'Retour aux Paramètres'} style={{ display: 'inline-flex', alignItems: 'center' }}>
+        <Retour href={retour} className="btn alt" aria-label={retour === '/profil' ? 'Retour au profil' : 'Retour aux Paramètres'} style={{ display: 'inline-flex', alignItems: 'center' }}>
           <ArrowLeft size={16} aria-hidden="true" />
-        </Link>
+        </Retour>
         <h2 style={{ margin: 0, fontSize: '1.2rem' }}>{titre}</h2>
       </div>
       {children}

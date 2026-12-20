@@ -13,6 +13,7 @@ import TexteErreur from '@/components/TexteErreur';
 import ChoixCouleur from '@/components/ChoixCouleur';
 import ChoixColoriage from '@/components/ChoixColoriage';
 import Feuille from '@/components/Feuille';
+import Retour from '@/components/Retour';
 
 const json = (url, method = 'GET', corps) =>
   fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: corps && JSON.stringify(corps) }).then(async (r) => ({ ok: r.ok, ...(await r.json().catch(() => ({}))) }));
@@ -193,9 +194,9 @@ export default function Palettes() {
   return (
     <div style={{ maxWidth: 'var(--largeur-max)', margin: '0 auto', padding: 'var(--espace-3)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: 'var(--espace-3)' }}>
-        <Link href="/profil" className="btn alt" aria-label="Retour au profil" style={{ display: 'inline-flex', alignItems: 'center' }}>
+        <Retour href="/profil" className="btn alt" aria-label="Retour au profil" style={{ display: 'inline-flex', alignItems: 'center' }}>
           <ArrowLeft size={16} aria-hidden="true" />
-        </Link>
+        </Retour>
         <h2 style={{ margin: 0, fontSize: '1.2rem' }}>Palettes de couleurs</h2>
       </div>
 

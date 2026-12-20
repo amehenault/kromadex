@@ -56,6 +56,7 @@ import { codeParrainage, filleules } from '@/lib/parrainage';
 import { lireReglage } from '@/lib/reglages';
 import { activitesNonVues } from '@/lib/activitesVues';
 import { listerObjectifs } from '@/lib/objectifs';
+import Retour from '@/components/Retour';
 
 export const dynamic = 'force-dynamic';
 
@@ -114,7 +115,7 @@ export default async function ProfilPage() {
           gap: '10px',
         }}
       >
-        <Link
+        <Retour
           href="/"
           className="btn alt"
           aria-label="Retour à l'accueil"
@@ -125,7 +126,7 @@ export default async function ProfilPage() {
           }}
         >
           <ArrowLeft size={16} aria-hidden="true" />
-        </Link>
+        </Retour>
 
         <h2
           style={{

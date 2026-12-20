@@ -1,9 +1,9 @@
 import { redirect } from 'next/navigation';
-import Link from 'next/link';
 import { ArrowLeft, Check, ExternalLink, Settings } from 'lucide-react';
 import { getUser } from '@/lib/auth';
 import { abonnementDe, lienPaiement, GESTION_PLUS, PRIX_PLUS, AVANTAGES } from '@/lib/abonnement';
 import { CONDITIONS_UTILISATION } from '@/lib/pagesLegales';
+import Retour from '@/components/Retour';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,9 +22,9 @@ export default async function KromadexPlus() {
   return (
     <div style={{ maxWidth: '600px', margin: '0 auto', padding: 'var(--espace-3)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: 'var(--espace-3)' }}>
-        <Link href="/profil" className="btn alt" aria-label="Retour au profil" style={{ display: 'inline-flex', alignItems: 'center' }}>
+        <Retour href="/profil" className="btn alt" aria-label="Retour au profil" style={{ display: 'inline-flex', alignItems: 'center' }}>
           <ArrowLeft size={16} />
-        </Link>
+        </Retour>
         <h2 style={{ margin: 0, fontSize: '1.2rem', display: 'inline-flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', minWidth: 0 }}>
           <img src="/kromadex-plus.svg" alt="Kromadex+" style={{ height: '26px', width: 'auto', maxWidth: '100%' }} />
           <span>Gérer l’abonnement</span>

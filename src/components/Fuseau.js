@@ -9,7 +9,8 @@ export function FuseauProvider({ fuseau, children }) {
 }
 export const useFuseau = () => useContext(ContexteFuseau);
 
-export function TempsRestant({ fin, style }) {
+// sansFin : la période (du … au …) est déjà affichée, on n'écrit pas la date de fin une 2e fois.
+export function TempsRestant({ fin, style, sansFin = false }) {
   const fuseau = useFuseau();
   const [maintenant, setMaintenant] = useState(null);
 
@@ -27,7 +28,7 @@ export function TempsRestant({ fin, style }) {
       <Clock size={14} aria-hidden="true" />
       <span>
         {texteTempsRestant(fin, maintenant)}
-        {restant > 0 && <span style={{ fontWeight: 400, display: 'block' }}>Fin le {formaterInstant(fin, fuseau)}</span>}
+        {restant > 0 && !sansFin && <span style={{ fontWeight: 400, display: 'block' }}>Fin le {formaterInstant(fin, fuseau)}</span>}
       </span>
     </small>
   );

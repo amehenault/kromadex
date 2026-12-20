@@ -26,7 +26,8 @@ export default function ListeAventures() {
   const { parchemins } = donnees;
   // Les aventures terminées sont cachées, sauf si on coche « Voir les aventures terminées ».
   const nbTerminees = donnees.aventures.filter((a) => a.terminee).length;
-  const aventures = donnees.aventures.filter((a) => voirTerminees || !a.terminee);
+  const aventures = donnees.aventures.filter((a) => !a.terminee);
+  const terminees = donnees.aventures.filter((a) => a.terminee);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -36,8 +37,9 @@ export default function ListeAventures() {
             <Backpack size={22} aria-hidden="true" />
           </span>
           <span style={{ minWidth: 0 }}>
+            <b style={{ display: 'block' }}>Mon inventaire</b>
             <b style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              Mon inventaire, <img src="/inventaire/kromadex-parchemin.svg" alt="" aria-hidden="true" style={{ width: 20, height: 20 }} /> {parchemins} Parchemin{parchemins > 1 ? 's' : ''} du Destin
+              <img src="/inventaire/kromadex-parchemin.svg" alt="" aria-hidden="true" style={{ width: 20, height: 20 }} /> {parchemins} Parchemin{parchemins > 1 ? 's' : ''} du Destin
             </b>
             <small style={{ color: 'var(--texte-secondaire)' }}>Élimine une contrainte obligatoire lors d’une expédition, d’une épopée ou d’une prophétie.</small>
           </span>
@@ -48,26 +50,28 @@ export default function ListeAventures() {
           Aucune aventure en cours. Les expéditions arrivent à chaque fête, les épopées à chaque saison et la prophétie une fois par année.
         </p>
       )}
-      {nbTerminees > 0 && (
-        <label style={{ display: 'flex', alignItems: 'center', gap: '10px', minHeight: '44px', fontWeight: 700, cursor: 'pointer' }}>
-          <input type="checkbox" checked={voirTerminees} onChange={(e) => setVoirTerminees(e.target.checked)} style={{ width: '22px', height: '22px', margin: 0, flex: '0 0 auto' }} />
-          Voir les aventures terminées ({nbTerminees})
-        </label>
-      )}
-      {aventures.map((a) => {
+      {[...aventures, 'bascule', ...(voirTerminees ? terminees : [])].map((a) => {
+        if (a === 'bascule') {
+          return nbTerminees > 0 && (
+            <button key="bascule" type="button" role="switch" aria-checked={voirTerminees} onClick={() => setVoirTerminees((v) => !v)} className="interrupteur">
+              <span className="interrupteur-piste" aria-hidden="true"><span className="interrupteur-bouton" /></span>
+              Voir les aventures terminées ({nbTerminees})
+            </button>
+          );
+        }
         const Icone = ICONES[a.genre];
         const fete = FETES.find((f) => f.valeur === a.fete);
         return (
           <Link key={a.id} href={`/aventures/${a.id}`} className={`carte ${TEINTES[a.genre] || ''}`}
             style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'inherit', textDecoration: 'none', opacity: a.terminee ? 0.7 : 1, background: fondAventure(a) }}>
-            <span style={{ width: 44, height: 44, flex: '0 0 auto', borderRadius: '50%', background: 'var(--teinte)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: 'var(--teinte-texte, var(--noir))' }}>
+            <span style={{ '--fond-icone': 'none', width: 44, height: 44, flex: '0 0 auto', borderRadius: '50%', background: 'var(--teinte)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: 'var(--teinte-texte, var(--noir))' }}>
               <Icone size={22} aria-hidden="true" />
             </span>
             <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '2px' }}>
               <small><span className="etiquette-teinte">{NOMS_AVENTURES[a.genre].singulier}</span>{fete ? <b style={{ marginLeft: '6px' }}>{fete.nom}</b> : null}</small>
               <b style={{ overflowWrap: 'anywhere' }}>{a.titre}</b>
               <small style={{ color: 'var(--texte-secondaire)' }}>Du {jour(a.debut)} au {jour(a.fin)}{a.terminee ? ', terminée' : ''}</small>
-              {!a.terminee && <TempsRestant fin={a.fin_instant} />}
+              {!a.terminee && <TempsRestant fin={a.fin_instant} sansFin />}
               {(a.mes_soumissions > 0 || a.inscrit) && (
                 <small style={{ display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 700 }}>
                   <Check size={14} aria-hidden="true" /> {a.mes_soumissions ? `${a.mes_soumissions} coloriage${a.mes_soumissions > 1 ? 's' : ''} soumis` : acc('Inscrite', 'Inscrit')}

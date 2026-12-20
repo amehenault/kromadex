@@ -98,7 +98,7 @@ export default function CarteDefi({ defi: d, onChange, monId, onModifier }) {
         {d.debut && d.fin ? `Du ${jour(d.debut)} au ${jour(d.fin)}${termine ? ', terminée' : ''}, ` : ''}
         {groupe ? d.envois : d.coloriages} coloriage{(groupe ? d.envois : d.coloriages) > 1 ? 's' : ''}
       </small>
-      {!termine && <TempsRestant fin={d.fin_instant} />}
+      {!termine && <TempsRestant fin={d.fin_instant} sansFin={Boolean(d.debut && d.fin)} />}
 
       {groupe && d.objectif > 0 && (
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>

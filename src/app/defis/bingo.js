@@ -66,7 +66,7 @@ export default function Bingo({ bingo }) {
         <small style={{ color: 'var(--texte-secondaire)' }}>{bingo.debut ? jour(bingo.debut) : ''}{bingo.fin ? ` au ${jour(bingo.fin)}` : ''}</small>
       </div>
       <small style={{ fontWeight: 700 }}>{nomCategorieBingo(bingo.categorie)}</small>
-      <TempsRestant fin={bingo.fin_instant} />
+      <TempsRestant fin={bingo.fin_instant} sansFin={Boolean(bingo.fin)} />
       <small style={{ display: 'flex', gap: '6px', alignItems: 'flex-start', color: 'var(--texte-secondaire)' }}>
         <Gift size={16} aria-hidden="true" style={{ flex: '0 0 auto', color: 'var(--btn)', marginTop: '1px' }} />
         <span style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>

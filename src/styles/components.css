@@ -970,7 +970,7 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
 .grille-degrade > .btn[class*="teinte-"] { background-color: var(--teinte-clair) !important; color: var(--noir); }
 
 /* Tout ce qui s'affiche dans Activités (bingos, épreuves, combats…) est sur le ton pâle de la section. */
-.zone-activites { --fond-bloc: var(--section-activites-pale); --fond-carte: var(--section-activites-pale); }
+.zone-activites { --fond-bloc: var(--section-activites-pale); --fond-carte: var(--section-activites-pale); --btn: var(--framboise); --accent-primaire: var(--framboise); }
 /* Et tout ce qui s'affiche dans Communauté est sur le ton pâle de la section. */
 .zone-communaute { --fond-bloc: var(--section-communaute-pale); --fond-carte: var(--section-communaute-pale); }
 
@@ -1035,3 +1035,34 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
   .btn.btn-corail::after, .btn.btn-encours::after, .des-lances svg { animation: none; }
   .btn.btn-corail::after, .btn.btn-encours::after { display: none; }
 }
+
+/* --- INTERRUPTEUR (toggle) --- */
+.interrupteur {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 0;
+  background: none !important; border: none; color: var(--texte); font: inherit; font-weight: 700; cursor: pointer; text-align: left;
+}
+.interrupteur-piste {
+  position: relative; flex: 0 0 auto; width: 46px; height: 26px; border-radius: 999px;
+  background: var(--teinte-pale, var(--accent-doux)); transition: background 180ms ease;
+}
+.interrupteur-bouton {
+  position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--blanc); transition: transform 180ms ease;
+}
+.interrupteur[aria-checked="true"] .interrupteur-piste { background: var(--teinte, var(--btn)); }
+.interrupteur[aria-checked="true"] .interrupteur-bouton { transform: translateX(20px); }
+
+/* --- FOND BLANC DANS LES ICÔNES ---
+   Chaque icône est remplie de blanc, en suivant sa propre forme (pas de carré ni de rond autour).
+   Pas pour les icônes faites de simples traits (flèches, crochet, croix, plus…),
+   ni là où l'icône est déjà blanche (texte blanc sur couleur foncée). */
+svg.lucide[fill="none"] { fill: var(--fond-icone, var(--blanc)); }
+svg.lucide[class*="lucide-arrow"], svg.lucide[class*="lucide-chevron"], svg.lucide-check, svg.lucide-x, svg.lucide-plus,
+svg.lucide-minus, svg.lucide-menu, svg.lucide-external-link, svg.lucide-log-out, svg.lucide-log-in, svg.lucide-trending-up,
+svg.lucide-trending-down, svg.lucide-pencil, svg.lucide-pen, svg.lucide-brush, svg.lucide-paintbrush, svg.lucide-gavel,
+svg.lucide-hammer, svg.lucide-swords, svg.lucide-sword, svg.lucide-wand-sparkles, svg.lucide-search, svg.lucide-rotate-ccw,
+svg.lucide-rotate-cw, svg.lucide-refresh-cw, svg.lucide-undo, svg.lucide-redo, svg.lucide-grip-vertical, svg.lucide-ellipsis,
+svg.lucide-loader-circle, svg.lucide-crop, svg.lucide-link, svg.lucide-share, svg.lucide-share-2, svg.lucide-reply { fill: none; }
+.entete, .menu-bas, .btn.btn-corail, .btn.btn-encours,
+.teinte-activites.btn:not(.alt), .teinte-expedition.btn:not(.alt), .teinte-epopee.btn:not(.alt), .teinte-alerte.btn:not(.alt),
+.teinte-defis.btn:not(.alt), .teinte-corail.btn:not(.alt), .etiquette-teinte, .bouton-teinte { --fond-icone: none; }

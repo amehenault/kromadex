@@ -253,7 +253,7 @@ export default function Aventure({ id, test: modeTest = false }) {
   return (
     <div style={{ maxWidth: 'var(--largeur-max)', margin: '0 auto', padding: 'var(--espace-3)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: 'var(--espace-3)' }}>
-        <Link href={a.test ? '/profil/admin' : '/aventures'} className="btn alt" aria-label={a.test ? 'Retour à l’Espace de l’Invocatrice' : 'Retour aux aventures'} style={{ display: 'inline-flex', alignItems: 'center' }}>
+        <Link href={a.test ? '/profil/admin' : '/aventures'} className="btn alt teinte-activites" aria-label={a.test ? 'Retour à l’Espace de l’Invocatrice' : 'Retour aux aventures'} style={{ display: 'inline-flex', alignItems: 'center' }}>
           <ArrowLeft size={16} aria-hidden="true" />
         </Link>
         <h2 style={{ margin: 0, fontSize: '1.2rem', minWidth: 0, overflowWrap: 'anywhere' }}>{a.titre}</h2>
@@ -276,7 +276,7 @@ export default function Aventure({ id, test: modeTest = false }) {
           <Icone size={16} aria-hidden="true" /> {NOMS_AVENTURES[a.genre].singulier}{fete ? `, ${fete.nom}` : ''}
         </small>
         <small style={{ color: 'var(--texte-secondaire)' }}>Du {jour(a.debut)} au {jour(a.fin)}{terminee ? ', terminée' : ''}</small>
-        {!terminee && <TempsRestant fin={a.fin_instant} />}
+        {!terminee && <TempsRestant fin={a.fin_instant} sansFin />}
         {(a.description || a.instructions) && (
           <div style={fondExpedition ? { backgroundImage: `url(${fondExpedition})`, backgroundSize: 'cover', backgroundPosition: 'center', borderRadius: 'var(--rayon-m)', padding: '14px' } : undefined}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', ...(fondExpedition ? { background: 'rgb(247 243 234 / 0.88)', color: 'var(--noir)', borderRadius: 'var(--rayon-m)', padding: '12px' } : {}) }}>

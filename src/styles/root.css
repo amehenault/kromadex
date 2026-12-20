@@ -102,13 +102,13 @@
      3. COULEUR DE CHAQUE SECTION
      plein = bouton choisi (dégradé plein → clair), pâle = bouton non choisi.
      ========================================================= */
-  --section-communaute: var(--framboise);
-  --section-communaute-clair: var(--framboise-clair);
-  --section-communaute-pale: var(--framboise-pale);
+  --section-communaute: var(--turquoise);
+  --section-communaute-clair: var(--turquoise-clair);
+  --section-communaute-pale: var(--turquoise-pale);
 
-  --section-activites: var(--lime);              /* tout ce qui est dans Activités */
-  --section-activites-clair: var(--lime-clair);
-  --section-activites-pale: var(--lime-pale);
+  --section-activites: var(--framboise);         /* tout ce qui est dans Activités */
+  --section-activites-clair: var(--framboise-clair);
+  --section-activites-pale: var(--framboise-pale);
 
   --section-coloriages: var(--turquoise);
   --section-coloriages-clair: var(--turquoise-clair);

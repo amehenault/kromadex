@@ -328,6 +328,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
   const [busy, setBusy] = useState(false);
   const [erreur, setErreur] = useState('');
   const [enExport, setEnExport] = useState(false);
+  const [reglageExport, setReglageExport] = useState(null);
   const [motsAttente, setMotsAttente] = useState([]);
   const [enregistre, setEnregistre] = useState(false);
   // Combinaison d'un personnage choisie depuis sa fiche : ajoutée une fois, à enregistrer comme le reste.
@@ -394,7 +395,9 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
   };
 
   const nbCodes = groupes.reduce((n, g) => n + (g.rows?.length || 0), 0);
-  const exportColonnes = nbCodes <= 12 ? 2 : nbCodes <= 30 ? 3 : 4;
+  const colonnesBase = nbCodes <= 12 ? 2 : nbCodes <= 30 ? 3 : 4;
+  const exportColonnes = reglageExport?.colonnes || colonnesBase;
+  const largeurExport = reglageExport?.largeur || LARGEUR_EXPORT[exportColonnes];
 
   async function exporterEnImage() {
     setEnExport(true);
@@ -402,13 +405,32 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
     try {
       if (!pageRef.current) throw new Error('Copie introuvable');
       await Promise.all([...pageRef.current.querySelectorAll('img')].map((i) => (i.decode ? i.decode().catch(() => {}) : null)));
-      // Le contenu est centré dans un cadre 9:16, le fond est prolongé autour.
+      // Format TikTok : on cherche le moins de colonnes et la largeur qui remplissent le mieux la hauteur 9:16.
+      const cible = EXPORT_H / EXPORT_L;
+      const attendre = () => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(ok, 40))));
+      const mesurer = async (colonnes, largeur) => {
+        setReglageExport({ colonnes, largeur: Math.round(largeur) });
+        await attendre();
+        return pageRef.current.offsetHeight / pageRef.current.offsetWidth;
+      };
+      let colonnes = colonnesBase;
+      for (let c = 2; c < colonnesBase; c += 1) {
+        if ((await mesurer(c, LARGEUR_EXPORT[c] * 1.25)) <= cible * 1.04) { colonnes = c; break; }
+      }
+      let bas = LARGEUR_EXPORT[colonnes] * 0.75, haut = LARGEUR_EXPORT[colonnes] * 1.25;
+      for (let i = 0; i < 7; i += 1) {
+        const milieu = (bas + haut) / 2;
+        if ((await mesurer(colonnes, milieu)) > cible) bas = milieu; else haut = milieu;
+      }
+      await mesurer(colonnes, haut);
+      await Promise.all([...pageRef.current.querySelectorAll('img')].map((i) => (i.decode ? i.decode().catch(() => {}) : null)));
       const w = pageRef.current.offsetWidth, h = pageRef.current.offsetHeight;
-      const l = Math.max(w, Math.ceil((h * EXPORT_L) / EXPORT_H));
-      const haut = Math.round((l * EXPORT_H) / EXPORT_L);
+      const l = Math.max(w, Math.ceil(h / cible));
+      const hauteur = Math.round(l * cible);
+      // pixelRatio calculé pour que le dessin se fasse directement en 1080 × 1920 : texte net.
       const dataUrl = await toPng(cadreExportRef.current, {
-        cacheBust: true, pixelRatio: 1, width: l, height: haut, canvasWidth: EXPORT_L, canvasHeight: EXPORT_H,
-        style: { width: `${l}px`, height: `${haut}px`, display: 'flex', alignItems: 'center', justifyContent: 'center' },
+        cacheBust: true, pixelRatio: EXPORT_L / l, width: l, height: hauteur,
+        style: { width: `${l}px`, height: `${hauteur}px`, display: 'flex', alignItems: 'center', justifyContent: 'center' },
       });
       const link = document.createElement('a');
       link.download = `${f.title || 'coloriage'}-kromadex.png`;
@@ -419,6 +441,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
       alert('Impossible d’exporter l’image.');
     } finally {
       setEnExport(false);
+      setReglageExport(null);
     }
   }
 
@@ -650,7 +673,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
         <div aria-hidden="true" style={{ position: 'fixed', left: '-10000px', top: 0, pointerEvents: 'none' }}>
           <div ref={cadreExportRef} style={{ display: 'inline-block', background: 'var(--arriere-plan, #CDF4EA)' }}>
           <div ref={pageRef} className="zone-export-conteneur mode-export"
-            style={{ background: 'var(--arriere-plan, #e4f0ec)', '--largeur-export': `${LARGEUR_EXPORT[exportColonnes]}px` }}>
+            style={{ background: 'var(--arriere-plan, #CDF4EA)', '--largeur-export': `${largeurExport}px` }}>
             {contenu(true)}
             <div className="pied-export">
               <img src={logoExport} alt="Kromadex" width={162} height={28} style={{ width: '162px', height: '28px' }} />

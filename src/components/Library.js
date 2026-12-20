@@ -6,6 +6,10 @@ import { ImagePlus, BookOpen, ArrowLeft, Star, Heart } from 'lucide-react';
 import Deroulant from './Deroulant';
 import CarteCollection, { LegendeRaretes } from './CarteCollection';
 
+// Difficulté d'une page : moyenne des étoiles de tous les membres qui l'ont coloriée, sinon la mienne.
+const difficulte = (p) => Number(p.difficulte_moyenne ?? p.difficulty) || 0;
+const rareteColoriage = (p) => (difficulte(p) >= 4.5 ? 'precieuse' : difficulte(p) >= 3.5 ? 'rare' : 'commune');
+
 export default function Library({ pages = [] }) {
   const [q, setQ] = useState('');
   const [modeVue, setModeVue] = useState('toutes');
@@ -233,13 +237,13 @@ export default function Library({ pages = [] }) {
 
       {(modeVue === 'toutes' || (modeVue === 'tomes' && tomeSelectionne)) && (
         <>
-        <LegendeRaretes regles={{ commune: 'difficulté 0 à 3', rare: 'difficulté 4', precieuse: 'difficulté 5' }} />
+        <LegendeRaretes regles={{ commune: 'difficulté moyenne sous 3,5', rare: 'de 3,5 à 4,4', precieuse: '4,5 et plus' }} />
         <div className="grille grille-cartes">
           {listePropre.map((p) => (
             <CarteCollection key={p.id} href={`/pages/${p.id}`} serie="coloriage" numero={p.page_no || numeros.get(p.id)} total={p.page_no ? p.nb_pages : elements.length}
-              rarete={p.difficulty >= 5 ? 'precieuse' : p.difficulty >= 4 ? 'rare' : 'commune'}
+              rarete={rareteColoriage(p)}
               nom={p.title || p.titre || 'Sans titre'}
-              stat={p.difficulty > 0 ? <><Star aria-label="Difficulté" fill="currentColor" /> {p.difficulty}</> : null}
+              stat={difficulte(p) > 0 ? <><Star aria-label="Difficulté moyenne" fill="currentColor" /> {String(Math.round(difficulte(p) * 10) / 10).replace('.', ',')}</> : null}
               image={p.has_image ? `/api/pages/${p.id}/image?s=${p.img_size || 0}` : '/couverture-par-defaut.jpg'}
               bandeau={p.tome || 'Sans tome'}
               lignes={[

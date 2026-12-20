@@ -42,7 +42,7 @@ export default function OngletsCollections({ actif, visibles: visiblesDonnes }) 
         </Link>
         <Link href="/profil/personnages" className="btn alt"
           style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', minHeight: '44px', fontWeight: 700, fontSize: '0.9rem', minWidth: 0, textAlign: 'center' }}>
-          <IconePersonnage size={18} aria-hidden="true" style={{ flex: '0 0 auto' }} /> Mes personnages
+          <IconePersonnage size={18} aria-hidden="true" style={{ flex: '0 0 auto' }} /> Personnages
         </Link>
       </div>
       {actif === 'crayons' && (

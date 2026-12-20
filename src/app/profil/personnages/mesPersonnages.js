@@ -60,7 +60,7 @@ export default function MesPersonnages() {
         <Link href="/profil/collection" className="btn alt" aria-label="Retour aux collections" style={{ display: 'inline-flex', alignItems: 'center' }}>
           <ArrowLeft size={16} aria-hidden="true" />
         </Link>
-        <h2 style={{ margin: 0, fontSize: '1.2rem' }}>Mes personnages</h2>
+        <h2 style={{ margin: 0, fontSize: '1.2rem' }}>Personnages</h2>
       </div>
       <small style={{ color: 'var(--texte-secondaire)' }}>Note les couleurs de tes personnages pour les retrouver d’un coloriage à l’autre.</small>
 

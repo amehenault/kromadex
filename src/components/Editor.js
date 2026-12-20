@@ -13,7 +13,7 @@ import { TYPES_COLORIAGE } from '@/lib/typesColoriage';
 import { compresserImage } from '@/lib/compressionImage';
 import { appliquerCode, codeDuSymbole, appliquerCombinaison } from '@/lib/codesCouleurs';
 import { debutDoublePage, estDoublePage, numeroDoublePage } from '@/lib/doublePage';
-import { X, Camera, AlertTriangle, Check, Crop } from 'lucide-react';
+import { X, Camera, AlertTriangle, Check, Crop, Star } from 'lucide-react';
 import Deroulant from './Deroulant';
 import { PersonnageSection } from './LierPersonnages';
 import { ChessQueen as IconePersonnage } from 'lucide-react';
@@ -308,7 +308,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
   const cadreExportRef = useRef(null);
 
   const pageDepart = page?.page_no ?? initial?.page_no ?? '';
-  const [f, setF] = useState({ title: page?.title ?? '', tome: page?.tome ?? initial?.tome ?? '', page_no: String(debutDoublePage(pageDepart) ?? pageDepart), memo: page?.memo ?? '' });
+  const [f, setF] = useState({ title: page?.title ?? '', tome: page?.tome ?? initial?.tome ?? '', page_no: String(debutDoublePage(pageDepart) ?? pageDepart), memo: page?.memo ?? '', difficulty: String(page?.difficulty ?? 0) });
   const [double, setDouble] = useState(estDoublePage(pageDepart));
   const tomeChoisi = bibliotheque.find((t) => t.nom.toLowerCase() === (f.tome || '').toLowerCase());
   const typesProposes = TYPES_COLORIAGE.filter((t) => !mesTypes.length || mesTypes.includes(t.valeur));
@@ -563,6 +563,19 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
                   </div>
                 </div>
               )}
+
+              <div>
+                <span style={{ fontWeight: 700 }}>Difficulté</span>
+                <div role="radiogroup" aria-label="Difficulté" style={{ display: 'flex', gap: '2px' }}>
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <button key={n} type="button" role="radio" aria-checked={Number(f.difficulty) === n} aria-label={`${n} étoile${n > 1 ? 's' : ''}`}
+                      onClick={() => set('difficulty', String(Number(f.difficulty) === n ? 0 : n))}
+                      style={{ minWidth: '44px', minHeight: '44px', padding: 0, border: 'none', background: 'transparent', cursor: 'pointer', color: n <= Number(f.difficulty) ? 'var(--btn)' : 'var(--texte-secondaire)' }}>
+                      <Star size={26} fill={n <= Number(f.difficulty) ? 'currentColor' : 'none'} aria-hidden="true" />
+                    </button>
+                  ))}
+                </div>
+              </div>
 
               <label>Mémo
                 <textarea rows={3} maxLength={1000} placeholder="ex: fond fait au Ohuhu, reste les cheveux…" value={f.memo}

@@ -20,6 +20,8 @@ export async function POST(req) {
     const tome = formData.get('tome') || '';
     const page_no = formData.get('page_no') || '';
     const memo = String(formData.get('memo') || '').slice(0, 1000);
+    // Étoiles de difficulté (0 à 5) ; gardée telle quelle si le formulaire ne l'envoie pas.
+    const difficulte = formData.has('difficulty') ? Math.min(5, Math.max(0, parseInt(formData.get('difficulty'), 10) || 0)) : null;
     const codesRaw = formData.get('codes');
     const file = formData.get('image');
     const pub = lirePublication(formData);
@@ -40,8 +42,8 @@ export async function POST(req) {
     const imageType = image?.type ?? null;
 
     const [nouvelle] = await sql`
-      INSERT INTO pages (user_id, title, tome, page_no, memo, codes, image_b64, image_type, publiee, type_coloriage, publiee_le, palette_id)
-      VALUES (${user.id}, ${title}, ${tome}, ${page_no}, ${memo}, ${codes}::jsonb, ${base64}, ${imageType},
+      INSERT INTO pages (user_id, title, tome, page_no, memo, difficulty, codes, image_b64, image_type, publiee, type_coloriage, publiee_le, palette_id)
+      VALUES (${user.id}, ${title}, ${tome}, ${page_no}, ${memo}, ${difficulte ?? 0}, ${codes}::jsonb, ${base64}, ${imageType},
               ${pub.publiee}, ${pub.type}, ${pub.publiee ? new Date().toISOString() : null}, ${paletteId})
       RETURNING id
     `;

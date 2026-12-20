@@ -20,6 +20,8 @@ export async function PUT(req, { params }) {
     const tome = formData.get('tome');
     const page_no = formData.get('page_no');
     const memo = String(formData.get('memo') || '').slice(0, 1000);
+    // Étoiles de difficulté (0 à 5) ; gardée telle quelle si le formulaire ne l'envoie pas.
+    const difficulte = formData.has('difficulty') ? Math.min(5, Math.max(0, parseInt(formData.get('difficulty'), 10) || 0)) : null;
     const codes = formData.get('codes');
     const file = formData.get('image');
     const pub = lirePublication(formData);
@@ -38,6 +40,7 @@ export async function PUT(req, { params }) {
             tome = ${tome}, 
             page_no = ${page_no},
             memo = ${memo},
+            difficulty = coalesce(${difficulte}, difficulty),
             codes = ${codes},
             publiee = ${pub.publiee},
             type_coloriage = ${pub.type},
@@ -55,6 +58,7 @@ export async function PUT(req, { params }) {
             tome = ${tome}, 
             page_no = ${page_no},
             memo = ${memo},
+            difficulty = coalesce(${difficulte}, difficulty),
             codes = ${codes},
             publiee = ${pub.publiee},
             type_coloriage = ${pub.type},

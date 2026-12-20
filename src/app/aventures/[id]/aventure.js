@@ -305,9 +305,11 @@ export default function Aventure({ id, test: modeTest = false }) {
             </div>
           </div>
         )}
+        {/* Boîte claire par-dessus le fond (image) : les récompenses se lisent bien. */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '12px', borderRadius: 'var(--rayon-m)', background: 'var(--blanc-voile)' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
           <Gift size={18} aria-hidden="true" style={{ color: 'var(--btn)' }} />
-          <b>Récompenses :</b>
+          <b>Récompenses</b>
           {gains.map((g) => <Puce key={g}>{g}</Puce>)}
           {maximumXP ? <small style={{ flexBasis: '100%', color: 'var(--texte-secondaire)' }}>Tu peux gagner un maximum de {maximumXP} XP</small> : null}
         </div>
@@ -316,6 +318,7 @@ export default function Aventure({ id, test: modeTest = false }) {
             <img src="/inventaire/kromadex-parchemin.svg" alt="" aria-hidden="true" style={{ width: 20, height: 20 }} /> {a.parchemins} Parchemin{a.parchemins > 1 ? 's' : ''} du Destin disponible{a.parchemins > 1 ? 's' : ''}
           </small>
         )}
+        </div>
       </div>
       {message && <p className="carte" style={{ margin: '0 0 var(--espace-3)', fontWeight: 700 }}><TexteErreur texte={message} /></p>}
 

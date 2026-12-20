@@ -970,6 +970,8 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
 
 /* Tout ce qui s'affiche dans Activités (bingos, épreuves, combats…) est sur du lime pâle. */
 .zone-activites { --fond-bloc: var(--lime-pale); --fond-carte: var(--lime-pale); }
+/* Et tout ce qui s'affiche dans Communauté est sur du framboise pâle. */
+.zone-communaute { --fond-bloc: var(--framboise-pale); --fond-carte: var(--framboise-pale); }
 
 /* Page active : contour gris foncé (trait intérieur, ne change pas la taille du bouton). */
 .contour-actif { outline: 2.5px solid var(--gris); outline-offset: -2.5px; }

@@ -1120,5 +1120,7 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
   --btn: var(--z-accent); --btn-save: var(--z); --accent-primaire: var(--z-accent); --couleur-secondaire: var(--z-accent); --couleur-principale: var(--z-clair);
   --btn-principal-fond: var(--z); --btn-principal-clair: var(--z-clair); --btn-secondaire-fond: var(--z-pale);
 }
+/* Dans ces pages, tous les boutons sont unis (sans texture de métal). */
+:where([class*="zone-c-"]) .btn { background-image: none !important; }
 :where([class*="zone-c-"]) [class*="teinte-"] { --teinte-texte: var(--z-texte); --teinte-clair-texte: var(--z-clair-texte); }
 :where([class*="zone-c-"]) .btn:not(.aventure-coloree, .aventure-coloree *):not(.alt):not(.btn-corail):not(.btn-encours):not(.btn-deconnexion):not(.danger):not([class*="teinte-"]) { background-color: var(--z) !important; color: var(--z-texte); }

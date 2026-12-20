@@ -258,7 +258,7 @@ export default function CollectionCrayonsPage() {
                   key={b.id}
                   type="button"
                   onClick={() => setSetActif(Number(b.id))}
-                  className={estActif ? 'btn' : 'btn alt'}
+                  className={estActif ? 'btn contour-actif' : 'btn alt'}
                   style={{
                     width: '100%',
                     justifyContent: 'flex-start',

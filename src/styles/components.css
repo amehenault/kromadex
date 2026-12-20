@@ -899,7 +899,7 @@ html { -webkit-tap-highlight-color: transparent; }
 .btn.alt[class*="teinte-"]:not(:disabled):hover, .profil-acces > .profil-acces-lien[class*="teinte-"]:not(:disabled):hover {
   background-color: var(--teinte) !important;
 }
-.btn[class*="teinte-"]:not(.alt) { background: linear-gradient(100deg, var(--teinte), var(--teinte-clair, var(--teinte))); border: none; color: var(--noir); }
+.btn[class*="teinte-"]:not(.alt) { background: var(--teinte); border: none; color: var(--noir); }
 /* Bloc de couleur pleine pâle (sans contour), aux couleurs d'une section. */
 .carte[class*="teinte-"] { background: var(--teinte-pale); }
 
@@ -948,14 +948,21 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
 .parchemin::after { bottom: 0; transform: scaleY(-1); }
 
 /* --- DÉGRADÉS ---
-   Boutons principaux : dégradé du ton plein vers le ton clair, comme des pilules.
-   Grilles « en dégradé » (ex. Activités, 2 colonnes) : chaque ligne plus pâle que la précédente ;
-   le bouton choisi garde le dégradé le plus foncé. */
-.btn:not(.alt):not(.btn-corail):not(.danger):not([class*="teinte-"]) { background: linear-gradient(100deg, var(--btn-principal-fond), var(--btn-principal-clair)); }
-.btn.btn-corail { background: linear-gradient(100deg, var(--corail), var(--rose)); }
-.grille-degrade > .btn.alt[class*="teinte-"]:nth-child(-n+2) { background-image: linear-gradient(100deg, var(--teinte-clair), var(--teinte-pale)); }
-.grille-degrade > .btn.alt[class*="teinte-"]:nth-child(n+3):nth-child(-n+4) { background-image: linear-gradient(100deg, var(--teinte-pale), var(--blanc)); }
-.grille-degrade > .btn.alt[class*="teinte-"]:nth-child(n+5) { background-image: linear-gradient(100deg, var(--blanc), var(--teinte-pale)); }
+   Toujours deux couleurs franches : vert pomme à gauche, turquoise à droite.
+   Les boutons de section choisis (Communauté, Activités, Épreuves…) restent unis.
+   Grilles « en dégradé » (Activités, 2 colonnes) : 1re ligne foncée, puis de plus en plus pâle. */
+.btn:not(.alt):not(.btn-corail):not(.danger):not([class*="teinte-"]) { background: linear-gradient(100deg, var(--vert), var(--turquoise)); }
+.btn.btn-corail { background: linear-gradient(100deg, var(--corail), var(--jaune)); }
+.grille-degrade > .btn.alt[class*="teinte-"]:nth-child(-n+2) { background-image: linear-gradient(100deg, var(--vert), var(--turquoise)); }
+.grille-degrade > .btn.alt[class*="teinte-"]:nth-child(n+3):nth-child(-n+4) { background-image: linear-gradient(100deg, var(--vert-clair), var(--turquoise-clair)); }
+.grille-degrade > .btn.alt[class*="teinte-"]:nth-child(n+5) { background-image: linear-gradient(100deg, var(--vert-pale), var(--turquoise-pale)); }
+.grille-degrade > .btn[class*="teinte-"]:not(.alt) { background: var(--gris); color: var(--blanc); }
+
+/* --- BARRES DE RECHERCHE : blanches avec un contour gris foncé, texte plus petit --- */
+input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"]):not(#_):not(#__) {
+  background-color: var(--blanc) !important; border: 1.5px solid var(--gris) !important; font-size: 0.9rem;
+}
+input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"])::placeholder { font-size: 0.9rem; }
 
 /* --- BOUSSOLE : l'aiguille cherche le nord --- */
 @keyframes boussole { 0%, 100% { transform: rotate(0deg); } 20% { transform: rotate(-35deg); } 45% { transform: rotate(25deg); } 65% { transform: rotate(-12deg); } 82% { transform: rotate(6deg); } }

@@ -21,7 +21,7 @@
   --vert-clair: #CBFF90;       /* « Jaune vert » */
   --vert-pale: #DFFEBC;
 
-  --blanc: #FFF5E4;
+  --blanc: #FFF9EE;
   --gris: #22252A;             /* « Gris foncé » : remplace le noir */
 
   /* Transparences tirées de la palette (pas de nouvelles couleurs) */
@@ -84,15 +84,15 @@
   --roue-7: var(--turquoise-clair);
   --roue-8: var(--vert-clair);
 
-  /* Parchemin des missives (il manque un brun pour les bords brûlés) */
-  --parchemin-centre: var(--blanc);
-  --parchemin-papier: var(--blanc);
-  --parchemin-ombre: var(--jaune-pale);
-  --parchemin-bord: var(--jaune-clair);
-  --parchemin-brule: var(--rose);
-  --parchemin-rouleau: var(--jaune-clair);
-  --parchemin-rouleau-clair: var(--jaune-pale);
-  --parchemin-rouleau-fonce: var(--rose);
+  /* Parchemin des missives : exception permise, teintes de brun (seulement ici) */
+  --parchemin-centre: #FBF0D9;
+  --parchemin-papier: #F3E0B8;
+  --parchemin-ombre: #E6C792;
+  --parchemin-bord: #C99A5E;
+  --parchemin-brule: #8A5A2E;
+  --parchemin-rouleau: #D8AE74;
+  --parchemin-rouleau-clair: #EED4A6;
+  --parchemin-rouleau-fonce: #A6733F;
 
   /* =========================================================
      3. COULEUR DE CHAQUE SECTION

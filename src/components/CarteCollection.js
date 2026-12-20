@@ -10,7 +10,6 @@ export const RARETES = {
 // Carte à collectionner, façon carte à échanger : nom et statistique en haut, image encadrée,
 // bandeau d'infos (une couleur par rareté), lignes de détails, numéro et symbole de rareté en bas.
 export default function CarteCollection({ href, serie = 'coloriage', nom, stat, image, icone, visuel, bandeau, lignes = [], numero, total, rarete = 'commune', texte }) {
-  const s = SERIES[serie] || SERIES.coloriage;
   const r = RARETES[rarete] || RARETES.commune;
   return (
     <Link href={href} className={`carte-collection rarete-${rarete}`}

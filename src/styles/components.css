@@ -957,11 +957,19 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
    Couleurs : turquoise par défaut, violet pour Verdicts à rendre (pas collé au framboise de Communauté), jaune (lime) pour Activités en cours,
    la couleur d'Activités pour toute sa grille, la couleur de la section pour les boutons de section. */
 .btn:not(.alt), .grille-degrade > .btn[class*="teinte-"] {
-  background-image: linear-gradient(180deg, rgb(247 243 234 / 0.35) 0%, rgb(247 243 234 / 0) 50%, rgb(11 31 42 / 0.12) 100%), url("/fonds/metal.jpg") !important;
+  background-image: linear-gradient(180deg, rgb(247 243 234 / 0.35) 0%, rgb(247 243 234 / 0) 50%, rgb(11 31 42 / 0.12) 100%), var(--metal, url("/fonds/metal.jpg")) !important;
   background-size: 100% 100%, 700px auto !important; /* même zoom sur tous les boutons, petits ou grands */
-  background-position: center, center !important;
+  background-position: center, var(--metal-pos, center) !important;
   background-blend-mode: soft-light, soft-light !important;
 }
+/* Pour que tous les boutons ne soient pas identiques : 3 textures (cycle de 3) et 5 zones de l'image (cycle de 5). */
+.btn:nth-child(3n+2) { --metal: url("/fonds/metal2.jpg"); }
+.btn:nth-child(3n) { --metal: url("/fonds/metal3.jpg"); }
+.btn:nth-child(5n+1) { --metal-pos: 15% 20%; }
+.btn:nth-child(5n+2) { --metal-pos: 80% 65%; }
+.btn:nth-child(5n+3) { --metal-pos: 40% 90%; }
+.btn:nth-child(5n+4) { --metal-pos: 95% 10%; }
+.btn:nth-child(5n) { --metal-pos: 5% 75%; }
 .btn:not(.alt):not(.btn-corail):not(.btn-encours):not(.danger):not([class*="teinte-"]) { background-color: var(--turquoise); }
 .btn.btn-corail { background-color: var(--violet); color: var(--blanc); }
 .btn.btn-encours { background-color: var(--framboise); color: var(--blanc); }
@@ -1080,5 +1088,5 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
 .profil-acces > .profil-acces-lien:nth-child(4n+2) { background-color: var(--turquoise) !important; color: var(--noir) !important; }
 .profil-acces > .profil-acces-lien:nth-child(4n+3) { background-color: var(--mauve) !important; color: var(--blanc) !important; }
 .profil-acces > .profil-acces-lien:nth-child(4n+4) { background-color: var(--lime) !important; color: var(--noir) !important; }
-.profil-acces > .profil-acces-admin { background-color: var(--framboise) !important; color: var(--blanc) !important; }
+.profil-acces > .profil-acces-admin { background-color: #F6DE68 !important; color: var(--noir) !important; }
 .profil-acces > .profil-acces-plein { background-color: var(--violet) !important; color: var(--blanc) !important; }

@@ -1123,5 +1123,7 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
 /* Dans ces pages, tous les boutons sont unis (sans texture de métal). */
 [class*="zone-c-"] .btn.btn { background-image: none !important; }
 [class*="zone-c-"] .btn.btn::after { content: none; }
+/* Le bouton d'action principal (framboise ailleurs) prend la couleur de la page. */
+[class*="zone-c-"] .btn.btn-corail { background-color: var(--z); color: var(--z-texte); }
 :where([class*="zone-c-"]) [class*="teinte-"] { --teinte-texte: var(--z-texte); --teinte-clair-texte: var(--z-clair-texte); }
 :where([class*="zone-c-"]) .btn:not(.aventure-coloree, .aventure-coloree *):not(.alt):not(.btn-corail):not(.btn-encours):not(.btn-deconnexion):not(.danger):not([class*="teinte-"]) { background-color: var(--z) !important; color: var(--z-texte); }

@@ -8,7 +8,7 @@ const FILTRES = [['a_voter', 'À voter'], ['votees', 'Verdicts donnés'], ['tous
 const ICONES = { epreuve: Trophy, combat: Swords, match: Crown };
 const NOMS_EPREUVES = { officiel: 'Épreuve du mois', modo: 'Épreuve des Sentinelles', cheffe: 'Épreuve des Cheffes', menestrel: 'Épreuve des Ménestrelles' };
 const nom = (a) => a.genre === 'epreuve' ? NOMS_EPREUVES[a.sorte] || 'Épreuve'
-  : a.genre === 'combat' ? (a.sorte === 'duel' ? 'Duel' : 'Joute') : `Tournoi · ${a.sorte}`;
+  : a.genre === 'combat' ? (a.sorte === 'duel' ? 'Duel' : 'Joute') : `Tournoi : ${a.sorte}`;
 
 export default function VerdictsARendre({ onNombre }) {
   const [activites, setActivites] = useState(null);
@@ -53,7 +53,7 @@ export default function VerdictsARendre({ onNombre }) {
               style={{ all: 'unset', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px', minHeight: '44px' }}>
               <Icone size={20} aria-hidden="true" style={{ flex: '0 0 auto', color: 'var(--btn)' }} />
               <span style={{ flex: 1, minWidth: 0 }}>
-                <small style={{ display: 'block', textTransform: 'uppercase', fontWeight: 700, color: 'var(--btn)' }}>{nom(a)}{a.votee ? ' · verdict rendu' : ''}</small>
+                <small style={{ display: 'block', textTransform: 'uppercase', fontWeight: 700, color: 'var(--btn)' }}>{nom(a)}{a.votee ? ', verdict rendu' : ''}</small>
                 <b style={{ display: 'block', overflowWrap: 'anywhere' }}>{a.titre}</b>
                 <TempsRestant fin={a.fin} />
               </span>

@@ -57,7 +57,7 @@ export default function Fil() {
               <b style={{ display: 'block', fontSize: '0.9rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{f.title}</b>
               {f.tome && (
                 <small style={{ display: 'block', color: 'var(--texte-secondaire)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                  {f.tome}{f.page_no ? ` · p. ${f.page_no}` : ''}
+                  {f.tome}{f.page_no ? `, p. ${f.page_no}` : ''}
                 </small>
               )}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '4px' }}>

@@ -501,7 +501,7 @@ export default function CollectionCrayonsPage() {
                           <span>
                             <b style={{ fontSize: '1.05rem' }}>{marque}</b>
                             <small style={{ display: 'block', color: 'var(--texte-secondaire)' }}>
-                              {kits.length} kit{kits.length > 1 ? 's' : ''}{nbPossedes ? ` · ${nbPossedes} dans ma collection` : ''}
+                              {kits.length} kit{kits.length > 1 ? 's' : ''}{nbPossedes ? `, ${nbPossedes} dans ma collection` : ''}
                             </small>
                           </span>
                           <ChevronRight size={20} />

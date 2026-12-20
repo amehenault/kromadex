@@ -67,7 +67,7 @@ export default function TomesAdmin() {
             </span>
             <div style={{ flex: 1, minWidth: 0 }}>
               <b style={{ display: 'block', fontSize: '0.9rem', overflowWrap: 'anywhere' }}>{t.nom}</b>
-              <small style={aide}>{NOMS_TYPES[t.type] || t.type}{t.collection ? ` · ${t.collection}` : ''}{t.nb_pages_manuel ? ' · changé ici' : ''}</small>
+              <small style={aide}>{NOMS_TYPES[t.type] || t.type}{t.collection ? `, ${t.collection}` : ''}{t.nb_pages_manuel ? ', changé ici' : ''}</small>
             </div>
             <input type="number" inputMode="numeric" min={1} max={500} value={valeur} aria-label={`Nombre de pages de ${t.nom}`}
               onChange={(e) => setValeurs((v) => ({ ...v, [t.id]: e.target.value }))} style={{ width: '72px', flex: '0 0 auto' }} />

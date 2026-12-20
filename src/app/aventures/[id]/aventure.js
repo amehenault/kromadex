@@ -65,7 +65,7 @@ function Soumission({ a, etape, attaque, onFini, onFermer }) {
               <span style={{ overflowWrap: 'anywhere', textDecoration: elimine ? 'line-through' : 'none' }}>
                 {c.texte}
                 <small style={{ display: 'block', color: 'var(--texte-secondaire)', fontWeight: 700 }}>
-                  {DEGATS[c.genre] ? `${DEGATS[c.genre].label} · ${c.degats} points de dégâts` : ETIQUETTE[c.genre]}{c.genre === 'secondaire' && c.xp ? ` · +${c.xp} XP` : ''}
+                  {DEGATS[c.genre] ? `${DEGATS[c.genre].label}, ${c.degats} points de dégâts` : ETIQUETTE[c.genre]}{c.genre === 'secondaire' && c.xp ? `, +${c.xp} XP` : ''}
                 </small>
               </span>
             </label>
@@ -194,7 +194,7 @@ export default function Aventure({ id, test: modeTest = false }) {
   }
   function fini(d) {
     setSoumission(null);
-    const texte = d.degats ? `Attaque réussie : ${d.degats} points de dégâts${d.xp ? ` · +${d.xp} XP` : ''}` : `Coloriage soumis${d.xp ? ` · +${d.xp} XP` : ''}`;
+    const texte = d.degats ? `Attaque réussie : ${d.degats} points de dégâts${d.xp ? `, +${d.xp} XP` : ''}` : `Coloriage soumis${d.xp ? `, +${d.xp} XP` : ''}`;
     setMessage(d.test ? `Test : ${texte.charAt(0).toLowerCase()}${texte.slice(1)} (aucun XP, rien d’enregistré pour vrai)` : texte);
     charger(); router.refresh();
   }
@@ -273,9 +273,9 @@ export default function Aventure({ id, test: modeTest = false }) {
 
       <div className="carte" style={carteEtape}>
         <small style={{ display: 'flex', alignItems: 'center', gap: '6px', textTransform: 'uppercase', fontWeight: 700, color: 'var(--btn)' }}>
-          <Icone size={16} aria-hidden="true" /> {NOMS_AVENTURES[a.genre].singulier}{fete ? ` · ${fete.nom}` : ''}
+          <Icone size={16} aria-hidden="true" /> {NOMS_AVENTURES[a.genre].singulier}{fete ? `, ${fete.nom}` : ''}
         </small>
-        <small style={{ color: 'var(--texte-secondaire)' }}>Du {jour(a.debut)} au {jour(a.fin)}{terminee ? ' · terminée' : ''}</small>
+        <small style={{ color: 'var(--texte-secondaire)' }}>Du {jour(a.debut)} au {jour(a.fin)}{terminee ? ', terminée' : ''}</small>
         {!terminee && <TempsRestant fin={a.fin_instant} />}
         {(a.description || a.instructions) && (
           <div style={fondExpedition ? { backgroundImage: `url(${fondExpedition})`, backgroundSize: 'cover', backgroundPosition: 'center', borderRadius: 'var(--rayon-m)', padding: '14px' } : undefined}>
@@ -388,7 +388,7 @@ export default function Aventure({ id, test: modeTest = false }) {
                 <EnTeteEtape numero={1} titre={`Phase 1 : ${a.etapes[0]?.nom || 'Ouvrir la route'}`} statut={mes(a.etapes[0]?.id).length ? 'faite' : 'a_faire'} />
                 <small style={{ fontWeight: 700 }}>
                   Route : {Math.min(a.epopee.contributions, a.min_contributions)} / {a.min_contributions} contributions de personnes différentes
-                  {a.epopee.routeOuverte ? ' · la route est ouverte !' : ''}
+                  {a.epopee.routeOuverte ? ', la route est ouverte !' : ''}
                 </small>
                 <div className="profil-xp-barre" style={{ margin: 0 }}><div className="profil-xp-remplissage" style={{ width: `${Math.min(100, Math.round((a.epopee.contributions / a.min_contributions) * 100))}%` }} /></div>
                 {!a.enigmeResolue ? (

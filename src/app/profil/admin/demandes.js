@@ -62,7 +62,7 @@ export default function Demandes() {
         return (
           <div key={d.id} style={{ ...ligneCarte, border: d.statut === 'nouvelle' ? '2px solid var(--btn)' : ligneCarte.border }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
-              <small style={{ fontWeight: 700 }}>{nomType(d.type)} · {nomStatut(d.statut)}</small>
+              <small style={{ fontWeight: 700 }}>{nomType(d.type)}, {nomStatut(d.statut)}</small>
               <small style={aide}>{new Date(d.cree_le).toLocaleDateString('fr-CA', { day: 'numeric', month: 'long' })}</small>
             </div>
             <small><Pseudo x={d} /></small>

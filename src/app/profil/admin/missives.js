@@ -176,7 +176,7 @@ export default function Missives({ role, monId }) {
           <div key={m.id} style={{ ...ligneCarte, opacity: m.statut === 'refusee' ? 0.6 : 1 }}>
             <small style={aide}>
               {new Date(m.cree_le).toLocaleDateString('fr-CA', { day: 'numeric', month: 'long', year: 'numeric' })}
-              {m.auteur && <> · <Pseudo x={{ pseudo: m.auteur, role: m.role_auteur }} /></>} · {STATUT[m.statut]}
+              {m.auteur && <>, <Pseudo x={{ pseudo: m.auteur, role: m.role_auteur }} /></>}, {STATUT[m.statut]}
             </small>
             <b>{m.titre}</b>
             {m.contenu && <p style={{ margin: 0, whiteSpace: 'pre-wrap', fontSize: '0.9rem' }}>{m.contenu}</p>}

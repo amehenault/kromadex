@@ -17,7 +17,7 @@ import { lignesDe, GROUPES } from '@/lib/couleursPersonnage';
 const estHex = (h) => /^#[0-9a-f]{6}$/i.test(h || '');
 
 export const imagePersonnage = (p) => `/api/personnages/${p.id}/image?v=${new Date(p.maj_le).getTime()}`;
-export const nomColoriage = (c) => [c.tome, c.page_no ? `p. ${c.page_no}` : ''].filter(Boolean).join(' · ') || c.title || 'Coloriage';
+export const nomColoriage = (c) => [c.tome, c.page_no ? `p. ${c.page_no}` : ''].filter(Boolean).join(', ') || c.title || 'Coloriage';
 
 export const nbCouleurs = (codes) => (Array.isArray(codes) ? codes : []).reduce((n, g) => n + (g.rows || []).filter((r) => r.num).length, 0);
 

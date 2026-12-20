@@ -92,7 +92,7 @@ export default function MotsCles() {
           <h4 style={{ margin: '8px 0 0', fontSize: '1rem', overflowWrap: 'anywhere' }}>{nomTome}</h4>
           {[...parPage].map(([nomPage, liste]) => (
             <div key={nomPage} style={{ display: 'flex', flexDirection: 'column', gap: '6px', paddingLeft: '8px', borderLeft: '3px solid var(--bordure-carte)' }}>
-              <small style={{ fontWeight: 700, color: 'var(--texte-secondaire)' }}>{nomPage} · {liste.length} mot{liste.length > 1 ? 's' : ''}-clef{liste.length > 1 ? 's' : ''}</small>
+              <small style={{ fontWeight: 700, color: 'var(--texte-secondaire)' }}>{nomPage}, {liste.length} mot{liste.length > 1 ? 's' : ''}-clef{liste.length > 1 ? 's' : ''}</small>
       {liste.map((m) => (
         <div key={m.id} style={{ ...ligneCarte, border: m.signalements ? '2px solid var(--danger)' : ligneCarte.border }}>
           {edition?.id === m.id ? (
@@ -104,7 +104,7 @@ export default function MotsCles() {
           )}
           <small style={{ overflowWrap: 'anywhere' }}>
             Créé par <Pseudo x={m} role={m.role_auteur} repli="compte supprimé" />
-            {m.role_auteur && <span style={{ color: couleurPoste(m.role_auteur), fontWeight: 700 }}> · {nomPoste(m.role_auteur, m.genre_auteur)}</span>}
+            {m.role_auteur && <span style={{ color: couleurPoste(m.role_auteur), fontWeight: 700 }}>, {nomPoste(m.role_auteur, m.genre_auteur)}</span>}
           </small>
           {m.signalements > 0 && (
             <small style={{ color: 'var(--danger)', fontWeight: 700 }}>

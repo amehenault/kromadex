@@ -142,10 +142,10 @@ export default function Defis({ role, monId }) {
             <div key={d.id} style={ligneCarte}>
               <small style={{ ...aide, display: 'flex', alignItems: 'center', gap: '4px', flexWrap: 'wrap' }}>
                 {d.programme && <CalendarClock size={14} aria-hidden="true" />}
-                {GENRES[d.genre]}{d.genre !== 'officiel' && d.choisi_par && <> <Pseudo x={{ pseudo: d.choisi_par, role: d.role_createur }} /></>} · {d.programme ? 'programmée : ' : ''}{jour(d.debut)} au {jour(d.fin)}
+                {GENRES[d.genre]}{d.genre !== 'officiel' && d.choisi_par && <> <Pseudo x={{ pseudo: d.choisi_par, role: d.role_createur }} /></>}, {d.programme ? 'programmée : ' : ''}{jour(d.debut)} au {jour(d.fin)}
               </small>
               <b>{d.titre}</b>
-              <small>{nomCategorie(d.categorie)} · {d.participants} participant{d.participants > 1 ? 's' : ''}</small>
+              <small>{nomCategorie(d.categorie)}, {d.participants} participant{d.participants > 1 ? 's' : ''}</small>
               <div style={actions}>
                 {d.genre === genre && (estAdmin || String(d.createur_id) === monId) && (
                   <button type="button" className="btn alt" style={petitBtn}

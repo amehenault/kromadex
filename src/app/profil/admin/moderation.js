@@ -120,7 +120,7 @@ export default function Moderation({ role, monId }) {
         <b>Historique</b>
         {historique.map((a) => (
           <div key={a.id} style={ligneCarte}>
-            <small style={aide}>{date(a.cree_le)}{a.par && <> · par <Pseudo x={{ pseudo: a.par, role: a.role_par }} /></>}</small>
+            <small style={aide}>{date(a.cree_le)}{a.par && <>, par <Pseudo x={{ pseudo: a.par, role: a.role_par }} /></>}</small>
             <Pseudo x={a} />
             <small>{a.suspension_jours >= 36500 ? 'Bannissement' : a.suspension_jours ? `Suspension de ${a.suspension_jours} jour${a.suspension_jours > 1 ? 's' : ''}` : 'Avertissement'}</small>
             <p style={{ margin: 0, fontSize: '0.9rem', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{a.motif}</p>

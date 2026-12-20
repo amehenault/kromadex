@@ -35,7 +35,7 @@ export default function GalerieTag({ tag, publications }) {
         </h2>
       </div>
       <small style={{ color: 'var(--texte-secondaire)' }}>
-        {tag.univers ? `${tag.univers} · ` : ''}{tag.usage_count} coloriage{tag.usage_count > 1 ? 's' : ''}
+        {tag.univers ? `${tag.univers}, ` : ''}{tag.usage_count} coloriage{tag.usage_count > 1 ? 's' : ''}
       </small>
       {!publications.length && <p style={{ color: 'var(--texte-secondaire)' }}>Aucun coloriage publié avec ce tag pour l’instant.</p>}
       <div className="grille">

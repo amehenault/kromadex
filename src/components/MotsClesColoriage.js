@@ -103,7 +103,7 @@ export default function MotsClesColoriage({ pageId, tome: tomeCatalogue, tomeNom
           <div className="feuille" role="dialog" aria-modal="true" aria-label="Mots-clefs" onClick={(e) => e.stopPropagation()}>
             <div style={{ position: 'sticky', top: 0, zIndex: 1, background: 'var(--fond-carte)', padding: 'var(--espace-3) var(--espace-4) var(--espace-2)', borderBottom: '1px solid var(--bordure-carte)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-                <b style={{ minWidth: 0, overflowWrap: 'anywhere' }}>Mots-clefs{tome ? ` · ${tome.nom}${page ? `, page ${page}` : ''}` : ''}</b>
+                <b style={{ minWidth: 0, overflowWrap: 'anywhere' }}>Mots-clefs{tome ? `, ${tome.nom}${page ? `, page ${page}` : ''}` : ''}</b>
                 <button type="button" className="btn alt" aria-label="Fermer" onClick={() => setOuvert(false)} style={carre}>
                   <X size={18} aria-hidden="true" />
                 </button>

@@ -30,7 +30,7 @@ export default function PersonnagesAdmin() {
   const tous = donnees?.tous || [];
   const parId = new Map(tous.map((p) => [String(p.id), p]));
   const options = [{ valeur: '', label: 'Choisir un personnage' },
-    ...tous.map((p) => ({ valeur: String(p.id), label: p.nom, aide: `${p.univers ? `${p.univers} · ` : ''}${p.nb_fiches} fiche${p.nb_fiches > 1 ? 's' : ''} · ${p.nb_coloriages} coloriage${p.nb_coloriages > 1 ? 's' : ''}` }))];
+    ...tous.map((p) => ({ valeur: String(p.id), label: p.nom, aide: `${p.univers ? `${p.univers}, ` : ''}${p.nb_fiches} fiche${p.nb_fiches > 1 ? 's' : ''}, ${p.nb_coloriages} coloriage${p.nb_coloriages > 1 ? 's' : ''}` }))];
 
   async function agir(corps, texte) {
     setBusy(true); setMessage('');
@@ -74,7 +74,7 @@ export default function PersonnagesAdmin() {
               <small key={i} style={{ overflowWrap: 'anywhere' }}>
                 <b>{RAISONS[s.raison]}</b>
                 {s.doublon_de && parId.has(String(s.doublon_de)) ? ` de « ${nomComplet(parId.get(String(s.doublon_de)))} »` : ''}
-                {s.details ? ` : ${s.details}` : ''} · <Pseudo x={s} />
+                {s.details ? ` : ${s.details}` : ''}, <Pseudo x={s} />
               </small>
             ))}
             {doublons.map((id) => {

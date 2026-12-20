@@ -80,7 +80,7 @@ export default function Tournois() {
 
           {t.statut === 'inscriptions' && (
             <>
-              <small style={{ fontWeight: 700 }}>{t.inscrits} / {TOURNOIS.tailles.at(-1)} inscrites{t.prolonge ? ' · inscriptions prolongées une fois' : ''}</small>
+              <small style={{ fontWeight: 700 }}>{t.inscrits} / {TOURNOIS.tailles.at(-1)} inscrites{t.prolonge ? ', inscriptions prolongées une fois' : ''}</small>
               <TempsRestant fin={t.inscriptions_fin} />
               <small style={{ color: 'var(--texte-secondaire)' }}>{INFO} Il faut 8 ou 16 inscrites, sinon le tournoi est annulé.</small>
               <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
@@ -95,7 +95,7 @@ export default function Tournois() {
 
           {t.statut === 'en_cours' && (
             <>
-              <small style={{ fontWeight: 700 }}>{nomRonde(t.ronde, t.taille)} · {t.taille} coloristes au départ</small>
+              <small style={{ fontWeight: 700 }}>{nomRonde(t.ronde, t.taille)}, {t.taille} coloristes au départ</small>
               {t.mon_match && !t.mon_match.decide && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', padding: '8px', borderRadius: 'var(--rayon-m)', border: '2px solid var(--btn)' }}>
                   <b>Mon duo de la ronde</b>
@@ -114,7 +114,7 @@ export default function Tournois() {
               {(t.matchs || []).map((m) => (
                 <div key={m.id} style={{ display: 'flex', flexDirection: 'column', gap: '6px', borderTop: '1px solid var(--bordure-carte)', paddingTop: '6px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                    <small style={{ fontWeight: 700 }}>Duo {m.ordre}{m.decide ? ' · décidé' : new Date(m.soumission_fin) > new Date() ? ' · coloriages en préparation' : ' · verdict'}</small>
+                    <small style={{ fontWeight: 700 }}>Duo {m.ordre}{m.decide ? ', décidé' : new Date(m.soumission_fin) > new Date() ? ', coloriages en préparation' : ', verdict'}</small>
                     {m.complet && new Date(m.soumission_fin) <= new Date() && (
                       <button type="button" className="btn alt" style={petit} onClick={() => setVerdict(verdict === m.id ? null : m.id)}>
                         {verdict === m.id ? 'Masquer' : m.decide ? 'Voir les coloriages' : 'Rendre mon verdict'}

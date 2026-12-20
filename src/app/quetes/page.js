@@ -28,7 +28,7 @@ export default async function QuetesPage() {
       </div>
 
       <p style={{ marginTop: 0, color: 'var(--texte-secondaire)' }}>
-        {faites} / {liste.length} quêtes terminées · {xpGagnes} XP gagnés
+        {faites} / {liste.length} quêtes terminées, {xpGagnes} XP gagnés
       </p>
 
       {nouvelles.length > 0 && (

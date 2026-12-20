@@ -48,7 +48,7 @@ export default function Termines() {
         <Feuille titre="Publier dans la communauté" onFermer={() => setColoriage(null)}>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
             <img src={`/api/pages/${coloriage.id}/image?s=${coloriage.img_size || 0}`} alt="" style={{ width: 64, height: 64, objectFit: 'cover', borderRadius: 'var(--rayon-s)', flex: '0 0 auto' }} />
-            <b style={{ overflowWrap: 'anywhere' }}>{coloriage.title || 'Sans titre'}{coloriage.page_no ? ` · p. ${coloriage.page_no}` : ''}</b>
+            <b style={{ overflowWrap: 'anywhere' }}>{coloriage.title || 'Sans titre'}{coloriage.page_no ? `, p. ${coloriage.page_no}` : ''}</b>
           </div>
           <small style={{ color: 'var(--texte-secondaire)' }}>Type de coloriage</small>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>

@@ -968,6 +968,9 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
 .btn[class*="teinte-"]:not(.alt) { background-color: var(--teinte); }
 .grille-degrade > .btn[class*="teinte-"] { background-color: var(--lime) !important; }
 
+/* Tout ce qui s'affiche dans Activités (bingos, épreuves, combats…) est sur du lime pâle. */
+.zone-activites { --fond-bloc: var(--lime-pale); --fond-carte: var(--lime-pale); }
+
 /* Page active : contour gris foncé (trait intérieur, ne change pas la taille du bouton). */
 .contour-actif { outline: 2.5px solid var(--gris); outline-offset: -2.5px; }
 

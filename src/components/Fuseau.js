@@ -27,7 +27,7 @@ export function TempsRestant({ fin, style }) {
       <Clock size={14} aria-hidden="true" />
       <span>
         {texteTempsRestant(fin, maintenant)}
-        {restant > 0 && <span style={{ fontWeight: 400 }}> · fin le {formaterInstant(fin, fuseau)}</span>}
+        {restant > 0 && <span style={{ fontWeight: 400, display: 'block' }}>Fin le {formaterInstant(fin, fuseau)}</span>}
       </span>
     </small>
   );

@@ -93,14 +93,14 @@ export default function FicheDetail({ id, onFermer, onLike }) {
               <div style={{ flex: 1, minWidth: 0 }}>
                 <b style={{ display: 'block', overflowWrap: 'anywhere' }}>{fiche.title}</b>
                 <small style={{ color: 'var(--texte-secondaire)' }}>
-                  <Link href={`/membre/${fiche.auteur_id}`} style={{ color: 'inherit' }}><Pseudo x={fiche} /></Link> · {nomType(fiche.type_coloriage)}
+                  <Link href={`/membre/${fiche.auteur_id}`} style={{ color: 'inherit' }}><Pseudo x={fiche} /></Link>, {nomType(fiche.type_coloriage)}
                 </small>
               </div>
               <BoutonJaime aime={fiche.aime} likes={fiche.likes} onClick={aimer} />
             </div>
             {(fiche.tome || fiche.page_no || !fiche.mienne) && (
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-                <small style={{ fontWeight: 700 }}>{fiche.tome}{fiche.page_no ? ` · page ${fiche.page_no}` : ''}</small>
+                <small style={{ fontWeight: 700 }}>{fiche.tome}{fiche.page_no ? `, page ${fiche.page_no}` : ''}</small>
                 {!fiche.mienne && <BoutonSignaler genre="coloriage" cible={fiche.id} />}
               </div>
             )}

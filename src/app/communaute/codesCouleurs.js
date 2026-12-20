@@ -69,7 +69,7 @@ export default function CodesCouleurs() {
     return (
       <>
         {retour('Pages', () => setPage(null))}
-        <h3 style={{ margin: '0 0 10px' }}>{tome.tome} · page {page}</h3>
+        <h3 style={{ margin: '0 0 10px' }}>{tome.tome}, page {page}</h3>
         {fiches === null && <p>Chargement…</p>}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           {fiches?.map((f) => (

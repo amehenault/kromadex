@@ -49,7 +49,7 @@ export async function activitesAVenir(aujourdhui = jourQuebec()) {
       const debut = `${a}-${f.debut}`, fin = `${a}-${f.fin}`;
       if (fin < aujourdhui) continue;
       const x = aventures.find((v) => v.genre === 'expedition' && v.fete === f.valeur && v.debut.startsWith(String(a)));
-      ajouter({ cle: `expedition:${a}:${f.valeur}`, genre: 'expedition', nom: `Expédition · ${f.nom}`, une: 'une nouvelle expédition',
+      ajouter({ cle: `expedition:${a}:${f.valeur}`, genre: 'expedition', nom: `Expédition : ${f.nom}`, une: 'une nouvelle expédition',
         debut: x?.debut || debut, planifiee: !!x, titre: x?.titre, preavis: PREAVIS.expedition, lien: '/profil/admin?onglet=aventures' });
     }
     for (const m of MOIS_EPOPEES) {

@@ -256,7 +256,7 @@ export default function Palettes() {
           {mes.length > 0 && !filtrer(mes).length && <p style={{ color: 'var(--texte-secondaire)', margin: 0 }}>Aucune palette {nomFiltre} pour l’instant.</p>}
           {filtrer(mes).map((p) => (
             <div key={p.id} className="carte" style={{ display: 'flex', flexDirection: 'column', gap: '8px', margin: 0 }}>
-              <b style={{ overflowWrap: 'anywhere' }}>{p.nom || 'Sans titre'}{p.partagee ? ' · partagée' : ''}</b>
+              <b style={{ overflowWrap: 'anywhere' }}>{p.nom || 'Sans titre'}{p.partagee ? ', partagée' : ''}</b>
               <Etiquettes p={p} />
               <Bandes couleurs={p.couleurs} />
               <Codes codes={p.codes} nomsPacks={p.noms_packs} />

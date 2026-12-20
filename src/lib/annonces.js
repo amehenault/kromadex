@@ -44,7 +44,7 @@ export async function annoncerActivites() {
     const nom = (n) => TYPES_ACTIVITES[n.genre] || 'Activité';
     const message = pourMoi.length === 1
       ? { titre: `Nouveau : ${nom(pourMoi[0])}`, texte: pourMoi[0].titre, lien: pourMoi[0].lien }
-      : { titre: `${pourMoi.length} nouvelles activités`, texte: pourMoi.map((n) => `${nom(n)} : ${n.titre}`).join(' · ').slice(0, 180), lien: '/defis' };
+      : { titre: `${pourMoi.length} nouvelles activités`, texte: pourMoi.map((n) => `${nom(n)} : ${n.titre}`).join(', ').slice(0, 180), lien: '/defis' };
     envoyes += await notifier(m.id, message);
   }
   return envoyes;

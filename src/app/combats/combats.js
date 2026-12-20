@@ -69,14 +69,14 @@ export default function Combats({ inviter, integre }) {
         </div>
         <b style={{ overflowWrap: 'anywhere' }}>{libelleTheme(c)}</b>
         <small style={{ color: 'var(--texte-secondaire)' }}>
-          {STATUT[c.statut]} · {c.coloriages} coloriage{c.coloriages > 1 ? 's' : ''}{c.genre === 'joute' ? ` · ${c.participants} / ${c.places || COMBATS.maxJoute} coloristes` : ''}
+          {STATUT[c.statut]}, {c.coloriages} coloriage{c.coloriages > 1 ? 's' : ''}{c.genre === 'joute' ? `, ${c.participants} / ${c.places || COMBATS.maxJoute} coloristes` : ''}
         </small>
         {c.coloristes?.length > 0 && (
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
             {c.coloristes.map((x) => (
               <span key={x.numero} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                 <PastilleColoriste n={x.numero} taille={24} />
-                <small style={{ color: 'var(--texte-secondaire)' }}>{x.moi ? '(toi)' : ''}{x.soumis ? ' · coloriage soumis' : ''}</small>
+                <small style={{ color: 'var(--texte-secondaire)' }}>{x.moi ? '(toi)' : ''}{x.soumis ? ', coloriage soumis' : ''}</small>
               </span>
             ))}
           </div>
@@ -85,7 +85,7 @@ export default function Combats({ inviter, integre }) {
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
             {c.adversaires.map((u) => (
               <span key={u.user_id} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                <Avatar x={u} taille={22} /><small><Pseudo x={u} />{u.soumis ? ' · coloriage soumis' : ''}</small>
+                <Avatar x={u} taille={22} /><small><Pseudo x={u} />{u.soumis ? ', coloriage soumis' : ''}</small>
               </span>
             ))}
           </div>

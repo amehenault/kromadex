@@ -62,7 +62,7 @@ export default function AvecMesCrayons({ codes }) {
       <b>Avec mes crayons</b>
       <small style={{ fontWeight: 600 }}>
         Tu as {nb('possede')} crayon{nb('possede') > 1 ? 's' : ''} sur {resultat.lignes.length}
-        {nb('remplacer') ? ` · ${nb('remplacer')} à remplacer` : ''}{nb('inconnu') ? ` · ${nb('inconnu')} sans équivalent connu` : ''}.
+        {nb('remplacer') ? `, ${nb('remplacer')} à remplacer` : ''}{nb('inconnu') ? `, ${nb('inconnu')} sans équivalent connu` : ''}.
       </small>
       {resultat.lignes.map(({ r, etat, par }, i) => (
         <div key={r.id || i} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.88rem', minWidth: 0, flexWrap: 'wrap' }}>

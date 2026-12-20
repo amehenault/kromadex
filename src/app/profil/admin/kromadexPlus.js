@@ -129,7 +129,7 @@ export default function KromadexPlus({ membres: membresDonnes }) {
             <Pseudo x={o} />
             <small style={{ fontWeight: 600 }}>
               {o.expire ? `Terminé le ${jourLong(o.jusqu)}` : o.jusqu ? `Valable jusqu’au ${jourLong(o.jusqu)}` : 'Sans date de fin'}
-              {o.depuis ? ` · offert le ${new Date(o.depuis).toLocaleDateString('fr-CA', { day: 'numeric', month: 'long', year: 'numeric' })}` : ''}
+              {o.depuis ? `, offert le ${new Date(o.depuis).toLocaleDateString('fr-CA', { day: 'numeric', month: 'long', year: 'numeric' })}` : ''}
             </small>
             {o.raison && <small style={{ ...aide, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>Raison : {o.raison}</small>}
             <div style={actions}>

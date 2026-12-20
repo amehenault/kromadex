@@ -20,13 +20,13 @@ const image = (f) => `/api/pages/${f.id}/image?s=${f.img_size || 0}`;
 function recompenses(d) {
   const xp = XP_EPREUVES[d.genre];
   if (d.genre === 'groupe') {
-    return `${XP_GROUPE.complete} XP chacun si l’objectif est atteint, sinon ${XP_GROUPE.participation} XP de participation${d.multiple ? ` · ${XP_GROUPE.supplementaire} XP par coloriage supplémentaire` : ''}`;
+    return `${XP_GROUPE.complete} XP chacun si l’objectif est atteint, sinon ${XP_GROUPE.participation} XP de participation${d.multiple ? `, ${XP_GROUPE.supplementaire} XP par coloriage supplémentaire` : ''}`;
   }
-  const titre = d.titre_gagnant ? ` · titre ${d.titre_gagnant}` : '';
-  if (d.genre === 'officiel') return `Participation ${xp.participation} XP · la personne gagnante : +${xp.victoire} XP, Coffre au trésor, badge du mois${titre}, et elle devient Cheffe des coloristes`;
-  if (d.genre === 'menestrel') return `Participation ${xp.participation} XP · la personne gagnante : +${xp.victoire} XP${titre}`;
-  if (d.genre === 'modo') return `Participation ${xp.participation} XP · la personne gagnante : +${xp.victoire} XP, badge de l’épreuve et un fragment de relique${titre}`;
-  return `Participation ${xp.participation} XP · la personne gagnante : +${xp.victoire} XP et le sceau de la cheffe${titre}`;
+  const titre = d.titre_gagnant ? `, titre ${d.titre_gagnant}` : '';
+  if (d.genre === 'officiel') return `Participation ${xp.participation} XP, la personne gagnante : +${xp.victoire} XP, Coffre au trésor, badge du mois${titre}, et elle devient Cheffe des coloristes`;
+  if (d.genre === 'menestrel') return `Participation ${xp.participation} XP, la personne gagnante : +${xp.victoire} XP${titre}`;
+  if (d.genre === 'modo') return `Participation ${xp.participation} XP, la personne gagnante : +${xp.victoire} XP, badge de l’épreuve et un fragment de relique${titre}`;
+  return `Participation ${xp.participation} XP, la personne gagnante : +${xp.victoire} XP et le sceau de la cheffe${titre}`;
 }
 
 export default function CarteDefi({ defi: d, onChange, monId, onModifier }) {
@@ -86,7 +86,7 @@ export default function CarteDefi({ defi: d, onChange, monId, onModifier }) {
           <Avatar x={{ user_id: d.createur_id, a_avatar: d.a_avatar, avatar_maj: d.avatar_maj }} taille={28} />
           <small>
             Créée par <Pseudo x={{ pseudo: d.choisi_par, name: d.nom_createur, role: d.role_createur }} />
-            <span style={{ color: couleurPoste(d.role_createur), fontWeight: 700 }}> · {nomPoste(d.role_createur, d.genre_createur)}</span>
+            <span style={{ color: couleurPoste(d.role_createur), fontWeight: 700 }}>, {nomPoste(d.role_createur, d.genre_createur)}</span>
           </small>
         </Link>
       )}
@@ -95,7 +95,7 @@ export default function CarteDefi({ defi: d, onChange, monId, onModifier }) {
         <Gift size={16} aria-hidden="true" style={{ flex: '0 0 auto', color: 'var(--btn)', marginTop: '1px' }} /> <span>{recompenses(d)}</span>
       </small>
       <small style={{ color: 'var(--texte-secondaire)' }}>
-        {d.debut && d.fin ? `Du ${jour(d.debut)} au ${jour(d.fin)}${termine ? ' · terminée' : ''} · ` : ''}
+        {d.debut && d.fin ? `Du ${jour(d.debut)} au ${jour(d.fin)}${termine ? ', terminée' : ''}, ` : ''}
         {groupe ? d.envois : d.coloriages} coloriage{(groupe ? d.envois : d.coloriages) > 1 ? 's' : ''}
       </small>
       {!termine && <TempsRestant fin={d.fin_instant} />}

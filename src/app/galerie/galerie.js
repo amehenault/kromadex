@@ -51,7 +51,7 @@ export default function Galerie({ tome, couverture, type, total, pageInitiale })
         <span style={{ minWidth: 0 }}>
           <b style={{ display: 'block', overflowWrap: 'anywhere' }}>{tome}</b>
           <small style={{ color: 'var(--texte-secondaire)' }}>
-            {fiches === null ? 'Chargement…' : `${fiches.length} coloriage${fiches.length > 1 ? 's' : ''} partagé${fiches.length > 1 ? 's' : ''}${total ? ` · ${total} ${motPages(type, total)} dans ce ${mot}` : ''}`}
+            {fiches === null ? 'Chargement…' : `${fiches.length} coloriage${fiches.length > 1 ? 's' : ''} partagé${fiches.length > 1 ? 's' : ''}${total ? `, ${total} ${motPages(type, total)} dans ce ${mot}` : ''}`}
           </small>
         </span>
       </div>
@@ -73,7 +73,7 @@ export default function Galerie({ tome, couverture, type, total, pageInitiale })
         </>
       )}
 
-      {page && <h3 style={{ margin: '0 0 8px', fontSize: '1rem' }}>Page {page} · {visibles.length} coloriage{visibles.length > 1 ? 's' : ''}</h3>}
+      {page && <h3 style={{ margin: '0 0 8px', fontSize: '1rem' }}>Page {page}, {visibles.length} coloriage{visibles.length > 1 ? 's' : ''}</h3>}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '8px' }}>
         {visibles.map((f) => (
           <button key={f.id} type="button" onClick={() => setOuverte(f.id)}

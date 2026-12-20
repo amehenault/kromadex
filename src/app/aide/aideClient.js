@@ -114,7 +114,7 @@ export default function AideClient() {
               <small style={{ color: 'var(--texte-secondaire)' }}>{new Date(d.cree_le).toLocaleDateString('fr-CA', { day: 'numeric', month: 'long' })}</small>
               {d.reponse && (
                 <div style={{ marginTop: '6px', padding: '8px 10px', borderRadius: 'var(--rayon-s)', background: 'var(--carte)' }}>
-                  <small style={{ fontWeight: 700 }}>Réponse{!d.reponse_vue ? ' · nouveau' : ''}</small>
+                  <small style={{ fontWeight: 700 }}>Réponse{!d.reponse_vue ? ', nouveau' : ''}</small>
                   <p style={{ margin: '2px 0 0', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', fontSize: '0.9rem' }}>{d.reponse}</p>
                 </div>
               )}

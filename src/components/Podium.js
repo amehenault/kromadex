@@ -34,7 +34,7 @@ export default function Podium() {
             <Avatar x={g} taille={32} />
             <span style={{ minWidth: 0 }}>
               <b style={{ display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', fontSize: '0.92rem' }}><Pseudo x={g} /></b>
-              <small style={{ color: 'var(--texte-secondaire)' }}>+{g.xp} XP · {g.victoires} victoire{g.victoires > 1 ? 's' : ''}</small>
+              <small style={{ color: 'var(--texte-secondaire)' }}>+{g.xp} XP, {g.victoires} victoire{g.victoires > 1 ? 's' : ''}</small>
             </span>
           </Link>
           <span style={{ display: 'flex', gap: '2px', flex: '0 0 auto' }}>

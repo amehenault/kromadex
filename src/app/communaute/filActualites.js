@@ -63,7 +63,7 @@ export default function FilActualites({ vue = 'fil' }) {
                 <Link href={`/membre/${x.auteur_id}`} onClick={(e) => e.stopPropagation()} aria-label="Voir le profil"><Avatar x={x} taille={28} /></Link>
                 <span style={{ flex: 1, minWidth: 0 }}>
                   <small style={{ display: 'block' }}><Pseudo x={x} /></small>
-                  <small style={{ color: 'var(--texte-secondaire)' }}>Couleurs d’un personnage · {quand(x.date)}</small>
+                  <small style={{ color: 'var(--texte-secondaire)' }}>Couleurs d’un personnage, {quand(x.date)}</small>
                 </span>
               </div>
               <div style={{ display: 'flex', gap: '10px', alignItems: 'center', minWidth: 0 }}>
@@ -84,7 +84,7 @@ export default function FilActualites({ vue = 'fil' }) {
                 <Link href={`/membre/${x.auteur_id}`} onClick={(e) => e.stopPropagation()} aria-label="Voir le profil"><Avatar x={x} taille={28} /></Link>
                 <span style={{ flex: 1, minWidth: 0 }}>
                   <small style={{ display: 'block' }}><Pseudo x={x} /></small>
-                  <small style={{ color: 'var(--texte-secondaire)' }}>Participation à une activité · {quand(x.date)}</small>
+                  <small style={{ color: 'var(--texte-secondaire)' }}>Participation à une activité, {quand(x.date)}</small>
                 </span>
               </div>
               <b style={{ fontSize: '0.9rem', color: 'var(--btn)', overflowWrap: 'anywhere' }}>{mentionActivite(x)}</b>
@@ -93,7 +93,7 @@ export default function FilActualites({ vue = 'fil' }) {
                   <img src={imagePage(x)} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
               ) : null}
-              {(x.title || x.tome) && <small style={{ overflowWrap: 'anywhere' }}><b>{x.title}</b>{x.tome ? `${x.title ? ' · ' : ''}${x.tome}` : ''}{x.page_no ? `, p. ${x.page_no}` : ''}</small>}
+              {(x.title || x.tome) && <small style={{ overflowWrap: 'anywhere' }}><b>{x.title}</b>{x.tome ? `${x.title ? ', ' : ''}${x.tome}` : ''}{x.page_no ? `, p. ${x.page_no}` : ''}</small>}
               <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                 <BoutonJaime aime={x.aime} likes={x.likes} onClick={() => aimerColoriage(x)} petit />
                 <button type="button" onClick={(e) => { e.stopPropagation(); setFiche(x.id); }} aria-label="Voir et écrire des commentaires"
@@ -109,7 +109,7 @@ export default function FilActualites({ vue = 'fil' }) {
                 <Link href={`/membre/${x.auteur_id}`} onClick={(e) => e.stopPropagation()} aria-label="Voir le profil"><Avatar x={x} taille={28} /></Link>
                 <span style={{ flex: 1, minWidth: 0 }}>
                   <small style={{ display: 'block' }}><Pseudo x={x} /></small>
-                  <small style={{ color: 'var(--texte-secondaire)' }}>Coloriage terminé · {quand(x.date)}</small>
+                  <small style={{ color: 'var(--texte-secondaire)' }}>Coloriage terminé, {quand(x.date)}</small>
                 </span>
               </div>
               {x.img_size ? (
@@ -117,7 +117,7 @@ export default function FilActualites({ vue = 'fil' }) {
                   <img src={imagePage(x)} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
               ) : null}
-              <small style={{ overflowWrap: 'anywhere' }}><b>{x.title}</b>{x.tome ? ` · ${x.tome}` : ''}{x.page_no ? `, p. ${x.page_no}` : ''}</small>
+              <small style={{ overflowWrap: 'anywhere' }}><b>{x.title}</b>{x.tome ? `, ${x.tome}` : ''}{x.page_no ? `, p. ${x.page_no}` : ''}</small>
               <div><BoutonJaime aime={x.aime} likes={x.likes} onClick={() => aimerColoriage(x)} petit /></div>
             </div>
           )))}

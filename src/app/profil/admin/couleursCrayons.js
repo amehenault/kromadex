@@ -14,7 +14,7 @@ function Pastille({ hex, taille = 28 }) {
   );
 }
 
-const sousTitre = (c) => [c.brand_name, c.sub_type].filter(Boolean).join(' · ');
+const sousTitre = (c) => [c.brand_name, c.sub_type].filter(Boolean).join(', ');
 
 function LigneCrayon({ c, onClick }) {
   return (
@@ -22,7 +22,7 @@ function LigneCrayon({ c, onClick }) {
       <span style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
         <Pastille hex={c.hex} />
         <span style={{ minWidth: 0, textAlign: 'left' }}>
-          <b style={{ display: 'block', overflowWrap: 'anywhere' }}>{c.color_code}{c.color_name ? ` · ${c.color_name}` : ''}</b>
+          <b style={{ display: 'block', overflowWrap: 'anywhere' }}>{c.color_code}{c.color_name ? `, ${c.color_name}` : ''}</b>
           <small style={{ color: 'var(--texte-secondaire)', overflowWrap: 'anywhere' }}>{sousTitre(c)} ({c.coffrets.length} coffret{c.coffrets.length > 1 ? 's' : ''})</small>
         </span>
       </span>
@@ -131,7 +131,7 @@ function Editeur({ crayon, onRetour, onEnregistre }) {
           <Pastille hex={hex} taille={44} />
         </div>
         <div style={{ minWidth: 0 }}>
-          <b style={{ display: 'block', fontSize: '1.05rem', overflowWrap: 'anywhere' }}>{crayon.color_code}{crayon.color_name ? ` · ${crayon.color_name}` : ''}</b>
+          <b style={{ display: 'block', fontSize: '1.05rem', overflowWrap: 'anywhere' }}>{crayon.color_code}{crayon.color_name ? `, ${crayon.color_name}` : ''}</b>
           <small style={{ color: 'var(--texte-secondaire)', overflowWrap: 'anywhere' }}>{sousTitre(crayon)}</small>
         </div>
       </div>

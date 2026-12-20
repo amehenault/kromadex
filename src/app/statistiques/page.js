@@ -278,42 +278,42 @@ export default async function StatistiquesPage() {
         {defis.map((d) => (
           <Link key={d.id} href="/defis" style={ligneResume}>
             <Trophy size={16} aria-hidden="true" style={{ flex: '0 0 auto', color: 'var(--btn)' }} />
-            <span style={texteResume}>Épreuve · {d.titre}</span>
+            <span style={texteResume}>Épreuve : {d.titre}</span>
             <small style={petit}>{d.envoye ? 'Coloriage envoyé' : 'Coloriage à envoyer'}</small>
           </Link>
         ))}
         {bingos.map((b) => (
           <Link key={b.id} href="/defis" style={ligneResume}>
             <Grid3x3 size={16} aria-hidden="true" style={{ flex: '0 0 auto', color: 'var(--btn)' }} />
-            <span style={texteResume}>Bingo · {b.titre.replace(/^bingo\s*[:·-]?\s*/i, '') || b.titre}</span>
+            <span style={texteResume}>Bingo : {b.titre.replace(/^bingo\s*[:·-]?\s*/i, '') || b.titre}</span>
             <small style={petit}>{b.cochees} / {b.taille || 9} cases remplies</small>
           </Link>
         ))}
         {aventures.map((a) => (
           <Link key={`a${a.id}`} href={`/aventures/${a.id}`} style={ligneResume}>
             <Compass size={16} aria-hidden="true" style={{ flex: '0 0 auto', color: 'var(--btn)' }} />
-            <span style={texteResume}>{NOMS_AVENTURES[a.genre]?.singulier} · {a.titre}</span>
+            <span style={texteResume}>{NOMS_AVENTURES[a.genre]?.singulier} : {a.titre}</span>
             <small style={petit}>{a.soumis ? `${a.soumis} coloriage${a.soumis > 1 ? 's' : ''} soumis` : accord(genre, 'Inscrite', 'Inscrit')}</small>
           </Link>
         ))}
         {combats.map((c) => (
           <Link key={`c${c.id}`} href="/combats" style={ligneResume}>
             <Swords size={16} aria-hidden="true" style={{ flex: '0 0 auto', color: 'var(--btn)' }} />
-            <span style={texteResume}>{c.genre === 'duel' ? 'Duel' : 'Joute'} · {c.theme}</span>
+            <span style={texteResume}>{c.genre === 'duel' ? 'Duel' : 'Joute'} : {c.theme}</span>
             <small style={petit}>{etatCombat(c)}</small>
           </Link>
         ))}
         {tournois.map((t) => (
           <Link key={`t${t.id}`} href="/combats" style={ligneResume}>
             <Trophy size={16} aria-hidden="true" style={{ flex: '0 0 auto', color: 'var(--btn)' }} />
-            <span style={texteResume}>Tournoi · {t.titre}</span>
+            <span style={texteResume}>Tournoi : {t.titre}</span>
             <small style={petit}>{t.statut === 'inscriptions' ? 'Inscriptions en cours' : `Ronde ${t.ronde}`}</small>
           </Link>
         ))}
         {tirages.map((r) => (
           <Link key={`r${r.id}`} href={r.fait ? '/coloriages' : `/pages/new?tome=${encodeURIComponent(r.tome)}&page=${r.page_no}`} style={ligneResume}>
             <Dices size={16} aria-hidden="true" style={{ flex: '0 0 auto', color: 'var(--btn)' }} />
-            <span style={texteResume}>Roue du Destin · {r.tome}, page {r.page_no}</span>
+            <span style={texteResume}>Roue du Destin : {r.tome}, page {r.page_no}</span>
             <small style={petit}>{r.fait ? 'Coloriée' : 'À colorier'}</small>
           </Link>
         ))}

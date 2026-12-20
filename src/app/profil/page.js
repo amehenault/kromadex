@@ -252,7 +252,7 @@ export default async function ProfilPage() {
             <BadgeCheck size={14} aria-hidden="true" style={{ flexShrink: 0 }} />
             <span style={{ minWidth: 0 }}>
               Rôle :
-              {profile?.pionnier && role !== 'admin' && <>{nomPionnier(profile?.genre)} · </>}
+              {profile?.pionnier && role !== 'admin' && <>{nomPionnier(profile?.genre)}, </>}
               {nomPoste(role, profile?.genre)}
             </span>
           </small>
@@ -281,7 +281,7 @@ export default async function ProfilPage() {
             <small style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', marginTop: '4px', fontWeight: 600 }}>
               <img src="/kromadex-plus.svg" alt="Kromadex+" style={{ height: '14px', width: 'auto' }} />
               <span>
-                offert par l’Invocatrice des couleurs · {profile.plus_offert_jusqu
+                offert par l’Invocatrice des couleurs, {profile.plus_offert_jusqu
                   ? `valable jusqu’au ${new Date(new Date(profile.plus_offert_jusqu) - 1).toLocaleDateString('fr-CA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Toronto' })}`
                   : 'sans date de fin'}
               </span>
@@ -442,7 +442,7 @@ export default async function ProfilPage() {
             <Shield size={22} aria-hidden="true" />
             <span>
               {role === 'admin' ? 'Espace de l’Invocatrice' : role === 'modo' ? 'Espace sentinelle' : `Espace ${accord(profile?.genre, 'ménestrelle', 'ménestrel')}`}
-              {nonLus.espace > 0 && ` · ${nonLus.espace} notification${nonLus.espace > 1 ? 's' : ''}`}
+              {nonLus.espace > 0 && `, ${nonLus.espace} notification${nonLus.espace > 1 ? 's' : ''}`}
             </span>
             {(nonLus.espace > 0 || (role === 'admin' && nonLus.sondages > 0)) && <span className="pastille" aria-hidden="true" />}
           </Link>

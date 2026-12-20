@@ -48,12 +48,12 @@ export default function RechercheAccueil() {
                 <span style={{ flex: 1, minWidth: 0 }}>
                   <b style={{ display: 'block', overflowWrap: 'anywhere' }}>{t.nom}</b>
                   <small style={{ color: 'var(--texte-secondaire)' }}>
-                    {t.type === 'cozy' ? 'Livre' : 'Tome'}{t.collection ? ` · ${t.collection}` : ''}{t.possede ? ' · dans ma collection' : ''}
+                    {t.type === 'cozy' ? 'Livre' : 'Tome'}{t.collection ? `, ${t.collection}` : ''}{t.possede ? ', dans ma collection' : ''}
                   </small>
                   {mots.length > 0 && (
                     <small style={{ display: 'flex', alignItems: 'center', gap: '4px', flexWrap: 'wrap' }}>
                       <Tag size={12} aria-hidden="true" /> {mots.join(', ')}
-                      {pages.length > 0 && <span style={{ color: 'var(--texte-secondaire)' }}> · page{pages.length > 1 ? 's' : ''} {pages.join(', ')}</span>}
+                      {pages.length > 0 && <span style={{ color: 'var(--texte-secondaire)' }}>, page{pages.length > 1 ? 's' : ''} {pages.join(', ')}</span>}
                     </small>
                   )}
                 </span>

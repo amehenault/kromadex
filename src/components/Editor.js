@@ -152,7 +152,7 @@ export function ChampCodeCouleur({ value, hex, onChange, enExport, sym, label })
         <ChoixCrayon
           rappel={sym === undefined
             ? <>Couleur{label?.trim() ? <span style={{ fontWeight: 400, overflowWrap: 'anywhere' }}> : {label}</span> : null}</>
-            : <>Couleur pour <span style={{ fontSize: '1.4rem', fontFamily: 'var(--typo-code)', minWidth: '28px', textAlign: 'center', lineHeight: 1 }}><Glyph v={sym} /></span>{label?.trim() ? <span style={{ fontWeight: 400, overflowWrap: 'anywhere' }}>· {label}</span> : null}</>}
+            : <>Couleur pour <span style={{ fontSize: '1.4rem', fontFamily: 'var(--typo-code)', minWidth: '28px', textAlign: 'center', lineHeight: 1 }}><Glyph v={sym} /></span>{label?.trim() ? <span style={{ fontWeight: 400, overflowWrap: 'anywhere' }}>{label}</span> : null}</>}
           onFermer={() => setPacks(false)}
           onManuel={() => { setPacks(false); choisirMode('manuel'); }}
           onChoisir={(c) => { onChange(`${c.code} ${c.marque}`.trim(), c.hex || ''); setPacks(false); setMode('rempli'); }}

@@ -95,7 +95,7 @@ export default function MotsCles({ tomeId, possede }) {
                       <b style={{ overflowWrap: 'anywhere' }}>{m.mot}</b>
                       <small style={{ display: 'block', color: 'var(--texte-secondaire)' }}>
                         {m.page_no ? `Page ${m.page_no}` : 'Tout le livre'}
-                        {m.mon_signalement ? ' · signalé' : ''}
+                        {m.mon_signalement ? ', signalé' : ''}
                       </small>
                     </span>
                     {m.moi ? (

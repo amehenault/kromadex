@@ -32,7 +32,7 @@ export default function ChoixColoriage({ titre = 'Choisis ton coloriage', type, 
           <span style={{ display: 'block', aspectRatio: '1 / 1', borderRadius: 'var(--rayon-s)', overflow: 'hidden', background: 'var(--carte)' }}>
             <img src={image(f)} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           </span>
-          <small style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{f.page_no ? `p. ${f.page_no} · ` : ''}{f.title || 'Sans titre'}</small>
+          <small style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{f.page_no ? `p. ${f.page_no}, ` : ''}{f.title || 'Sans titre'}</small>
         </button>
       ))}
     </div>

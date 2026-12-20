@@ -82,7 +82,7 @@ export default function Recompenses() {
                       style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
                   </span>
                   <small style={{ fontWeight: 600, fontSize: '0.7rem', overflowWrap: 'anywhere', lineHeight: 1.2 }}>{i.fichier}</small>
-                  <small style={{ ...aide, fontSize: '0.68rem' }}>{i.largeur && i.hauteur ? `${i.largeur} × ${i.hauteur} · ` : ''}{ko(i.octets)}</small>
+                  <small style={{ ...aide, fontSize: '0.68rem' }}>{i.largeur && i.hauteur ? `${i.largeur} × ${i.hauteur}, ` : ''}{ko(i.octets)}</small>
                 </button>
               ))}
             </div>
@@ -99,7 +99,7 @@ export default function Recompenses() {
             <img src={ouverte.chemin} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain' }} />
           </span>
           <small style={aide}>
-            {ouverte.type}{ouverte.largeur && ouverte.hauteur ? ` · ${ouverte.largeur} × ${ouverte.hauteur}` : ''} · {ko(ouverte.octets)}
+            {ouverte.type}{ouverte.largeur && ouverte.hauteur ? `, ${ouverte.largeur} × ${ouverte.hauteur}` : ''}, {ko(ouverte.octets)}
           </small>
           <small style={{ ...aide, overflowWrap: 'anywhere' }}>public{ouverte.chemin}</small>
           <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>

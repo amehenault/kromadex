@@ -401,11 +401,11 @@ export default function Aventures() {
         const Icone = ICONES[a.genre];
         return (
           <div key={a.id} style={ligneCarte}>
-            <small style={{ ...aide, display: 'flex', alignItems: 'center', gap: '6px' }}><Icone size={14} aria-hidden="true" /> {NOMS_AVENTURES[a.genre].singulier} · {jour(a.debut)} au {jour(a.fin)}</small>
+            <small style={{ ...aide, display: 'flex', alignItems: 'center', gap: '6px' }}><Icone size={14} aria-hidden="true" /> {NOMS_AVENTURES[a.genre].singulier}, {jour(a.debut)} au {jour(a.fin)}</small>
             <b style={{ overflowWrap: 'anywhere' }}>{a.titre}</b>
             <small>
-              {a.etapes.length} étape{a.etapes.length > 1 ? 's' : ''} · {a.stats.personnes} personne{a.stats.personnes > 1 ? 's' : ''} · {a.stats.soumissions} soumission{a.stats.soumissions > 1 ? 's' : ''}
-              {a.genre === 'epopee' && ` · ${a.stats.inscrits} inscrites · dragon : ${a.epopee.pvRestants} / ${a.pv}${a.epopee.vaincu ? ' (vaincu)' : ''}`}
+              {a.etapes.length} étape{a.etapes.length > 1 ? 's' : ''}, {a.stats.personnes} personne{a.stats.personnes > 1 ? 's' : ''}, {a.stats.soumissions} soumission{a.stats.soumissions > 1 ? 's' : ''}
+              {a.genre === 'epopee' && `, ${a.stats.inscrits} inscrites, dragon : ${a.epopee.pvRestants} / ${a.pv}${a.epopee.vaincu ? ' (vaincu)' : ''}`}
             </small>
             <div style={actions}>
               <button type="button" className="btn alt" style={petitBtn} onClick={() => ouvrir({ ...a, xp: a.xp || {} })}><Pencil size={14} aria-hidden="true" /> Modifier</button>

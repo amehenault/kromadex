@@ -54,7 +54,7 @@ export default function Equivalences() {
               style={{ all: 'unset', cursor: 'pointer', ...ligne, borderBottom: '1px solid var(--bordure-carte)' }}>
               {pastille(c.hex, 24)}
               <span style={{ flex: 1, minWidth: 0 }}>
-                <b style={{ display: 'block', fontSize: '0.9rem', overflowWrap: 'anywhere' }}>{c.code}{c.nom ? ` · ${c.nom}` : ''}</b>
+                <b style={{ display: 'block', fontSize: '0.9rem', overflowWrap: 'anywhere' }}>{c.code}{c.nom ? `, ${c.nom}` : ''}</b>
                 <small style={{ color: 'var(--texte-secondaire)', overflowWrap: 'anywhere' }}>{c.pack}</small>
               </span>
             </button>
@@ -67,7 +67,7 @@ export default function Equivalences() {
           <div style={ligne}>
             {pastille(choisi.hex, 40)}
             <span style={{ flex: 1, minWidth: 0 }}>
-              <b style={{ display: 'block', overflowWrap: 'anywhere' }}>{choisi.code}{choisi.nom ? ` · ${choisi.nom}` : ''}</b>
+              <b style={{ display: 'block', overflowWrap: 'anywhere' }}>{choisi.code}{choisi.nom ? `, ${choisi.nom}` : ''}</b>
               <small style={{ color: 'var(--texte-secondaire)', overflowWrap: 'anywhere' }}>{choisi.pack}</small>
             </span>
           </div>
@@ -85,7 +85,7 @@ export default function Equivalences() {
                 <div key={c.id} style={{ ...ligne, borderTop: '1px solid var(--bordure-carte)', paddingTop: '6px' }}>
                   {pastille(c.hex)}
                   <span style={{ flex: 1, minWidth: 0 }}>
-                    <b style={{ display: 'block', fontSize: '0.9rem', overflowWrap: 'anywhere' }}>{c.code}{c.nom ? ` · ${c.nom}` : ''}</b>
+                    <b style={{ display: 'block', fontSize: '0.9rem', overflowWrap: 'anywhere' }}>{c.code}{c.nom ? `, ${c.nom}` : ''}</b>
                     <small style={{ color: 'var(--texte-secondaire)', overflowWrap: 'anywhere' }}>{c.pack}</small>
                   </span>
                   <small style={{ flex: '0 0 auto', fontWeight: 700 }}>{proximite(c.distance)}</small>

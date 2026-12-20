@@ -74,7 +74,7 @@ export default function Personnages() {
             <BandeCouleurs codes={p.codes} hauteur={10} />
             <small style={{ color: 'var(--texte-secondaire)' }}>
               {nbCouleurs(p.codes)} couleur{nbCouleurs(p.codes) > 1 ? 's' : ''}
-              {typeof p.part === 'number' ? ` · ${Math.floor(p.part * 100)} % avec mes crayons` : ''}
+              {typeof p.part === 'number' ? `, ${Math.floor(p.part * 100)} % avec mes crayons` : ''}
             </small>
             <div style={{ display: 'flex', alignItems: 'center', gap: '4px', minWidth: 0 }}>
               <Avatar x={p} taille={20} />

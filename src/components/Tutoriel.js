@@ -156,7 +156,7 @@ export default function Tutoriel({ ouvertAuDepart }) {
             {e.roles.map(([couleur, nom, detail]) => (
               <div key={nom}>
                 <b style={{ color: couleur }}>{nom}</b>
-                <small style={{ color: 'var(--texte-secondaire)' }}> · {detail}</small>
+                <small style={{ color: 'var(--texte-secondaire)' }}>, {detail}</small>
               </div>
             ))}
           </div>

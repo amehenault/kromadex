@@ -53,7 +53,7 @@ export default function ContenuSignale() {
         return (
           <div key={`${s.genre}-${s.cible}`} style={{ ...ligneCarte, border: '2px solid var(--danger)' }}>
             <small style={{ color: 'var(--danger)', fontWeight: 700 }}>
-              {GENRES_SIGNALEMENT[s.genre]} · {s.nombre} signalement{s.nombre > 1 ? 's' : ''}
+              {GENRES_SIGNALEMENT[s.genre]}, {s.nombre} signalement{s.nombre > 1 ? 's' : ''}
             </small>
 
             {!c && <p style={aide}>Ce contenu n’existe plus.</p>}
@@ -93,8 +93,8 @@ export default function ContenuSignale() {
             {c && (
               <small style={{ overflowWrap: 'anywhere' }}>
                 Par <Pseudo x={c} role={c.role} />
-                {['admin', 'modo', 'cheffe', 'menestrel'].includes(c.role) && <span style={{ color: couleurPoste(c.role), fontWeight: 700 }}> · {nomPoste(c.role, c.genre)}</span>}
-                {' · '}<Link href={`/membre/${c.auteur_id}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '2px' }}>Voir le profil <ExternalLink size={12} aria-hidden="true" /></Link>
+                {['admin', 'modo', 'cheffe', 'menestrel'].includes(c.role) && <span style={{ color: couleurPoste(c.role), fontWeight: 700 }}>, {nomPoste(c.role, c.genre)}</span>}
+                {', '}<Link href={`/membre/${c.auteur_id}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '2px' }}>Voir le profil <ExternalLink size={12} aria-hidden="true" /></Link>
               </small>
             )}
 

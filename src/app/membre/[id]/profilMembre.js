@@ -62,8 +62,8 @@ export default function ProfilMembre({ membre, fiches: initiales, recompenses = 
             {m.pseudo && m.name && !memeQuePseudo(m.name, m.pseudo) && <small style={{ display: 'block', color: 'var(--texte-secondaire)' }}>{m.name}</small>}
             <small style={{ display: 'block', fontWeight: 700 }}>
               Niveau {calculerNiveau(m.xp)}
-              {m.pionnier && m.role !== 'admin' && <span style={{ color: couleurPoste(m.role) }}> · {nomPionnier(m.genre)}</span>}
-              {['admin', 'modo', 'cheffe', 'menestrel'].includes(m.role) && <span style={{ color: couleurPoste(m.role) }}> · {nomPoste(m.role, m.genre)}</span>}
+              {m.pionnier && m.role !== 'admin' && <span style={{ color: couleurPoste(m.role) }}>, {nomPionnier(m.genre)}</span>}
+              {['admin', 'modo', 'cheffe', 'menestrel'].includes(m.role) && <span style={{ color: couleurPoste(m.role) }}>, {nomPoste(m.role, m.genre)}</span>}
             </small>
             <small style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Sparkles size={13} aria-hidden="true" /> {titreAffiche(m.title, calculerNiveau(m.xp), m.genre)}</small>
           </div>

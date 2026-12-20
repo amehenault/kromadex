@@ -33,7 +33,7 @@ export default function ListeAventures() {
           </span>
           <span style={{ minWidth: 0 }}>
             <b style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              Mon inventaire · <img src="/inventaire/kromadex-parchemin.svg" alt="" aria-hidden="true" style={{ width: 20, height: 20 }} /> {parchemins} Parchemin{parchemins > 1 ? 's' : ''} du Destin
+              Mon inventaire, <img src="/inventaire/kromadex-parchemin.svg" alt="" aria-hidden="true" style={{ width: 20, height: 20 }} /> {parchemins} Parchemin{parchemins > 1 ? 's' : ''} du Destin
             </b>
             <small style={{ color: 'var(--texte-secondaire)' }}>Élimine une contrainte obligatoire lors d’une expédition, d’une épopée ou d’une prophétie.</small>
           </span>
@@ -56,7 +56,7 @@ export default function ListeAventures() {
             <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '2px' }}>
               <small><span className="etiquette-teinte">{NOMS_AVENTURES[a.genre].singulier}</span>{fete ? <b style={{ marginLeft: '6px' }}>{fete.nom}</b> : null}</small>
               <b style={{ overflowWrap: 'anywhere' }}>{a.titre}</b>
-              <small style={{ color: 'var(--texte-secondaire)' }}>Du {jour(a.debut)} au {jour(a.fin)}{a.terminee ? ' · terminée' : ''}</small>
+              <small style={{ color: 'var(--texte-secondaire)' }}>Du {jour(a.debut)} au {jour(a.fin)}{a.terminee ? ', terminée' : ''}</small>
               {!a.terminee && <TempsRestant fin={a.fin_instant} />}
               {(a.mes_soumissions > 0 || a.inscrit) && (
                 <small style={{ display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 700 }}>

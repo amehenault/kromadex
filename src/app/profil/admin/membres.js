@@ -68,11 +68,11 @@ function Attribution({ membres, estAdmin, recharger }) {
         <div key={u.id} style={ligneCarte}>
           <Pseudo x={u} />
           <small style={{ color: 'var(--texte-secondaire)', overflowWrap: 'anywhere' }}>
-            niv. {u.level || 1} · {u.xp || 0} XP{u.created_at ? ` · ${accord(u.genre, 'inscrite', 'inscrit')} le ${inscriteLe(u)}` : ''}
+            niv. {u.level || 1}, {u.xp || 0} XP{u.created_at ? `, ${accord(u.genre, 'inscrite', 'inscrit')} le ${inscriteLe(u)}` : ''}
           </small>
           {u.role === 'admin' || !estAdmin ? (
             <small style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 700, color: couleurPoste(u.role) }}>
-              {u.role === 'admin' && <Crown size={14} />} {nomPoste(u.role, u.genre)}{u.title ? ` · ${u.title}` : ''}
+              {u.role === 'admin' && <Crown size={14} />} {nomPoste(u.role, u.genre)}{u.title ? `, ${u.title}` : ''}
             </small>
           ) : (
             <>
@@ -124,7 +124,7 @@ function ListeUtilisateurs({ membres }) {
           <span style={{ flex: 1, minWidth: 0 }}>
             <span style={{ display: 'block' }}><Pseudo x={u} /></span>
             <small style={{ color: 'var(--texte-secondaire)', overflowWrap: 'anywhere' }}>
-              {u.name && u.pseudo ? `${u.name} · ` : ''}{nomPoste(u.role, u.genre)} · niv. {u.level || 1}{u.created_at ? ` · ${accord(u.genre, 'inscrite', 'inscrit')} le ${inscriteLe(u)}` : ''}
+              {u.name && u.pseudo ? `${u.name}, ` : ''}{nomPoste(u.role, u.genre)}, niv. {u.level || 1}{u.created_at ? `, ${accord(u.genre, 'inscrite', 'inscrit')} le ${inscriteLe(u)}` : ''}
             </small>
           </span>
         </Link>

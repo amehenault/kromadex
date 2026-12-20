@@ -69,10 +69,15 @@ export default function Bingo({ bingo }) {
       <TempsRestant fin={bingo.fin_instant} />
       <small style={{ display: 'flex', gap: '6px', alignItems: 'flex-start', color: 'var(--texte-secondaire)' }}>
         <Gift size={16} aria-hidden="true" style={{ flex: '0 0 auto', color: 'var(--btn)', marginTop: '1px' }} />
-        <span>{XP_BINGO.ligne} XP par ligne (3 au maximum), {XP_BINGO.grille} XP pour la grille complète, {XP_BINGO.caseEnPlus} XP par case de plus remplie avec un même coloriage. Les XP sont versés le dernier jour du mois, une fois les cases validées.</span>
+        <span style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+          <span>{XP_BINGO.ligne} XP par ligne (3 lignes au maximum)</span>
+          <span>{XP_BINGO.grille} XP pour la grille complète</span>
+          <span>{XP_BINGO.caseEnPlus} XP par case de plus remplie avec un même coloriage</span>
+          <span>Les XP sont versés le dernier jour du mois, une fois les cases validées</span>
+        </span>
       </small>
       <small style={{ fontWeight: 700, color: lignes ? 'var(--btn)' : 'var(--texte-secondaire)' }}>
-        {lignes ? `Bingo ! ${lignes} ligne${lignes > 1 ? 's' : ''} validée${lignes > 1 ? 's' : ''}` : 'Touche une case pour voir sa condition'} · {remplies} / {bingo.cases.length}
+        {lignes ? `Bingo ! ${lignes} ligne${lignes > 1 ? 's' : ''} validée${lignes > 1 ? 's' : ''}` : 'Touche une case pour voir sa condition'}<br />{remplies} / {bingo.cases.length} cases remplies
       </small>
       {!inscrit && (
         <>

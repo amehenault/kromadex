@@ -26,7 +26,7 @@ export function CartePublication({ p, onOuvrir, onLike }) {
         <span style={{ flex: 1, minWidth: 0 }}>
           <small style={{ display: 'block' }}><Pseudo x={p} /></small>
           <small style={{ color: 'var(--texte-secondaire)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-            <Icone size={13} aria-hidden="true" /> {GENRES_PUBLICATION[p.genre]?.label} · {quand(p.date)}
+            <Icone size={13} aria-hidden="true" /> {GENRES_PUBLICATION[p.genre]?.label}, {quand(p.date)}
           </small>
         </span>
       </div>
@@ -43,7 +43,7 @@ export function CartePublication({ p, onOuvrir, onLike }) {
           )}
         </div>
       )}
-      {p.title && <small style={{ color: 'var(--texte-secondaire)', overflowWrap: 'anywhere' }}>{p.title}{p.tome ? ` · ${p.tome}` : ''}{p.page_no ? `, p. ${p.page_no}` : ''}</small>}
+      {p.title && <small style={{ color: 'var(--texte-secondaire)', overflowWrap: 'anywhere' }}>{p.title}{p.tome ? `, ${p.tome}` : ''}{p.page_no ? `, p. ${p.page_no}` : ''}</small>}
       <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
         <BoutonJaime aime={p.aime} likes={p.likes} onClick={() => onLike(p)} petit />
         <small style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: 'var(--texte-secondaire)', fontWeight: 700 }}>
@@ -85,7 +85,7 @@ export function PublicationDetail({ id, onFermer, onMaj, onRetiree }) {
             <BoutonJaime aime={p.aime} likes={p.likes} onClick={() => aimerPublication(p, maj)} />
           </div>
           {p.texte && <p style={{ margin: 0, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{p.texte}</p>}
-          {p.title && <small style={{ fontWeight: 700, overflowWrap: 'anywhere' }}>{p.title}{p.tome ? ` · ${p.tome}` : ''}{p.page_no ? `, page ${p.page_no}` : ''}</small>}
+          {p.title && <small style={{ fontWeight: 700, overflowWrap: 'anywhere' }}>{p.title}{p.tome ? `, ${p.tome}` : ''}{p.page_no ? `, page ${p.page_no}` : ''}</small>}
           {Array.from({ length: p.nb_images }, (_, i) => (
             <img key={i} src={imagePublication(p, i)} alt="" style={{ width: '100%', borderRadius: 'var(--rayon-m)', background: 'var(--carte)' }} />
           ))}

@@ -70,7 +70,7 @@ export default function Lancement() {
             {u.name && <small style={{ overflowWrap: 'anywhere' }}>{u.name}</small>}
             <small style={{ fontWeight: 600 }}>Inscription le {quand(u.created_at)}</small>
             {(nomPays(u.pays) || nomTypes(u.types_pratiques)) && (
-              <small style={{ ...aide, overflowWrap: 'anywhere' }}>{[nomPays(u.pays), nomTypes(u.types_pratiques)].filter(Boolean).join(' · ')}</small>
+              <small style={{ ...aide, overflowWrap: 'anywhere' }}>{[nomPays(u.pays), nomTypes(u.types_pratiques)].filter(Boolean).join(', ')}</small>
             )}
           </div>
         ))}

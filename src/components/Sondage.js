@@ -54,7 +54,7 @@ export default function Sondage({ missiveId, sondage: initial, lectureSeule = fa
       style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginTop: '8px', padding: '10px', borderRadius: 'var(--rayon-m)', background: 'var(--accent-doux)' }}>
       <b style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.9rem', flexWrap: 'wrap' }}>
         <BarChart3 size={16} aria-hidden="true" /> Sondage
-        <small style={{ fontWeight: 400, color: 'var(--texte-secondaire)' }}>· {sondage.multiple ? 'plusieurs réponses permises' : 'une seule réponse'}</small>
+        <small style={{ fontWeight: 400, color: 'var(--texte-secondaire)' }}>{sondage.multiple ? 'plusieurs réponses permises' : 'une seule réponse'}</small>
       </b>
 
       {sondage.options.map((o, i) => {
@@ -110,7 +110,7 @@ export default function Sondage({ missiveId, sondage: initial, lectureSeule = fa
       )}
 
       <small style={{ color: 'var(--texte-secondaire)' }}>
-        {votants} personne{votants > 1 ? 's ont' : ' a'} voté{!sondage.ouvert && ' · sondage terminé'}
+        {votants} personne{votants > 1 ? 's ont' : ' a'} voté{!sondage.ouvert && ', sondage terminé'}
       </small>
       {sondage.ouvert && sondage.fin && <TempsRestant fin={sondage.fin} />}
       {!lectureSeule && sondage.ouvert && aVote && !modifier && (

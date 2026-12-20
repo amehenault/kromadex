@@ -84,7 +84,7 @@ export default function Annonces() {
               </span>
               <b style={{ display: 'block' }}>Une nouvelle aventure est disponible ! Vas-tu y participer pour gagner des XP et une récompense spéciale ?</b>
               <TempsRestant fin={a.fin_instant} style={{ display: 'flex', margin: '4px 0' }} />
-              <span className="bouton-teinte">{a.inscrit ? 'Tu participes · voir l’aventure' : 'Voir l’aventure'}</span>
+              <span className="bouton-teinte">{a.inscrit ? 'Tu participes, voir l’aventure' : 'Voir l’aventure'}</span>
             </div>
           </Link>
         );

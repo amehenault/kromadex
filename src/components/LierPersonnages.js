@@ -117,7 +117,7 @@ export function ChoixPersonnages({ titre, choisis, onBasculer, onFermer, unique 
           return (
             <button key={p.id} type="button" onClick={() => choisir(p)} aria-pressed={actif} className={actif ? 'btn' : 'btn alt'}
               style={{ minHeight: '48px', display: 'flex', alignItems: 'center', gap: '10px', textAlign: 'left', padding: '6px 10px' }}>
-              <VignetteTag tag={p} petit style={{ width: 36 }} />
+              <VignetteTag tag={p} petit style={{ width: 48 }} />
               <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
                 {p.nom}{p.univers ? <small style={{ display: 'block', fontWeight: 400 }}>{p.univers}</small> : null}
               </span>
@@ -143,7 +143,7 @@ const boutonRetirer = { border: 'none', background: 'transparent', cursor: 'poin
 
 // Image ronde du personnage (l'icône s'il n'a pas d'image).
 function RondPersonnage({ id, nom }) {
-  return <VignetteTag tag={{ id, nom, a_image: true }} petit style={{ width: 27 }} />;
+  return <VignetteTag tag={{ id, nom, a_image: true }} petit style={{ width: 36 }} />;
 }
 
 // Personnage d'une sous-catégorie précise du coloriage (un seul par sous-catégorie).

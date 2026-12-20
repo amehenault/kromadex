@@ -6,7 +6,7 @@ import { couleurTag, initialesTag } from '@/lib/tags';
 // La version change quand la vignette est recadrée : le navigateur ne garde pas l'ancienne image.
 const versionVignette = (tag) => tag.vignette_v || (tag.maj_le ? new Date(tag.maj_le).getTime() : '');
 
-export default function VignetteTag({ tag, ratio = '3 / 4', petit = false, style }) {
+export default function VignetteTag({ tag, ratio = '4 / 3', petit = false, style }) {
   const [sansPhoto, setSansPhoto] = useState(!tag?.a_image);
   useEffect(() => { setSansPhoto(!tag?.a_image); }, [tag?.id, tag?.a_image]);
 

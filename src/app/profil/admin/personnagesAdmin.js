@@ -9,7 +9,7 @@ import Deroulant from '@/components/Deroulant';
 const RAISONS = { double: 'En double', inapproprie: 'Inapproprié' };
 
 function Vignette({ p, taille = 56 }) {
-  return <VignetteTag tag={p} petit style={{ width: taille * 3 / 4 }} />;
+  return <VignetteTag tag={p} petit style={{ width: taille * 4 / 3 }} />;
 }
 
 const nomComplet = (p) => (p ? `${p.nom}${p.univers ? ` (${p.univers})` : ''}` : '');

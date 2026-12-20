@@ -308,8 +308,8 @@ export default function EditeurPersonnage({ personnage, coloriages, mesColoriage
             onClick={() => sourceRecadrage && confirmerImage() && setARecadrer(sourceRecadrage)}
             style={{ all: 'unset', cursor: sourceRecadrage ? 'pointer' : 'default', display: 'block' }}>
             {apercu
-              ? <img src={apercu} alt="" style={{ width: '100%', aspectRatio: '3 / 4', objectFit: 'cover', borderRadius: 'var(--rayon-m)', display: 'block' }} />
-              : <VignetteTag tag={personnage} key={retirerImage ? 'sans' : 'avec'} />}
+              ? <img src={apercu} alt="" style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', borderRadius: 'var(--rayon-m)', display: 'block' }} />
+              : <VignetteTag tag={personnage} ratio="4 / 3" key={retirerImage ? 'sans' : 'avec'} />}
           </button>
           {(sourceRecadrage || aImagePropre) && (
             <div style={{ display: 'flex', gap: '6px' }}>
@@ -420,7 +420,7 @@ export default function EditeurPersonnage({ personnage, coloriages, mesColoriage
       <SignalerPersonnage personnage={personnage} />
 
       {aRecadrer && (
-        <Recadrage source={aRecadrer} onValider={recadree} onFermer={() => setARecadrer(null)}
+        <Recadrage source={aRecadrer} ratio={4 / 3} onValider={recadree} onFermer={() => setARecadrer(null)}
           aide="Glisse la photo et pince pour zoomer. Tout ce qui est dans le cadre sera l’image du personnage." />
       )}
 

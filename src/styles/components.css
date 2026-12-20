@@ -951,15 +951,22 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
 .parchemin::before { top: 0; }
 .parchemin::after { bottom: 0; transform: scaleY(-1); }
 
-/* --- DÉGRADÉS ---
-   Toujours deux couleurs franches. Les boutons de section (Communauté, Activités) restent unis.
-   Grille d'Activités : même intensité partout ; colonne de gauche vert pomme → turquoise,
-   colonne de droite turquoise → vert pomme, pour que le dégradé coule d'une colonne à l'autre. */
-.btn:not(.alt):not(.btn-corail):not(.btn-encours):not(.danger):not([class*="teinte-"]) { background: linear-gradient(100deg, var(--lime), var(--turquoise)); }
-.btn.btn-corail { background: linear-gradient(100deg, var(--framboise), var(--mauve)); color: var(--blanc); }
-.btn.btn-encours { background: linear-gradient(100deg, var(--mauve), var(--turquoise)); color: var(--blanc); }
-.grille-degrade > .btn[class*="teinte-"]:nth-child(odd) { background-image: linear-gradient(100deg, var(--lime), var(--turquoise)); }
-.grille-degrade > .btn[class*="teinte-"]:nth-child(even) { background-image: linear-gradient(100deg, var(--turquoise), var(--lime)); }
+/* --- EFFET MÉTAL ---
+   Les boutons pleins sont en couleur unie avec une texture de métal en transparence
+   (image /fonds/metal.jpg en « overlay ») et un reflet clair en haut.
+   Couleurs : turquoise par défaut, framboise pour Verdicts à rendre, mauve pour Activités en cours,
+   lime pour toute la grille d'Activités, la couleur de la section pour les boutons de section. */
+.btn:not(.alt), .grille-degrade > .btn[class*="teinte-"] {
+  background-image: linear-gradient(180deg, rgb(247 243 234 / 0.35) 0%, rgb(247 243 234 / 0) 50%, rgb(11 31 42 / 0.12) 100%), url("/fonds/metal.jpg") !important;
+  background-size: 100% 100%, cover !important;
+  background-position: center, center !important;
+  background-blend-mode: soft-light, soft-light !important;
+}
+.btn:not(.alt):not(.btn-corail):not(.btn-encours):not(.danger):not([class*="teinte-"]) { background-color: var(--turquoise); }
+.btn.btn-corail { background-color: var(--framboise); color: var(--blanc); }
+.btn.btn-encours { background-color: var(--mauve); color: var(--blanc); }
+.btn[class*="teinte-"]:not(.alt) { background-color: var(--teinte); }
+.grille-degrade > .btn[class*="teinte-"] { background-color: var(--lime) !important; }
 
 /* Page active : contour gris foncé (trait intérieur, ne change pas la taille du bouton). */
 .contour-actif { outline: 2.5px solid var(--gris); outline-offset: -2.5px; }

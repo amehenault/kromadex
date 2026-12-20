@@ -4,7 +4,9 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, Search, Plus, Share2 } from 'lucide-react';
 import Feuille from '@/components/Feuille';
-import { PhotoPersonnage, BandeCouleurs, nbCouleurs } from '@/components/Personnage';
+import { ChessQueen as IconePersonnage } from 'lucide-react';
+import { BandeCouleurs, nbCouleurs, imagePersonnage } from '@/components/Personnage';
+import CarteCollection from '@/components/CarteCollection';
 import { Semblables, chercherSemblables } from '@/components/LierPersonnages';
 import RechercherPersonnage from './rechercherPersonnage';
 
@@ -46,6 +48,8 @@ export default function MesPersonnages() {
   }
 
   const q = recherche.trim().toLowerCase();
+  // Numéro de carte : dans l'ordre où les fiches ont été créées.
+  const numeros = new Map([...(liste || [])].sort((a, b) => a.fiche_id - b.fiche_id).map((p, i) => [p.id, i + 1]));
   const visibles = (liste || []).filter((p) => !q || `${p.nom} ${p.univers}`.toLowerCase().includes(q));
 
   return (
@@ -79,17 +83,16 @@ export default function MesPersonnages() {
 
       <div className="grille-personnages">
         {visibles.map((p) => (
-          <Link key={p.id} href={`/profil/personnages/${p.id}`} className="carte"
-            style={{ display: 'flex', flexDirection: 'column', gap: '6px', minWidth: 0, color: 'inherit', textDecoration: 'none' }}>
-            <PhotoPersonnage p={p} />
-            <b style={{ overflowWrap: 'anywhere', lineHeight: 1.2 }}>{p.nom}</b>
-            {p.univers && <small style={{ color: 'var(--texte-secondaire)', overflowWrap: 'anywhere' }}>{p.univers}</small>}
+          <CarteCollection key={p.id} href={`/profil/personnages/${p.id}`} numero={numeros.get(p.id)} couleur="#6CACE0"
+            rarete={p.nb_coloriages >= 10 ? 'precieuse' : p.nb_coloriages >= 3 ? 'rare' : null}
+            image={p.a_image ? imagePersonnage(p) : null} icone={<IconePersonnage size={40} aria-hidden="true" />}
+            titre={p.nom} details={p.univers}>
             <BandeCouleurs codes={p.codes} hauteur={10} />
-            <small style={{ color: 'var(--texte-secondaire)', display: 'flex', alignItems: 'center', gap: '4px', flexWrap: 'wrap' }}>
+            <small style={{ display: 'flex', alignItems: 'center', gap: '4px', flexWrap: 'wrap' }}>
               {nbCouleurs(p.codes)} couleur{nbCouleurs(p.codes) > 1 ? 's' : ''} · {p.nb_coloriages} coloriage{p.nb_coloriages > 1 ? 's' : ''}
               {p.partagee && <Share2 size={12} aria-label="Partagé" />}
             </small>
-          </Link>
+          </CarteCollection>
         ))}
       </div>
       {liste?.length > 0 && !visibles.length && <p style={{ color: 'var(--texte-secondaire)' }}>Aucun personnage ne correspond.</p>}

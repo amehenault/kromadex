@@ -4,6 +4,7 @@ import { compresserImage } from '@/lib/compressionImage';
 import { useState, useMemo, useEffect, useRef } from 'react';
 import { ImagePlus, BookOpen, ArrowLeft, StickyNote } from 'lucide-react';
 import Deroulant from './Deroulant';
+import CarteCollection from './CarteCollection';
 
 export default function Library({ pages = [] }) {
   const [q, setQ] = useState('');
@@ -19,6 +20,8 @@ export default function Library({ pages = [] }) {
   }, []);
 
   const elements = Array.isArray(pages) ? pages : [];
+  // Numéro de carte : 1 pour le premier coloriage ajouté (la liste arrive du plus récent au plus ancien).
+  const numeros = useMemo(() => new Map(elements.map((p, i) => [p.id, elements.length - i])), [elements]);
 
   const dossiersTomes = useMemo(() => {
     const mapTomes = new Map();
@@ -231,28 +234,18 @@ export default function Library({ pages = [] }) {
       {(modeVue === 'toutes' || (modeVue === 'tomes' && tomeSelectionne)) && (
         <div className="grille">
           {listePropre.map((p) => (
-            <Link key={p.id} href={`/pages/${p.id}`} className="tuile">
-              {p.has_image ? (
-                <img 
-                  src={`/api/pages/${p.id}/image?s=${p.img_size || 0}`}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                />
-              ) : (
-                <div className="vide" />
-              )}
-              <b>{p.title || p.titre || 'Sans titre'}</b>
-              <small>
-                {[p.tome, p.page_no ? `page ${p.page_no}` : null].filter(Boolean).join(', ')}
-              </small>
+            <CarteCollection key={p.id} href={`/pages/${p.id}`} numero={numeros.get(p.id)} couleur="var(--couleur-secondaire)"
+              rarete={p.difficulty >= 5 ? 'precieuse' : p.difficulty >= 4 ? 'rare' : null}
+              image={p.has_image ? `/api/pages/${p.id}/image?s=${p.img_size || 0}` : '/couverture-par-defaut.jpg'}
+              titre={p.title || p.titre || 'Sans titre'}
+              details={[p.tome, p.page_no ? `page ${p.page_no}` : null].filter(Boolean).join(', ')}>
               {p.memo && (
                 <small style={{ display: 'block', fontStyle: 'italic', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   <StickyNote size={13} aria-hidden="true" style={{ verticalAlign: 'middle', marginRight: '4px' }} />
                   {p.memo}
                 </small>
               )}
-            </Link>
+            </CarteCollection>
           ))}
         </div>
       )}

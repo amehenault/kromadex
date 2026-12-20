@@ -32,7 +32,7 @@ export async function GET(req) {
   // Mes personnages : ceux dont j'ai une fiche.
   if (vue === 'mes') {
     const personnages = await sql`
-      SELECT p.id, p.nom, p.univers, p.maj_le, (p.image_b64 IS NOT NULL) AS a_image, f.codes, f.partagee,
+      SELECT p.id, p.nom, p.univers, p.maj_le, (p.image_b64 IS NOT NULL) AS a_image, f.id AS fiche_id, f.codes, f.partagee,
              (SELECT count(*)::int FROM page_personnages pp JOIN pages pg ON pg.id = pp.page_id WHERE pp.personnage_id = p.id AND pg.user_id = ${moi}) AS nb_coloriages
       FROM personnage_fiches f JOIN personnages p ON p.id = f.personnage_id
       WHERE f.user_id = ${moi} ORDER BY lower(p.nom)`;

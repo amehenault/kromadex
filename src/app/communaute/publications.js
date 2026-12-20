@@ -37,7 +37,7 @@ export function CartePublication({ p, onOuvrir, onLike }) {
         <div style={{ position: 'relative', borderRadius: 'var(--rayon-s)', overflow: 'hidden', background: 'var(--carte)', aspectRatio: '4 / 3' }}>
           <img src={imagePublication(p)} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           {p.nb_images > 1 && (
-            <small style={{ position: 'absolute', right: 6, bottom: 6, background: 'rgba(0,0,0,0.6)', color: 'var(--blanc)', borderRadius: '999px', padding: '2px 8px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+            <small style={{ position: 'absolute', right: 6, bottom: 6, background: 'rgb(34 37 42 / 0.6)', color: 'var(--blanc)', borderRadius: '999px', padding: '2px 8px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
               <Images size={12} aria-hidden="true" /> {p.nb_images}
             </small>
           )}
@@ -145,7 +145,7 @@ export function NouvellePublication({ genre, onFermer, onPublie }) {
   const vignette = { position: 'relative', aspectRatio: '1 / 1', borderRadius: 'var(--rayon-s)', overflow: 'hidden', background: 'var(--carte)' };
   const retirerVignette = (onClick) => (
     <button type="button" onClick={onClick} aria-label="Retirer cette image"
-      style={{ position: 'absolute', top: 2, right: 2, width: 32, height: 32, borderRadius: '50%', border: 'none', background: 'rgba(0,0,0,0.6)', color: 'var(--blanc)', display: 'grid', placeItems: 'center', cursor: 'pointer' }}>
+      style={{ position: 'absolute', top: 2, right: 2, width: 32, height: 32, borderRadius: '50%', border: 'none', background: 'rgb(34 37 42 / 0.6)', color: 'var(--blanc)', display: 'grid', placeItems: 'center', cursor: 'pointer' }}>
       <X size={14} aria-hidden="true" />
     </button>
   );

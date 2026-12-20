@@ -116,7 +116,7 @@ export default function CodesCouleurs() {
                 <button key={f.id} type="button" onClick={() => setOuverte(f.id)} aria-label={`${f.title || 'Coloriage'}${f.page_no ? `, page ${f.page_no}` : ''}`}
                   style={{ all: 'unset', cursor: 'pointer', position: 'relative', aspectRatio: '1 / 1', borderRadius: 'var(--rayon-s)', overflow: 'hidden', background: 'var(--carte)', minWidth: 0 }}>
                   <img src={imagePage(f)} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  {f.page_no && <small style={{ position: 'absolute', left: 4, bottom: 4, background: 'rgba(255,255,255,0.88)', color: 'var(--noir)', borderRadius: 'var(--rayon-s)', padding: '0 5px', fontWeight: 700 }}>p. {f.page_no}</small>}
+                  {f.page_no && <small style={{ position: 'absolute', left: 4, bottom: 4, background: 'rgb(255 245 228 / 0.88)', color: 'var(--noir)', borderRadius: 'var(--rayon-s)', padding: '0 5px', fontWeight: 700 }}>p. {f.page_no}</small>}
                 </button>
               ))}
             </div>

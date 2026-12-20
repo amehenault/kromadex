@@ -393,7 +393,7 @@
   place-items: center;
 }
 
-.voile { position: fixed; inset: 0; z-index: 1000; background: rgb(0 0 0 / 0.4); display: flex; align-items: flex-end; }
+.voile { position: fixed; inset: 0; z-index: 1000; background: rgb(34 37 42 / 0.4); display: flex; align-items: flex-end; }
 .tiroir { width: 100%; max-height: 70vh; overflow: auto; background: var(--carte); border-radius: var(--rayon-l) var(--rayon-l) 0 0; padding: var(--espace-3) var(--espace-3) calc(var(--espace-3) + env(safe-area-inset-bottom)); }
 .onglets { display: flex; gap: var(--espace-1); margin-bottom: var(--espace-3); }
 .onglets button { flex: 1; min-height: var(--cible-tactile); border: 1px solid var(--trait); border-radius: var(--rayon-s); background: var(--blanc); color: var(--texte); font: inherit; cursor: pointer; }
@@ -545,8 +545,8 @@
 }
 
 .profil-acces > .profil-acces-admin:not(:disabled):hover {
-  background: var(--corail-clair);
-  border-color: var(--corail-clair);
+  background: var(--rose);
+  border-color: var(--rose);
   color: var(--noir);
 }
 
@@ -584,8 +584,8 @@
 }
 
 .btn.btn-corail:not(:disabled):hover {
-  background: var(--corail-clair);
-  border-color: var(--corail-clair);
+  background: var(--rose);
+  border-color: var(--rose);
 }
 
 .edition-profil > .carte {
@@ -683,22 +683,22 @@ div.vide {
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
   background: var(--couleur-secondaire); color: var(--blanc);
   padding: 6px var(--espace-4) calc(6px + env(safe-area-inset-bottom));
-  box-shadow: 0 -2px 10px rgb(36 91 80 / 0.12);
+  box-shadow: 0 -2px 10px rgb(34 37 42 / 0.12);
 }
 .menu-bas-lien {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   justify-self: center; min-height: 52px; min-width: 72px; padding: 4px 10px; border-radius: var(--rayon-m);
   color: var(--blanc); text-decoration: none; font-size: 0.8rem; font-weight: 700;
 }
-.menu-bas-lien.actif { background: rgb(255 255 255 / 0.18); }
-.menu-bas-lien:hover { background: rgb(255 255 255 / 0.18); }
+.menu-bas-lien.actif { background: rgb(255 245 228 / 0.18); }
+.menu-bas-lien:hover { background: rgb(255 245 228 / 0.18); }
 .menu-bas-plus {
   display: flex; align-items: center; justify-content: center;
   width: 64px; height: 64px; margin-top: -30px; border-radius: 50%;
   background: var(--couleur-principale); color: var(--noir);
   border: 4px solid var(--couleur-secondaire); box-shadow: none; text-decoration: none;
 }
-.menu-bas-plus:hover { background: var(--corail-clair); }
+.menu-bas-plus:hover { background: var(--rose); }
 
 .pastille {
   display: inline-block; flex: 0 0 auto;
@@ -726,7 +726,7 @@ div.vide {
 
 /* --- FENÊTRES DU BAS --- */
 .fond-feuille {
-  position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, 0.45);
+  position: fixed; inset: 0; z-index: 1000; background: rgb(34 37 42 / 0.45);
   display: flex; align-items: flex-end; justify-content: center;
 }
 .feuille {
@@ -859,13 +859,13 @@ html { -webkit-tap-highlight-color: transparent; }
 }
 .cc-ligne {
   display: flex; align-items: center; gap: 5px; min-width: 0; padding: 3px 0;
-  border-bottom: 1px solid rgb(36 91 80 / 0.15); font-size: 0.78rem;
+  border-bottom: 1px solid rgb(34 37 42 / 0.15); font-size: 0.78rem;
 }
 .cc-ligne svg { flex: 0 0 auto; width: 14px; height: 14px; color: var(--cc-couleur); }
 .cc-ligne-titre { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cc-ligne > b { flex: 0 0 auto; font-family: var(--typo-code); font-weight: 400; }
 .cc-energies { display: flex; gap: 3px; flex-wrap: wrap; }
-.cc-energies > i { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgb(0 0 0 / 0.15); }
+.cc-energies > i { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgb(34 37 42 / 0.15); }
 .cc-texte { font-size: 0.72rem; font-style: italic; color: var(--texte-secondaire); line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cc-pied { display: flex; justify-content: space-between; align-items: center; margin-top: auto; font-family: var(--typo-code); font-size: 0.72rem; }
 .cc-rarete, .cc-symbole { font-size: 0.85rem; line-height: 1; }
@@ -875,7 +875,7 @@ html { -webkit-tap-highlight-color: transparent; }
 /* Rares et précieuses : reflet qui passe. */
 .carte-collection.rarete-rare::after, .carte-collection.rarete-precieuse::after {
   content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
-  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.65) 50%, transparent 65%);
+  background: linear-gradient(110deg, transparent 35%, rgb(255 245 228 / 0.65) 50%, transparent 65%);
   transform: translateX(-130%); animation: reflet 1200ms ease-in-out 350ms backwards;
 }
 .carte-collection.rarete-rare:active::after, .carte-collection.rarete-precieuse:active::after { animation: reflet 700ms ease-in-out; }
@@ -887,20 +887,19 @@ html { -webkit-tap-highlight-color: transparent; }
 
 /* --- TEINTES PAR SECTION (palette Kromadex) --- */
 /* Les couleurs viennent de la partie 3 de root.css (COULEUR DE CHAQUE SECTION). */
-.teinte-communaute { --teinte: var(--section-communaute); --teinte-pale: var(--section-communaute-pale); }
-.teinte-activites, .teinte-aventures, .teinte-combats { --teinte: var(--section-activites); --teinte-pale: var(--section-activites-pale); }
-.teinte-coloriages { --teinte: var(--section-coloriages); --teinte-pale: var(--section-coloriages-pale); }
-.teinte-personnages { --teinte: var(--section-personnages); --teinte-pale: var(--section-personnages-pale); }
-.teinte-defis { --teinte: var(--section-palettes); --teinte-pale: var(--section-palettes-pale); }
-.teinte-corail { --teinte: var(--section-abonnement); --teinte-pale: var(--section-abonnement-pale); }
-.teinte-activites .etiquette-teinte, .btn.btn.teinte-activites:not(.alt), .btn.btn.teinte-communaute:not(.alt) { color: var(--blanc); }
+.teinte-communaute { --teinte: var(--section-communaute); --teinte-clair: var(--section-communaute-clair); --teinte-pale: var(--section-communaute-pale); }
+.teinte-activites, .teinte-aventures, .teinte-combats { --teinte: var(--section-activites); --teinte-clair: var(--section-activites-clair); --teinte-pale: var(--section-activites-pale); }
+.teinte-coloriages { --teinte: var(--section-coloriages); --teinte-clair: var(--section-coloriages-clair); --teinte-pale: var(--section-coloriages-pale); }
+.teinte-personnages { --teinte: var(--section-personnages); --teinte-clair: var(--section-personnages-clair); --teinte-pale: var(--section-personnages-pale); }
+.teinte-defis { --teinte: var(--section-palettes); --teinte-clair: var(--section-palettes-clair); --teinte-pale: var(--section-palettes-pale); }
+.teinte-corail { --teinte: var(--section-abonnement); --teinte-clair: var(--section-abonnement-clair); --teinte-pale: var(--section-abonnement-pale); }
 .btn.alt[class*="teinte-"], .profil-acces > .profil-acces-lien[class*="teinte-"] {
   background-color: var(--teinte-pale) !important; border: none; color: var(--noir);
 }
 .btn.alt[class*="teinte-"]:not(:disabled):hover, .profil-acces > .profil-acces-lien[class*="teinte-"]:not(:disabled):hover {
   background-color: var(--teinte) !important;
 }
-.btn[class*="teinte-"]:not(.alt) { background: var(--teinte); border: none; color: var(--noir); }
+.btn[class*="teinte-"]:not(.alt) { background: linear-gradient(100deg, var(--teinte), var(--teinte-clair, var(--teinte))); border: none; color: var(--noir); }
 /* Bloc de couleur pleine pâle (sans contour), aux couleurs d'une section. */
 .carte[class*="teinte-"] { background: var(--teinte-pale); }
 
@@ -923,10 +922,9 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
 .teinte-expedition { --teinte: var(--annonce-expedition); --teinte-pale: var(--annonce-expedition-pale); }
 .teinte-epopee { --teinte: var(--annonce-epopee); --teinte-pale: var(--annonce-epopee-pale); }
 .teinte-prophetie { --teinte: var(--annonce-prophetie); --teinte-pale: var(--annonce-prophetie-pale); }
-.teinte-aide { --teinte: var(--bleu); --teinte-pale: var(--bleu-pale); }
-.teinte-alerte { --teinte: var(--bordeaux); --teinte-pale: var(--rose-pale); }
+.teinte-aide { --teinte: var(--turquoise); --teinte-pale: var(--turquoise-pale); }
+.teinte-alerte { --teinte: var(--corail); --teinte-pale: var(--rose-pale); }
 .etiquette-teinte { display: inline-block; padding: 1px 10px; border-radius: 999px; background: var(--teinte); color: var(--noir); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; font-size: 0.72rem; }
-.teinte-alerte .etiquette-teinte, .teinte-epopee .etiquette-teinte { color: var(--blanc); }
 .bouton-teinte { display: inline-flex; align-items: center; min-height: 36px; margin-top: 6px; padding: 4px 14px; border-radius: 999px; background: var(--teinte); color: var(--noir); font-weight: 700; font-size: 0.85rem; }
 
 /* --- MISSIVES : parchemin qui se déroule ---
@@ -948,3 +946,17 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
 }
 .parchemin::before { top: 0; }
 .parchemin::after { bottom: 0; transform: scaleY(-1); }
+
+/* --- DÉGRADÉS ---
+   Boutons principaux : dégradé du ton plein vers le ton clair, comme des pilules.
+   Grilles « en dégradé » (ex. Activités, 2 colonnes) : chaque ligne plus pâle que la précédente ;
+   le bouton choisi garde le dégradé le plus foncé. */
+.btn:not(.alt):not(.btn-corail):not(.danger):not([class*="teinte-"]) { background: linear-gradient(100deg, var(--btn-principal-fond), var(--btn-principal-clair)); }
+.btn.btn-corail { background: linear-gradient(100deg, var(--corail), var(--rose)); }
+.grille-degrade > .btn.alt[class*="teinte-"]:nth-child(-n+2) { background-image: linear-gradient(100deg, var(--teinte-clair), var(--teinte-pale)); }
+.grille-degrade > .btn.alt[class*="teinte-"]:nth-child(n+3):nth-child(-n+4) { background-image: linear-gradient(100deg, var(--teinte-pale), var(--blanc)); }
+.grille-degrade > .btn.alt[class*="teinte-"]:nth-child(n+5) { background-image: linear-gradient(100deg, var(--blanc), var(--teinte-pale)); }
+
+/* --- BOUSSOLE : l'aiguille cherche le nord --- */
+@keyframes boussole { 0%, 100% { transform: rotate(0deg); } 20% { transform: rotate(-35deg); } 45% { transform: rotate(25deg); } 65% { transform: rotate(-12deg); } 82% { transform: rotate(6deg); } }
+.boussole, svg.lucide-compass { animation: boussole 3.2s ease-in-out infinite; transform-origin: 50% 50%; }

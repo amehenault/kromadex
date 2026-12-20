@@ -832,3 +832,5 @@ create or replace view books as
   from tome_catalog;
 alter table roue_tirages add column if not exists prolongations int not null default 0
 ;
+alter table personnages add column if not exists image_page_id uuid
+;

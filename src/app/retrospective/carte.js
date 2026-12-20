@@ -48,7 +48,7 @@ export default function CarteRetrospective({ donnees: d, nom }) {
       <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 'var(--espace-3)' }}>
         <div ref={carte} style={{
           width: '100%', maxWidth: '360px', aspectRatio: '4 / 5', boxSizing: 'border-box', padding: '24px 20px', borderRadius: '20px',
-          background: 'linear-gradient(160deg, #ffa17a 0%, #FDC3A4 45%, #4bbca1 100%)', color: 'var(--noir)',
+          background: 'linear-gradient(160deg, var(--corail) 0%, var(--rose) 45%, var(--turquoise) 100%)', color: 'var(--noir)',
           display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '12px', overflow: 'hidden',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -60,7 +60,7 @@ export default function CarteRetrospective({ donnees: d, nom }) {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
             {stats.map(([n, label]) => (
-              <div key={label} style={{ background: 'rgba(255,255,255,0.82)', borderRadius: '14px', padding: '10px', textAlign: 'center' }}>
+              <div key={label} style={{ background: 'rgb(255 245 228 / 0.82)', borderRadius: '14px', padding: '10px', textAlign: 'center' }}>
                 <b style={{ display: 'block', fontSize: '2rem', lineHeight: 1 }}>{n}</b>
                 <small style={{ fontWeight: 700 }}>{label}</small>
               </div>
@@ -68,8 +68,8 @@ export default function CarteRetrospective({ donnees: d, nom }) {
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {lignes.map(([label, valeur, hex]) => (
-              <div key={label} style={{ background: 'rgba(255,255,255,0.82)', borderRadius: '14px', padding: '8px 12px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                {hex && <span aria-hidden="true" style={{ flex: '0 0 auto', width: 22, height: 22, borderRadius: '50%', background: hex, border: '1px solid rgba(0,0,0,0.15)' }} />}
+              <div key={label} style={{ background: 'rgb(255 245 228 / 0.82)', borderRadius: '14px', padding: '8px 12px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                {hex && <span aria-hidden="true" style={{ flex: '0 0 auto', width: 22, height: 22, borderRadius: '50%', background: hex, border: '1px solid rgb(34 37 42 / 0.15)' }} />}
                 <span style={{ minWidth: 0 }}>
                   <small style={{ display: 'block', fontWeight: 700, opacity: 0.75 }}>{label}</small>
                   <b style={{ overflowWrap: 'anywhere', textTransform: label === 'Mois le plus actif' ? 'capitalize' : 'none' }}>{valeur}</b>
@@ -77,7 +77,7 @@ export default function CarteRetrospective({ donnees: d, nom }) {
               </div>
             ))}
             {!lignes.length && !d.coloriages && (
-              <div style={{ background: 'rgba(255,255,255,0.82)', borderRadius: '14px', padding: '10px 12px' }}>Ta première page de l’année t’attend !</div>
+              <div style={{ background: 'rgb(255 245 228 / 0.82)', borderRadius: '14px', padding: '10px 12px' }}>Ta première page de l’année t’attend !</div>
             )}
           </div>
           <small style={{ textAlign: 'center', fontWeight: 800, letterSpacing: '0.04em' }}>kromadex.com</small>

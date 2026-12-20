@@ -100,7 +100,7 @@ export function ressemble(a, b) {
 }
 
 export async function personnagesSemblables(nom, saufId = 0) {
-  const tous = await sql`SELECT p.id, p.nom, p.univers, p.maj_le, (p.image_b64 IS NOT NULL OR EXISTS (SELECT 1 FROM page_personnages ppv JOIN pages pgv ON pgv.id = ppv.page_id WHERE ppv.personnage_id = p.id AND pgv.publiee AND pgv.image_b64 IS NOT NULL)) AS a_image FROM personnages p WHERE p.id <> ${saufId}`;
+  const tous = await sql`SELECT p.id, p.nom, p.univers, p.maj_le, EXISTS (SELECT 1 FROM page_personnages ppv JOIN pages pgv ON pgv.id = ppv.page_id WHERE ppv.personnage_id = p.id AND pgv.publiee AND pgv.image_b64 IS NOT NULL) AS a_image FROM personnages p WHERE p.id <> ${saufId}`;
   const cle = cleNom(nom);
   return tous.filter((p) => ressemble(nom, p.nom))
     .sort((a, b) => (cleNom(b.nom) === cle) - (cleNom(a.nom) === cle) || a.nom.localeCompare(b.nom, 'fr'))

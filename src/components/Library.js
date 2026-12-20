@@ -131,7 +131,7 @@ export default function Library({ pages = [] }) {
             <div 
               key={t.nom} 
               className="tuile" 
-              style={{ position: 'relative', cursor: 'pointer', border: '2px solid var(--primaire, #6CACE0)' }}
+              style={{ position: 'relative', cursor: 'pointer', border: '2px solid var(--turquoise)' }}
             >
               <button 
                 type="button"
@@ -144,7 +144,7 @@ export default function Library({ pages = [] }) {
                   top: '8px',
                   right: '8px',
                   zIndex: 10,
-                  background: 'rgba(0,0,0,0.6)',
+                  background: 'rgb(34 37 42 / 0.6)',
                   color: 'var(--blanc)',
                   border: 'none',
                   borderRadius: '50%',
@@ -170,7 +170,7 @@ export default function Library({ pages = [] }) {
                     background: 'var(--blanc)',
                     border: '1px solid var(--bordure)',
                     borderRadius: '6px',
-                    boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+                    boxShadow: '0 4px 12px rgb(34 37 42 / 0.15)',
                     padding: '6px'
                   }}
                   onClick={(e) => e.stopPropagation()}

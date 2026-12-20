@@ -116,7 +116,7 @@ export default function ProfilMembre({ membre, fiches: initiales, recompenses = 
           <div key={f.id} role="button" tabIndex={0} onClick={() => setOuverte(f.id)} onKeyDown={(e) => e.key === 'Enter' && setOuverte(f.id)}
             style={{ position: 'relative', aspectRatio: '1 / 1', borderRadius: 'var(--rayon-s)', overflow: 'hidden', background: 'var(--carte)', cursor: 'pointer' }}>
             {f.img_size ? <img src={imagePage(f)} alt={f.title} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : null}
-            <span style={{ position: 'absolute', right: 0, bottom: 0, background: 'rgba(255,255,255,0.85)', borderRadius: 'var(--rayon-s) 0 0 0' }}>
+            <span style={{ position: 'absolute', right: 0, bottom: 0, background: 'rgb(255 245 228 / 0.85)', borderRadius: 'var(--rayon-s) 0 0 0' }}>
               <BoutonJaime aime={f.aime} likes={f.likes} onClick={() => aimer(f)} petit />
             </span>
           </div>
@@ -126,7 +126,7 @@ export default function ProfilMembre({ membre, fiches: initiales, recompenses = 
       {ouverte && <FicheDetail id={ouverte} onFermer={() => setOuverte(null)} onLike={majLike} />}
 
       {liste && (
-        <div data-feuille onClick={() => setListe(null)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
+        <div data-feuille onClick={() => setListe(null)} style={{ position: 'fixed', inset: 0, background: 'rgb(34 37 42 / 0.45)', zIndex: 1000, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
           <div onClick={(e) => e.stopPropagation()} style={{ width: '100%', maxWidth: '520px', maxHeight: '80dvh', overflowY: 'auto', background: 'var(--fond-carte)', borderRadius: 'var(--rayon-l) var(--rayon-l) 0 0', padding: 'var(--espace-3)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
               <b>{liste.titre}</b>

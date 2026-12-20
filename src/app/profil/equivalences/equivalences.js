@@ -5,7 +5,7 @@ import TexteErreur from '@/components/TexteErreur';
 
 const proximite = (d) => (d < 6 ? 'presque identique' : d < 12 ? 'très proche' : 'proche');
 const pastille = (hex, taille = 28) => (
-  <span aria-hidden="true" style={{ flex: '0 0 auto', width: taille, height: taille, borderRadius: '50%', background: hex, border: '1px solid rgba(0,0,0,0.15)' }} />
+  <span aria-hidden="true" style={{ flex: '0 0 auto', width: taille, height: taille, borderRadius: '50%', background: hex, border: '1px solid rgb(34 37 42 / 0.15)' }} />
 );
 
 export default function Equivalences() {

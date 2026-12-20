@@ -90,7 +90,7 @@ function useHauteurAuto(deps) {
 }
 
 const Pastille = ({ hex }) => (hex ? (
-  <span aria-hidden="true" style={{ width: 16, height: 16, flex: '0 0 auto', borderRadius: '50%', background: hex, border: '1px solid rgba(0,0,0,0.15)' }} />
+  <span aria-hidden="true" style={{ width: 16, height: 16, flex: '0 0 auto', borderRadius: '50%', background: hex, border: '1px solid rgb(34 37 42 / 0.15)' }} />
 ) : null);
 
 const LARGEUR_EXPORT = { 2: 390, 3: 560, 4: 740 };
@@ -646,18 +646,18 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
       )}
 
       {erreur && (
-        <div style={{ background: '#FCD6E2', color: 'var(--danger)', padding: '12px 16px', borderRadius: '8px', border: '1px solid #FBBDD1', margin: '12px 0', fontWeight: 'bold', textAlign: 'center' }}>
+        <div style={{ background: 'var(--rose-pale)', color: 'var(--danger)', padding: '12px 16px', borderRadius: '8px', border: '1px solid var(--rose)', margin: '12px 0', fontWeight: 'bold', textAlign: 'center' }}>
           <AlertTriangle size={16} aria-hidden="true" style={{ verticalAlign: 'middle', marginRight: '6px' }} />
           {erreur}
         </div>
       )}
 
-      <div className="zone-export-conteneur" style={{ background: 'var(--arriere-plan, #CDF4EA)', padding: 'var(--espace-2)' }}>
+      <div className="zone-export-conteneur" style={{ background: 'var(--turquoise-pale)', padding: 'var(--espace-2)' }}>
         {contenu(false)}
       </div>
 
       {erreur && (
-        <div role="alert" style={{ background: '#FCD6E2', color: 'var(--danger)', padding: '12px 16px', borderRadius: '8px', border: '1px solid #FBBDD1', margin: '12px 0 0', fontWeight: 'bold', textAlign: 'center' }}>
+        <div role="alert" style={{ background: 'var(--rose-pale)', color: 'var(--danger)', padding: '12px 16px', borderRadius: '8px', border: '1px solid var(--rose)', margin: '12px 0 0', fontWeight: 'bold', textAlign: 'center' }}>
           <AlertTriangle size={16} aria-hidden="true" style={{ verticalAlign: 'middle', marginRight: '6px' }} />
           {erreur}
         </div>
@@ -671,9 +671,9 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
 
       {enExport && (
         <div aria-hidden="true" style={{ position: 'fixed', left: '-10000px', top: 0, pointerEvents: 'none' }}>
-          <div ref={cadreExportRef} style={{ display: 'inline-block', background: 'var(--arriere-plan, #CDF4EA)' }}>
+          <div ref={cadreExportRef} style={{ display: 'inline-block', background: 'var(--turquoise-pale)' }}>
           <div ref={pageRef} className="zone-export-conteneur mode-export"
-            style={{ background: 'var(--arriere-plan, #CDF4EA)', '--largeur-export': `${largeurExport}px` }}>
+            style={{ background: 'var(--turquoise-pale)', '--largeur-export': `${largeurExport}px` }}>
             {contenu(true)}
             <div className="pied-export">
               <img src={logoExport} alt="Kromadex" width={162} height={28} style={{ width: '162px', height: '28px' }} />

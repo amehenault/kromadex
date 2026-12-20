@@ -6,7 +6,6 @@ import Feuille from '@/components/Feuille';
 import { ChampCodeCouleur } from '@/components/Editor';
 import VignetteTag from '@/components/VignetteTag';
 import Recadrage from '@/components/Recadrage';
-import { compresserImage } from '@/lib/compressionImage';
 import { slugTag } from '@/lib/tags';
 import Deroulant from '@/components/Deroulant';
 import SignalerPersonnage from '@/components/SignalerPersonnage';
@@ -82,7 +81,7 @@ function Couleurs({ lignes, setLignes, coloriage, autres, onAppliquer }) {
               const sym = coloriage ? symboleDans(coloriage, r.num) : null;
               return (
                 <div key={r.id} data-ligne={r.id} style={{ display: 'flex', gap: '6px', alignItems: 'flex-start', borderTop: '1px solid var(--bordure-carte)', paddingTop: '8px',
-                  ...(glisseId === r.id ? { background: 'var(--accent-doux)', borderRadius: 'var(--rayon-s)', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' } : {}) }}>
+                  ...(glisseId === r.id ? { background: 'var(--accent-doux)', borderRadius: 'var(--rayon-s)', boxShadow: '0 4px 12px rgb(34 37 42 / 0.15)' } : {}) }}>
                   {rows.length > 1 && (
                     <button type="button" className="poignee" aria-label="Glisser pour changer l’ordre" title="Glisser pour changer l’ordre"
                       onPointerDown={(e) => debutGlisser(e, r)} onPointerMove={glisser} onPointerUp={finGlisser} onPointerCancel={finGlisser}>
@@ -199,28 +198,22 @@ export default function EditeurPersonnage({ personnage, coloriages, mesColoriage
   const [erreur, setErreur] = useState('');
   const [enregistre, setEnregistre] = useState(false);
 
-  // Image du personnage : touchée pour en choisir une, recadrable ; sans image choisie, le dernier coloriage publié.
+  // Image du personnage : toujours le dernier coloriage publié par un membre ; on peut seulement le recadrer.
   const [image, setImage] = useState(null);
   const [retirerImage, setRetirerImage] = useState(false);
   const [apercu, setApercu] = useState(null);
   const [aRecadrer, setARecadrer] = useState(null);
-  const [photoOrigine, setPhotoOrigine] = useState(null);
   const imageConfirmee = useRef(false);
   function confirmerImage() {
     if (imageConfirmee.current) return true;
     imageConfirmee.current = window.confirm(`Es-tu ${acc('sûre', 'sûr')} de vouloir changer l’image ? Tous les utilisateurs verront ces modifications.`);
     return imageConfirmee.current;
   }
-  async function choisirPhoto(e) {
-    const x = e.target.files[0]; e.target.value = ''; if (!x || !confirmerImage()) return;
-    setARecadrer(await compresserImage(x, 1400, 0.82));
-  }
   function recadree(b) {
-    if (aRecadrer instanceof Blob) setPhotoOrigine(aRecadrer);
     setARecadrer(null);
     setImage(b); setApercu(URL.createObjectURL(b)); setRetirerImage(false);
   }
-  const sourceRecadrage = photoOrigine || apercu || (personnage.a_image && !retirerImage ? `/api/personnages/${personnage.id}/image?t=${Date.now()}` : null);
+  const sourceRecadrage = personnage.a_image ? `/api/personnages/${personnage.id}/image?brut=1&t=${Date.now()}` : null;
   const aImagePropre = Boolean(image) || (personnage.image_propre && !retirerImage);
 
   const etat = JSON.stringify({ f, lignes, image: Boolean(image), retirerImage });
@@ -286,7 +279,7 @@ export default function EditeurPersonnage({ personnage, coloriages, mesColoriage
         </div>
       )}
       {erreur && (
-        <div role="alert" style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#FCD6E2', color: 'var(--danger)', padding: '10px 14px', borderRadius: 'var(--rayon-m)', fontWeight: 700 }}>
+        <div role="alert" style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'var(--rose-pale)', color: 'var(--danger)', padding: '10px 14px', borderRadius: 'var(--rayon-m)', fontWeight: 700 }}>
           <AlertTriangle size={16} aria-hidden="true" /> {erreur}
         </div>
       )}
@@ -311,12 +304,13 @@ export default function EditeurPersonnage({ personnage, coloriages, mesColoriage
 
       <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
         <div style={{ width: '40%', flex: '0 0 auto', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-          <label aria-label="Changer l’image du personnage" style={{ cursor: 'pointer', display: 'block' }}>
+          <button type="button" aria-label="Recadrer l’image du personnage" disabled={!sourceRecadrage}
+            onClick={() => sourceRecadrage && confirmerImage() && setARecadrer(sourceRecadrage)}
+            style={{ all: 'unset', cursor: sourceRecadrage ? 'pointer' : 'default', display: 'block' }}>
             {apercu
               ? <img src={apercu} alt="" style={{ width: '100%', aspectRatio: '3 / 4', objectFit: 'cover', borderRadius: 'var(--rayon-m)', display: 'block' }} />
-              : <VignetteTag tag={retirerImage ? { ...personnage, a_image: personnage.a_image_coloriage } : personnage} key={retirerImage ? 'sans' : 'avec'} />}
-            <input type="file" accept="image/*" hidden onChange={choisirPhoto} />
-          </label>
+              : <VignetteTag tag={personnage} key={retirerImage ? 'sans' : 'avec'} />}
+          </button>
           {(sourceRecadrage || aImagePropre) && (
             <div style={{ display: 'flex', gap: '6px' }}>
               {sourceRecadrage && (
@@ -325,8 +319,8 @@ export default function EditeurPersonnage({ personnage, coloriages, mesColoriage
                 </button>
               )}
               {aImagePropre && (
-                <button type="button" className="btn alt" aria-label="Retirer l’image choisie"
-                  onClick={() => { if (!confirmerImage()) return; setImage(null); setApercu(null); setPhotoOrigine(null); setRetirerImage(true); }} style={{ flex: 1, minHeight: '44px' }}>
+                <button type="button" className="btn alt" aria-label="Annuler le recadrage"
+                  onClick={() => { if (!confirmerImage()) return; setImage(null); setApercu(null); setRetirerImage(true); }} style={{ flex: 1, minHeight: '44px' }}>
                   <Trash2 size={16} aria-hidden="true" />
                 </button>
               )}

@@ -7,7 +7,7 @@ import { IconeRecompense } from './Recompense';
 import { nomRecompense } from '@/lib/recompenses';
 import Pseudo from '@/components/Pseudo';
 
-const COULEURS_RANG = ['#d4a017', '#9aa3ad', '#b87333'];
+const COULEURS_RANG = ['var(--podium-or)', 'var(--podium-argent)', 'var(--podium-bronze)'];
 
 export default function Podium() {
   const [gagnants, setGagnants] = useState(null);
@@ -29,7 +29,7 @@ export default function Podium() {
       {visibles.map((g, i) => (
         <div key={g.user_id} style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
           <span aria-label={`Rang ${i + 1}`} style={{ width: 26, height: 26, flex: '0 0 auto', borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-            fontWeight: 800, fontSize: '0.85rem', background: COULEURS_RANG[i] || 'var(--carte)', color: i < 3 ? 'var(--blanc)' : 'var(--texte-principal)' }}>{i + 1}</span>
+            fontWeight: 800, fontSize: '0.85rem', background: COULEURS_RANG[i] || 'var(--carte)', color: 'var(--gris)' }}>{i + 1}</span>
           <Link href={`/membre/${g.user_id}`} style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0, flex: 1, color: 'inherit', textDecoration: 'none', minHeight: '44px' }}>
             <Avatar x={g} taille={32} />
             <span style={{ minWidth: 0 }}>

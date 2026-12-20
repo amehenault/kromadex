@@ -96,7 +96,7 @@ export default function Annonces() {
               {missives.length > 1 ? `${missives.length} missives non lues` : 'Nouvelle missive'}
             </b>
             <small style={{ display: 'block', overflowWrap: 'anywhere' }}>{missives[0].titre}</small>
-            <span className="bouton-teinte" style={{ '--teinte': '#FFA17A' }}>Lire dans Missives</span>
+            <span className="bouton-teinte" style={{ '--teinte': 'var(--corail)' }}>Lire dans Missives</span>
           </div>
         </Link>
       )}

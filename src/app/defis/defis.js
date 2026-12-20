@@ -90,7 +90,7 @@ export default function Defis({ monId, integre }) {
         {totalNonVues > 0 && <span className="pastille" aria-label="Nouveautés" style={{ position: 'absolute', top: 8, right: 10 }} />}
       </button>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '6px', marginBottom: 'var(--espace-3)' }}>
+      <div className="grille-degrade" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '6px', marginBottom: 'var(--espace-3)' }}>
         {ONGLETS.map(([cle, label, Icone, lien], i) => {
           const style = { position: 'relative', gridColumn: i === ONGLETS.length - 1 && ONGLETS.length % 2 ? '1 / -1' : undefined, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '2px', minHeight: '54px', padding: '6px 4px', fontSize: '0.85rem', minWidth: 0 };
           return lien

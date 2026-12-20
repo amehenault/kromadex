@@ -161,7 +161,7 @@ export default function Defis({ role, monId }) {
       )}
 
       {choixDepart && (
-        <div data-feuille onClick={() => setChoixDepart(false)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
+        <div data-feuille onClick={() => setChoixDepart(false)} style={{ position: 'fixed', inset: 0, background: 'rgb(34 37 42 / 0.45)', zIndex: 1000, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
           <div role="dialog" aria-label="Début de l'épreuve" onClick={(e) => e.stopPropagation()}
             style={{ width: '100%', maxWidth: '520px', background: 'var(--fond-carte)', borderRadius: 'var(--rayon-l) var(--rayon-l) 0 0', padding: 'var(--espace-4)', display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <b>Veux-tu que cette épreuve soit active dès aujourd'hui ou le 1er du mois prochain ?</b>

@@ -247,7 +247,7 @@ export default function Palettes() {
 
       {onglet === 'mes' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <button type="button" className="btn btn-corail" onClick={() => { setErreurCreation(''); setCreation({ nom: '', couleurs: ['#FBBDD1', '#B3EDE1', '#FDE89E'], packs: [], ambiance: '', fete: '' }); }}
+          <button type="button" className="btn btn-corail" onClick={() => { setErreurCreation(''); setCreation({ nom: '', couleurs: ['#FFADA0', '#BAF1EA', '#FFF491'], packs: [], ambiance: '', fete: '' }); }}
             style={{ minHeight: '48px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
             <Plus size={18} aria-hidden="true" /> Créer ma palette
           </button>
@@ -310,7 +310,7 @@ export default function Palettes() {
       )}
 
       {creation && (
-        <div data-feuille onClick={() => setCreation(null)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
+        <div data-feuille onClick={() => setCreation(null)} style={{ position: 'fixed', inset: 0, background: 'rgb(34 37 42 / 0.45)', zIndex: 1000, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
           <div onClick={(e) => e.stopPropagation()} style={{ width: '100%', maxWidth: '520px', maxHeight: '90dvh', overflowY: 'auto', background: 'var(--fond-carte)', borderRadius: 'var(--rayon-l) var(--rayon-l) 0 0', padding: 'var(--espace-4)', display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <b>{creation.id ? 'Modifier ma palette' : 'Ma palette'}</b>
@@ -339,7 +339,7 @@ export default function Palettes() {
               ))}
             </div>
             {creation.couleurs.length < MAX_COULEURS && (
-              <button type="button" className="btn alt" style={petit} onClick={() => setCreation({ ...creation, couleurs: [...creation.couleurs, '#CCCCCC'] })}>
+              <button type="button" className="btn alt" style={petit} onClick={() => setCreation({ ...creation, couleurs: [...creation.couleurs, '#95E2E1'] })}>
                 <Plus size={16} aria-hidden="true" /> Ajouter une couleur
               </button>
             )}
@@ -349,7 +349,7 @@ export default function Palettes() {
                 <Codes codes={codesCreation} nomsPacks={nomsDe(creation.packs)} />
               </>
             )}
-            {erreurCreation && <p style={{ margin: 0, color: 'var(--danger, #9C033B)', fontWeight: 700 }}><TexteErreur texte={erreurCreation} /></p>}
+            {erreurCreation && <p style={{ margin: 0, color: 'var(--danger)', fontWeight: 700 }}><TexteErreur texte={erreurCreation} /></p>}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
               <button type="button" className="btn" style={{ ...petit, justifyContent: 'center' }} onClick={() => enregistrerCreation(false)}>
                 <Save size={16} aria-hidden="true" /> Enregistrer

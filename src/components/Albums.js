@@ -76,14 +76,14 @@ export default function Albums({ id, moi, titre }) {
                   <img src={image(p)} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </button>
                 {moi && !p.publiee && (
-                  <span title="Non publié : visible par toi seulement" style={{ position: 'absolute', left: 4, top: 4, background: 'rgba(255,255,255,0.88)', borderRadius: '50%', width: 24, height: 24, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--noir)' }}>
+                  <span title="Non publié : visible par toi seulement" style={{ position: 'absolute', left: 4, top: 4, background: 'rgb(255 245 228 / 0.88)', borderRadius: '50%', width: 24, height: 24, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--noir)' }}>
                     <Lock size={13} aria-label="Non publié" />
                   </span>
                 )}
                 {moi && (
                   <button type="button" aria-label="Retirer de l’album" onClick={() => appeler('POST', { action: 'retirer', albumId: album.id, pageId: p.id })}
                     style={{ position: 'absolute', right: 2, top: 2, width: 44, height: 44, border: 'none', background: 'transparent', cursor: 'pointer', display: 'flex', alignItems: 'flex-start', justifyContent: 'flex-end', padding: 2 }}>
-                    <span style={{ background: 'rgba(255,255,255,0.88)', borderRadius: '50%', width: 24, height: 24, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--noir)' }}><X size={14} aria-hidden="true" /></span>
+                    <span style={{ background: 'rgb(255 245 228 / 0.88)', borderRadius: '50%', width: 24, height: 24, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--noir)' }}><X size={14} aria-hidden="true" /></span>
                   </button>
                 )}
               </div>

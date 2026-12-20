@@ -31,7 +31,7 @@ export default function GalerieTag({ tag, publications }) {
           <ArrowLeft size={16} aria-hidden="true" />
         </button>
         <h2 style={{ margin: 0, fontSize: '1.2rem', display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0, overflowWrap: 'anywhere' }}>
-          <Tag size={18} aria-hidden="true" style={{ flex: '0 0 auto', color: '#6CACE0' }} /> {tag.nom}
+          <Tag size={18} aria-hidden="true" style={{ flex: '0 0 auto', color: 'var(--turquoise)' }} /> {tag.nom}
         </h2>
       </div>
       <small style={{ color: 'var(--texte-secondaire)' }}>

@@ -10,7 +10,7 @@ const envoyer = (method, corps) => fetch('/api/crayons-unite', {
 
 export default function CrayonsUnite() {
   const [crayons, setCrayons] = useState([]);
-  const [form, setForm] = useState({ marque: '', code: '', hex: '#CCCCCC' });
+  const [form, setForm] = useState({ marque: '', code: '', hex: '#95E2E1' });
   const [couleur, setCouleur] = useState(false);
   const [erreur, setErreur] = useState('');
   const [occupe, setOccupe] = useState(false);
@@ -51,7 +51,7 @@ export default function CrayonsUnite() {
         </label>
         <button type="button" className="btn alt" onClick={() => setCouleur(true)} aria-label={`Couleur de la pastille : ${form.hex}. Changer`}
           style={{ minHeight: '48px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', minWidth: 0, whiteSpace: 'nowrap', wordBreak: 'normal', overflowWrap: 'normal' }}>
-          <span aria-hidden="true" style={{ width: 24, height: 24, flex: '0 0 auto', borderRadius: '50%', background: form.hex, border: '1px solid rgba(0,0,0,0.15)' }} />
+          <span aria-hidden="true" style={{ width: 24, height: 24, flex: '0 0 auto', borderRadius: '50%', background: form.hex, border: '1px solid rgb(34 37 42 / 0.15)' }} />
           <span>Pastille</span>
         </button>
         <button type="submit" className="btn" disabled={occupe || !form.marque.trim() || !form.code.trim()}
@@ -68,7 +68,7 @@ export default function CrayonsUnite() {
               position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', padding: '10px 4px 8px',
               minWidth: 0, textAlign: 'center', background: 'var(--fond-carte)', border: '1px solid var(--bordure-carte)', borderRadius: 'var(--rayon-m)',
             }}>
-              <span aria-hidden="true" style={{ width: 34, height: 34, borderRadius: '50%', background: c.hex || '#808080', border: '1px solid rgba(0,0,0,0.15)', boxShadow: '0 2px 4px rgba(0,0,0,0.12)' }} />
+              <span aria-hidden="true" style={{ width: 34, height: 34, borderRadius: '50%', background: c.hex || 'var(--turquoise-clair)', border: '1px solid rgb(34 37 42 / 0.15)', boxShadow: '0 2px 4px rgb(34 37 42 / 0.12)' }} />
               <b style={{ fontSize: '0.9rem', overflowWrap: 'anywhere', lineHeight: 1.2 }}>{c.code}</b>
               <small style={{ fontSize: '0.7rem', color: 'var(--texte-secondaire)', overflowWrap: 'anywhere', lineHeight: 1.2 }}>{c.marque}</small>
               <button type="button" onClick={() => retirer(c)} aria-label={`Retirer ${c.code} ${c.marque}`}

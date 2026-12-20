@@ -93,7 +93,7 @@ const COULEURS_CONTRAINTE = {
   obligatoire: ['var(--couleur-principale)', 'var(--noir)'],
   secondaire: ['var(--btn)', 'var(--blanc)'],
   facile: ['var(--btn)', 'var(--blanc)'],
-  intermediaire: ['#FDD871', 'var(--noir)'],
+  intermediaire: ['var(--jaune)', 'var(--noir)'],
   difficile: ['var(--danger)', 'var(--blanc)'],
 };
 
@@ -231,7 +231,7 @@ export default function Aventure({ id, test: modeTest = false }) {
       {liste.map((s) => (
         <span key={s.page_id} style={{ position: 'relative', aspectRatio: '1 / 1', borderRadius: 'var(--rayon-s)', overflow: 'hidden', background: 'var(--carte)' }}>
           <img src={image(s)} alt="Mon coloriage" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-          {s.degats > 0 && <small style={{ position: 'absolute', left: 0, right: 0, bottom: 0, background: 'rgba(255,255,255,0.85)', color: 'var(--noir)', textAlign: 'center', fontWeight: 700 }}>{s.degats} pts</small>}
+          {s.degats > 0 && <small style={{ position: 'absolute', left: 0, right: 0, bottom: 0, background: 'rgb(255 245 228 / 0.85)', color: 'var(--noir)', textAlign: 'center', fontWeight: 700 }}>{s.degats} pts</small>}
         </span>
       ))}
     </div>
@@ -279,7 +279,7 @@ export default function Aventure({ id, test: modeTest = false }) {
         {!terminee && <TempsRestant fin={a.fin_instant} />}
         {(a.description || a.instructions) && (
           <div style={fondExpedition ? { backgroundImage: `url(${fondExpedition})`, backgroundSize: 'cover', backgroundPosition: 'center', borderRadius: 'var(--rayon-m)', padding: '14px' } : undefined}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', ...(fondExpedition ? { background: 'rgba(255,255,255,0.88)', color: 'var(--noir)', borderRadius: 'var(--rayon-m)', padding: '12px' } : {}) }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', ...(fondExpedition ? { background: 'rgb(255 245 228 / 0.88)', color: 'var(--noir)', borderRadius: 'var(--rayon-m)', padding: '12px' } : {}) }}>
               {a.description && (
                 <div style={{ padding: '10px 12px', borderRadius: 'var(--rayon-m)', background: fondExpedition ? 'transparent' : 'var(--accent-doux)' }}>
                   <button type="button" onClick={() => setHistoireOuverte(!histoireVisible)} aria-expanded={histoireVisible}

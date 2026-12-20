@@ -124,7 +124,7 @@ export default function Tutoriel({ ouvertAuDepart }) {
 
   return (
     <div role="dialog" aria-modal="true" aria-label="Présentation de Kromadex"
-      style={{ position: 'fixed', inset: 0, zIndex: 1100, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 'var(--espace-4)' }}>
+      style={{ position: 'fixed', inset: 0, zIndex: 1100, background: 'rgb(34 37 42 / 0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 'var(--espace-4)' }}>
       <div style={{
         width: '100%', maxWidth: '460px', maxHeight: '100%', overflowY: 'auto', boxSizing: 'border-box',
         background: 'var(--fond-carte)', borderRadius: 'var(--rayon-l)', padding: 'var(--espace-4)',

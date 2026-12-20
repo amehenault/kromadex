@@ -30,10 +30,10 @@ export function BoutonJaime({ aime, likes, onClick, petit }) {
       aria-label={aime ? "Je n'aime plus" : "J'aime"} aria-pressed={aime}
       style={{
         display: 'inline-flex', alignItems: 'center', gap: '4px', border: 'none', background: 'transparent', cursor: 'pointer',
-        color: aime ? '#F67FA3' : 'var(--texte-secondaire)', fontWeight: 700, padding: petit ? '4px' : '6px 8px',
+        color: aime ? 'var(--corail)' : 'var(--texte-secondaire)', fontWeight: 700, padding: petit ? '4px' : '6px 8px',
         minHeight: '44px', fontSize: petit ? '0.8rem' : '0.9rem',
       }}>
-      <Heart size={petit ? 16 : 20} fill={aime ? '#F67FA3' : 'none'} /> {likes || 0}
+      <Heart size={petit ? 16 : 20} fill={aime ? 'var(--corail)' : 'none'} /> {likes || 0}
     </button>
   );
 }

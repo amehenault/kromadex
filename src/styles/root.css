@@ -1,135 +1,144 @@
 :root {
   /* =========================================================
      1. PALETTE KROMADEX
-     Chaque couleur n'existe qu'ici, une seule fois.
-     Pour peaufiner la palette : change la valeur ici, elle change partout.
-     Chaque teinte a sa version « pale » (fonds, boutons non choisis).
+     Les 14 couleurs de la palette, et seulement elles.
+     Pour peaufiner : change la valeur ici, elle change partout.
+     Chaque famille a 3 tons : plein, clair, pâle.
      ========================================================= */
-  --blanc: #FBFBFB;
-  --noir: #245B50;            /* textes */
-  --gris-vert: #4B786F;       /* textes secondaires */
+  --jaune: #FFEA2C;
+  --jaune-clair: #FFF491;      /* « Jaune orangé » */
+  --jaune-pale: #FFF8BE;
 
-  --turquoise: #68DCB8;       /* boutons principaux */
-  --turquoise-fonce: #4BBCA1;
-  --turquoise-clair: #88DDD0;
-  --turquoise-pale: #CDF4EA;
-  --turquoise-trait: #B3EDE1; /* trait des champs à remplir */
+  --corail: #FF7F6B;
+  --rose: #FFADA0;
+  --rose-pale: #FFD5CE;
 
-  --corail: #FFA17A;          /* barre de navigation, bouton + */
-  --corail-clair: #FDC3A4;
-  --corail-pale: #FDD4BC;
+  --turquoise: #40C9C6;        /* « Vert turquoise » */
+  --turquoise-clair: #95E2E1;
+  --turquoise-pale: #BAF1EA;
 
-  --jaune: #FDD871;
-  --jaune-pale: #FDF4D0;
+  --vert: #B8FF66;
+  --vert-clair: #CBFF90;       /* « Jaune vert » */
+  --vert-pale: #DFFEBC;
 
-  --bleu: #6CACE0;
-  --bleu-pale: #DDEEFC;
+  --blanc: #FFF5E4;
+  --gris: #22252A;             /* « Gris foncé » : remplace le noir */
 
-  --violet: #9279C2;
-  --violet-pale: #E7D2F7;
-
-  --rose: #F67FA3;            /* cœurs */
-  --rose-clair: #FBBDD1;
-  --rose-pale: #FCD6E2;
-
-  --framboise: #E0457B;
-  --framboise-pale: #F9D0DE;
-
-  --bordeaux: #9C033B;        /* alertes et rôle admin */
-
-  /* Parchemin des missives (seul endroit avec du beige et du brun) */
-  --parchemin-centre: #FFFDF7;
-  --parchemin-papier: #FCF6E8;
-  --parchemin-ombre: #F3E3C4;
-  --parchemin-bord: #DDBB8A;
-  --parchemin-brule: #A97C4C;
-  --parchemin-rouleau: #EBD3A9;
-  --parchemin-rouleau-clair: #FBF1DC;
-  --parchemin-rouleau-fonce: #C9A06B;
-
-  /* Rôles des membres */
-  --or-chef: #A46500;
-  --vert-sentinelle: #15A281;
+  /* Transparences tirées de la palette (pas de nouvelles couleurs) */
+  --gris-doux: rgb(34 37 42 / 0.7);     /* textes secondaires */
+  --gris-voile: rgb(34 37 42 / 0.45);   /* fond derrière les fenêtres */
+  --blanc-voile: rgb(255 245 228 / 0.88);
 
   /* =========================================================
      2. À QUOI SERT CHAQUE COULEUR
      ========================================================= */
+  --noir: var(--gris);
   --couleur-principale: var(--corail);
   --couleur-secondaire: var(--turquoise);
   --accent-primaire: var(--turquoise);
   --accent-doux: var(--turquoise-pale);
 
+  /* Boutons : dégradé du ton plein vers le ton clair */
   --btn: var(--turquoise);
   --btn-save: var(--turquoise);
   --btn-principal-fond: var(--turquoise);
-  --btn-principal-texte: var(--noir);
+  --btn-principal-clair: var(--turquoise-clair);
+  --btn-principal-texte: var(--gris);
   --btn-principal-survol: var(--turquoise-clair);
   --btn-secondaire-fond: var(--turquoise-pale);
-  --btn-secondaire-texte: var(--noir);
+  --btn-secondaire-texte: var(--gris);
   --btn-secondaire-bordure: transparent;
   --btn-secondaire-survol: var(--turquoise-clair);
 
   --fond-navigation: var(--corail);
-  --texte-navigation: var(--noir);
-  --navigation-survol: rgb(255 255 255 / 0.22);
+  --texte-navigation: var(--gris);
+  --navigation-survol: rgb(255 245 228 / 0.22);
 
   --fond-page: var(--blanc);
-  --texte-principal: var(--noir);
-  --texte: var(--noir);
-  --texte-secondaire: var(--gris-vert);
-  --carte: var(--blanc);                 /* petites boîtes blanches dans un bloc coloré */
+  --texte-principal: var(--gris);
+  --texte: var(--gris);
+  --texte-secondaire: var(--gris-doux);
+  --carte: var(--blanc);                 /* petites boîtes dans un bloc coloré */
   --fond-bloc: var(--turquoise-pale);    /* cartes et tuiles */
   --fond-carte: var(--turquoise-pale);
-  --trait: var(--turquoise-trait);
+  --trait: var(--turquoise-clair);       /* trait des champs à remplir */
   --bordure: transparent;                /* aucun contour dans l'app */
   --bordure-carte: transparent;
 
-  --danger: var(--bordeaux);
+  /* Alertes : il manque une couleur foncée dans la palette, le corail fait l'intérim. */
+  --danger: var(--corail);
 
-  --coloriste: var(--noir);
-  --chef: var(--or-chef);
-  --sentinelle: var(--vert-sentinelle);
-  --admin: var(--bordeaux);
+  /* Rôles des membres */
+  --coloriste: var(--gris);
+  --chef: var(--corail);
+  --sentinelle: var(--turquoise);
+  --admin: var(--corail);
 
   /* Roue du Destin : 8 parts */
   --roue-1: var(--corail);
   --roue-2: var(--jaune);
   --roue-3: var(--turquoise);
-  --roue-4: var(--bleu);
+  --roue-4: var(--vert);
   --roue-5: var(--rose);
-  --roue-6: var(--violet);
-  --roue-7: var(--corail-clair);
-  --roue-8: var(--turquoise-clair);
+  --roue-6: var(--jaune-clair);
+  --roue-7: var(--turquoise-clair);
+  --roue-8: var(--vert-clair);
+
+  /* Parchemin des missives (il manque un brun pour les bords brûlés) */
+  --parchemin-centre: var(--blanc);
+  --parchemin-papier: var(--blanc);
+  --parchemin-ombre: var(--jaune-pale);
+  --parchemin-bord: var(--jaune-clair);
+  --parchemin-brule: var(--rose);
+  --parchemin-rouleau: var(--jaune-clair);
+  --parchemin-rouleau-clair: var(--jaune-pale);
+  --parchemin-rouleau-fonce: var(--rose);
 
   /* =========================================================
      3. COULEUR DE CHAQUE SECTION
-     Un bouton non choisi prend la version pâle, un bouton choisi la couleur pleine.
+     plein = bouton choisi (dégradé plein → clair), pâle = bouton non choisi.
      ========================================================= */
-  --section-communaute: var(--violet);
-  --section-communaute-pale: var(--violet-pale);
-  --section-activites: var(--framboise);        /* tout ce qui est dans Activités */
-  --section-activites-pale: var(--framboise-pale);
-  --section-coloriages: var(--turquoise-fonce);
+  --section-communaute: var(--corail);
+  --section-communaute-clair: var(--rose);
+  --section-communaute-pale: var(--rose-pale);
+
+  --section-activites: var(--vert);              /* tout ce qui est dans Activités */
+  --section-activites-clair: var(--vert-clair);
+  --section-activites-pale: var(--vert-pale);
+
+  --section-coloriages: var(--turquoise);
+  --section-coloriages-clair: var(--turquoise-clair);
   --section-coloriages-pale: var(--turquoise-pale);
-  --section-personnages: var(--bleu);
-  --section-personnages-pale: var(--bleu-pale);
+
+  --section-personnages: var(--turquoise);
+  --section-personnages-clair: var(--turquoise-clair);
+  --section-personnages-pale: var(--turquoise-pale);
+
   --section-palettes: var(--jaune);
+  --section-palettes-clair: var(--jaune-clair);
   --section-palettes-pale: var(--jaune-pale);
+
   --section-abonnement: var(--corail);
-  --section-abonnement-pale: var(--corail-pale);
+  --section-abonnement-clair: var(--rose);
+  --section-abonnement-pale: var(--rose-pale);
 
   /* Annonces de l'accueil */
   --annonce-expedition: var(--jaune);
   --annonce-expedition-pale: var(--jaune-pale);
-  --annonce-epopee: var(--violet);
-  --annonce-epopee-pale: var(--violet-pale);
-  --annonce-prophetie: var(--bleu);
-  --annonce-prophetie-pale: var(--bleu-pale);
+  --annonce-epopee: var(--vert);
+  --annonce-epopee-pale: var(--vert-pale);
+  --annonce-prophetie: var(--turquoise);
+  --annonce-prophetie-pale: var(--turquoise-pale);
 
   /* Cartes à collectionner : une couleur par rareté */
-  --rarete-commune: var(--turquoise-fonce);
-  --rarete-rare: var(--violet);
-  --rarete-precieuse: var(--rose);
+  --rarete-commune: var(--turquoise);
+  --rarete-rare: var(--corail);
+  --rarete-precieuse: var(--jaune);
+
+  /* Podium : or, argent, bronze (il manque ces couleurs, la palette fait l'intérim) */
+  --podium-or: var(--jaune);
+  --podium-argent: var(--turquoise-clair);
+  --podium-bronze: var(--corail);
 
   /* =========================================================
      4. TYPOGRAPHIE, FORMES ET ESPACEMENTS
@@ -148,6 +157,6 @@
   --espace-5: 24px;
 
   --cible-tactile: 44px;
-  --ombre: 0 4px 14px rgb(36 91 80 / 0.07);
+  --ombre: none;
   --largeur-max: 980px;
 }

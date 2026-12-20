@@ -60,7 +60,7 @@ export default function ChoixTome({ valeur, bibliotheque, onChange }) {
         <div role="listbox" style={{
           position: 'absolute', top: '100%', left: 0, right: 0, zIndex: 60, minWidth: '240px',
           background: 'var(--fond-carte)', border: '1px solid var(--bordure)', borderRadius: 'var(--rayon-m)',
-          boxShadow: '0 8px 24px rgb(36 91 80 / 0.18)', maxHeight: '60vh', overflowY: 'auto',
+          boxShadow: '0 8px 24px rgb(34 37 42 / 0.18)', maxHeight: '60vh', overflowY: 'auto',
         }}>
           <div style={{ position: 'sticky', top: 0, background: 'var(--fond-carte)', padding: '8px', borderBottom: '1px solid var(--bordure-carte)', display: 'flex', alignItems: 'center', gap: '6px' }}>
             <Search size={16} aria-hidden="true" style={{ flex: '0 0 auto', color: 'var(--texte-secondaire)' }} />

@@ -116,7 +116,7 @@ export default function MesTomes({ tomes }) {
   const feuille = {
     position: 'fixed',
     inset: 0,
-    background: 'rgba(0,0,0,0.45)',
+    background: 'rgb(34 37 42 / 0.45)',
     zIndex: 1000,
     display: 'flex',
     alignItems: 'flex-end',
@@ -130,23 +130,23 @@ export default function MesTomes({ tomes }) {
     maxWidth: '520px',
     maxHeight: '90dvh',
     overflowY: 'auto',
-    background: 'var(--fond-carte, #ffffff)',
-    color: 'var(--noir, #245B50)',
-    border: '2px solid var(--couleur-secondaire, #4bbca1)',
+    background: 'var(--fond-carte)',
+    color: 'var(--noir)',
+    border: '2px solid var(--couleur-secondaire)',
     borderBottom: 0,
     borderRadius: 'var(--rayon-l, 16px) var(--rayon-l, 16px) 0 0',
     padding: '16px 16px calc(16px + env(safe-area-inset-bottom, 0px))',
     display: 'flex',
     flexDirection: 'column',
     gap: '12px',
-    boxShadow: '0 -8px 32px rgba(0,0,0,0.18)',
+    boxShadow: '0 -8px 32px rgb(34 37 42 / 0.18)',
   };
 
   const titrePanneau = {
     margin: 0,
     padding: '4px 0 12px',
-    borderBottom: '1px solid var(--bordure-carte, #B3EDE1)',
-    color: 'var(--noir, #245B50)',
+    borderBottom: '1px solid var(--bordure-carte)',
+    color: 'var(--noir)',
     fontSize: '1.1rem',
     fontWeight: 700,
     lineHeight: 1.35,
@@ -261,8 +261,8 @@ export default function MesTomes({ tomes }) {
                   height: '44px',
                   borderRadius: '50%',
                   border: 'none',
-                  background: 'rgba(255,255,255,0.92)',
-                  boxShadow: '0 1px 4px rgba(0,0,0,0.2)',
+                  background: 'rgb(255 245 228 / 0.92)',
+                  boxShadow: '0 1px 4px rgb(34 37 42 / 0.2)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -331,7 +331,7 @@ export default function MesTomes({ tomes }) {
               className="btn danger"
               style={{
                 ...ligneMenu,
-                background: 'var(--danger, #9c033b)',
+                background: 'var(--danger)',
                 color: 'var(--blanc)',
               }}
               onClick={() => retirer(menu)}

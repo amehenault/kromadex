@@ -97,7 +97,7 @@ export default async function TomePage({ searchParams }) {
                   ? `${fond} ${posFond} no-repeat`
                   : 'var(--couleur-secondaire)',
                 color: fond ? 'var(--blanc)' : 'var(--noir)',
-                textShadow: fond ? '0 1px 3px rgba(0,0,0,0.85)' : 'none',
+                textShadow: fond ? '0 1px 3px rgb(34 37 42 / 0.85)' : 'none',
               }}
             >
               {etiquette}

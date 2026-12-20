@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import { Images, Gem } from 'lucide-react';
+import { Images, Gem, Flag } from 'lucide-react';
 import AvisTome, { Cristaux } from '@/components/AvisTome';
 
 // Placé dans la grille de la carte du tome : la note à droite de la couverture, les deux boutons sous la couverture, pleine largeur.
@@ -29,6 +29,10 @@ export default function ActionsTome({ tome, moyenne, nbAvis }) {
           <Images size={18} aria-hidden="true" /> Coloriages de la communauté
         </Link>
       </div>
+      <Link href={`/aide?type=erreur_tome&tome=${encodeURIComponent(tome.nom)}`}
+        style={{ gridColumn: '1 / -1', minHeight: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '0.8rem', color: 'var(--texte-secondaire)' }}>
+        <Flag size={14} aria-hidden="true" /> Signaler une erreur ou un contenu
+      </Link>
       {ouvert && <AvisTome tome={tome} onFermer={() => setOuvert(false)} onMaj={(_, champs) => setStats(champs)} />}
     </>
   );

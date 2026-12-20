@@ -6,6 +6,9 @@ import { VALEURS_TYPES, motPages } from '@/lib/typesColoriage';
 import OngletsCollections from '@/components/OngletsCollections';
 import AvisPagesCozy from '@/components/AvisPagesCozy';
 import AvisTome, { Cristaux } from '@/components/AvisTome';
+import AjoutLivre from '@/components/AjoutLivre';
+import CouvertureTome, { AjoutCouverture } from '@/components/CouvertureTome';
+import { normaliserIsbn } from '@/lib/isbn';
 
 const TYPES = [
   { valeur: 'mystere', label: 'Tomes (coloriages mystères)' },
@@ -24,6 +27,7 @@ export default function CatalogueTomesPage() {
   const [progression, setProgression] = useState({});
   const [visibles, setVisibles] = useState(VALEURS_TYPES);
   const [avis, setAvis] = useState(null);
+  const [ajout, setAjout] = useState(false);
 
   useEffect(() => {
     async function charger() {
@@ -105,11 +109,13 @@ export default function CatalogueTomesPage() {
     }, 250);
     return () => clearTimeout(minuterie);
   }, [q]);
+  const chiffres = /^[\d\s-]+x?$/i.test(q) ? normaliserIsbn(q) : '';
   const tomesAffiches = tomes.filter((t) => {
     if (t.type !== type) return false;
     if (collection && t.collection !== collection) return false;
     if (mesTomes && !possedes.has(Number(t.id))) return false;
-    return !q || t.nom.toLowerCase().includes(q) || (t.autre_nom || '').toLowerCase().includes(q) || parMotCle.has(Number(t.id));
+    return !q || t.nom.toLowerCase().includes(q) || (t.autre_nom || '').toLowerCase().includes(q) || parMotCle.has(Number(t.id))
+      || (chiffres.length >= 4 && String(t.ean || '').includes(chiffres));
   });
 
   const puce = (actif) => ({
@@ -162,7 +168,7 @@ export default function CatalogueTomesPage() {
           <Search size={16} style={{ position: 'absolute', left: '10px', color: 'var(--texte-secondaire)' }} />
           <input
             type="search"
-            placeholder="Rechercher par nom ou mot-clef (ex. Chat)"
+            placeholder="Rechercher par titre, mot-clef ou ISBN"
             value={recherche}
             onChange={(e) => setRecherche(e.target.value)}
             style={{ width: '100%', paddingLeft: '32px' }}
@@ -189,6 +195,13 @@ export default function CatalogueTomesPage() {
         </p>
       )}
 
+      {!mesTomes && (
+        <button type="button" className="btn alt" onClick={() => setAjout(true)}
+          style={{ width: '100%', minHeight: '44px', marginBottom: 'var(--espace-2)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+          <Plus size={16} aria-hidden="true" /> Ajouter un livre manquant
+        </button>
+      )}
+
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))',
@@ -199,17 +212,8 @@ export default function CatalogueTomesPage() {
           return (
             <div key={t.id} style={{ display: 'flex', flexDirection: 'column', gap: '4px', minWidth: 0 }}>
               <div style={{ position: 'relative' }}>
-                <img
-                  src={t.couverture}
-                  alt={t.nom}
-                  loading="lazy"
-                  decoding="async"
-                  style={{
-                    width: '100%', aspectRatio: '3 / 4', objectFit: 'contain',
-                    background: 'var(--carte)', borderRadius: '8px', display: 'block',
-                    outline: possede ? '3px solid var(--btn)' : 'none', outlineOffset: '-3px'
-                  }}
-                />
+                <CouvertureTome src={t.couverture} titre={t.nom}
+                  style={{ outline: possede ? '3px solid var(--btn)' : 'none', outlineOffset: '-3px' }} />
                 {possede && (
                   <span style={{
                     position: 'absolute', top: '6px', right: '6px', width: '22px', height: '22px', borderRadius: '50%',
@@ -220,6 +224,8 @@ export default function CatalogueTomesPage() {
                 )}
               </div>
               <b style={{ fontSize: '0.8rem', lineHeight: 1.25, color: 'var(--texte-principal)' }}>{t.nom}</b>
+              {!t.couverture && <AjoutCouverture tomeId={t.id}
+                onAjoutee={(c) => setTomes((l) => l.map((x) => (Number(x.id) === Number(t.id) ? { ...x, couverture: c } : x)))} />}
               <button type="button" onClick={() => setAvis(t)} aria-label={`Avis sur ${t.nom}`}
                 style={{ all: 'unset', cursor: 'pointer', minHeight: '44px', display: 'flex', alignItems: 'center', gap: '4px', flexWrap: 'wrap' }}>
                 <Cristaux note={t.moyenne} taille={12} />
@@ -256,6 +262,8 @@ export default function CatalogueTomesPage() {
           );
         })}
       </div>
+      {ajout && <AjoutLivre type={type} isbnDepart={chiffres} titreDepart={chiffres ? '' : recherche.trim()} onFermer={() => setAjout(false)}
+        onAjoute={(t) => { setTomes((l) => [...l, t]); setAjout(false); setRecherche(t.nom); }} />}
       {avis && <AvisTome tome={avis} onFermer={() => setAvis(null)}
         onMaj={(id, champs) => setTomes((l) => l.map((x) => (Number(x.id) === Number(id) ? { ...x, ...champs } : x)))} />}
     </div>

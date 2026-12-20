@@ -10,12 +10,12 @@ import {
   Pencil,
   Trash2,
   X,
-  BookOpen,
   Camera,
   Gem,
   Images,
 } from 'lucide-react';
 import AvisTome from '@/components/AvisTome';
+import CouvertureTome from '@/components/CouvertureTome';
 
 export default function MesTomes({ tomes }) {
   const router = useRouter();
@@ -202,26 +202,7 @@ export default function MesTomes({ tomes }) {
                     justifyContent: 'center',
                   }}
                 >
-                  {t.couverture ? (
-                    <img
-                      src={t.couverture}
-                      alt=""
-                      loading="lazy"
-                      style={{
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'contain',
-                      }}
-                    />
-                  ) : (
-                    <BookOpen
-                      size={40}
-                      aria-hidden="true"
-                      style={{
-                        color: 'var(--texte-secondaire)',
-                      }}
-                    />
-                  )}
+                  <CouvertureTome src={t.couverture} titre={t.nom} style={{ height: '100%', borderRadius: 0 }} />
                 </div>
 
                 <b

@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, BookOpen } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
+import CouvertureTome, { AjoutCouverture } from '@/components/CouvertureTome';
 import { sql } from '@/lib/db';
 import { getUser } from '@/lib/auth';
 import { pagesFaites } from '@/lib/mesTomes';
@@ -55,7 +56,7 @@ export default async function TomePage({ searchParams }) {
 
       <div className="carte" style={{ display: 'grid', gridTemplateColumns: '110px minmax(0, 1fr)', columnGap: '14px', rowGap: '10px', alignItems: 'center', marginBottom: 'var(--espace-3)' }}>
         <div style={{ gridRow: 'span 2', alignSelf: 'stretch', width: '110px', minHeight: '147px', aspectRatio: '3 / 4', borderRadius: 'var(--rayon-s)', overflow: 'hidden', background: 'var(--carte)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          {couverture ? <img src={couverture} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain' }} /> : <BookOpen size={28} />}
+          <CouvertureTome src={couverture} titre={titre} style={{ height: '100%', borderRadius: 0 }} />
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <b style={{ fontSize: '1.4rem' }}>{faites}{total ? ` / ${total}` : ''}</b>
@@ -71,6 +72,7 @@ export default async function TomePage({ searchParams }) {
           )}
           {cat && cat.type === 'cozy' && !cat.nb_pages && <NbPagesCozy tomeId={cat.id} />}
           {cat && <MotsCles tomeId={cat.id} possede={possede} />}
+          {cat && !couverture && <AjoutCouverture tomeId={cat.id} style={{ marginTop: '8px' }} />}
         </div>
         <ActionsTome tome={{ id: cat?.id || null, nom: titre, type: cat?.type || null }} moyenne={avis?.moyenne ?? null} nbAvis={avis?.nb || 0} />
       </div>

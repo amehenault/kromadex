@@ -948,15 +948,17 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
 .parchemin::after { bottom: 0; transform: scaleY(-1); }
 
 /* --- DÉGRADÉS ---
-   Toujours deux couleurs franches : vert pomme à gauche, turquoise à droite.
-   Les boutons de section choisis (Communauté, Activités, Épreuves…) restent unis.
-   Grilles « en dégradé » (Activités, 2 colonnes) : 1re ligne foncée, puis de plus en plus pâle. */
-.btn:not(.alt):not(.btn-corail):not(.danger):not([class*="teinte-"]) { background: linear-gradient(100deg, var(--vert), var(--turquoise)); }
+   Toujours deux couleurs franches. Les boutons de section (Communauté, Activités) restent unis.
+   Grille d'Activités : même intensité partout ; colonne de gauche vert pomme → turquoise,
+   colonne de droite turquoise → vert pomme, pour que le dégradé coule d'une colonne à l'autre. */
+.btn:not(.alt):not(.btn-corail):not(.btn-jaune-turquoise):not(.danger):not([class*="teinte-"]) { background: linear-gradient(100deg, var(--vert), var(--turquoise)); }
 .btn.btn-corail { background: linear-gradient(100deg, var(--corail), var(--jaune)); }
-.grille-degrade > .btn.alt[class*="teinte-"]:nth-child(-n+2) { background-image: linear-gradient(100deg, var(--vert), var(--turquoise)); }
-.grille-degrade > .btn.alt[class*="teinte-"]:nth-child(n+3):nth-child(-n+4) { background-image: linear-gradient(100deg, var(--vert-clair), var(--turquoise-clair)); }
-.grille-degrade > .btn.alt[class*="teinte-"]:nth-child(n+5) { background-image: linear-gradient(100deg, var(--vert-pale), var(--turquoise-pale)); }
-.grille-degrade > .btn[class*="teinte-"]:not(.alt) { background: var(--gris); color: var(--blanc); }
+.btn.btn-jaune-turquoise { background: linear-gradient(100deg, var(--jaune), var(--turquoise)); }
+.grille-degrade > .btn[class*="teinte-"]:nth-child(odd) { background-image: linear-gradient(100deg, var(--vert), var(--turquoise)); }
+.grille-degrade > .btn[class*="teinte-"]:nth-child(even) { background-image: linear-gradient(100deg, var(--turquoise), var(--vert)); }
+
+/* Page active : contour gris foncé (trait intérieur, ne change pas la taille du bouton). */
+.contour-actif { outline: 2.5px solid var(--gris); outline-offset: -2.5px; }
 
 /* --- BARRES DE RECHERCHE : blanches avec un contour gris foncé, texte plus petit --- */
 input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"]):not(#_):not(#__) {

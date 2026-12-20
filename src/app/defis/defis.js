@@ -78,13 +78,13 @@ export default function Defis({ monId, integre }) {
       )}
 
       <button type="button" onClick={() => setOnglet('verdicts')} aria-pressed={onglet === 'verdicts'}
-        className="btn btn-corail"
+        className={`btn btn-corail${onglet === 'verdicts' ? ' contour-actif' : ''}`}
         style={{ width: '100%', minHeight: '52px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginBottom: '6px',
           border: 'none' }}>
         <Gavel size={20} aria-hidden="true" /> Verdicts à rendre{aVoter ? ` (${aVoter})` : ''}
       </button>
 
-      <button type="button" onClick={() => setOnglet('encours')} aria-pressed={onglet === 'encours'} className="btn"
+      <button type="button" onClick={() => setOnglet('encours')} aria-pressed={onglet === 'encours'} className={`btn btn-jaune-turquoise${onglet === 'encours' ? ' contour-actif' : ''}`}
         style={{ position: 'relative', width: '100%', minHeight: '52px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginBottom: '6px', border: 'none' }}>
         <Sparkles size={20} aria-hidden="true" /> Activités en cours
         {totalNonVues > 0 && <span className="pastille" aria-label="Nouveautés" style={{ position: 'absolute', top: 8, right: 10 }} />}
@@ -96,7 +96,7 @@ export default function Defis({ monId, integre }) {
           return lien
             ? <Link key={cle} href={lien} className={`btn alt ${TEINTE[cle]}`} style={style}><Icone size={18} aria-hidden="true" /> {label}</Link>
             : (
-              <button key={cle} type="button" onClick={() => ouvrir(cle)} className={`${onglet === cle ? 'btn' : 'btn alt'} ${TEINTE[cle]}`} style={style}
+              <button key={cle} type="button" onClick={() => ouvrir(cle)} className={`btn alt ${TEINTE[cle]}${onglet === cle ? ' contour-actif' : ''}`} style={style}
                 aria-label={pastilleDe(cle) ? `${label}, nouveautés à voir` : undefined}>
                 <Icone size={18} /> {label} ({NOMBRES[cle] ?? 0})
                 {pastilleDe(cle) && <span className="pastille" aria-hidden="true" style={{ position: 'absolute', top: 6, right: 6 }} />}

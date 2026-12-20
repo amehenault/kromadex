@@ -957,7 +957,9 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
    (image /fonds/metal.jpg en « overlay ») et un reflet clair en haut.
    Couleurs : turquoise par défaut, framboise pour Verdicts à rendre, vert (lime) pour Activités en cours,
    la couleur d'Activités pour toute sa grille, la couleur de la section pour les boutons de section. */
-.btn:not(.alt), .grille-degrade > .btn[class*="teinte-"] {
+/* Texture de métal seulement sur les grands boutons de navigation (onglets de l'accueil, Verdicts, Activités en cours,
+   grilles d'Activités et de Communauté, tuiles du profil). Tous les autres boutons sont unis. */
+.btn.metal:not(.alt), .btn.btn-corail, .btn.btn-encours, .grille-degrade > .btn[class*="teinte-"], .profil-acces > .btn {
   background-image: linear-gradient(180deg, rgb(247 243 234 / 0.35) 0%, rgb(247 243 234 / 0) 50%, rgb(11 31 42 / 0.12) 100%), var(--metal, url("/fonds/metal.jpg")) !important;
   background-size: 100% 100%, 700px auto !important; /* même zoom sur tous les boutons, petits ou grands */
   background-position: center, var(--metal-pos, center) !important;

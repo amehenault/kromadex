@@ -516,7 +516,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
               {/* Glisser vers la gauche : la photo originale. */}
               <div className="cadre-image carrousel-photos" aria-label="Photos du coloriage"
                 onScroll={(e) => setPhotoVue(Math.round(e.currentTarget.scrollLeft / Math.max(1, e.currentTarget.clientWidth)))}>
-                <img key={apercu} src={apercu} alt="Photo recadrée" />
+                <img key={apercu} src={apercu} alt="Photo recadrée" onError={() => apercuOriginal && apercu !== apercuOriginal && setApercu(apercuOriginal)} />
                 {apercuOriginal && apercuOriginal !== apercu && <img key={apercuOriginal} src={apercuOriginal} alt="Photo originale" className="originale" />}
               </div>
               {apercuOriginal && apercuOriginal !== apercu && (

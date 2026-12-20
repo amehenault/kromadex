@@ -13,7 +13,7 @@ export async function GET(req, { params }) {
 
   // ?vignette=1 : la version recadrée (format des cartes) si elle existe, sinon la photo originale.
   const vignette = new URL(req.url).searchParams.has('vignette');
-  const r = await sql`select case when ${vignette} then coalesce(vignette_b64, image_b64) else image_b64 end as image_b64 from pages p
+  const r = await sql`select image_b64, vignette_b64 from pages p
     where p.id = ${id} and p.image_b64 is not null
       and (p.user_id = ${user.id} or p.publiee
         or exists (select 1 from defi_participations where page_id = p.id)
@@ -25,7 +25,7 @@ export async function GET(req, { params }) {
   if (!r.length) return new Response(null, { status: 404 });
 
   const versionnee = new URL(req.url).searchParams.has('s');
-  const contenu = Buffer.from(r[0].image_b64, 'base64');
+  const contenu = Buffer.from((vignette && r[0].vignette_b64) || r[0].image_b64, 'base64');
   const entetes = enTetesImage(contenu, versionnee ? 'private, max-age=86400' : 'private, no-cache');
   if (!entetes) return new Response(null, { status: 404 });
   return new Response(contenu, { headers: entetes });

@@ -94,6 +94,8 @@ const Pastille = ({ hex }) => (hex ? (
 ) : null);
 
 const LARGEUR_EXPORT = { 2: 390, 3: 560, 4: 740 };
+// Image exportée au format vertical TikTok (9:16), pour l'utiliser dans une vidéo.
+const EXPORT_L = 1080, EXPORT_H = 1920;
 
 export function ChampCodeCouleur({ value, hex, onChange, enExport, sym, label }) {
   const [mode, setMode] = useState(value ? 'rempli' : 'choix');
@@ -303,6 +305,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
   const acc = useAccord();
   const [palette, setPalette] = useState(paletteInitiale);
   const pageRef = useRef(null);
+  const cadreExportRef = useRef(null);
 
   const pageDepart = page?.page_no ?? initial?.page_no ?? '';
   const [f, setF] = useState({ title: page?.title ?? '', tome: page?.tome ?? initial?.tome ?? '', page_no: String(debutDoublePage(pageDepart) ?? pageDepart), memo: page?.memo ?? '' });
@@ -399,7 +402,14 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
     try {
       if (!pageRef.current) throw new Error('Copie introuvable');
       await Promise.all([...pageRef.current.querySelectorAll('img')].map((i) => (i.decode ? i.decode().catch(() => {}) : null)));
-      const dataUrl = await toPng(pageRef.current, { cacheBust: true, pixelRatio: 2 });
+      // Le contenu est centré dans un cadre 9:16, le fond est prolongé autour.
+      const w = pageRef.current.offsetWidth, h = pageRef.current.offsetHeight;
+      const l = Math.max(w, Math.ceil((h * EXPORT_L) / EXPORT_H));
+      const haut = Math.round((l * EXPORT_H) / EXPORT_L);
+      const dataUrl = await toPng(cadreExportRef.current, {
+        cacheBust: true, pixelRatio: 1, width: l, height: haut, canvasWidth: EXPORT_L, canvasHeight: EXPORT_H,
+        style: { width: `${l}px`, height: `${haut}px`, display: 'flex', alignItems: 'center', justifyContent: 'center' },
+      });
       const link = document.createElement('a');
       link.download = `${f.title || 'coloriage'}-kromadex.png`;
       link.href = dataUrl;
@@ -638,6 +648,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
 
       {enExport && (
         <div aria-hidden="true" style={{ position: 'fixed', left: '-10000px', top: 0, pointerEvents: 'none' }}>
+          <div ref={cadreExportRef} style={{ display: 'inline-block', background: 'var(--arriere-plan, #CDF4EA)' }}>
           <div ref={pageRef} className="zone-export-conteneur mode-export"
             style={{ background: 'var(--arriere-plan, #e4f0ec)', '--largeur-export': `${LARGEUR_EXPORT[exportColonnes]}px` }}>
             {contenu(true)}
@@ -645,6 +656,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
               <img src={logoExport} alt="Kromadex" width={162} height={28} style={{ width: '162px', height: '28px' }} />
               <span>app.kromadex.com</span>
             </div>
+          </div>
           </div>
         </div>
       )}

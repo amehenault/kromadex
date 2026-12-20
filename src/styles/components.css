@@ -958,7 +958,7 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
    lime pour toute la grille d'Activités, la couleur de la section pour les boutons de section. */
 .btn:not(.alt), .grille-degrade > .btn[class*="teinte-"] {
   background-image: linear-gradient(180deg, rgb(247 243 234 / 0.35) 0%, rgb(247 243 234 / 0) 50%, rgb(11 31 42 / 0.12) 100%), url("/fonds/metal.jpg") !important;
-  background-size: 100% 100%, cover !important;
+  background-size: 100% 100%, 1400px auto !important; /* même zoom sur tous les boutons, petits ou grands */
   background-position: center, center !important;
   background-blend-mode: soft-light, soft-light !important;
 }

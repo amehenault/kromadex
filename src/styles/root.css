@@ -57,17 +57,9 @@
   --typo-code: "Impact", "Arial", sans-serif;
 
   /* Formes et espacements */
-  --rayon-s: 10px;
-  --rayon-m: 16px;
-  --rayon-l: 22px;
-
-  /* Tuiles d'activités */
-  --tuile-epreuves: #ffa17a;
-  --tuile-groupe: #ffd166;
-  --tuile-bingos: #f7a8c4;
-  --tuile-aventures: #8fd0f2;
-  --tuile-combats: #b3df82;
-  --tuile-roue: #c9b6ec;
+  --rayon-s: 8px;
+  --rayon-m: 12px;
+  --rayon-l: 16px;
 
   --espace-1: 4px;
   --espace-2: 8px;
@@ -76,5 +68,6 @@
   --espace-5: 24px;
 
   --cible-tactile: 44px;
+  --ombre: 0 4px 14px rgb(39 49 54 / 0.07);
   --largeur-max: 980px;
 }

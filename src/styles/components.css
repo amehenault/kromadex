@@ -936,7 +936,7 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
 /* --- EFFET MÉTAL ---
    Les boutons pleins sont en couleur unie avec une texture de métal en transparence
    (image /fonds/metal.jpg en « overlay ») et un reflet clair en haut.
-   Couleurs : turquoise par défaut, framboise pour Verdicts à rendre, jaune ocre clair pour Activités en cours,
+   Couleurs : turquoise par défaut, framboise pour Verdicts à rendre, vert (lime) pour Activités en cours,
    la couleur d'Activités pour toute sa grille, la couleur de la section pour les boutons de section. */
 .btn:not(.alt), .grille-degrade > .btn[class*="teinte-"] {
   background-image: linear-gradient(180deg, rgb(247 243 234 / 0.35) 0%, rgb(247 243 234 / 0) 50%, rgb(11 31 42 / 0.12) 100%), var(--metal, url("/fonds/metal.jpg")) !important;
@@ -956,7 +956,7 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
 .btn.btn-corail { background-color: var(--framboise); color: var(--blanc); }
 /* Déconnexion : seul bouton gris foncé, uni, sans texture ni animation. */
 .btn.btn-deconnexion { background-color: var(--gris); background-image: none !important; color: var(--blanc); }
-.btn.btn-encours { background-color: var(--ocre-clair); color: var(--noir); }
+.btn.btn-encours { background-color: var(--lime); color: var(--noir); }
 .btn[class*="teinte-"]:not(.alt) { background-color: var(--teinte); }
 /* Grosse case = ton plein, case moyenne (grilles) = ton clair, petite case (filtres) = ton pâle. */
 .grille-degrade > .btn[class*="teinte-"] { background-color: var(--teinte-clair) !important; color: var(--teinte-clair-texte, var(--noir)); }
@@ -999,14 +999,14 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
 
 /* --- REFLET QUI PASSE : Verdicts à rendre et Activités en cours ---
    Une bande plus pâle, en diagonale, traverse le bouton de gauche à droite, puis une pause. */
-.btn.btn-corail, .btn.btn-encours, .profil-acces > .profil-acces-long, .profil-acces > .profil-acces-plein, .profil-acces > .profil-acces-admin { position: relative; overflow: hidden; isolation: isolate; }
-.btn.btn-corail::after, .btn.btn-encours::after, .profil-acces > .profil-acces-long::after, .profil-acces > .profil-acces-plein::after, .profil-acces > .profil-acces-admin::after {
+.btn.btn-corail, .btn.btn-encours, .profil-acces > .profil-acces-long { position: relative; overflow: hidden; isolation: isolate; }
+.btn.btn-corail::after, .btn.btn-encours::after, .profil-acces > .profil-acces-long::after {
   content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
   background: linear-gradient(110deg, transparent 30%, rgb(247 243 234 / 0.55) 48%, rgb(247 243 234 / 0.15) 54%, transparent 68%);
   transform: translateX(-110%);
   animation: reflet-metal 8s ease-in-out infinite;
 }
-.btn.btn-encours::after, .profil-acces > .profil-acces-plein::after { animation-delay: 1.2s; }
+.btn.btn-encours::after { animation-delay: 1.2s; }
 .profil-acces > .profil-acces-long::after { animation-delay: 2.4s; }
 @keyframes reflet-metal { 0% { transform: translateX(-110%); } 45%, 100% { transform: translateX(110%); } }
 
@@ -1084,9 +1084,11 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
 
 /* --- PROFIL : une couleur foncée différente par tuile (4 qui alternent), effet métal ---
    (Les tons clairs sont réservés aux sous-boutons de l'accueil.) */
-.profil-acces > .profil-acces-lien:nth-child(4n+1) { background-color: var(--framboise) !important; color: var(--blanc) !important; }
-.profil-acces > .profil-acces-lien:nth-child(4n+2) { background-color: var(--turquoise) !important; color: var(--noir) !important; }
-.profil-acces > .profil-acces-lien:nth-child(4n+3) { background-color: var(--mauve) !important; color: var(--blanc) !important; }
-.profil-acces > .profil-acces-lien:nth-child(4n+4) { background-color: var(--lime) !important; color: var(--noir) !important; }
+/* Cycle de 5 couleurs sur 2 colonnes : jamais la même couleur à côté ni au-dessus, et chaque colonne varie. */
+.profil-acces > .profil-acces-lien:nth-child(5n+1) { background-color: var(--framboise) !important; color: var(--blanc) !important; }
+.profil-acces > .profil-acces-lien:nth-child(5n+2) { background-color: var(--turquoise) !important; color: var(--blanc) !important; }
+.profil-acces > .profil-acces-lien:nth-child(5n+3) { background-color: var(--mauve) !important; color: var(--blanc) !important; }
+.profil-acces > .profil-acces-lien:nth-child(5n+4) { background-color: var(--lime) !important; color: var(--noir) !important; }
+.profil-acces > .profil-acces-lien:nth-child(5n+5) { background-color: var(--violet) !important; color: var(--blanc) !important; }
 .profil-acces > .profil-acces-admin { background-color: var(--ocre) !important; color: var(--noir) !important; }
-.profil-acces > .profil-acces-plein { background-color: var(--violet) !important; color: var(--blanc) !important; }
+.profil-acces > .profil-acces-plein { background-color: var(--ocre-clair) !important; color: var(--noir) !important; }

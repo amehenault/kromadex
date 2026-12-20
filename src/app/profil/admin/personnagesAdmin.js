@@ -1,20 +1,15 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { Check, Merge, Trash2 } from 'lucide-react';
-import { ChessQueen as IconePersonnage } from 'lucide-react';
+import VignetteTag from '@/components/VignetteTag';
 import { envoyer, colonne, ligneCarte, champ, aide, actions, petitBtn } from './outils';
 import Pseudo from '@/components/Pseudo';
 import Deroulant from '@/components/Deroulant';
 
 const RAISONS = { double: 'En double', inapproprie: 'Inapproprié' };
-const imageDe = (p) => `/api/personnages/${p.id}/image?v=${new Date(p.maj_le).getTime()}`;
 
 function Vignette({ p, taille = 56 }) {
-  return (
-    <span style={{ width: taille * 3 / 4, height: taille, flex: '0 0 auto', borderRadius: '8px', overflow: 'hidden', background: 'var(--carte)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      {p?.a_image ? <img src={imageDe(p)} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }} /> : <IconePersonnage size={taille / 2} aria-hidden="true" />}
-    </span>
-  );
+  return <VignetteTag tag={p} petit style={{ width: taille * 3 / 4 }} />;
 }
 
 const nomComplet = (p) => (p ? `${p.nom}${p.univers ? ` (${p.univers})` : ''}` : '');

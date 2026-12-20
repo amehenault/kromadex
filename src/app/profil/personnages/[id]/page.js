@@ -13,7 +13,7 @@ export default async function PersonnagePage({ params }) {
   const user = await getUser();
   if (!user) redirect('/login');
   const [p] = await sql`
-    SELECT id, user_id, nom, univers, maj_le, (image_b64 IS NOT NULL) AS a_image
+    SELECT id, user_id, nom, univers, maj_le, EXISTS (SELECT 1 FROM page_personnages ppv JOIN pages pgv ON pgv.id = ppv.page_id WHERE ppv.personnage_id = personnages.id AND pgv.publiee AND pgv.image_b64 IS NOT NULL) AS a_image
     FROM personnages WHERE id = ${parseInt(id, 10) || 0}`;
   if (!p) notFound();
   await sql`INSERT INTO personnage_fiches (user_id, personnage_id) VALUES (${user.id}, ${p.id}) ON CONFLICT (user_id, personnage_id) DO NOTHING`;

@@ -6,6 +6,7 @@ import { ChessQueen as IconePersonnage } from 'lucide-react';
 import { Glyph } from './SymbolPicker';
 import Deroulant from './Deroulant';
 import Feuille from './Feuille';
+import VignetteTag from './VignetteTag';
 import Pseudo from './Pseudo';
 import AvecMesCrayons from './AvecMesCrayons';
 import SignalerPersonnage from './SignalerPersonnage';
@@ -32,11 +33,8 @@ export function Pastille({ hex, taille = 18 }) {
 
 export function PhotoPersonnage({ p, taille }) {
   return (
-    <span style={{
-      width: taille || '100%', aspectRatio: '3 / 4', borderRadius: 'var(--rayon-m)', overflow: 'hidden', background: 'var(--carte)',
-      border: '1px solid var(--bordure-carte)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--texte-secondaire)', flex: '0 0 auto',
-    }}>
-      {p.a_image ? <img src={imagePersonnage(p)} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <IconePersonnage size={32} aria-hidden="true" />}
+    <span style={{ width: taille || '100%', display: 'block', flex: '0 0 auto' }}>
+      <VignetteTag tag={p} />
     </span>
   );
 }

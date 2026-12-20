@@ -5,7 +5,7 @@ import Feuille from './Feuille';
 import TexteErreur from './TexteErreur';
 import { RAISONS_SIGNALEMENT } from '@/lib/signalements';
 
-export default function BoutonSignaler({ genre, cible, petit = false }) {
+export default function BoutonSignaler({ genre, cible, petit = false, libelle }) {
   const [ouvert, setOuvert] = useState(false);
   const [raison, setRaison] = useState('');
   const [details, setDetails] = useState('');
@@ -33,7 +33,7 @@ export default function BoutonSignaler({ genre, cible, petit = false }) {
           display: 'inline-flex', alignItems: 'center', gap: '4px', border: 'none', background: 'transparent', cursor: 'pointer',
           color: 'var(--texte-secondaire)', fontWeight: 700, fontSize: petit ? '0.8rem' : '0.85rem', minHeight: '44px', padding: petit ? 0 : '0 6px',
         }}>
-        <Flag size={petit ? 14 : 16} aria-hidden="true" /> Signaler
+        <Flag size={petit ? 14 : 16} aria-hidden="true" /> {libelle || (petit ? 'Signaler' : 'Signaler ce contenu')}
       </button>
       {ouvert && (
         <Feuille titre="Signaler" onFermer={fermer}>

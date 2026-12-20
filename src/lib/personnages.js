@@ -79,7 +79,8 @@ export async function ajouterCouleursDesSections(userId, personnageId, listeCode
 export { ecrireFiche };
 
 // Noms qui se ressemblent : mêmes lettres sans accents ni ponctuation, l'un contient l'autre, ou une ou deux lettres de différence.
-export const cleNom = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+export { cleTag as cleNom } from '@/lib/tags';
+import { cleTag as cleNom } from '@/lib/tags';
 function distance(a, b) {
   if (Math.abs(a.length - b.length) > 2) return 99;
   let prec = Array.from({ length: b.length + 1 }, (_, j) => j);
@@ -99,7 +100,7 @@ export function ressemble(a, b) {
 }
 
 export async function personnagesSemblables(nom, saufId = 0) {
-  const tous = await sql`SELECT p.id, p.nom, p.univers, p.maj_le, (p.image_b64 IS NOT NULL) AS a_image FROM personnages p WHERE p.id <> ${saufId}`;
+  const tous = await sql`SELECT p.id, p.nom, p.univers, p.maj_le, EXISTS (SELECT 1 FROM page_personnages ppv JOIN pages pgv ON pgv.id = ppv.page_id WHERE ppv.personnage_id = p.id AND pgv.publiee AND pgv.image_b64 IS NOT NULL) AS a_image FROM personnages p WHERE p.id <> ${saufId}`;
   const cle = cleNom(nom);
   return tous.filter((p) => ressemble(nom, p.nom))
     .sort((a, b) => (cleNom(b.nom) === cle) - (cleNom(a.nom) === cle) || a.nom.localeCompare(b.nom, 'fr'))

@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, Search, Plus, Palette, BookOpen } from 'lucide-react';
 import Feuille from '@/components/Feuille';
-import { ChessQueen as IconePersonnage } from 'lucide-react';
-import { nbCouleurs, imagePersonnage } from '@/components/Personnage';
+import { nbCouleurs } from '@/components/Personnage';
+import VignetteTag from '@/components/VignetteTag';
 import CarteCollection, { LegendeRaretes } from '@/components/CarteCollection';
 
 const hexDe = (codes) => [...new Set((Array.isArray(codes) ? codes : []).flatMap((g) => (g.rows || []).map((r) => r.hex)).filter((h) => /^#[0-9a-f]{6}$/i.test(h || '')))];
@@ -89,7 +89,7 @@ export default function MesPersonnages() {
           <CarteCollection key={p.id} href={`/profil/personnages/${p.id}`} serie="personnage" numero={numeros.get(p.id)} total={liste.length}
             rarete={p.nb_coloriages >= 10 ? 'precieuse' : p.nb_coloriages >= 3 ? 'rare' : 'commune'}
             nom={p.nom} stat={<><Palette aria-label="Couleurs" /> {nbCouleurs(p.codes)}</>}
-            image={p.a_image ? imagePersonnage(p) : null} icone={<IconePersonnage size={40} aria-hidden="true" />}
+            visuel={<VignetteTag tag={p} ratio="4 / 3" style={{ borderRadius: 0 }} />}
             bandeau={p.univers || 'Univers inconnu'}
             lignes={[
               hexDe(p.codes).length ? { icone: <Palette aria-hidden="true" />, titre: <span className="cc-energies">{hexDe(p.codes).slice(0, 8).map((h) => <i key={h} style={{ background: h }} />)}</span> } : null,
@@ -112,10 +112,10 @@ export default function MesPersonnages() {
           ) : (
           <form onSubmit={verifier} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <label>Nom du personnage *
-              <input autoFocus required maxLength={80} placeholder="ex: Grincheux" value={creation.nom} onChange={(e) => setCreation({ ...creation, nom: e.target.value })} style={{ width: '100%' }} />
+              <input autoFocus required maxLength={80} placeholder="ex. Dragon rouge" value={creation.nom} onChange={(e) => setCreation({ ...creation, nom: e.target.value })} style={{ width: '100%' }} />
             </label>
             <label>Univers ou série
-              <input maxLength={80} placeholder="ex: Blanche-Neige et les sept nains" value={creation.univers} onChange={(e) => setCreation({ ...creation, univers: e.target.value })} style={{ width: '100%' }} />
+              <input maxLength={80} placeholder="ex. Contes de fées" value={creation.univers} onChange={(e) => setCreation({ ...creation, univers: e.target.value })} style={{ width: '100%' }} />
             </label>
             {erreur && <small style={{ color: 'var(--danger)' }}>{erreur}</small>}
             <button type="submit" className="btn" disabled={busy || !creation.nom.trim()} style={{ minHeight: '44px' }}>{busy ? 'Vérification…' : 'Créer'}</button>

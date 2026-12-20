@@ -15,7 +15,7 @@ const SERIES = {
 
 // Carte à collectionner, façon carte à échanger : nom et statistique en haut, image encadrée,
 // bandeau d'infos, lignes de détails, numéro et symbole de rareté en bas.
-export default function CarteCollection({ href, serie = 'coloriage', nom, stat, image, icone, bandeau, lignes = [], numero, total, rarete = 'commune', texte }) {
+export default function CarteCollection({ href, serie = 'coloriage', nom, stat, image, icone, visuel, bandeau, lignes = [], numero, total, rarete = 'commune', texte }) {
   const s = SERIES[serie] || SERIES.coloriage;
   const r = RARETES[rarete] || RARETES.commune;
   return (
@@ -27,7 +27,7 @@ export default function CarteCollection({ href, serie = 'coloriage', nom, stat, 
           {stat && <span className="cc-stat">{stat}</span>}
         </span>
         <span className="cc-image">
-          {image ? <img src={image} alt="" loading="lazy" decoding="async" /> : icone}
+          {visuel || (image ? <img src={image} alt="" loading="lazy" decoding="async" /> : icone)}
         </span>
         {bandeau && <span className="cc-bandeau">{bandeau}</span>}
         {lignes.map((l, i) => (

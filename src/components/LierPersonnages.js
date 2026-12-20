@@ -4,7 +4,8 @@ import { X, Plus, Search, Check } from 'lucide-react';
 import { ChessQueen as IconePersonnage } from 'lucide-react';
 import Feuille from './Feuille';
 
-const imageDe = (p) => `/api/personnages/${p.id}/image?v=${new Date(p.maj_le).getTime()}`;
+import VignetteTag from './VignetteTag';
+import { cleTag } from '@/lib/tags';
 
 export async function chercherSemblables(nom) {
   const r = await fetch(`/api/personnages?vue=semblables&nom=${encodeURIComponent(nom)}`).catch(() => null);
@@ -21,11 +22,7 @@ export function Semblables({ nom, liste, onChoisir, onCreer, busy }) {
         {liste.map((p) => (
           <button key={p.id} type="button" className="btn alt" onClick={() => onChoisir(p)} disabled={busy}
             style={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: '6px', padding: '8px', textAlign: 'left', minWidth: 0 }}>
-            <span style={{ aspectRatio: '3 / 4', borderRadius: 'var(--rayon-m)', overflow: 'hidden', background: 'var(--carte)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              {p.a_image
-                ? <img src={imageDe(p)} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                : <IconePersonnage size={32} aria-hidden="true" />}
-            </span>
+            <VignetteTag tag={p} />
             <span style={{ overflowWrap: 'anywhere', lineHeight: 1.2 }}>{p.nom}
               {p.univers ? <small style={{ display: 'block', fontWeight: 400 }}>{p.univers}</small> : null}
             </span>
@@ -52,10 +49,11 @@ export function ChoixPersonnages({ titre, choisis, onBasculer, onFermer, unique 
     fetch('/api/personnages?vue=tous').then((r) => (r.ok ? r.json() : {})).then((d) => setMes(d.personnages || [])).catch(() => setMes([]));
   }, []);
 
-  const q = recherche.trim().toLowerCase();
-  const visibles = (mes || []).filter((p) => (q ? `${p.nom} ${p.univers || ''}`.toLowerCase().includes(q) : p.mien || choisis.has(p.id)))
-    .sort((a, b) => Number(Boolean(b.mien)) - Number(Boolean(a.mien)));
-  const existeDeja = (mes || []).some((p) => p.nom.toLowerCase() === q);
+  // Recherche insensible aux majuscules, accents, espaces et tirets ; les tags les plus utilisés d'abord.
+  const q = cleTag(recherche);
+  const visibles = (mes || []).filter((p) => (q ? cleTag(`${p.nom} ${p.univers || ''}`).includes(q) : p.mien || choisis.has(p.id)))
+    .sort((a, b) => (q ? (cleTag(b.nom).startsWith(q) - cleTag(a.nom).startsWith(q)) : 0) || Number(Boolean(b.mien)) - Number(Boolean(a.mien)) || (b.usage_count || 0) - (a.usage_count || 0));
+  const existeDeja = (mes || []).some((p) => cleTag(p.nom) === q);
   const choisir = (p) => { onBasculer({ id: p.id, nom: p.nom }); if (unique) onFermer(); };
 
   const ouvrirNouveau = () => { setNouveau({ nom: recherche.trim(), univers: '' }); setErreur(''); setSemblables(null); };
@@ -94,10 +92,10 @@ export function ChoixPersonnages({ titre, choisis, onBasculer, onFermer, unique 
         <form onSubmit={verifier} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <b>Nouveau personnage</b>
           <label style={{ margin: 0 }}>Nom du personnage *
-            <input autoFocus required maxLength={80} placeholder="ex: Grincheux" value={nouveau.nom} onChange={(e) => setNouveau({ ...nouveau, nom: e.target.value })} style={{ width: '100%' }} />
+            <input autoFocus required maxLength={80} placeholder="ex. Dragon rouge" value={nouveau.nom} onChange={(e) => setNouveau({ ...nouveau, nom: e.target.value })} style={{ width: '100%' }} />
           </label>
           <label style={{ margin: 0 }}>Univers ou série
-            <input maxLength={80} placeholder="ex: Blanche-Neige et les sept nains" value={nouveau.univers} onChange={(e) => setNouveau({ ...nouveau, univers: e.target.value })} style={{ width: '100%' }} />
+            <input maxLength={80} placeholder="ex. Contes de fées" value={nouveau.univers} onChange={(e) => setNouveau({ ...nouveau, univers: e.target.value })} style={{ width: '100%' }} />
           </label>
           <div style={{ display: 'flex', gap: '8px' }}>
             <button type="button" className="btn alt" onClick={() => setNouveau(null)} style={{ flex: 1, minHeight: '44px' }}>Annuler</button>
@@ -119,9 +117,7 @@ export function ChoixPersonnages({ titre, choisis, onBasculer, onFermer, unique 
           return (
             <button key={p.id} type="button" onClick={() => choisir(p)} aria-pressed={actif} className={actif ? 'btn' : 'btn alt'}
               style={{ minHeight: '48px', display: 'flex', alignItems: 'center', gap: '10px', textAlign: 'left', padding: '6px 10px' }}>
-              {p.a_image
-                ? <img src={imageDe(p)} alt="" style={{ width: 36, height: 48, borderRadius: '6px', objectFit: 'cover', objectPosition: 'center', flex: '0 0 auto', background: 'var(--blanc)' }} />
-                : <IconePersonnage size={22} aria-hidden="true" style={{ flex: '0 0 auto' }} />}
+              <VignetteTag tag={p} petit style={{ width: 36 }} />
               <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
                 {p.nom}{p.univers ? <small style={{ display: 'block', fontWeight: 400 }}>{p.univers}</small> : null}
               </span>
@@ -146,14 +142,8 @@ const pastilleNom = { display: 'inline-flex', alignItems: 'center', gap: '4px', 
 const boutonRetirer = { border: 'none', background: 'transparent', cursor: 'pointer', minWidth: '40px', minHeight: '40px', color: 'inherit', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto' };
 
 // Image ronde du personnage (l'icône s'il n'a pas d'image).
-function RondPersonnage({ id }) {
-  const [sansImage, setSansImage] = useState(false);
-  useEffect(() => setSansImage(false), [id]);
-  if (sansImage) return <IconePersonnage size={16} aria-hidden="true" style={{ flex: '0 0 auto', margin: '0 4px' }} />;
-  return (
-    <img src={`/api/personnages/${id}/image`} alt="" onError={() => setSansImage(true)}
-      style={{ width: 27, height: 36, borderRadius: '5px', objectFit: 'cover', objectPosition: 'center', flex: '0 0 auto', background: 'var(--blanc)' }} />
-  );
+function RondPersonnage({ id, nom }) {
+  return <VignetteTag tag={{ id, nom, a_image: true }} petit style={{ width: 27 }} />;
 }
 
 // Personnage d'une sous-catégorie précise du coloriage (un seul par sous-catégorie).
@@ -163,7 +153,7 @@ export function PersonnageSection({ valeur, onChange }) {
     <>
       {valeur ? (
         <span style={{ ...pastilleNom, alignSelf: 'flex-start', paddingLeft: '4px' }}>
-          <RondPersonnage id={valeur.id} />
+          <RondPersonnage id={valeur.id} nom={valeur.nom} />
           <button type="button" onClick={() => setOuvert(true)} aria-label={`Personnage de la sous-catégorie : ${valeur.nom}. Toucher pour changer`}
             style={{ border: 'none', background: 'transparent', padding: 0, font: 'inherit', color: 'inherit', cursor: 'pointer', overflowWrap: 'anywhere', textAlign: 'left' }}>
             {valeur.nom}

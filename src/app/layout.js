@@ -2,6 +2,7 @@ import '@/styles/root.css';
 import '@/styles/base.css';
 import '@/styles/components.css';
 import Header from '@/components/Header';
+import MentionLegale from '@/components/MentionLegale';
 import MenuBas from '@/components/MenuBas';
 import SondagesTermines from '@/components/SondagesTermines';
 import XPGagnes from '@/components/XPGagnes';
@@ -45,7 +46,7 @@ export default async function Layout({ children }) {
           <GenreProvider genre={a?.genre}>
             <SansZoom />
             <Header />
-            <main className={user ? 'contenu avec-menu-bas' : 'contenu'}>{children}</main>
+            <main className={user ? 'contenu avec-menu-bas' : 'contenu'}>{children}<MentionLegale /></main>
             {user && <MenuBas avatar={avatar} />}
             {user && <SondagesTermines />}
             {user && <XPGagnes />}

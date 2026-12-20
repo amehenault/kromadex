@@ -476,7 +476,7 @@ export default async function ProfilPage() {
 
         {role !== 'admin' && <Link
           href="/kromadex-plus"
-          className="btn profil-acces-lien profil-acces-plus"
+          className="btn profil-acces-lien teinte-corail profil-acces-plus"
           aria-label="Kromadex+ : gérer l’abonnement"
         >
           <img src="/kromadex-plus.svg" alt="" style={{ height: '22px', width: 'auto', maxWidth: '100%' }} />
@@ -486,7 +486,7 @@ export default async function ProfilPage() {
         {role !== 'admin' && (
           <Link
             href="/aide"
-            className="btn profil-acces-lien"
+            className="btn profil-acces-lien teinte-coloriages"
           >
             <HelpCircle size={22} aria-hidden="true" />
             <span>Aide</span>
@@ -494,13 +494,13 @@ export default async function ProfilPage() {
           </Link>
         )}
 
-        <Link href="/statistiques" className="btn profil-acces-lien">
+        <Link href="/statistiques" className="btn profil-acces-lien teinte-coloriages">
           <BarChart3 size={22} aria-hidden="true" />
           <span>Statistiques</span>
         </Link>
 
         {role === 'admin' && (
-          <Link href="/quetes" className="btn profil-acces-lien">
+          <Link href="/quetes" className="btn profil-acces-lien teinte-aventures">
             <Map size={22} aria-hidden="true" />
             <span>Quêtes</span>
           </Link>
@@ -508,7 +508,7 @@ export default async function ProfilPage() {
 
         {role !== 'admin' && <Link
           href="/missives"
-          className="btn profil-acces-lien"
+          className="btn profil-acces-lien teinte-communaute"
           aria-label={nonLus.missives ? `Missives, ${nonLus.missives} non lue${nonLus.missives > 1 ? 's' : ''}` : undefined}
         >
           <Mail size={22} aria-hidden="true" />
@@ -516,7 +516,7 @@ export default async function ProfilPage() {
           {nonLus.missives + nonLus.sondages > 0 && <span className="pastille" aria-hidden="true" />}
         </Link>}
 
-        <Link href="/profil/collection" className="btn profil-acces-lien profil-acces-long">
+        <Link href="/profil/collection" className="btn profil-acces-lien teinte-coloriages profil-acces-long">
           <span className="profil-acces-icones" aria-hidden="true">
             <BookOpen size={22} />
             <Pencil size={22} />
@@ -524,37 +524,37 @@ export default async function ProfilPage() {
           <span>{nomCollections(visibles)}</span>
         </Link>
 
-        <Link href="/coloriages" className="btn profil-acces-lien">
+        <Link href="/coloriages" className="btn profil-acces-lien teinte-coloriages">
           <Images size={22} aria-hidden="true" />
           <span>Coloriages</span>
         </Link>
 
-        <Link href="/profil/personnages" className="btn profil-acces-lien">
+        <Link href="/profil/personnages" className="btn profil-acces-lien teinte-personnages">
           <IconePersonnage size={22} aria-hidden="true" />
           <span>Personnages</span>
         </Link>
 
         {role !== 'admin' && (
-          <Link href="/quetes" className="btn profil-acces-lien">
+          <Link href="/quetes" className="btn profil-acces-lien teinte-aventures">
             <Map size={22} aria-hidden="true" />
             <span>Quêtes</span>
           </Link>
         )}
 
-        <Link href="/aventures" className="btn profil-acces-lien">
+        <Link href="/aventures" className="btn profil-acces-lien teinte-aventures">
           <Compass size={22} aria-hidden="true" />
           <span>Aventures</span>
           {activitesNouvelles.aventures > 0 && <span className="pastille" aria-hidden="true" />}
         </Link>
 
-        <Link href="/combats" className="btn profil-acces-lien">
+        <Link href="/combats" className="btn profil-acces-lien teinte-communaute">
           <Swords size={22} aria-hidden="true" />
           <span>Combats</span>
           {nonLus.invitations > 0 && <span className="pastille" aria-hidden="true" />}
         </Link>
 
         {faitCozy(profile?.types_pratiques) && (
-          <Link href="/palettes" className="btn profil-acces-lien">
+          <Link href="/palettes" className="btn profil-acces-lien teinte-defis">
             <Paintbrush size={22} aria-hidden="true" />
             <span>Palettes de couleurs</span>
           </Link>

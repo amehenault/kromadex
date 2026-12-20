@@ -561,15 +561,15 @@
   height: 16px;
   margin: 8px 0 6px;
   overflow: hidden;
-  border: 3px solid var(--couleur-secondaire);
+  border: 3px solid #FDD871;
   border-radius: 999px;
-  background: var(--accent-doux);
+  background: #FDF4D0;
 }
 
 .profil-xp-remplissage {
   height: 100%;
   border-radius: inherit;
-  background: var(--couleur-secondaire);
+  background: #FDD871;
 }
 
 .profil-xp-restant {
@@ -825,35 +825,81 @@ html { -webkit-tap-highlight-color: transparent; }
 
 /* --- CARTES À COLLECTIONNER --- */
 @keyframes reflet { from { transform: translateX(-130%); } to { transform: translateX(130%); } }
+@keyframes holo { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
 .carte-collection {
-  position: relative; overflow: hidden; display: flex; flex-direction: column; min-width: 0;
-  padding: 6px; border-radius: var(--rayon-l); background: var(--cadre, var(--couleur-secondaire));
+  position: relative; display: block; min-width: 0; overflow: hidden;
+  padding: 6px; border-radius: 14px; background: #FDD871;
   color: var(--noir); text-decoration: none;
   transition: transform 140ms ease;
   animation: zoomer 260ms ease-out backwards;
 }
 .carte-collection:active { transform: scale(0.96) rotate(-1.5deg); }
-.carte-collection-tete {
-  display: flex; justify-content: space-between; align-items: center; gap: 6px;
-  padding: 0 4px 5px; font-family: var(--typo-code); font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase;
+.cc-interieur {
+  position: relative; display: flex; flex-direction: column; gap: 5px; min-width: 0; height: 100%;
+  padding: 6px 7px 5px; border-radius: 9px; background: var(--serie-fond);
 }
-.carte-collection-image {
-  display: flex; align-items: center; justify-content: center; aspect-ratio: 3 / 4;
-  border-radius: var(--rayon-m); overflow: hidden; background: var(--blanc); color: var(--texte-secondaire);
+.cc-tete { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; min-width: 0; }
+.cc-nom { font-size: 0.92rem; line-height: 1.15; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cc-stat { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 2px; font-family: var(--typo-code); font-size: 0.85rem; color: var(--noir); }
+.cc-stat svg { width: 13px; height: 13px; }
+.cc-image {
+  display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3;
+  overflow: hidden; background: var(--blanc); color: var(--serie-accent);
+  border: 3px solid var(--serie-accent); border-radius: 4px;
 }
-.carte-collection-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.carte-collection-corps {
-  display: flex; flex-direction: column; gap: 3px; min-width: 0; margin-top: 6px; padding: 7px 8px;
-  border-radius: var(--rayon-m); background: var(--blanc);
+.cc-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cc-bandeau {
+  margin-top: -2px; padding: 2px 6px; border-radius: 4px; background: var(--serie-accent); color: var(--noir);
+  font-size: 0.7rem; font-style: italic; font-weight: 700; text-align: center;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.carte-collection-corps b { font-size: 0.95rem; line-height: 1.2; overflow-wrap: anywhere; }
-.carte-collection-corps small { color: var(--texte-secondaire); font-size: 0.8rem; line-height: 1.25; overflow-wrap: anywhere; }
-.carte-collection.brillante::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.6) 50%, transparent 65%);
+.cc-ligne {
+  display: flex; align-items: center; gap: 5px; min-width: 0; padding: 3px 0;
+  border-bottom: 1px solid rgb(36 91 80 / 0.15); font-size: 0.78rem;
+}
+.cc-ligne svg { flex: 0 0 auto; width: 14px; height: 14px; color: var(--serie-accent); }
+.cc-ligne-titre { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cc-ligne > b { flex: 0 0 auto; font-family: var(--typo-code); font-weight: 400; }
+.cc-energies { display: flex; gap: 3px; flex-wrap: wrap; }
+.cc-energies > i { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgb(0 0 0 / 0.15); }
+.cc-texte { font-size: 0.72rem; font-style: italic; color: var(--texte-secondaire); line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cc-pied { display: flex; justify-content: space-between; align-items: center; margin-top: auto; font-family: var(--typo-code); font-size: 0.72rem; }
+.cc-rarete, .cc-symbole { font-size: 0.85rem; line-height: 1; }
+.rarete-rare .cc-rarete, .cc-symbole.rarete-rare { color: #9279C2; }
+.rarete-precieuse .cc-rarete, .cc-symbole.rarete-precieuse { color: #F67FA3; }
+
+/* Rares : reflet qui passe. Précieuses : fond holographique aux couleurs de la palette, en plus du reflet. */
+.carte-collection.rarete-rare, .carte-collection.rarete-precieuse { background: linear-gradient(135deg, #FDD871, #FDE89E 40%, #FDD871 60%, #FDC3A4); }
+.carte-collection.rarete-precieuse .cc-interieur {
+  background: linear-gradient(115deg, var(--serie-fond), #FCD6E2, #E7D2F7, #DDEEFC, #CDF4EA, #FDF1C1, var(--serie-fond));
+  background-size: 300% 100%; animation: holo 6s ease-in-out infinite alternate;
+}
+.carte-collection.rarete-rare::after, .carte-collection.rarete-precieuse::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.65) 50%, transparent 65%);
   transform: translateX(-130%); animation: reflet 1200ms ease-in-out 350ms backwards;
 }
-.carte-collection.brillante:active::after { animation: reflet 700ms ease-in-out; }
+.carte-collection.rarete-rare:active::after, .carte-collection.rarete-precieuse:active::after { animation: reflet 700ms ease-in-out; }
+
+.grille-cartes { gap: 10px; }
+.cc-legende { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.8rem; color: var(--texte-secondaire); margin: 0 0 var(--espace-2); }
+.cc-legende b { color: var(--noir); }
+.cc-symbole.rarete-commune { color: var(--noir); }
+
+/* --- TEINTES PAR SECTION (palette Kromadex) --- */
+.teinte-coloriages { --teinte: #4BBCA1; --teinte-pale: #CDF4EA; }
+.teinte-personnages { --teinte: #6CACE0; --teinte-pale: #DDEEFC; }
+.teinte-aventures { --teinte: #9279C2; --teinte-pale: #E7D2F7; }
+.teinte-communaute { --teinte: #F67FA3; --teinte-pale: #FCD6E2; }
+.teinte-defis { --teinte: #FDD871; --teinte-pale: #FDF4D0; }
+.teinte-corail { --teinte: #FFA17A; --teinte-pale: #FDD4BC; }
+.btn.alt[class*="teinte-"], .profil-acces > .profil-acces-lien[class*="teinte-"] {
+  background-color: var(--teinte-pale) !important; border: 2px solid var(--teinte); color: var(--noir);
+}
+.btn.alt[class*="teinte-"]:not(:disabled):hover, .profil-acces > .profil-acces-lien[class*="teinte-"]:not(:disabled):hover {
+  background-color: var(--teinte) !important; border-color: var(--teinte);
+}
+.btn[class*="teinte-"]:not(.alt) { background: var(--teinte); border: 2px solid var(--teinte); color: var(--noir); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

@@ -2,9 +2,9 @@
 import Link from 'next/link';
 import { compresserImage } from '@/lib/compressionImage';
 import { useState, useMemo, useEffect, useRef } from 'react';
-import { ImagePlus, BookOpen, ArrowLeft, StickyNote } from 'lucide-react';
+import { ImagePlus, BookOpen, ArrowLeft, Star, Heart } from 'lucide-react';
 import Deroulant from './Deroulant';
-import CarteCollection from './CarteCollection';
+import CarteCollection, { LegendeRaretes } from './CarteCollection';
 
 export default function Library({ pages = [] }) {
   const [q, setQ] = useState('');
@@ -232,22 +232,24 @@ export default function Library({ pages = [] }) {
       )}
 
       {(modeVue === 'toutes' || (modeVue === 'tomes' && tomeSelectionne)) && (
-        <div className="grille">
+        <>
+        <LegendeRaretes regles={{ commune: 'difficulté 0 à 3', rare: 'difficulté 4', precieuse: 'difficulté 5' }} />
+        <div className="grille grille-cartes">
           {listePropre.map((p) => (
-            <CarteCollection key={p.id} href={`/pages/${p.id}`} numero={numeros.get(p.id)} couleur="var(--couleur-secondaire)"
-              rarete={p.difficulty >= 5 ? 'precieuse' : p.difficulty >= 4 ? 'rare' : null}
+            <CarteCollection key={p.id} href={`/pages/${p.id}`} serie="coloriage" numero={numeros.get(p.id)} total={elements.length}
+              rarete={p.difficulty >= 5 ? 'precieuse' : p.difficulty >= 4 ? 'rare' : 'commune'}
+              nom={p.title || p.titre || 'Sans titre'}
+              stat={p.difficulty > 0 ? <><Star aria-label="Difficulté" fill="currentColor" /> {p.difficulty}</> : null}
               image={p.has_image ? `/api/pages/${p.id}/image?s=${p.img_size || 0}` : '/couverture-par-defaut.jpg'}
-              titre={p.title || p.titre || 'Sans titre'}
-              details={[p.tome, p.page_no ? `page ${p.page_no}` : null].filter(Boolean).join(', ')}>
-              {p.memo && (
-                <small style={{ display: 'block', fontStyle: 'italic', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                  <StickyNote size={13} aria-hidden="true" style={{ verticalAlign: 'middle', marginRight: '4px' }} />
-                  {p.memo}
-                </small>
-              )}
-            </CarteCollection>
+              bandeau={p.tome || 'Sans tome'}
+              lignes={[
+                p.page_no ? { icone: <BookOpen aria-hidden="true" />, titre: 'Page', valeur: p.page_no } : null,
+                p.rating > 0 ? { icone: <Heart aria-hidden="true" />, titre: 'Ma note', valeur: '★'.repeat(p.rating) } : null,
+              ].filter(Boolean)}
+              texte={p.memo} />
           ))}
         </div>
+        </>
       )}
 
       {!listePropre.length && (modeVue === 'toutes' || tomeSelectionne) && (

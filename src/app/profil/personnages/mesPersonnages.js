@@ -2,11 +2,13 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Search, Plus, Share2 } from 'lucide-react';
+import { ArrowLeft, Search, Plus, Palette, BookOpen } from 'lucide-react';
 import Feuille from '@/components/Feuille';
 import { ChessQueen as IconePersonnage } from 'lucide-react';
-import { BandeCouleurs, nbCouleurs, imagePersonnage } from '@/components/Personnage';
-import CarteCollection from '@/components/CarteCollection';
+import { nbCouleurs, imagePersonnage } from '@/components/Personnage';
+import CarteCollection, { LegendeRaretes } from '@/components/CarteCollection';
+
+const hexDe = (codes) => [...new Set((Array.isArray(codes) ? codes : []).flatMap((g) => (g.rows || []).map((r) => r.hex)).filter((h) => /^#[0-9a-f]{6}$/i.test(h || '')))];
 import { Semblables, chercherSemblables } from '@/components/LierPersonnages';
 import RechercherPersonnage from './rechercherPersonnage';
 
@@ -81,18 +83,19 @@ export default function MesPersonnages() {
       {liste === null && <p>Chargement…</p>}
       {liste && !liste.length && <p style={{ color: 'var(--texte-secondaire)', textAlign: 'center' }}>Aucun personnage pour l’instant. Crée-en un ici ou depuis la fiche d’un coloriage.</p>}
 
-      <div className="grille-personnages">
+      {liste?.length > 0 && <LegendeRaretes regles={{ commune: 'moins de 3 coloriages', rare: '3 coloriages ou plus', precieuse: '10 coloriages ou plus' }} />}
+      <div className="grille-personnages grille-cartes">
         {visibles.map((p) => (
-          <CarteCollection key={p.id} href={`/profil/personnages/${p.id}`} numero={numeros.get(p.id)} couleur="#6CACE0"
-            rarete={p.nb_coloriages >= 10 ? 'precieuse' : p.nb_coloriages >= 3 ? 'rare' : null}
+          <CarteCollection key={p.id} href={`/profil/personnages/${p.id}`} serie="personnage" numero={numeros.get(p.id)} total={liste.length}
+            rarete={p.nb_coloriages >= 10 ? 'precieuse' : p.nb_coloriages >= 3 ? 'rare' : 'commune'}
+            nom={p.nom} stat={<><Palette aria-label="Couleurs" /> {nbCouleurs(p.codes)}</>}
             image={p.a_image ? imagePersonnage(p) : null} icone={<IconePersonnage size={40} aria-hidden="true" />}
-            titre={p.nom} details={p.univers}>
-            <BandeCouleurs codes={p.codes} hauteur={10} />
-            <small style={{ display: 'flex', alignItems: 'center', gap: '4px', flexWrap: 'wrap' }}>
-              {nbCouleurs(p.codes)} couleur{nbCouleurs(p.codes) > 1 ? 's' : ''} · {p.nb_coloriages} coloriage{p.nb_coloriages > 1 ? 's' : ''}
-              {p.partagee && <Share2 size={12} aria-label="Partagé" />}
-            </small>
-          </CarteCollection>
+            bandeau={p.univers || 'Univers inconnu'}
+            lignes={[
+              hexDe(p.codes).length ? { icone: <Palette aria-hidden="true" />, titre: <span className="cc-energies">{hexDe(p.codes).slice(0, 8).map((h) => <i key={h} style={{ background: h }} />)}</span> } : null,
+              { icone: <BookOpen aria-hidden="true" />, titre: 'Coloriages', valeur: p.nb_coloriages },
+            ].filter(Boolean)}
+            texte={p.partagee ? 'Fiche partagée' : null} />
         ))}
       </div>
       {liste?.length > 0 && !visibles.length && <p style={{ color: 'var(--texte-secondaire)' }}>Aucun personnage ne correspond.</p>}

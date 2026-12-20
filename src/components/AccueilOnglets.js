@@ -35,7 +35,7 @@ export default function AccueilOnglets({ monId }) {
       <div role="tablist" aria-label="Accueil" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', marginBottom: 'var(--espace-3)' }}>
         {ONGLETS.map(([cle, label, Icone]) => (
           <button key={cle} type="button" role="tab" aria-selected={onglet === cle} onClick={() => choisir(cle)}
-            className={onglet === cle ? 'btn' : 'btn alt'}
+            className={`${onglet === cle ? 'btn' : 'btn alt'} ${cle === 'defis' ? 'teinte-defis' : 'teinte-communaute'}`}
             style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', minHeight: '48px', fontWeight: 700, minWidth: 0, padding: '8px 6px', whiteSpace: 'nowrap', overflowWrap: 'normal' }}>
             <Icone size={18} aria-hidden="true" /> {label}
             {cle === 'defis' && nouveautes > 0 && <span className="pastille" aria-label="Nouveautés à voir" style={{ position: 'absolute', top: 6, right: 8 }} />}

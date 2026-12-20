@@ -12,9 +12,6 @@ import { Semblables, chercherSemblables } from '@/components/LierPersonnages';
 import RechercherPersonnage from './rechercherPersonnage';
 import Retour from '@/components/Retour';
 
-// TEST TEMPORAIRE (à retirer avant de pousser) : pour voir les cartes rare et précieuse.
-const TEST_RARETE = { Bouledogre: 'rare', 'Flynn Rider': 'precieuse' };
-
 export default function MesPersonnages() {
   const router = useRouter();
   const [liste, setListe] = useState(null);
@@ -90,7 +87,7 @@ export default function MesPersonnages() {
       <div className="grille-personnages grille-cartes">
         {visibles.map((p) => (
           <CarteCollection key={p.id} href={`/profil/personnages/${p.id}`} serie="personnage" numero={p.page_no || numeros.get(p.id)} total={p.page_no ? p.nb_pages : liste.length}
-            rarete={TEST_RARETE[p.nom] || (p.nb_coloriages >= 10 ? 'precieuse' : p.nb_coloriages >= 3 ? 'rare' : 'commune')}
+            rarete={p.nb_coloriages >= 10 ? 'precieuse' : p.nb_coloriages >= 3 ? 'rare' : 'commune'}
             nom={p.nom} stat={<><Palette aria-label="Couleurs" /> {nbCouleurs(p.codes)}</>}
             visuel={<VignetteTag tag={p} ratio="4 / 3" style={{ borderRadius: 0 }} />}
             bandeau={p.univers || 'Univers inconnu'}

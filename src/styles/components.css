@@ -933,7 +933,9 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
 @keyframes derouler { from { clip-path: inset(0 0 calc(100% - 22px) 0); } to { clip-path: inset(0 0 0 0); } }
 .parchemin {
   position: relative; margin: 10px 0; padding: 30px 26px 30px; border-radius: 0; color: var(--noir);
-  background: radial-gradient(ellipse 75% 70% at 50% 50%, var(--parchemin-centre) 0%, var(--parchemin-papier) 45%, var(--parchemin-ombre) 75%, var(--parchemin-bord) 92%, var(--parchemin-brule) 100%);
+  /* Texture de vieux papier, pâlie par les couleurs actuelles du parchemin posées par-dessus en transparence. */
+  background: radial-gradient(ellipse 75% 70% at 50% 50%, color-mix(in srgb, var(--parchemin-centre) 78%, transparent) 0%, color-mix(in srgb, var(--parchemin-papier) 72%, transparent) 45%, color-mix(in srgb, var(--parchemin-ombre) 62%, transparent) 75%, color-mix(in srgb, var(--parchemin-bord) 55%, transparent) 92%, color-mix(in srgb, var(--parchemin-brule) 60%, transparent) 100%),
+    url("/fonds/parchemin.jpg") center / cover, var(--parchemin-papier);
   --masque-rouleau: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20rx%3D'10'%20ry%3D'10'%2F%3E%3C%2Fsvg%3E");
   --masque-corps: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M0%2C0%20H100%20C97%2C8%2099%2C16%2097%2C24%20C95%2C32%2099%2C40%2097.5%2C48%20C96%2C56%2099%2C64%2097%2C72%20C95%2C80%2099%2C90%20100%2C100%20H0%20C1%2C92%203%2C86%202%2C78%20C0.5%2C70%203.5%2C62%202%2C54%20C0.5%2C46%203.5%2C38%202%2C30%20C0.5%2C22%203%2C10%200%2C0%20Z'%2F%3E%3C%2Fsvg%3E");
   -webkit-mask: var(--masque-rouleau) top / 100% 20px no-repeat, var(--masque-rouleau) bottom / 100% 20px no-repeat, var(--masque-corps) center / 100% calc(100% - 20px) no-repeat;
@@ -970,10 +972,8 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
 @keyframes boussole { 0%, 100% { transform: rotate(0deg); } 20% { transform: rotate(-35deg); } 45% { transform: rotate(25deg); } 65% { transform: rotate(-12deg); } 82% { transform: rotate(6deg); } }
 .boussole, svg.lucide-compass { animation: boussole 3.2s ease-in-out infinite; transform-origin: 50% 50%; }
 
-/* --- CARTE ROUTIÈRE : fond des annonces d'expédition (routes, parcs, rivière) ---
-   Tons pâles seulement pour garder le texte lisible. */
+/* --- CARTE ROUTIÈRE : fond des annonces d'expédition ---
+   Vraie carte (image libre de droits) en transparence sous le jaune pâle, pour garder le texte lisible. */
 .carte-routiere {
-  background-color: var(--jaune-pale) !important;
-  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='200' viewBox='0 0 260 200'><path d='M0 150 C40 135 70 170 110 160 S170 120 210 135 S250 160 260 150 L260 200 L0 200 Z' fill='%23BAF1EA'/><rect x='150' y='18' width='70' height='46' rx='10' fill='%23DFFEBC'/><rect x='22' y='60' width='48' height='38' rx='8' fill='%23DFFEBC'/><g fill='none' stroke-linecap='round'><path d='M0 40 H260 M0 112 H260 M95 0 V200 M200 0 V200 M0 0 L130 200' stroke='%23FFF491' stroke-width='9'/><path d='M0 40 H260 M0 112 H260 M95 0 V200 M200 0 V200 M0 0 L130 200' stroke='%23FFF5E4' stroke-width='6'/><path d='M260 10 C190 60 150 70 120 100 S60 170 0 185' stroke='%23FFEA2C' stroke-width='11'/><path d='M260 10 C190 60 150 70 120 100 S60 170 0 185' stroke='%23FFF5E4' stroke-width='1.5' stroke-dasharray='6 6'/></g></svg>") !important;
-  background-size: 260px 200px !important;
+  background: linear-gradient(rgb(255 248 190 / 0.8), rgb(255 248 190 / 0.8)), url("/fonds/carte-routiere.jpg") center / cover, var(--jaune-pale) !important;
 }

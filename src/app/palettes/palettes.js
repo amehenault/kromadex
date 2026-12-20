@@ -144,15 +144,15 @@ export default function Palettes() {
   const ChoixPacks = ({ valeur, onChange }) => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
       <b>Pack de crayons à utiliser</b>
-      <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
         <button type="button" className={`btn${!valeur.length ? ' contour-actif' : ''}`} aria-pressed={!valeur.length} onClick={() => onChange([])}
-          style={{ minHeight: '44px', fontSize: '0.85rem', padding: '6px 10px' }}>Sans coffrets de crayons</button>
+          style={{ width: '100%', justifyContent: 'flex-start', minHeight: '48px', fontSize: '0.9rem', padding: '10px 14px' }}>Sans coffrets de crayons</button>
         {packs.map((p) => {
           const actif = valeur.includes(p.id);
           return (
             <button key={p.id} type="button" className={`btn${actif ? ' contour-actif' : ''}`} aria-pressed={actif}
               onClick={() => onChange(actif ? valeur.filter((x) => x !== p.id) : [...valeur, p.id])}
-              style={{ minHeight: '44px', fontSize: '0.85rem', padding: '6px 10px', textAlign: 'left', overflowWrap: 'anywhere', maxWidth: '100%' }}>
+              style={{ width: '100%', justifyContent: 'flex-start', minHeight: '48px', fontSize: '0.9rem', padding: '10px 14px', textAlign: 'left', whiteSpace: 'normal', overflowWrap: 'anywhere' }}>
               {nomPack(p)}
             </button>
           );
@@ -194,20 +194,22 @@ export default function Palettes() {
   return (
     <div style={{ maxWidth: 'var(--largeur-max)', margin: '0 auto', padding: 'var(--espace-3)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: 'var(--espace-3)' }}>
-        <Retour href="/profil" className="btn alt" aria-label="Retour au profil" style={{ display: 'inline-flex', alignItems: 'center' }}>
+        <Retour href="/profil" className="btn alt" aria-label="Retour au profil" style={{ display: 'inline-flex', alignItems: 'center', flex: '0 0 auto' }}>
           <ArrowLeft size={16} aria-hidden="true" />
         </Retour>
-        <h2 style={{ margin: 0, fontSize: '1.2rem' }}>Palettes de couleurs</h2>
+        <h2 style={{ margin: 0, fontSize: '1.15rem', minWidth: 0, overflowWrap: 'anywhere' }}>Palettes de couleurs</h2>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '6px', marginBottom: 'var(--espace-3)' }}>
-        {ONGLETS.map(([cle, label, Icone]) => (
-          <button key={cle} type="button" onClick={() => { setOnglet(cle); setMessage(''); }} className={`btn${onglet === cle ? ' contour-actif' : ''}`}
-            style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '2px', minHeight: '54px', padding: '6px 4px', fontSize: '0.82rem', minWidth: 0 }}>
+      {/* Même présentation que Collections : onglets sur deux colonnes, icône à côté du texte. */}
+      <nav aria-label="Palettes de couleurs" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '6px', marginBottom: 'var(--espace-3)' }}>
+        {ONGLETS.map(([cle, label, Icone], i) => (
+          <button key={cle} type="button" onClick={() => { setOnglet(cle); setMessage(''); }} className={`btn${onglet === cle ? ' contour-actif' : ''}`} aria-pressed={onglet === cle}
+            style={{ gridColumn: i === ONGLETS.length - 1 && ONGLETS.length % 2 ? '1 / -1' : undefined, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', minHeight: '48px', minWidth: 0,
+              fontWeight: 700, fontSize: '0.95rem', textAlign: 'center', padding: '6px 8px' }}>
             <Icone size={18} aria-hidden="true" /> {label}
           </button>
         ))}
-      </div>
+      </nav>
       {message && <p className="carte" style={{ margin: '0 0 var(--espace-3)', fontWeight: 700 }}><TexteErreur texte={message} /></p>}
 
       {onglet === 'suggestions' && (

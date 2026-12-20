@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, Compass, Shield, Sparkles, Lock, Check, Gift, KeyRound, Swords, Image as ImageIcon, Trophy, Eye, RotateCcw, Footprints, BookOpen, ChevronUp, ChevronDown, ScrollText } from 'lucide-react';
 import { TempsRestant } from '@/components/Fuseau';
+import { fondAventure } from '@/lib/fondAventure';
 import Feuille from '@/components/Feuille';
 import ChoixColoriage from '@/components/ChoixColoriage';
 import { FETES, NOMS_AVENTURES, DEGATS, XP_EPOPEE, XP_PROPHETIE } from '@/lib/activites';
@@ -208,7 +209,6 @@ export default function Aventure({ id, test: modeTest = false }) {
 
   const Icone = ICONES[a.genre];
   const imageAventure = a.illustration ? `/api/aventures/illustration?id=${a.id}&v=${a.illustration}` : null;
-  const fondExpedition = a.fond ? `/api/aventures/illustration?champ=fond&id=${a.id}&v=${a.fond}` : null;
   const fete = FETES.find((f) => f.valeur === a.fete);
   const terminee = !a.test && a.fin < a.aujourdhui;
   const histoireVisible = histoireOuverte ?? !a.inscrit;
@@ -251,7 +251,7 @@ export default function Aventure({ id, test: modeTest = false }) {
   }
 
   return (
-    <div style={{ maxWidth: 'var(--largeur-max)', margin: '0 auto', padding: 'var(--espace-3)' }}>
+    <div className="zone-activites" style={{ maxWidth: 'var(--largeur-max)', margin: '0 auto', padding: 'var(--espace-3)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: 'var(--espace-3)' }}>
         <Link href={a.test ? '/profil/admin' : '/aventures'} className="btn alt teinte-activites" aria-label={a.test ? 'Retour à l’Espace de l’Invocatrice' : 'Retour aux aventures'} style={{ display: 'inline-flex', alignItems: 'center' }}>
           <ArrowLeft size={16} aria-hidden="true" />
@@ -271,17 +271,17 @@ export default function Aventure({ id, test: modeTest = false }) {
         </div>
       )}
 
-      <div className="carte" style={carteEtape}>
+      <div className="carte" style={{ ...carteEtape, background: fondAventure(a) }}>
         <small style={{ display: 'flex', alignItems: 'center', gap: '6px', textTransform: 'uppercase', fontWeight: 700, color: 'var(--btn)' }}>
           <Icone size={16} aria-hidden="true" /> {NOMS_AVENTURES[a.genre].singulier}{fete ? `, ${fete.nom}` : ''}
         </small>
         <small style={{ color: 'var(--texte-secondaire)' }}>Du {jour(a.debut)} au {jour(a.fin)}{terminee ? ', terminée' : ''}</small>
         {!terminee && <TempsRestant fin={a.fin_instant} sansFin />}
         {(a.description || a.instructions) && (
-          <div style={fondExpedition ? { backgroundImage: `url(${fondExpedition})`, backgroundSize: 'cover', backgroundPosition: 'center', borderRadius: 'var(--rayon-m)', padding: '14px' } : undefined}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', ...(fondExpedition ? { background: 'rgb(247 243 234 / 0.88)', color: 'var(--noir)', borderRadius: 'var(--rayon-m)', padding: '12px' } : {}) }}>
+          <div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {a.description && (
-                <div style={{ padding: '10px 12px', borderRadius: 'var(--rayon-m)', background: fondExpedition ? 'transparent' : 'var(--accent-doux)' }}>
+                <div className="parchemin">
                   <button type="button" onClick={() => setHistoireOuverte(!histoireVisible)} aria-expanded={histoireVisible}
                     style={{ all: 'unset', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', minHeight: '44px', width: '100%', fontWeight: 800 }}>
                     <BookOpen size={18} aria-hidden="true" style={{ color: 'var(--btn)' }} /> Histoire

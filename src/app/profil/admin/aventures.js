@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { Plus, Trash2, Compass, Shield, Sparkles, Pencil, ChevronUp, ChevronDown, ImagePlus, Eye } from 'lucide-react';
+import { PALETTE_MARQUE, estHex } from '@/lib/paletteMarque';
 import Link from 'next/link';
 import ChoixImageRecompense from '@/components/ChoixImageRecompense';
 import { compresserImage } from '@/lib/compressionImage';
@@ -251,8 +252,27 @@ export default function Aventures() {
         <small style={{ ...aide, fontWeight: 400 }}>{explication}</small>
       </label>
     );
+    const couleursUtilisees = [...new Set(aventures.map((x) => x.couleur).filter((c) => c && !PALETTE_MARQUE.some((p) => p.hex === c)))];
+    const champCouleur = (
+      <div style={champ}>
+        Couleur
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+          {[...PALETTE_MARQUE, ...couleursUtilisees.map((hex) => ({ nom: hex, hex }))].map((c) => (
+            <button key={c.hex} type="button" title={c.nom} aria-label={c.nom} aria-pressed={form.couleur === c.hex} onClick={() => maj({ couleur: c.hex })}
+              className={form.couleur === c.hex ? 'contour-actif' : ''}
+              style={{ width: 40, height: 40, borderRadius: '50%', background: c.hex, border: 'none', padding: 0, cursor: 'pointer' }} />
+          ))}
+          <label title="Autre couleur" style={{ position: 'relative', width: 40, height: 40, borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: 'var(--accent-doux)', cursor: 'pointer' }}>
+            <Plus size={18} aria-hidden="true" />
+            <input type="color" aria-label="Autre couleur" value={estHex(form.couleur) ? form.couleur : '#E9B8CD'} onChange={(e) => maj({ couleur: e.target.value.toUpperCase() })}
+              style={{ position: 'absolute', opacity: 0, width: 1, height: 1, pointerEvents: 'none' }} />
+          </label>
+        </div>
+      </div>
+    );
     const generalites = (
       <>
+        {champCouleur}
         {form.genre === 'expedition' && (
           <label style={champ}>Fête
             <Deroulant titre="Fête" value={form.fete} onChange={(v) => choisirFete(v)}
@@ -292,7 +312,7 @@ export default function Aventures() {
       return (
         <form onSubmit={enregistrer} className="carte" style={{ ...colonne, gap: '14px' }}>
           <b>{form.id ? `Modifier : ${form.titre}` : 'Nouvelle épopée'}</b>
-          {section('1. L’épopée', (<>{generalites}{champImage('Fond (facultatif)', 'Fond de l’annonce, de la carte dans Aventures et de la page. Sans image : couleur unie.', fond, setFond, choisirFond)}</>))}
+          {section('1. L’épopée', (<>{generalites}{champImage('Fond (facultatif)', '', fond, setFond, choisirFond)}</>))}
           {section('2. Phase 1 : ouvrir la route vers le dragon', (
             <>
               <label style={champ}>Énigme
@@ -356,7 +376,7 @@ export default function Aventures() {
             )}
           </label>
         )}
-        {champImage('Fond (facultatif)', 'Fond de l’annonce, de la carte dans Aventures et de la page. Sans image : couleur unie.', fond, setFond, choisirFond)}
+        {champImage('Fond (facultatif)', '', fond, setFond, choisirFond)}
 
         {form.etapes.map(blocEtape)}
         {form.genre === 'prophetie' && (

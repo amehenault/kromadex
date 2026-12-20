@@ -124,7 +124,7 @@ export async function GET(req) {
   await parcheminDuMois(profil.id);
   const visibles = await mesTypesVisibles(profil.id);
   const aventures = await sql`
-    SELECT a.id, a.genre, a.titre, a.description, a.fete, a.categorie, a.recompense, a.victoire_le,
+    SELECT a.id, a.genre, a.titre, a.description, a.fete, a.couleur, a.categorie, a.recompense, a.victoire_le,
            to_char(a.debut, 'YYYY-MM-DD') AS debut, to_char(a.fin, 'YYYY-MM-DD') AS fin,
            (((a.fin + 1)::timestamp - interval '1 second') AT TIME ZONE 'America/Toronto') AS fin_instant,
            (a.fin < (now() AT TIME ZONE 'America/Toronto')::date) AS terminee,
@@ -212,6 +212,7 @@ export async function POST(req) {
     pv: entier(b.pv, 1, 1000000, 12000), min_contributions: entier(b.min_contributions, 1, 100, 6), min_attaques: entier(b.min_attaques, 1, 1000, 12),
     recompense: String(b.recompense || '').trim().slice(0, 80), image: String(b.image || '').trim().slice(0, 120),
     instructions: String(b.instructions || '').slice(0, 2000),
+    couleur: /^#[0-9A-F]{6}$/i.test(String(b.couleur || '')) ? String(b.couleur).toUpperCase() : null,
     message_fin: String(b.message_fin || '').slice(0, 2000),
     nb_coloriages: genre === 'expedition' ? etapes.length : 1,
   };
@@ -223,12 +224,12 @@ export async function POST(req) {
     await sql`UPDATE aventures SET genre = ${genre}, titre = ${champs.titre}, description = ${champs.description}, fete = ${champs.fete},
       categorie = ${champs.categorie}, debut = ${debut}, fin = ${fin}, enigme = ${champs.enigme}, reponse = ${champs.reponse}, pv = ${champs.pv},
       min_contributions = ${champs.min_contributions}, min_attaques = ${champs.min_attaques}, xp = ${JSON.stringify(xp)}::jsonb,
-      recompense = ${champs.recompense}, image = ${champs.image}, message_fin = ${champs.message_fin}, nb_coloriages = ${champs.nb_coloriages}, instructions = ${champs.instructions} WHERE id = ${id}`;
+      recompense = ${champs.recompense}, image = ${champs.image}, message_fin = ${champs.message_fin}, nb_coloriages = ${champs.nb_coloriages}, instructions = ${champs.instructions}, couleur = ${champs.couleur} WHERE id = ${id}`;
   } else {
     const [a] = await sql`
-      INSERT INTO aventures (genre, titre, description, fete, categorie, debut, fin, enigme, reponse, pv, min_contributions, min_attaques, xp, recompense, image, message_fin, nb_coloriages, instructions)
+      INSERT INTO aventures (genre, titre, description, fete, categorie, debut, fin, enigme, reponse, pv, min_contributions, min_attaques, xp, recompense, image, message_fin, nb_coloriages, instructions, couleur)
       VALUES (${genre}, ${champs.titre}, ${champs.description}, ${champs.fete}, ${champs.categorie}, ${debut}, ${fin}, ${champs.enigme}, ${champs.reponse},
-              ${champs.pv}, ${champs.min_contributions}, ${champs.min_attaques}, ${JSON.stringify(xp)}::jsonb, ${champs.recompense}, ${champs.image}, ${champs.message_fin}, ${champs.nb_coloriages}, ${champs.instructions})
+              ${champs.pv}, ${champs.min_contributions}, ${champs.min_attaques}, ${JSON.stringify(xp)}::jsonb, ${champs.recompense}, ${champs.image}, ${champs.message_fin}, ${champs.nb_coloriages}, ${champs.instructions}, ${champs.couleur})
       RETURNING id`;
     id = a.id;
   }

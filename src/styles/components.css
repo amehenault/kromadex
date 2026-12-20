@@ -545,8 +545,8 @@
 }
 
 .profil-acces > .profil-acces-admin:not(:disabled):hover {
-  background: #FDC3A4;
-  border-color: #FDC3A4;
+  background: var(--corail-clair);
+  border-color: var(--corail-clair);
   color: var(--noir);
 }
 
@@ -561,15 +561,15 @@
   height: 16px;
   margin: 8px 0 6px;
   overflow: hidden;
-  border: 3px solid #FDD871;
+  border: 3px solid var(--jaune);
   border-radius: 999px;
-  background: #FDF4D0;
+  background: var(--jaune-pale);
 }
 
 .profil-xp-remplissage {
   height: 100%;
   border-radius: inherit;
-  background: #FDD871;
+  background: var(--jaune);
 }
 
 .profil-xp-restant {
@@ -584,8 +584,8 @@
 }
 
 .btn.btn-corail:not(:disabled):hover {
-  background: #FDC3A4;
-  border-color: #FDC3A4;
+  background: var(--corail-clair);
+  border-color: var(--corail-clair);
 }
 
 .edition-profil > .carte {
@@ -698,7 +698,7 @@ div.vide {
   background: var(--couleur-principale); color: var(--noir);
   border: 4px solid var(--couleur-secondaire); box-shadow: none; text-decoration: none;
 }
-.menu-bas-plus:hover { background: #FDC3A4; }
+.menu-bas-plus:hover { background: var(--corail-clair); }
 
 .pastille {
   display: inline-block; flex: 0 0 auto;
@@ -829,15 +829,15 @@ html { -webkit-tap-highlight-color: transparent; }
 .carte-collection {
   position: relative; display: block; min-width: 0; overflow: hidden;
   padding: 6px; border-radius: 14px; background: var(--cc-couleur);
-  --cc-couleur: #4BBCA1; --cc-pale: color-mix(in srgb, #4BBCA1 14%, #FBFBFB);
+  --cc-couleur: var(--rarete-commune); --cc-pale: color-mix(in srgb, var(--rarete-commune) 14%, var(--blanc));
   color: var(--noir); text-decoration: none;
   transition: transform 140ms ease;
   animation: zoomer 260ms ease-out backwards;
 }
 .carte-collection:active { transform: scale(0.96) rotate(-1.5deg); }
 /* Une couleur par rareté : cadre, image, bandeau et icônes ; le centre est une version très pâle de la même couleur. */
-.carte-collection.rarete-rare { --cc-couleur: #9279C2; --cc-pale: color-mix(in srgb, #9279C2 12%, #FBFBFB); }
-.carte-collection.rarete-precieuse { --cc-couleur: #F67FA3; --cc-pale: color-mix(in srgb, #F67FA3 12%, #FBFBFB); }
+.carte-collection.rarete-rare { --cc-couleur: var(--rarete-rare); --cc-pale: color-mix(in srgb, var(--rarete-rare) 12%, var(--blanc)); }
+.carte-collection.rarete-precieuse { --cc-couleur: var(--rarete-precieuse); --cc-pale: color-mix(in srgb, var(--rarete-precieuse) 12%, var(--blanc)); }
 .cc-interieur {
   position: relative; display: flex; flex-direction: column; gap: 5px; min-width: 0; height: 100%;
   padding: 6px 7px 5px; border-radius: 9px; background: var(--cc-pale);
@@ -869,8 +869,8 @@ html { -webkit-tap-highlight-color: transparent; }
 .cc-texte { font-size: 0.72rem; font-style: italic; color: var(--texte-secondaire); line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cc-pied { display: flex; justify-content: space-between; align-items: center; margin-top: auto; font-family: var(--typo-code); font-size: 0.72rem; }
 .cc-rarete, .cc-symbole { font-size: 0.85rem; line-height: 1; }
-.rarete-rare .cc-rarete, .cc-symbole.rarete-rare { color: #9279C2; }
-.rarete-precieuse .cc-rarete, .cc-symbole.rarete-precieuse { color: #F67FA3; }
+.rarete-rare .cc-rarete, .cc-symbole.rarete-rare { color: var(--rarete-rare); }
+.rarete-precieuse .cc-rarete, .cc-symbole.rarete-precieuse { color: var(--rarete-precieuse); }
 
 /* Rares et précieuses : reflet qui passe. */
 .carte-collection.rarete-rare::after, .carte-collection.rarete-precieuse::after {
@@ -883,19 +883,17 @@ html { -webkit-tap-highlight-color: transparent; }
 .grille-cartes { gap: 10px; }
 .cc-legende { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.8rem; color: var(--texte-secondaire); margin: 0 0 var(--espace-2); }
 .cc-legende b { color: var(--noir); }
-.cc-symbole.rarete-commune { color: #4BBCA1; }
-.rarete-commune .cc-rarete { color: #4BBCA1; }
+.cc-symbole.rarete-commune, .rarete-commune .cc-rarete { color: var(--rarete-commune); }
 
 /* --- TEINTES PAR SECTION (palette Kromadex) --- */
-.teinte-coloriages { --teinte: #4BBCA1; --teinte-pale: #CDF4EA; }
-.teinte-personnages { --teinte: #6CACE0; --teinte-pale: #DDEEFC; }
-.teinte-aventures { --teinte: #9279C2; --teinte-pale: #E7D2F7; }
-.teinte-communaute { --teinte: #F67FA3; --teinte-pale: #FCD6E2; }
-.teinte-bingos { --teinte: #6CACE0; --teinte-pale: #DDEEFC; }
-.teinte-combats { --teinte: #F67FA3; --teinte-pale: #FCD6E2; }
-.teinte-roue { --teinte: #4BBCA1; --teinte-pale: #CDF4EA; }
-.teinte-defis { --teinte: #FDD871; --teinte-pale: #FDF4D0; }
-.teinte-corail { --teinte: #FFA17A; --teinte-pale: #FDD4BC; }
+/* Les couleurs viennent de la partie 3 de root.css (COULEUR DE CHAQUE SECTION). */
+.teinte-communaute { --teinte: var(--section-communaute); --teinte-pale: var(--section-communaute-pale); }
+.teinte-activites, .teinte-aventures, .teinte-combats { --teinte: var(--section-activites); --teinte-pale: var(--section-activites-pale); }
+.teinte-coloriages { --teinte: var(--section-coloriages); --teinte-pale: var(--section-coloriages-pale); }
+.teinte-personnages { --teinte: var(--section-personnages); --teinte-pale: var(--section-personnages-pale); }
+.teinte-defis { --teinte: var(--section-palettes); --teinte-pale: var(--section-palettes-pale); }
+.teinte-corail { --teinte: var(--section-abonnement); --teinte-pale: var(--section-abonnement-pale); }
+.teinte-activites .etiquette-teinte, .btn.btn.teinte-activites:not(.alt), .btn.btn.teinte-communaute:not(.alt) { color: var(--blanc); }
 .btn.alt[class*="teinte-"], .profil-acces > .profil-acces-lien[class*="teinte-"] {
   background-color: var(--teinte-pale) !important; border: none; color: var(--noir);
 }
@@ -918,33 +916,35 @@ html { -webkit-tap-highlight-color: transparent; }
 .btn.alt:not([class*="teinte-"]), .ajout-groupe, .onglets button, .choix button, input, select, textarea { background-color: var(--accent-doux) !important; }
 .carte .btn.alt:not([class*="teinte-"]), .carte input, .carte select, .carte textarea,
 .tuile input, .feuille .carte input { background-color: var(--blanc) !important; }
-.btn.alt:not([class*="teinte-"]):not(:disabled):hover { background-color: #88DDD0 !important; }
+.btn.alt:not([class*="teinte-"]):not(:disabled):hover { background-color: var(--turquoise-clair) !important; }
 input[type="checkbox"], input[type="radio"], input[type="range"], input[type="color"], input[type="file"] { background-color: transparent !important; }
 
 /* --- ANNONCES : une couleur par sorte --- */
-.teinte-expedition { --teinte: #FDD871; --teinte-pale: #FDF4D0; }
-.teinte-epopee { --teinte: #9279C2; --teinte-pale: #E7D2F7; }
-.teinte-prophetie { --teinte: #6CACE0; --teinte-pale: #DDEEFC; }
-.teinte-aide { --teinte: #6CACE0; --teinte-pale: #DDEEFC; }
-.teinte-alerte { --teinte: #9C033B; --teinte-pale: #FCD6E2; }
+.teinte-expedition { --teinte: var(--annonce-expedition); --teinte-pale: var(--annonce-expedition-pale); }
+.teinte-epopee { --teinte: var(--annonce-epopee); --teinte-pale: var(--annonce-epopee-pale); }
+.teinte-prophetie { --teinte: var(--annonce-prophetie); --teinte-pale: var(--annonce-prophetie-pale); }
+.teinte-aide { --teinte: var(--bleu); --teinte-pale: var(--bleu-pale); }
+.teinte-alerte { --teinte: var(--bordeaux); --teinte-pale: var(--rose-pale); }
 .etiquette-teinte { display: inline-block; padding: 1px 10px; border-radius: 999px; background: var(--teinte); color: var(--noir); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; font-size: 0.72rem; }
 .teinte-alerte .etiquette-teinte, .teinte-epopee .etiquette-teinte { color: var(--blanc); }
 .bouton-teinte { display: inline-flex; align-items: center; min-height: 36px; margin-top: 6px; padding: 4px 14px; border-radius: 999px; background: var(--teinte); color: var(--noir); font-weight: 700; font-size: 0.85rem; }
 
 /* --- MISSIVES : parchemin qui se déroule ---
-   Papier crème au centre, bords brûlés, côtés ondulés (masque SVG) et rouleaux en haut et en bas. */
+   Papier crème au centre, bords brûlés, côtés ondulés et rouleaux arrondis en haut et en bas.
+   Le masque a trois couches : rouleau du haut, rouleau du bas (arrondis), corps ondulé entre les deux. */
 @keyframes derouler { from { clip-path: inset(0 0 calc(100% - 22px) 0); } to { clip-path: inset(0 0 0 0); } }
 .parchemin {
   position: relative; margin: 10px 0; padding: 30px 26px 30px; border-radius: 0; color: var(--noir);
-  background:
-    radial-gradient(ellipse 75% 70% at 50% 50%, #FFFDF7 0%, #FCF6E8 45%, #F3E3C4 75%, #DDBB8A 92%, #A97C4C 100%);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M0%2C0%20H100%20V9%20C97%2C16%2099%2C24%2097%2C32%20C95%2C40%2099%2C48%2097.5%2C56%20C96%2C64%2099%2C72%2097%2C80%20C96%2C85%2099%2C88%20100%2C91%20V100%20H0%20V91%20C1%2C87%203%2C84%202%2C78%20C0.5%2C70%203.5%2C62%202%2C54%20C0.5%2C46%203.5%2C38%202%2C30%20C0.5%2C22%203%2C15%200%2C9%20Z'%2F%3E%3C%2Fsvg%3E") 0 0 / 100% 100% no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M0%2C0%20H100%20V9%20C97%2C16%2099%2C24%2097%2C32%20C95%2C40%2099%2C48%2097.5%2C56%20C96%2C64%2099%2C72%2097%2C80%20C96%2C85%2099%2C88%20100%2C91%20V100%20H0%20V91%20C1%2C87%203%2C84%202%2C78%20C0.5%2C70%203.5%2C62%202%2C54%20C0.5%2C46%203.5%2C38%202%2C30%20C0.5%2C22%203%2C15%200%2C9%20Z'%2F%3E%3C%2Fsvg%3E") 0 0 / 100% 100% no-repeat;
+  background: radial-gradient(ellipse 75% 70% at 50% 50%, var(--parchemin-centre) 0%, var(--parchemin-papier) 45%, var(--parchemin-ombre) 75%, var(--parchemin-bord) 92%, var(--parchemin-brule) 100%);
+  --masque-rouleau: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20rx%3D'10'%20ry%3D'10'%2F%3E%3C%2Fsvg%3E");
+  --masque-corps: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M0%2C0%20H100%20C97%2C8%2099%2C16%2097%2C24%20C95%2C32%2099%2C40%2097.5%2C48%20C96%2C56%2099%2C64%2097%2C72%20C95%2C80%2099%2C90%20100%2C100%20H0%20C1%2C92%203%2C86%202%2C78%20C0.5%2C70%203.5%2C62%202%2C54%20C0.5%2C46%203.5%2C38%202%2C30%20C0.5%2C22%203%2C10%200%2C0%20Z'%2F%3E%3C%2Fsvg%3E");
+  -webkit-mask: var(--masque-rouleau) top / 100% 20px no-repeat, var(--masque-rouleau) bottom / 100% 20px no-repeat, var(--masque-corps) center / 100% calc(100% - 20px) no-repeat;
+  mask: var(--masque-rouleau) top / 100% 20px no-repeat, var(--masque-rouleau) bottom / 100% 20px no-repeat, var(--masque-corps) center / 100% calc(100% - 20px) no-repeat;
   animation: derouler 700ms ease-out backwards;
 }
 .parchemin::before, .parchemin::after {
   content: ''; position: absolute; left: 0; right: 0; height: 20px; border-radius: 10px;
-  background: linear-gradient(180deg, #FBF1DC 0%, #EBD3A9 45%, #C9A06B 80%, #A97C4C 100%);
+  background: linear-gradient(180deg, var(--parchemin-rouleau-clair) 0%, var(--parchemin-rouleau) 45%, var(--parchemin-rouleau-fonce) 80%, var(--parchemin-brule) 100%);
 }
 .parchemin::before { top: 0; }
 .parchemin::after { bottom: 0; transform: scaleY(-1); }

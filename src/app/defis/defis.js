@@ -51,8 +51,8 @@ export default function Defis({ monId, integre }) {
   }
 
   const ONGLETS = [['mois', 'Épreuves', Trophy], ['groupe', 'Épreuves de groupe', Users], ['bingos', 'Bingos', Grid3x3], ['aventures', 'Aventures', Compass], ['combats', 'Combats', Swords], ['roue', 'Roue du Destin', Dices, '/roue']];
-  // Une couleur par sorte d'activité : épreuves (individuelles et de groupe) jaune, bingos bleu, aventures violet, combats rose, roue turquoise.
-  const TEINTE = { mois: 'teinte-defis', groupe: 'teinte-defis', bingos: 'teinte-bingos', aventures: 'teinte-aventures', combats: 'teinte-combats', roue: 'teinte-roue' };
+  // Tout ce qui est dans Activités a la même couleur (framboise), sauf Verdicts à rendre et Activités en cours.
+  const TEINTE = { mois: 'teinte-activites', groupe: 'teinte-activites', bingos: 'teinte-activites', aventures: 'teinte-activites', combats: 'teinte-activites', roue: 'teinte-activites' };
   const pastilleDe = (cle) => (SORTE_DE[cle] && nonVues[SORTE_DE[cle]] > 0);
   const totalNonVues = nonVues.epreuves + nonVues.bingos + nonVues.aventures;
   const duMois = (donnees?.defis || []).filter((d) => role === 'tous' || ROLE_DU_GENRE[d.genre] === role);

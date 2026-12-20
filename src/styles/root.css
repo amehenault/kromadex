@@ -1,66 +1,142 @@
 :root {
-  --blanc: #fbfbfb;
-  --noir: #245B50;
-  --couleur-principale: #ffa17a;
-  --couleur-secondaire: #68DCB8;
+  /* =========================================================
+     1. PALETTE KROMADEX
+     Chaque couleur n'existe qu'ici, une seule fois.
+     Pour peaufiner la palette : change la valeur ici, elle change partout.
+     Chaque teinte a sa version « pale » (fonds, boutons non choisis).
+     ========================================================= */
+  --blanc: #FBFBFB;
+  --noir: #245B50;            /* textes */
+  --gris-vert: #4B786F;       /* textes secondaires */
 
-  --accent-primaire: var(--couleur-secondaire);
-  --accent-doux: #CDF4EA;
+  --turquoise: #68DCB8;       /* boutons principaux */
+  --turquoise-fonce: #4BBCA1;
+  --turquoise-clair: #88DDD0;
+  --turquoise-pale: #CDF4EA;
+  --turquoise-trait: #B3EDE1; /* trait des champs à remplir */
 
-  --btn: var(--couleur-secondaire);
-  --btn-save: var(--couleur-secondaire);
+  --corail: #FFA17A;          /* barre de navigation, bouton + */
+  --corail-clair: #FDC3A4;
+  --corail-pale: #FDD4BC;
 
-  --fond-navigation: var(--couleur-principale);
+  --jaune: #FDD871;
+  --jaune-pale: #FDF4D0;
+
+  --bleu: #6CACE0;
+  --bleu-pale: #DDEEFC;
+
+  --violet: #9279C2;
+  --violet-pale: #E7D2F7;
+
+  --rose: #F67FA3;            /* cœurs */
+  --rose-clair: #FBBDD1;
+  --rose-pale: #FCD6E2;
+
+  --framboise: #E0457B;
+  --framboise-pale: #F9D0DE;
+
+  --bordeaux: #9C033B;        /* alertes et rôle admin */
+
+  /* Parchemin des missives (seul endroit avec du beige et du brun) */
+  --parchemin-centre: #FFFDF7;
+  --parchemin-papier: #FCF6E8;
+  --parchemin-ombre: #F3E3C4;
+  --parchemin-bord: #DDBB8A;
+  --parchemin-brule: #A97C4C;
+  --parchemin-rouleau: #EBD3A9;
+  --parchemin-rouleau-clair: #FBF1DC;
+  --parchemin-rouleau-fonce: #C9A06B;
+
+  /* Rôles des membres */
+  --or-chef: #A46500;
+  --vert-sentinelle: #15A281;
+
+  /* =========================================================
+     2. À QUOI SERT CHAQUE COULEUR
+     ========================================================= */
+  --couleur-principale: var(--corail);
+  --couleur-secondaire: var(--turquoise);
+  --accent-primaire: var(--turquoise);
+  --accent-doux: var(--turquoise-pale);
+
+  --btn: var(--turquoise);
+  --btn-save: var(--turquoise);
+  --btn-principal-fond: var(--turquoise);
+  --btn-principal-texte: var(--noir);
+  --btn-principal-survol: var(--turquoise-clair);
+  --btn-secondaire-fond: var(--turquoise-pale);
+  --btn-secondaire-texte: var(--noir);
+  --btn-secondaire-bordure: transparent;
+  --btn-secondaire-survol: var(--turquoise-clair);
+
+  --fond-navigation: var(--corail);
   --texte-navigation: var(--noir);
   --navigation-survol: rgb(255 255 255 / 0.22);
 
-  --btn-principal-fond: var(--couleur-secondaire);
-  --btn-principal-texte: var(--noir);
-  --btn-principal-survol: #88DDD0;
-
-  --btn-secondaire-fond: var(--blanc);
-  --btn-secondaire-texte: var(--noir);
-  --btn-secondaire-bordure: #88DDD0;
-  --btn-secondaire-survol: var(--accent-doux);
-
-  /* Rôles */
-  --coloriste: var(--noir);
-  --chef: #a46500;
-  --sentinelle: #15a281;
-  --admin: var(--danger);
-
-  /* Surfaces et textes */
   --fond-page: var(--blanc);
   --texte-principal: var(--noir);
-  --texte: var(--texte-principal);
-  --texte-secondaire: #4B786F;
-  --carte: var(--blanc);
-  /* Cartes et tuiles : couleur pleine, sans contour. */
-  --fond-bloc: var(--accent-doux);
-  --fond-carte: var(--accent-doux);
-  /* Aucun contour dans l'app : seulement les champs et les boutons blancs gardent un trait (--trait). */
-  --trait: #B3EDE1;
-  --bordure: transparent;
+  --texte: var(--noir);
+  --texte-secondaire: var(--gris-vert);
+  --carte: var(--blanc);                 /* petites boîtes blanches dans un bloc coloré */
+  --fond-bloc: var(--turquoise-pale);    /* cartes et tuiles */
+  --fond-carte: var(--turquoise-pale);
+  --trait: var(--turquoise-trait);
+  --bordure: transparent;                /* aucun contour dans l'app */
   --bordure-carte: transparent;
 
-  /* Roue du Destin */
-  --roue-1: var(--couleur-principale);
-  --roue-2: #FDD871;
-  --roue-3: var(--couleur-secondaire);
-  --roue-4: #6CACE0;
-  --roue-5: #F67FA3;
-  --roue-6: #9279C2;
-  --roue-7: #FDC3A4;
-  --roue-8: #88DDD0;
+  --danger: var(--bordeaux);
 
-  /* Alertes */
-  --danger: #9c033b;
+  --coloriste: var(--noir);
+  --chef: var(--or-chef);
+  --sentinelle: var(--vert-sentinelle);
+  --admin: var(--bordeaux);
 
-  /* Typographie */
+  /* Roue du Destin : 8 parts */
+  --roue-1: var(--corail);
+  --roue-2: var(--jaune);
+  --roue-3: var(--turquoise);
+  --roue-4: var(--bleu);
+  --roue-5: var(--rose);
+  --roue-6: var(--violet);
+  --roue-7: var(--corail-clair);
+  --roue-8: var(--turquoise-clair);
+
+  /* =========================================================
+     3. COULEUR DE CHAQUE SECTION
+     Un bouton non choisi prend la version pâle, un bouton choisi la couleur pleine.
+     ========================================================= */
+  --section-communaute: var(--violet);
+  --section-communaute-pale: var(--violet-pale);
+  --section-activites: var(--framboise);        /* tout ce qui est dans Activités */
+  --section-activites-pale: var(--framboise-pale);
+  --section-coloriages: var(--turquoise-fonce);
+  --section-coloriages-pale: var(--turquoise-pale);
+  --section-personnages: var(--bleu);
+  --section-personnages-pale: var(--bleu-pale);
+  --section-palettes: var(--jaune);
+  --section-palettes-pale: var(--jaune-pale);
+  --section-abonnement: var(--corail);
+  --section-abonnement-pale: var(--corail-pale);
+
+  /* Annonces de l'accueil */
+  --annonce-expedition: var(--jaune);
+  --annonce-expedition-pale: var(--jaune-pale);
+  --annonce-epopee: var(--violet);
+  --annonce-epopee-pale: var(--violet-pale);
+  --annonce-prophetie: var(--bleu);
+  --annonce-prophetie-pale: var(--bleu-pale);
+
+  /* Cartes à collectionner : une couleur par rareté */
+  --rarete-commune: var(--turquoise-fonce);
+  --rarete-rare: var(--violet);
+  --rarete-precieuse: var(--rose);
+
+  /* =========================================================
+     4. TYPOGRAPHIE, FORMES ET ESPACEMENTS
+     ========================================================= */
   --typo-corps: "Trebuchet MS", system-ui, sans-serif;
   --typo-code: "Impact", "Arial", sans-serif;
 
-  /* Formes et espacements */
   --rayon-s: 8px;
   --rayon-m: 12px;
   --rayon-l: 16px;

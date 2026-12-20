@@ -39,7 +39,9 @@ export async function GET(req) {
            COALESCE((SELECT json_agg(json_build_object('id', g.id, 'img_size', OCTET_LENGTH(g.image_b64), 'titre', g.title) ORDER BY g.publiee_le DESC)
                      FROM (SELECT * FROM pages g WHERE g.palette_id = p.id AND g.publiee AND g.image_b64 IS NOT NULL ORDER BY g.publiee_le DESC LIMIT 6) g), '[]') AS coloriages
     FROM palettes p JOIN users u ON u.id = p.user_id
-    WHERE ${vue === 'communaute'} AND p.partagee OR ${vue !== 'communaute'} AND p.user_id = ${profil.id}
+    -- Communauté : les palettes partagées, et toujours celles qui ont un coloriage publié qui s'en inspire.
+    WHERE ${vue === 'communaute'} AND (p.partagee OR EXISTS (SELECT 1 FROM pages g WHERE g.palette_id = p.id AND g.publiee AND g.image_b64 IS NOT NULL))
+       OR ${vue !== 'communaute'} AND p.user_id = ${profil.id}
     ORDER BY ${vue === 'communaute'} DESC, p.cree_le DESC LIMIT 200`;
   if (vue === 'communaute') palettes.sort((a, b) => b.likes - a.likes || new Date(b.cree_le) - new Date(a.cree_le));
   return NextResponse.json({ palettes: await ajouterCodes(palettes) });
@@ -60,7 +62,8 @@ export async function POST(req) {
   const b = await req.json().catch(() => ({}));
 
   if (b.like) {
-    const [p] = await sql`SELECT 1 FROM palettes WHERE id = ${Number(b.like)} AND partagee`;
+    const [p] = await sql`SELECT 1 FROM palettes p WHERE p.id = ${Number(b.like)}
+      AND (p.partagee OR EXISTS (SELECT 1 FROM pages g WHERE g.palette_id = p.id AND g.publiee AND g.image_b64 IS NOT NULL))`;
     if (!p) return NextResponse.json({ error: 'Palette introuvable' }, { status: 404 });
     const retire = await sql`DELETE FROM palette_likes WHERE user_id = ${profil.id} AND palette_id = ${Number(b.like)} RETURNING 1`;
     if (!retire.length) await sql`INSERT INTO palette_likes (user_id, palette_id) VALUES (${profil.id}, ${Number(b.like)}) ON CONFLICT DO NOTHING`;

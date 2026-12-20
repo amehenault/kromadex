@@ -49,8 +49,8 @@ export default function FilActualites({ vue = 'fil' }) {
   return (
     <>
       <div style={{ display: 'flex', gap: '6px', marginBottom: '10px' }}>
-        <button type="button" className={!suivis ? 'btn' : 'btn alt'} style={puce} onClick={() => setSuivis(false)}>Tout</button>
-        <button type="button" className={suivis ? 'btn' : 'btn alt'} style={puce} onClick={() => setSuivis(true)}>Abonnements</button>
+        <button type="button" className={`btn alt teinte-communaute${!suivis ? ' contour-actif' : ''}`} style={puce} onClick={() => setSuivis(false)}>Tout</button>
+        <button type="button" className={`btn alt teinte-communaute${suivis ? ' contour-actif' : ''}`} style={puce} onClick={() => setSuivis(true)}>Abonnements</button>
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>

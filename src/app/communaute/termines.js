@@ -53,7 +53,7 @@ export default function Termines() {
           <small style={{ color: 'var(--texte-secondaire)' }}>Type de coloriage</small>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
             {types.map((t) => (
-              <button key={t.valeur} type="button" onClick={() => setType(t.valeur)} className={type === t.valeur ? 'btn' : 'btn alt'}
+              <button key={t.valeur} type="button" onClick={() => setType(t.valeur)} className={`btn alt teinte-communaute${type === t.valeur ? ' contour-actif' : ''}`}
                 style={{ minHeight: '44px', borderRadius: '999px', fontSize: '0.85rem' }}>{t.label}</button>
             ))}
           </div>

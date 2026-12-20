@@ -101,8 +101,8 @@ export default function CodesCouleurs() {
         {retour('Tomes', () => setTome(null))}
         <h3 style={{ margin: '0 0 8px' }}>{tome.tome}</h3>
         <div style={{ display: 'flex', gap: '6px', marginBottom: '10px' }}>
-          <button type="button" className={!enGalerie ? 'btn' : 'btn alt'} style={puceVue()} onClick={() => setEnGalerie(false)}>Par page</button>
-          <button type="button" className={enGalerie ? 'btn' : 'btn alt'} style={puceVue()} onClick={() => setEnGalerie(true)}>
+          <button type="button" className={`btn alt teinte-communaute${!enGalerie ? ' contour-actif' : ''}`} style={puceVue()} onClick={() => setEnGalerie(false)}>Par page</button>
+          <button type="button" className={`btn alt teinte-communaute${enGalerie ? ' contour-actif' : ''}`} style={puceVue()} onClick={() => setEnGalerie(true)}>
             <Images size={16} aria-hidden="true" style={{ verticalAlign: 'middle' }} /> Tous les coloriages
           </button>
         </div>
@@ -151,7 +151,7 @@ export default function CodesCouleurs() {
     <>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '10px' }}>
         {TYPES_COLORIAGE.filter((t) => typesVus.includes(t.valeur)).map((t) => (
-          <button key={t.valeur} type="button" className={type === t.valeur ? 'btn' : 'btn alt'} onClick={() => setType(t.valeur)}
+          <button key={t.valeur} type="button" className={`btn alt teinte-communaute${type === t.valeur ? ' contour-actif' : ''}`} onClick={() => setType(t.valeur)}
             style={{ flex: '0 0 auto', minHeight: '44px', borderRadius: '999px', fontSize: '0.85rem', padding: '4px 12px' }}>
             {t.label}
           </button>

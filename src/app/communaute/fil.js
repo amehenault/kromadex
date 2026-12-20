@@ -39,10 +39,10 @@ export default function Fil() {
   return (
     <>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '10px' }}>
-        <button type="button" className={!type ? 'btn' : 'btn alt'} style={puce()} onClick={() => setType('')}>Mes types</button>
-        <button type="button" className={type === 'suivis' ? 'btn' : 'btn alt'} style={puce()} onClick={() => setType('suivis')}>Abonnements</button>
+        <button type="button" className={`btn alt teinte-communaute${!type ? ' contour-actif' : ''}`} style={puce()} onClick={() => setType('')}>Mes types</button>
+        <button type="button" className={`btn alt teinte-communaute${type === 'suivis' ? ' contour-actif' : ''}`} style={puce()} onClick={() => setType('suivis')}>Abonnements</button>
         {TYPES_COLORIAGE.filter((t) => visibles.includes(t.valeur)).map((t) => (
-          <button key={t.valeur} type="button" className={type === t.valeur ? 'btn' : 'btn alt'} style={puce()} onClick={() => setType(t.valeur)}>{t.label}</button>
+          <button key={t.valeur} type="button" className={`btn alt teinte-communaute${type === t.valeur ? ' contour-actif' : ''}`} style={puce()} onClick={() => setType(t.valeur)}>{t.label}</button>
         ))}
       </div>
 

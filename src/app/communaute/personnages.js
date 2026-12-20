@@ -37,7 +37,7 @@ export default function Personnages() {
           <input placeholder="Chercher un personnage" aria-label="Chercher un personnage" value={recherche} onChange={(e) => setRecherche(e.target.value)}
             style={{ width: '100%', paddingLeft: '36px', margin: 0 }} />
         </div>
-        <button type="button" className={filtres || mesCrayons ? 'btn' : 'btn alt'} aria-expanded={filtres} onClick={() => setFiltres((x) => !x)}
+        <button type="button" className={`btn alt teinte-communaute${filtres || mesCrayons ? ' contour-actif' : ''}`} aria-expanded={filtres} onClick={() => setFiltres((x) => !x)}
           style={{ minHeight: '44px', display: 'inline-flex', alignItems: 'center', gap: '6px', flex: '0 0 auto', padding: '4px 12px' }}>
           <SlidersHorizontal size={16} aria-hidden="true" /> Filtre{mesCrayons ? ' (1)' : ''}
         </button>

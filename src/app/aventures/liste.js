@@ -5,6 +5,7 @@ import { useAccord } from '@/components/Genre';
 import { Compass, Shield, Sparkles, ChevronRight, Check, Backpack } from 'lucide-react';
 import { TempsRestant } from '@/components/Fuseau';
 import { FETES, NOMS_AVENTURES } from '@/lib/activites';
+import { fondAventure } from '@/lib/fondAventure';
 
 const ICONES = { expedition: Compass, epopee: Shield, prophetie: Sparkles };
 const TEINTES = { expedition: 'teinte-expedition', epopee: 'teinte-epopee', prophetie: 'teinte-prophetie' };
@@ -48,7 +49,7 @@ export default function ListeAventures() {
         const fete = FETES.find((f) => f.valeur === a.fete);
         return (
           <Link key={a.id} href={`/aventures/${a.id}`} className={`carte ${TEINTES[a.genre] || ''}`}
-            style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'inherit', textDecoration: 'none', opacity: a.terminee ? 0.7 : 1 }}>
+            style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'inherit', textDecoration: 'none', opacity: a.terminee ? 0.7 : 1, background: fondAventure(a) }}>
             <span style={{ width: 44, height: 44, flex: '0 0 auto', borderRadius: '50%', background: 'var(--teinte)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: 'var(--noir)' }}>
               <Icone size={22} aria-hidden="true" />
             </span>

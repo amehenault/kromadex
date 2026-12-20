@@ -56,6 +56,7 @@ export default function Aventures() {
   const [form, setForm] = useState(null);
   const [message, setMessage] = useState('');
   const [illustration, setIllustration] = useState({ url: '', fichier: null, retirer: false });
+  const [fond, setFond] = useState({ url: '', fichier: null, retirer: false });
   const brouillon = useBrouillon('aventure', form || {}, Boolean(form && (form.titre?.trim() || form.description?.trim() || form.etapes?.some((e) => e.instructions?.trim()))));
 
   async function charger() {
@@ -90,7 +91,15 @@ export default function Aventures() {
 
   function ouvrir(f) {
     setIllustration({ url: f.id && f.illustration ? `/api/aventures/illustration?id=${f.id}&v=${f.illustration}` : '', fichier: null, retirer: false });
+    setFond({ url: f.id && f.fond ? `/api/aventures/illustration?champ=fond&id=${f.id}&v=${f.fond}` : '', fichier: null, retirer: false });
     setForm(f);
+  }
+  async function choisirFond(e) {
+    const f = e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    const blob = await compresserImage(f, 1200, 0.85);
+    setFond({ url: URL.createObjectURL(blob), fichier: blob, retirer: false });
   }
   async function choisirIllustration(e) {
     const f = e.target.files[0];
@@ -112,6 +121,14 @@ export default function Aventures() {
       if (!rep.ok) erreurImage = (await rep.json().catch(() => ({}))).error || 'L’image n’a pas pu être enregistrée.';
     } else if (illustration.retirer) {
       await envoyer('/api/aventures/illustration', 'DELETE', { id: r.id });
+    }
+    if (fond.fichier) {
+      const fd = new FormData();
+      fd.append('id', String(r.id)); fd.append('champ', 'fond'); fd.append('image', fond.fichier, 'fond.jpg');
+      const rep = await fetch('/api/aventures/illustration', { method: 'POST', body: fd });
+      if (!rep.ok) erreurImage = (await rep.json().catch(() => ({}))).error || 'Le fond n’a pas pu être enregistré.';
+    } else if (fond.retirer) {
+      await envoyer('/api/aventures/illustration', 'DELETE', { id: r.id, champ: 'fond' });
     }
     setMessage(erreurImage ? `Aventure enregistrée, mais : ${erreurImage}` : 'Aventure enregistrée');
     setForm(null); brouillon.effacer(); charger();
@@ -198,20 +215,20 @@ export default function Aventures() {
         </button>
       </div>
     );
-    const champImage = (titre, explication) => (
+    const champImage = (titre, explication, image = illustration, setImage = setIllustration, choisir = choisirIllustration) => (
       <div style={champ}>
         {titre}
         <small style={{ ...aide, fontWeight: 400 }}>{explication}</small>
-        {illustration.url && !illustration.retirer && (
-          <img src={illustration.url} alt="" style={{ width: '100%', maxHeight: '220px', objectFit: 'contain', borderRadius: 'var(--rayon-m)', background: 'var(--fond-carte)' }} />
+        {image.url && !image.retirer && (
+          <img src={image.url} alt="" style={{ width: '100%', maxHeight: '220px', objectFit: 'contain', borderRadius: 'var(--rayon-m)', background: 'var(--fond-carte)' }} />
         )}
         <div style={actions}>
           <label className="btn alt" style={{ ...petitBtn, cursor: 'pointer' }}>
-            <ImagePlus size={16} aria-hidden="true" /> {illustration.url && !illustration.retirer ? 'Changer l’image' : 'Choisir une image'}
-            <input type="file" accept="image/*" onChange={choisirIllustration} style={{ display: 'none' }} />
+            <ImagePlus size={16} aria-hidden="true" /> {image.url && !image.retirer ? 'Changer l’image' : 'Choisir une image'}
+            <input type="file" accept="image/*" onChange={choisir} style={{ display: 'none' }} />
           </label>
-          {illustration.url && !illustration.retirer && (
-            <button type="button" className="btn alt danger" style={petitBtn} onClick={() => setIllustration({ url: '', fichier: null, retirer: true })}>
+          {image.url && !image.retirer && (
+            <button type="button" className="btn alt danger" style={petitBtn} onClick={() => setImage({ url: '', fichier: null, retirer: true })}>
               <Trash2 size={16} aria-hidden="true" /> Retirer
             </button>
           )}
@@ -275,7 +292,7 @@ export default function Aventures() {
       return (
         <form onSubmit={enregistrer} className="carte" style={{ ...colonne, gap: '14px' }}>
           <b>{form.id ? `Modifier : ${form.titre}` : 'Nouvelle épopée'}</b>
-          {section('1. L’épopée', generalites)}
+          {section('1. L’épopée', (<>{generalites}{champImage('Fond (facultatif)', 'Fond de l’annonce, de la carte dans Aventures et de la page. Sans image : couleur unie.', fond, setFond, choisirFond)}</>))}
           {section('2. Phase 1 : ouvrir la route vers le dragon', (
             <>
               <label style={champ}>Énigme
@@ -339,7 +356,7 @@ export default function Aventures() {
             )}
           </label>
         )}
-        {champImage('Fond à afficher (facultatif)', 'L’histoire et les instructions globales s’affichent par-dessus cette image.')}
+        {champImage('Fond (facultatif)', 'Fond de l’annonce, de la carte dans Aventures et de la page. Sans image : couleur unie.', fond, setFond, choisirFond)}
 
         {form.etapes.map(blocEtape)}
         {form.genre === 'prophetie' && (

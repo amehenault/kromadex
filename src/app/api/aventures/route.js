@@ -128,6 +128,7 @@ export async function GET(req) {
            to_char(a.debut, 'YYYY-MM-DD') AS debut, to_char(a.fin, 'YYYY-MM-DD') AS fin,
            (((a.fin + 1)::timestamp - interval '1 second') AT TIME ZONE 'America/Toronto') AS fin_instant,
            (a.fin < (now() AT TIME ZONE 'America/Toronto')::date) AS terminee,
+           CASE WHEN a.fond_b64 IS NOT NULL THEN (extract(epoch FROM coalesce(a.fond_maj, a.debut)) * 1000)::bigint END AS fond,
            EXISTS (SELECT 1 FROM aventure_inscriptions i WHERE i.aventure_id = a.id AND i.user_id = ${profil.id}) AS inscrit,
            (SELECT count(*)::int FROM aventure_soumissions s WHERE s.aventure_id = a.id AND s.user_id = ${profil.id}) AS mes_soumissions
     FROM aventures a

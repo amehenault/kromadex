@@ -944,7 +944,9 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
 }
 .parchemin::before, .parchemin::after {
   content: ''; position: absolute; left: 0; right: 0; height: 20px; border-radius: 10px;
-  background: linear-gradient(180deg, var(--parchemin-rouleau-clair) 0%, var(--parchemin-rouleau) 45%, var(--parchemin-rouleau-fonce) 80%, var(--parchemin-brule) 100%);
+  /* Texture du papier sous un dégradé d'opacité : pâle en haut, plus foncé en bas (le rouleau du bas est retourné). */
+  background: linear-gradient(180deg, color-mix(in srgb, var(--parchemin-rouleau-clair) 55%, transparent) 0%, color-mix(in srgb, var(--parchemin-rouleau) 65%, transparent) 45%, color-mix(in srgb, var(--parchemin-rouleau-fonce) 75%, transparent) 80%, color-mix(in srgb, var(--parchemin-brule) 85%, transparent) 100%),
+    url("/fonds/parchemin.jpg") center / cover, var(--parchemin-rouleau);
 }
 .parchemin::before { top: 0; }
 .parchemin::after { bottom: 0; transform: scaleY(-1); }
@@ -972,8 +974,3 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
 @keyframes boussole { 0%, 100% { transform: rotate(0deg); } 20% { transform: rotate(-35deg); } 45% { transform: rotate(25deg); } 65% { transform: rotate(-12deg); } 82% { transform: rotate(6deg); } }
 .boussole, svg.lucide-compass { animation: boussole 3.2s ease-in-out infinite; transform-origin: 50% 50%; }
 
-/* --- CARTE ROUTIÈRE : fond des annonces d'expédition ---
-   Vraie carte (image libre de droits) en transparence sous le jaune pâle, pour garder le texte lisible. */
-.carte-routiere {
-  background: linear-gradient(rgb(255 248 190 / 0.8), rgb(255 248 190 / 0.8)), url("/fonds/carte-routiere.jpg") center / cover, var(--jaune-pale) !important;
-}

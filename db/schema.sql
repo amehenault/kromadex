@@ -834,3 +834,8 @@ alter table roue_tirages add column if not exists prolongations int not null def
 ;
 alter table personnages add column if not exists image_page_id uuid
 ;
+
+-- Fond de chaque aventure
+alter table aventures add column if not exists fond_b64 text;
+alter table aventures add column if not exists fond_type text;
+alter table aventures add column if not exists fond_maj timestamptz;

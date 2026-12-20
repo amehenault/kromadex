@@ -208,7 +208,7 @@ export default function Aventure({ id, test: modeTest = false }) {
 
   const Icone = ICONES[a.genre];
   const imageAventure = a.illustration ? `/api/aventures/illustration?id=${a.id}&v=${a.illustration}` : null;
-  const fondExpedition = a.genre !== 'epopee' ? imageAventure : null;
+  const fondExpedition = a.fond ? `/api/aventures/illustration?champ=fond&id=${a.id}&v=${a.fond}` : null;
   const fete = FETES.find((f) => f.valeur === a.fete);
   const terminee = !a.test && a.fin < a.aujourdhui;
   const histoireVisible = histoireOuverte ?? !a.inscrit;

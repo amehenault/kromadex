@@ -17,7 +17,7 @@ export async function chargerAventure(id) {
            (((fin + 1)::timestamp - interval '1 second') AT TIME ZONE 'America/Toronto') AS fin_instant
     FROM aventures WHERE id = ${Number(id)}`;
   if (!a) return null;
-  const { illustration_b64, illustration_type, illustration_maj, ...reste } = a;
+  const { illustration_b64, illustration_type, illustration_maj, fond_b64, fond_type, fond_maj, ...reste } = a;
   const etapes = await sql`
     SELECT id, ordre, nom, instructions, message, xp, to_char(debut, 'YYYY-MM-DD') AS debut, to_char(fin, 'YYYY-MM-DD') AS fin
     FROM aventure_etapes WHERE aventure_id = ${a.id} ORDER BY ordre`;
@@ -25,7 +25,7 @@ export async function chargerAventure(id) {
     ? await sql`SELECT id, etape_id, ordre, texte, genre, degats, xp FROM aventure_contraintes WHERE etape_id = ANY(${etapes.map((e) => e.id)}) ORDER BY ordre, id`
     : [];
   for (const e of etapes) e.contraintes = contraintes.filter((c) => c.etape_id === e.id);
-  return { ...reste, illustration: illustration_b64 ? new Date(illustration_maj || 0).getTime() : null, etapes };
+  return { ...reste, illustration: illustration_b64 ? new Date(illustration_maj || 0).getTime() : null, fond: fond_b64 ? new Date(fond_maj || 0).getTime() : null, etapes };
 }
 
 export async function etatEpopee(a) {

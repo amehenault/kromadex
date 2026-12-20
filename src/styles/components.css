@@ -1069,3 +1069,6 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
 .aventure-coloree .carte .btn.alt { background-color: var(--av-pale) !important; }
 .aventure-coloree .profil-xp-barre { background: var(--av-tres-pale) !important; }
 .aventure-coloree .profil-xp-remplissage { background: var(--av-fonce) !important; }
+.aventure-coloree[class*="teinte-"] {
+  --teinte: var(--av-fonce); --teinte-clair: var(--av-clair); --teinte-pale: var(--av-pale); --teinte-texte: var(--blanc);
+}

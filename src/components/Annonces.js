@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Mail, X, AlertTriangle, MessageCircle, Swords, Compass, Shield, Sparkles } from 'lucide-react';
 import { TempsRestant } from '@/components/Fuseau';
 import { NOMS_AVENTURES } from '@/lib/activites';
-import { fondAventure } from '@/lib/fondAventure';
+import { fondAventure, couleursPage } from '@/lib/fondAventure';
 
 const ICONES_AVENTURES = { expedition: Compass, epopee: Shield, prophetie: Sparkles };
 // Une couleur par sorte d'annonce : la carte pâle, l'étiquette et le bouton en couleur pleine.
@@ -75,7 +75,7 @@ export default function Annonces() {
         const Icone = ICONES_AVENTURES[a.genre] || Compass;
         const type = NOMS_AVENTURES[a.genre]?.singulier || 'aventure';
         return (
-          <Link key={a.id} href="/aventures" className={TEINTES_AVENTURES[a.genre] || 'teinte-epopee'} style={{ ...carte, background: fondAventure(a), textDecoration: 'none', color: 'inherit' }}>
+          <Link key={a.id} href="/aventures" className={`${TEINTES_AVENTURES[a.genre] || 'teinte-epopee'}${a.couleur ? ' aventure-coloree' : ''}`} style={{ ...carte, ...couleursPage(a), background: fondAventure(a), textDecoration: 'none', color: 'inherit' }}>
             <Icone size={20} aria-hidden="true" style={{ flex: '0 0 auto', marginTop: '2px' }} />
             <div style={{ minWidth: 0 }}>
               <span style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '4px 8px', marginBottom: '4px' }}>

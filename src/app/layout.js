@@ -24,6 +24,7 @@ export const metadata = {
   appleWebApp: { capable: true, title: 'Kromadex' },
   icons: {
     icon: '/favicon.svg',
+    apple: '/apple-touch-icon.png',
   },
 };
 

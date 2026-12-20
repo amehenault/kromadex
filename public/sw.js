@@ -3,7 +3,7 @@ self.addEventListener('push', (event) => {
   try { d = event.data ? event.data.json() : {}; } catch { d = { texte: event.data && event.data.text() }; }
   event.waitUntil(self.registration.showNotification(d.titre || 'Kromadex', {
     body: d.texte || '',
-    icon: '/icon.svg',
+    icon: '/icon-192.png',
     badge: '/icon.svg',
     data: { lien: d.lien || '/' },
   }));

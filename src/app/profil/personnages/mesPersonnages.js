@@ -21,6 +21,7 @@ export default function MesPersonnages() {
   const [busy, setBusy] = useState(false);
   const [semblables, setSemblables] = useState(null);
   const [rechercheGlobale, setRechercheGlobale] = useState(false);
+  const [onglet, setOnglet] = useState('mes');
 
   const charger = () => fetch('/api/personnages?vue=mes').then((r) => (r.ok ? r.json() : {})).then((d) => setListe(d.personnages || [])).catch(() => setListe([]));
   useEffect(() => { charger(); }, []);
@@ -50,9 +51,13 @@ export default function MesPersonnages() {
   }
 
   const q = recherche.trim().toLowerCase();
-  // Numéro de carte : dans l'ordre où les fiches ont été créées.
-  const numeros = new Map([...(liste || [])].sort((a, b) => a.fiche_id - b.fiche_id).map((p, i) => [p.id, i + 1]));
-  const visibles = (liste || []).filter((p) => !q || `${p.nom} ${p.univers}`.toLowerCase().includes(q));
+  // Mes personnages : ceux que j'ai coloriés ou dont j'ai noté des couleurs. Tous : tout le catalogue commun.
+  const mes = (liste || []).filter((p) => p.nb_coloriages > 0 || nbCouleurs(p.codes) > 0);
+  const courante = onglet === 'mes' ? mes : (liste || []);
+  // Numéro de carte : dans l'ordre où les fiches ont été créées (Mes), ou de création des personnages (Tous).
+  const numeros = new Map([...courante].sort((a, b) => (onglet === 'mes' ? a.fiche_id - b.fiche_id : a.id - b.id)).map((p, i) => [p.id, i + 1]));
+  const visibles = courante.filter((p) => !q || `${p.nom} ${p.univers}`.toLowerCase().includes(q));
+  const nbColo = (p) => (onglet === 'mes' ? p.nb_coloriages : p.nb_total);
 
   return (
     <div style={{ maxWidth: 'var(--largeur-max)', margin: '0 auto', padding: 'var(--espace-3)', display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -74,31 +79,41 @@ export default function MesPersonnages() {
       </button>
 
       {liste?.length > 0 && (
+        <nav style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+          {[['mes', 'Mes personnages', mes.length], ['tous', 'Tous les personnages', liste.length]].map(([cle, nom, n]) => (
+            <button key={cle} type="button" aria-pressed={onglet === cle} onClick={() => setOnglet(cle)}
+              className={`btn${onglet === cle ? ' contour-actif' : ''}`} style={{ minHeight: '44px', padding: '8px 6px', fontWeight: 700 }}>
+              {nom} ({n})
+            </button>
+          ))}
+        </nav>
+      )}
+      {liste?.length > 0 && (
         <div style={{ position: 'relative' }}>
           <Search size={16} aria-hidden="true" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--texte-secondaire)' }} />
-          <input placeholder="Chercher dans mes personnages" aria-label="Chercher dans mes personnages" value={recherche} onChange={(e) => setRecherche(e.target.value)} style={{ width: '100%', paddingLeft: '36px' }} />
+          <input placeholder={onglet === 'mes' ? 'Chercher dans mes personnages' : 'Chercher un personnage'} aria-label="Chercher un personnage" value={recherche} onChange={(e) => setRecherche(e.target.value)} style={{ width: '100%', paddingLeft: '36px' }} />
         </div>
       )}
 
       {liste === null && <p>Chargement…</p>}
-      {liste && !liste.length && <p style={{ color: 'var(--texte-secondaire)', textAlign: 'center' }}>Aucun personnage pour l’instant. Crée-en un ici ou depuis la fiche d’un coloriage.</p>}
+      {liste && onglet === 'mes' && !mes.length && <p style={{ color: 'var(--texte-secondaire)', textAlign: 'center' }}>Aucun personnage pour l’instant. Crée-en un ici ou depuis la fiche d’un coloriage.</p>}
 
       {liste?.length > 0 && <LegendeRaretes regles={{ commune: 'moins de 3 coloriages', rare: '3 coloriages ou plus', precieuse: '10 coloriages ou plus' }} />}
       <div className="grille-personnages grille-cartes">
         {visibles.map((p) => (
-          <CarteCollection key={p.id} href={`/profil/personnages/${p.id}`} serie="personnage" numero={p.page_no || numeros.get(p.id)} total={p.page_no ? p.nb_pages : liste.length}
-            rarete={p.nb_coloriages >= 10 ? 'precieuse' : p.nb_coloriages >= 3 ? 'rare' : 'commune'}
+          <CarteCollection key={p.id} href={`/profil/personnages/${p.id}`} serie="personnage" numero={p.page_no || numeros.get(p.id)} total={p.page_no ? p.nb_pages : courante.length}
+            rarete={nbColo(p) >= 10 ? 'precieuse' : nbColo(p) >= 3 ? 'rare' : 'commune'}
             nom={p.nom} stat={<><Palette aria-label="Couleurs" /> {nbCouleurs(p.codes)}</>}
             visuel={<VignetteTag tag={p} ratio="4 / 3" style={{ borderRadius: 0 }} />}
             bandeau={p.univers || 'Univers inconnu'}
             lignes={[
               hexDe(p.codes).length ? { icone: <Palette aria-hidden="true" />, titre: <span className="cc-energies">{hexDe(p.codes).slice(0, 8).map((h) => <i key={h} style={{ background: h }} />)}</span> } : null,
-              { icone: <BookOpen aria-hidden="true" />, titre: 'Coloriages', valeur: p.nb_coloriages },
+              { icone: <BookOpen aria-hidden="true" />, titre: 'Coloriages', valeur: nbColo(p) },
             ].filter(Boolean)}
-            texte={p.partagee ? 'Fiche partagée' : null} />
+            texte={p.partagee && nbCouleurs(p.codes) > 0 ? 'Fiche partagée' : null} />
         ))}
       </div>
-      {liste?.length > 0 && !visibles.length && <p style={{ color: 'var(--texte-secondaire)' }}>Aucun personnage ne correspond.</p>}
+      {courante.length > 0 && !visibles.length && <p style={{ color: 'var(--texte-secondaire)' }}>Aucun personnage ne correspond.</p>}
 
       {rechercheGlobale && <RechercherPersonnage onFermer={() => setRechercheGlobale(false)} onAjoute={charger} />}
 

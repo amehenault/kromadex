@@ -164,7 +164,7 @@ export default function Tutoriel({ ouvertAuDepart }) {
 
         <div aria-hidden="true" style={{ display: 'flex', justifyContent: 'center', gap: '6px', flexWrap: 'wrap' }}>
           {ECRANS.map((_, n) => (
-            <span key={n} style={{ width: '8px', height: '8px', borderRadius: '50%', background: n === i ? 'var(--accent-primaire)' : 'var(--bordure)' }} />
+            <span key={n} style={{ width: '8px', height: '8px', borderRadius: '50%', background: n === i ? 'var(--accent-primaire)' : 'var(--trait)' }} />
           ))}
         </div>
 

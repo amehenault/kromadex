@@ -10,7 +10,7 @@ function Publication({ p, onOuvrir }) {
   return (
     <div className="carte" style={{ margin: 0, padding: '6px', display: 'flex', flexDirection: 'column', gap: '4px', minWidth: 0 }}>
       <button type="button" onClick={() => onOuvrir(p.id)} aria-label={`Ouvrir ${p.title || 'ce coloriage'}`}
-        style={{ all: 'unset', cursor: 'pointer', display: 'flex', aspectRatio: '3 / 4', borderRadius: 'var(--rayon-s)', overflow: 'hidden', background: 'var(--bordure)' }}>
+        style={{ all: 'unset', cursor: 'pointer', display: 'flex', aspectRatio: '3 / 4', borderRadius: 'var(--rayon-s)', overflow: 'hidden', background: 'var(--trait)' }}>
         <img src={`/api/pages/${p.id}/image?s=${p.img_size || 0}`} alt="" loading="lazy" decoding="async"
           style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
       </button>

@@ -35,9 +35,13 @@
   --texte: var(--texte-principal);
   --texte-secondaire: #4B786F;
   --carte: var(--blanc);
+  /* Cartes et tuiles : couleur pleine, sans contour. */
+  --fond-bloc: var(--accent-doux);
   --fond-carte: var(--blanc);
-  --bordure: #B3EDE1;
-  --bordure-carte: var(--bordure);
+  /* Aucun contour dans l'app : seulement les champs et les boutons blancs gardent un trait (--trait). */
+  --trait: #B3EDE1;
+  --bordure: transparent;
+  --bordure-carte: transparent;
 
   /* Roue du Destin */
   --roue-1: var(--couleur-principale);

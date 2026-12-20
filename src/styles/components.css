@@ -152,7 +152,7 @@
   cursor: not-allowed;
 }
 
-.carte { background: var(--carte); border: 1px solid var(--bordure); border-radius: var(--rayon-l); padding: var(--espace-4); margin: var(--espace-3) 0; }
+.carte { background: var(--fond-bloc); border: none; border-radius: var(--rayon-l); padding: var(--espace-4); margin: var(--espace-3) 0; }
 .carte.etroite { max-width: 380px; margin: var(--espace-5) auto; }
 .barre { display: flex; gap: var(--espace-2); flex-wrap: wrap; align-items: center; margin-bottom: var(--espace-2); }
 .barre input,
@@ -168,8 +168,8 @@
 /* --- GRILLE & CARTE COLORIAGE (LIBRARY) --- */
 .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--espace-3); }
 .tuile { 
-  background: var(--carte); 
-  border: 1px solid var(--bordure); 
+  background: var(--fond-bloc); 
+  border: none; 
   border-radius: var(--rayon-m); 
   padding: var(--espace-2); 
   color: inherit; 
@@ -178,7 +178,7 @@
   flex-direction: column; 
   gap: var(--espace-1); 
 }
-.tuile img, .tuile .vide { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--rayon-s); background: var(--bordure); }
+.tuile img, .tuile .vide { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--rayon-s); background: var(--trait); }
 .tuile b { font-size: 1.05rem; }
 .tuile small { opacity: 0.75; font-size: 0.85rem; }
 
@@ -396,9 +396,9 @@
 .voile { position: fixed; inset: 0; z-index: 1000; background: rgb(0 0 0 / 0.4); display: flex; align-items: flex-end; }
 .tiroir { width: 100%; max-height: 70vh; overflow: auto; background: var(--carte); border-radius: var(--rayon-l) var(--rayon-l) 0 0; padding: var(--espace-3) var(--espace-3) calc(var(--espace-3) + env(safe-area-inset-bottom)); }
 .onglets { display: flex; gap: var(--espace-1); margin-bottom: var(--espace-3); }
-.onglets button { flex: 1; min-height: var(--cible-tactile); border: 1px solid var(--bordure); border-radius: var(--rayon-s); background: var(--blanc); color: var(--texte); font: inherit; cursor: pointer; }
+.onglets button { flex: 1; min-height: var(--cible-tactile); border: 1px solid var(--trait); border-radius: var(--rayon-s); background: var(--blanc); color: var(--texte); font: inherit; cursor: pointer; }
 .choix { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: var(--espace-2); }
-.choix button { min-height: 56px; border: 1px solid var(--bordure); border-radius: var(--rayon-s); background: var(--blanc); color: var(--btn-secondaire-texte); font: inherit; font-size: 1.3rem; display: grid; place-items: center; cursor: pointer; }
+.choix button { min-height: 56px; border: 1px solid var(--trait); border-radius: var(--rayon-s); background: var(--blanc); color: var(--btn-secondaire-texte); font: inherit; font-size: 1.3rem; display: grid; place-items: center; cursor: pointer; }
 .onglets .actif, .choix .actif { background: var(--accent-doux); color: var(--noir); border-color: var(--btn-secondaire-bordure); }
 
 .mode-export {
@@ -891,15 +891,20 @@ html { -webkit-tap-highlight-color: transparent; }
 .teinte-personnages { --teinte: #6CACE0; --teinte-pale: #DDEEFC; }
 .teinte-aventures { --teinte: #9279C2; --teinte-pale: #E7D2F7; }
 .teinte-communaute { --teinte: #F67FA3; --teinte-pale: #FCD6E2; }
+.teinte-bingos { --teinte: #6CACE0; --teinte-pale: #DDEEFC; }
+.teinte-combats { --teinte: #F67FA3; --teinte-pale: #FCD6E2; }
+.teinte-roue { --teinte: #4BBCA1; --teinte-pale: #CDF4EA; }
 .teinte-defis { --teinte: #FDD871; --teinte-pale: #FDF4D0; }
 .teinte-corail { --teinte: #FFA17A; --teinte-pale: #FDD4BC; }
 .btn.alt[class*="teinte-"], .profil-acces > .profil-acces-lien[class*="teinte-"] {
-  background-color: var(--teinte-pale) !important; border: 2px solid var(--teinte); color: var(--noir);
+  background-color: var(--teinte-pale) !important; border: none; color: var(--noir);
 }
 .btn.alt[class*="teinte-"]:not(:disabled):hover, .profil-acces > .profil-acces-lien[class*="teinte-"]:not(:disabled):hover {
-  background-color: var(--teinte) !important; border-color: var(--teinte);
+  background-color: var(--teinte) !important;
 }
-.btn[class*="teinte-"]:not(.alt) { background: var(--teinte); border: 2px solid var(--teinte); color: var(--noir); }
+.btn[class*="teinte-"]:not(.alt) { background: var(--teinte); border: none; color: var(--noir); }
+/* Bloc de couleur pleine pâle (sans contour), aux couleurs d'une section. */
+.carte[class*="teinte-"] { background: var(--teinte-pale); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

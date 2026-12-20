@@ -7,15 +7,15 @@ import RechercheAccueil from './RechercheAccueil';
 import Podium from './Podium';
 
 export default function AccueilOnglets({ monId }) {
-  const [onglet, setOnglet] = useState('defis');
+  const [onglet, setOnglet] = useState('communaute');
 
   useEffect(() => {
-    try { const o = localStorage.getItem('kromadex-accueil'); if (o === 'defis' || o === 'communaute') setOnglet(o); } catch {}
+    try { const o = localStorage.getItem('kromadex-accueil-2'); if (o === 'defis' || o === 'communaute') setOnglet(o); } catch {}
   }, []);
 
   function choisir(o) {
     setOnglet(o);
-    try { localStorage.setItem('kromadex-accueil', o); } catch {}
+    try { localStorage.setItem('kromadex-accueil-2', o); } catch {}
   }
 
   const [nouveautes, setNouveautes] = useState(0);
@@ -26,7 +26,8 @@ export default function AccueilOnglets({ monId }) {
     return () => window.removeEventListener('kromadex-lu', verifier);
   }, []);
 
-  const ONGLETS = [['defis', 'Activités', Trophy], ['communaute', 'Communauté', Users]];
+  // Communauté à gauche (ouverte par défaut), Activités à droite.
+  const ONGLETS = [['communaute', 'Communauté', Users], ['defis', 'Activités', Trophy]];
 
   return (
     <>
@@ -35,7 +36,7 @@ export default function AccueilOnglets({ monId }) {
       <div role="tablist" aria-label="Accueil" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', marginBottom: 'var(--espace-3)' }}>
         {ONGLETS.map(([cle, label, Icone]) => (
           <button key={cle} type="button" role="tab" aria-selected={onglet === cle} onClick={() => choisir(cle)}
-            className={`${onglet === cle ? 'btn' : 'btn alt'} ${cle === 'defis' ? 'teinte-defis' : 'teinte-communaute'}`}
+            className={`${onglet === cle ? 'btn' : 'btn alt'} ${cle === 'defis' ? 'teinte-coloriages' : 'teinte-communaute'}`}
             style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', minHeight: '48px', fontWeight: 700, minWidth: 0, padding: '8px 6px', whiteSpace: 'nowrap', overflowWrap: 'normal' }}>
             <Icone size={18} aria-hidden="true" /> {label}
             {cle === 'defis' && nouveautes > 0 && <span className="pastille" aria-label="Nouveautés à voir" style={{ position: 'absolute', top: 6, right: 8 }} />}

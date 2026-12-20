@@ -51,7 +51,8 @@ export default function Defis({ monId, integre }) {
   }
 
   const ONGLETS = [['mois', 'Épreuves', Trophy], ['groupe', 'Épreuves de groupe', Users], ['bingos', 'Bingos', Grid3x3], ['aventures', 'Aventures', Compass], ['combats', 'Combats', Swords], ['roue', 'Roue du Destin', Dices, '/roue']];
-  const TEINTE = { mois: 'teinte-defis', groupe: 'teinte-defis', bingos: 'teinte-defis', aventures: 'teinte-aventures', combats: 'teinte-communaute', roue: 'teinte-coloriages' };
+  // Une couleur par sorte d'activité : épreuves (individuelles et de groupe) jaune, bingos bleu, aventures violet, combats rose, roue turquoise.
+  const TEINTE = { mois: 'teinte-defis', groupe: 'teinte-defis', bingos: 'teinte-bingos', aventures: 'teinte-aventures', combats: 'teinte-combats', roue: 'teinte-roue' };
   const pastilleDe = (cle) => (SORTE_DE[cle] && nonVues[SORTE_DE[cle]] > 0);
   const totalNonVues = nonVues.epreuves + nonVues.bingos + nonVues.aventures;
   const duMois = (donnees?.defis || []).filter((d) => role === 'tous' || ROLE_DU_GENRE[d.genre] === role);
@@ -113,10 +114,10 @@ export default function Defis({ monId, integre }) {
             ['bingos', 'Bingos', Grid3x3, (bingos || []).filter((b) => !b.programme).map((b) => ({ id: `b${b.id}`, titre: b.titre }))],
             ['aventures', 'Aventures', Compass, aventures.map((x) => ({ id: `a${x.id}`, titre: x.titre, lien: `/aventures/${x.id}` }))],
           ].map(([cle, label, Icone, liste]) => (
-            <div key={cle} className="carte" style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+            <div key={cle} className={`carte ${TEINTE[cle]}`} style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
               <button type="button" onClick={() => ouvrir(cle)}
                 style={{ all: 'unset', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', minHeight: '44px', fontWeight: 800 }}>
-                <Icone size={18} aria-hidden="true" style={{ color: 'var(--btn)' }} /> {label} ({liste.length})
+                <Icone size={18} aria-hidden="true" /> {label} ({liste.length})
                 {pastilleDe(cle) && <span className="pastille" aria-label="Nouveautés à voir" />}
               </button>
               {!liste.length && <small style={{ color: 'var(--texte-secondaire)' }}>Rien en cours pour l’instant.</small>}

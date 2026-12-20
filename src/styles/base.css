@@ -7,7 +7,7 @@ body {
 }
 input, select, textarea {
   min-height: var(--cible-tactile); width: 100%; padding: 0 var(--espace-2);
-  border: 1px solid var(--bordure); border-radius: var(--rayon-s);
+  border: 1px solid var(--trait); border-radius: var(--rayon-s);
   background: var(--blanc); font: inherit; box-sizing: border-box;
 }
 input, select { margin: var(--espace-1) 0 var(--espace-2); color: var(--texte); }

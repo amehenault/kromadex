@@ -402,7 +402,8 @@ export default async function ProfilPage() {
       </div>
 
       {prochesQuetes.length > 0 && (
-        <div className="carte" style={{ marginBottom: 'var(--espace-3)', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        // Même couleur que la tuile Quêtes (vert).
+        <div className="carte zone-c-lime" style={{ marginBottom: 'var(--espace-3)', display: 'flex', flexDirection: 'column', gap: '10px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
             <h3 style={{ margin: 0 }}>Mes quêtes</h3>
             <Link href="/quetes" aria-label="Voir toutes les quêtes"

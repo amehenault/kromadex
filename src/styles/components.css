@@ -1143,5 +1143,7 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
 [class*="zone-c-"] .carte input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]), [class*="zone-c-"] .carte select, [class*="zone-c-"] .carte textarea { background-color: var(--z-alt-carte, var(--blanc)) !important; }
 /* Palettes : les cartes de palettes sont blanches avec un contour vert vif, pour ne pas fausser les couleurs des palettes. */
 .page-palettes .carte-palette { background: var(--blanc) !important; outline: 2.5px solid var(--z, var(--lime)); outline-offset: -2.5px; }
+[class*="zone-c-"] .profil-xp-barre { background: rgb(11 31 42 / 0.15) !important; }
+[class*="zone-c-"] .profil-xp-remplissage { background: var(--z) !important; }
 :where([class*="zone-c-"]) [class*="teinte-"] { --teinte-texte: var(--z-texte); --teinte-clair-texte: var(--z-clair-texte); }
 :where([class*="zone-c-"]) .btn:not(.aventure-coloree, .aventure-coloree *):not(.alt):not(.btn-corail):not(.btn-encours):not(.btn-deconnexion):not(.danger):not([class*="teinte-"]) { background-color: var(--z) !important; color: var(--z-texte); }

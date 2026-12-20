@@ -986,3 +986,34 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
 @keyframes boussole { 0%, 100% { transform: rotate(0deg); } 20% { transform: rotate(-35deg); } 45% { transform: rotate(25deg); } 65% { transform: rotate(-12deg); } 82% { transform: rotate(6deg); } }
 .boussole, svg.lucide-compass { animation: boussole 3.2s ease-in-out infinite; transform-origin: 50% 50%; }
 
+
+/* --- REFLET QUI PASSE : Verdicts à rendre et Activités en cours ---
+   Une bande plus pâle, en diagonale, traverse le bouton de gauche à droite, puis une pause. */
+.btn.btn-corail, .btn.btn-encours { position: relative; overflow: hidden; isolation: isolate; }
+.btn.btn-corail::after, .btn.btn-encours::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: linear-gradient(110deg, transparent 30%, rgb(247 243 234 / 0.55) 48%, rgb(247 243 234 / 0.15) 54%, transparent 68%);
+  transform: translateX(-110%);
+  animation: reflet-metal 4s ease-in-out infinite;
+}
+.btn.btn-encours::after { animation-delay: 0.6s; }
+@keyframes reflet-metal { 0% { transform: translateX(-110%); } 45%, 100% { transform: translateX(110%); } }
+
+/* --- DÉS : on dirait qu'ils sont brassés puis lancés --- */
+svg.lucide-dices { animation: des-lances 2.8s ease-in-out infinite; transform-origin: 50% 60%; }
+@keyframes des-lances {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  55%, 100% { transform: translate(0, 0) rotate(-360deg); }
+  8% { transform: translate(-2px, 0) rotate(-14deg); }
+  14% { transform: translate(2px, -1px) rotate(12deg); }
+  20% { transform: translate(-2px, 0) rotate(-10deg); }
+  26% { transform: translate(2px, 0) rotate(8deg); }
+  34% { transform: translate(0, -7px) rotate(-120deg); }
+  44% { transform: translate(0, 1px) rotate(-360deg); }
+  50% { transform: translate(0, -1px) rotate(-356deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn.btn-corail::after, .btn.btn-encours::after, svg.lucide-dices { animation: none; }
+  .btn.btn-corail::after, .btn.btn-encours::after { display: none; }
+}

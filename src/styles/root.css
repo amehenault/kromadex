@@ -37,7 +37,7 @@
   --carte: var(--blanc);
   /* Cartes et tuiles : couleur pleine, sans contour. */
   --fond-bloc: var(--accent-doux);
-  --fond-carte: var(--blanc);
+  --fond-carte: var(--accent-doux);
   /* Aucun contour dans l'app : seulement les champs et les boutons blancs gardent un trait (--trait). */
   --trait: #B3EDE1;
   --bordure: transparent;

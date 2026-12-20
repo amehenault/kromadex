@@ -1,4 +1,5 @@
 'use client';
+import CouvertureTome from '@/components/CouvertureTome';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, BookOpen, Search, Images } from 'lucide-react';
@@ -169,7 +170,7 @@ export default function CodesCouleurs() {
               aspectRatio: '3 / 4', borderRadius: 'var(--rayon-m)', overflow: 'hidden', background: 'var(--carte)',
               border: '1px solid var(--bordure-carte)', display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}>
-              {t.couverture ? <img src={t.couverture} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'contain' }} /> : <BookOpen size={28} />}
+              <CouvertureTome src={t.couverture} taille={28} style={{ height: '100%', aspectRatio: 'auto', borderRadius: 0 }} />
             </span>
             <b style={{ fontSize: '0.8rem', lineHeight: 1.2, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{t.tome}</b>
             <small style={{ color: 'var(--texte-secondaire)', fontSize: '0.75rem' }}>{t.n} coloriage{t.n > 1 ? 's' : ''}</small>

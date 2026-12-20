@@ -1,4 +1,5 @@
 'use client';
+import CouvertureTome from '@/components/CouvertureTome';
 import { motPages } from '@/lib/typesColoriage';
 import { useEffect, useState } from 'react';
 import { Heart, Share2, X, BookOpen, Pencil } from 'lucide-react';
@@ -59,7 +60,7 @@ export default function ListeSouhaits({ id, moi, titre }) {
             <div key={t.id} className="deroulant-choix" style={{ cursor: 'default' }}>
               <span style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
                 <span style={{ width: '40px', flex: '0 0 auto', aspectRatio: '3 / 4', borderRadius: '6px', overflow: 'hidden', background: 'var(--carte)' }}>
-                  {t.couverture && <img src={t.couverture} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />}
+                  <CouvertureTome src={t.couverture} taille={18} style={{ height: '100%', aspectRatio: 'auto', borderRadius: 0 }} />
                 </span>
                 <span style={{ minWidth: 0 }}>
                   <b style={{ display: 'block', overflowWrap: 'anywhere' }}>{t.nom}</b>

@@ -91,7 +91,7 @@ export default function ChoixCouleur({ valeur, crayons = [], packs = [], onChois
           position: 'relative', width: '100%', aspectRatio: '3 / 2', borderRadius: 'var(--rayon-m)', touchAction: 'none', cursor: 'crosshair',
           background: `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent), hsl(${hsv.h} 100% 50%)`,
         }}>
-        <span aria-hidden="true" style={{
+        <span aria-hidden="true" className="garde-contour" style={{
           position: 'absolute', left: `${hsv.s * 100}%`, top: `${(1 - hsv.v) * 100}%`, width: 22, height: 22, transform: 'translate(-50%, -50%)',
           borderRadius: '50%', border: '3px solid #fff', boxShadow: '0 0 0 1px rgb(0 0 0 / 0.5)', background: hex, pointerEvents: 'none',
         }} />

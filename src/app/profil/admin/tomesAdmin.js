@@ -1,4 +1,5 @@
 'use client';
+import CouvertureTome from '@/components/CouvertureTome';
 import { useEffect, useRef, useState } from 'react';
 import { Search, Check, BookOpen, Plus, RefreshCw, ImagePlus, Hash } from 'lucide-react';
 import { envoyer, colonne, ligneCarte, aide, petitBtn, champ } from './outils';
@@ -62,7 +63,7 @@ export default function TomesAdmin() {
         return (
           <div key={t.id} style={{ ...ligneCarte, flexDirection: 'row', alignItems: 'center', gap: '10px' }}>
             <span style={{ width: 40, flex: '0 0 auto', aspectRatio: '3 / 4', borderRadius: 'var(--rayon-s)', overflow: 'hidden', background: 'var(--carte)' }}>
-              {t.couverture && <img src={t.couverture} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />}
+              <CouvertureTome src={t.couverture} taille={18} style={{ height: '100%', aspectRatio: 'auto', borderRadius: 0 }} />
             </span>
             <div style={{ flex: 1, minWidth: 0 }}>
               <b style={{ display: 'block', fontSize: '0.9rem', overflowWrap: 'anywhere' }}>{t.nom}</b>

@@ -75,7 +75,7 @@ function Pipette({ src, onCouleur }) {
         onPointerMove={(e) => { if (e.buttons) prendre(e); }}
         style={{ display: 'block', maxWidth: '100%', maxHeight: '65vh', width: 'auto', height: 'auto', borderRadius: 'var(--rayon-m)', touchAction: 'none', cursor: 'crosshair', background: 'var(--carte)' }} />
       {point && (
-        <span aria-hidden="true" style={{
+        <span aria-hidden="true" className="garde-contour" style={{
           position: 'absolute', left: `${point.x * 100}%`, top: `${point.y * 100}%`, width: 22, height: 22, marginLeft: -11, marginTop: -11,
           borderRadius: '50%', border: '2px solid #fff', boxShadow: '0 0 0 2px #000', pointerEvents: 'none',
         }} />

@@ -1,4 +1,5 @@
 'use client';
+import CouvertureTome from '@/components/CouvertureTome';
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -101,7 +102,7 @@ export default function Roue({ tomes }) {
       onClick={() => basculer(t.nom)}>
       <span style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
         <span style={{ width: '36px', flex: '0 0 auto', aspectRatio: '3 / 4', borderRadius: '6px', overflow: 'hidden', background: 'var(--carte)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          {t.couverture ? <img src={t.couverture} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'contain' }} /> : <BookOpen size={18} aria-hidden="true" />}
+          <CouvertureTome src={t.couverture} taille={18} style={{ height: '100%', aspectRatio: 'auto', borderRadius: 0 }} />
         </span>
         <span style={{ minWidth: 0 }}>
           <b style={{ display: 'block', overflowWrap: 'anywhere' }}>{t.nom}</b>
@@ -188,11 +189,11 @@ export default function Roue({ tomes }) {
 
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '14px', margin: '10px 0 20px' }}>
         <div style={{ position: 'relative', width: 'min(70vw, 240px)', aspectRatio: '1 / 1' }}>
-          <span aria-hidden="true" style={{
+          <span aria-hidden="true" className="garde-contour" style={{
             position: 'absolute', top: '-6px', left: '50%', transform: 'translateX(-50%)', zIndex: 1,
             width: 0, height: 0, borderLeft: '12px solid transparent', borderRight: '12px solid transparent', borderTop: '20px solid var(--texte-principal)',
           }} />
-          <div aria-hidden="true" style={{
+          <div aria-hidden="true" className="garde-contour" style={{
             width: '100%', height: '100%', borderRadius: '50%', border: '4px solid var(--texte-principal)',
             background: `conic-gradient(${Array.from({ length: 8 }, (_, i) => `var(--roue-${i + 1}) ${i * 45}deg ${(i + 1) * 45}deg`).join(', ')})`,
             transform: `rotate(${angle}deg)`, transition: 'transform 2.2s cubic-bezier(0.17, 0.67, 0.21, 1)',
@@ -214,7 +215,7 @@ export default function Roue({ tomes }) {
       {resultat && (
         <div className="carte" style={{ display: 'flex', gap: '12px', alignItems: 'center', border: '2px solid var(--btn)' }}>
           <span style={{ width: '64px', flex: '0 0 auto', aspectRatio: '3 / 4', borderRadius: 'var(--rayon-s)', overflow: 'hidden', background: 'var(--carte)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            {resultat.tome.couverture ? <img src={resultat.tome.couverture} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain' }} /> : <BookOpen size={24} aria-hidden="true" />}
+            <CouvertureTome src={resultat.tome.couverture} taille={24} style={{ height: '100%', aspectRatio: 'auto', borderRadius: 0 }} />
           </span>
           <div style={{ flex: 1, minWidth: 0 }}>
             <small style={{ color: 'var(--texte-secondaire)' }}>Ton prochain coloriage</small>

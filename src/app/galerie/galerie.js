@@ -1,4 +1,5 @@
 'use client';
+import CouvertureTome from '@/components/CouvertureTome';
 import { motPages } from '@/lib/typesColoriage';
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -45,7 +46,7 @@ export default function Galerie({ tome, couverture, type, total, pageInitiale })
 
       <div className="carte" style={{ display: 'flex', gap: '12px', alignItems: 'center', marginBottom: 'var(--espace-3)' }}>
         <span style={{ width: '64px', flex: '0 0 auto', aspectRatio: '3 / 4', borderRadius: 'var(--rayon-s)', overflow: 'hidden', background: 'var(--carte)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          {couverture ? <img src={couverture} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain' }} /> : <BookOpen size={24} aria-hidden="true" />}
+          <CouvertureTome src={couverture} taille={24} style={{ height: '100%', aspectRatio: 'auto', borderRadius: 0 }} />
         </span>
         <span style={{ minWidth: 0 }}>
           <b style={{ display: 'block', overflowWrap: 'anywhere' }}>{tome}</b>

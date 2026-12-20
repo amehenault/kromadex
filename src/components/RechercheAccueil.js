@@ -1,4 +1,5 @@
 'use client';
+import CouvertureTome from '@/components/CouvertureTome';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Search, BookOpen, Tag, X, Images } from 'lucide-react';
@@ -42,7 +43,7 @@ export default function RechercheAccueil() {
               <Link href={`/profil/tome?nom=${encodeURIComponent(t.nom)}`}
                 style={{ flex: 1, minWidth: 0, display: 'flex', gap: '10px', alignItems: 'center', textDecoration: 'none', color: 'inherit', minHeight: '44px' }}>
                 <span style={{ width: '42px', flex: '0 0 auto', aspectRatio: '3 / 4', borderRadius: 'var(--rayon-s)', overflow: 'hidden', background: 'var(--accent-doux)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  {t.couverture ? <img src={t.couverture} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain' }} /> : <BookOpen size={18} aria-hidden="true" />}
+                  <CouvertureTome src={t.couverture} taille={18} style={{ height: '100%', aspectRatio: 'auto', borderRadius: 0 }} />
                 </span>
                 <span style={{ flex: 1, minWidth: 0 }}>
                   <b style={{ display: 'block', overflowWrap: 'anywhere' }}>{t.nom}</b>

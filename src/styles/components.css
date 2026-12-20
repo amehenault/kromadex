@@ -731,7 +731,7 @@ div.vide {
 }
 .feuille {
   width: 100%; max-width: 520px; max-height: 92dvh; overflow-y: auto; box-sizing: border-box;
-  background: var(--fond-carte); border-radius: var(--rayon-l) var(--rayon-l) 0 0;
+  background: var(--blanc); border-radius: var(--rayon-l) var(--rayon-l) 0 0;
   display: flex; flex-direction: column;
 }
 .feuille.haute { height: 92dvh; }
@@ -909,3 +909,14 @@ html { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* --- AUCUN CONTOUR (choix de Kromadex) ---
+   Que des couleurs pleines : aucun contour nulle part, sauf les cartes à collectionner
+   et quelques repères (flèche de la roue, sélecteurs de couleur) marqués .garde-contour. */
+*:not(.garde-contour):not(.carte-collection):not(.carte-collection *) { border-color: transparent !important; }
+/* Sur le fond blanc de la page : boutons et champs pâles. Dans un bloc coloré : blancs. */
+.btn.alt:not([class*="teinte-"]), .ajout-groupe, .onglets button, .choix button, input, select, textarea { background-color: var(--accent-doux) !important; }
+.carte .btn.alt:not([class*="teinte-"]), .carte input, .carte select, .carte textarea,
+.tuile input, .feuille .carte input { background-color: var(--blanc) !important; }
+.btn.alt:not([class*="teinte-"]):not(:disabled):hover { background-color: #88DDD0 !important; }
+input[type="checkbox"], input[type="radio"], input[type="range"], input[type="color"], input[type="file"] { background-color: transparent !important; }

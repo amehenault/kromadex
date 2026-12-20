@@ -4,6 +4,7 @@ import { getUser } from '@/lib/auth';
 import { isId } from '@/lib/pages';
 import { verifierLimite } from '@/lib/abonnement';
 import { prevenir } from '@/lib/push';
+import { annoncerVerdictsBientot } from '@/lib/annonces';
 import { COMBATS, THEMES_DUEL, THEMES_JOUTE } from '@/lib/activites';
 import { pageConvient, VALEURS_CATEGORIES } from '@/lib/defis';
 import { avancerCombats, verifierDepartVerdict, seSuiventMutuellement } from '@/lib/combats';
@@ -89,6 +90,7 @@ export async function POST(req) {
       VALUES ('joute', ${moi}, ${categorie}, ${themeType}, ${theme}, 'ouvert', now() + make_interval(days => ${COMBATS.joursSoumission}), ${places})
       RETURNING id`;
     await sql`INSERT INTO combat_participants (combat_id, user_id) VALUES (${c.id}, ${moi})`;
+    prevenir('combats', { tous: true }, { titre: 'Nouvelle joute', texte: `Thème : ${theme}. ${places - 1} place${places > 2 ? 's' : ''} libre${places > 2 ? 's' : ''}.`, lien: '/combats' }, moi);
     return NextResponse.json({ ok: true, id: c.id });
   }
 
@@ -149,6 +151,7 @@ export async function POST(req) {
       INSERT INTO combat_participants (combat_id, user_id, page_id, soumis_le) VALUES (${c.id}, ${moi}, ${page.id}, now())
       ON CONFLICT (combat_id, user_id) DO UPDATE SET page_id = EXCLUDED.page_id, soumis_le = now()`;
     await verifierDepartVerdict(c.id);
+    annoncerVerdictsBientot();
     return NextResponse.json({ ok: true });
   }
   if (b.action === 'quitter') {

@@ -24,9 +24,18 @@ export default function ActivitesAVenir({ clePublique }) {
     setOccupe('');
   }
 
-  const aPlanifier = (donnees?.activites || []).filter((a) => !a.planifiee && !a.ignoree);
-  const ignorees = (donnees?.activites || []).filter((a) => a.ignoree);
-  const planifiees = (donnees?.activites || []).filter((a) => a.planifiee);
+  const [onglet, setOnglet] = useState(null);
+  const [voirPassees, setVoirPassees] = useState(false);
+  const toutes = donnees?.activites || [];
+  const passee = (a) => a.jours < 0;
+  const groupes = [
+    { cle: 'a', nom: 'À planifier', liste: toutes.filter((a) => !a.planifiee && !a.ignoree) },
+    { cle: 'p', nom: 'Planifiées', liste: toutes.filter((a) => a.planifiee) },
+    { cle: 'n', nom: 'Pas planifiées', liste: toutes.filter((a) => a.ignoree) },
+  ].filter((g) => g.cle !== 'a' || g.liste.length);
+  const actif = groupes.find((g) => g.cle === onglet) || groupes.find((g) => g.liste.some((a) => !passee(a))) || groupes[0];
+  const nbPassees = actif ? actif.liste.filter(passee).length : 0;
+  const visibles = actif ? actif.liste.filter((a) => voirPassees || !passee(a)) : [];
   const ligne = (a) => (
     <div key={a.cle} className="carte" style={{ display: 'flex', flexDirection: 'column', gap: '6px', border: a.rappel ? '2px solid var(--danger)' : undefined, marginBottom: '8px', opacity: a.ignoree ? 0.7 : 1 }}>
     <Link href={a.lien}
@@ -60,21 +69,32 @@ export default function ActivitesAVenir({ clePublique }) {
         </Retour>
         <h2 style={{ margin: 0, fontSize: '1.2rem' }}>Activités à venir</h2>
       </div>
-      <p style={{ marginTop: 0, color: 'var(--texte-secondaire)', fontSize: '0.9rem' }}>
-        Rappels : 2 semaines avant chaque mois pour l’épreuve mensuelle et les 2 bingos, 1 mois avant chaque expédition, 2 mois avant chaque épopée et avant la prophétie.
-      </p>
       <div className="carte" style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: 'var(--espace-3)' }}>
-        <b>Rappels sur cet appareil</b>
+        <b>Notifications</b>
         <NotificationsAppareil clePublique={clePublique} />
         <Link href="/parametres/notifications" style={{ color: 'inherit', fontWeight: 600, fontSize: '0.85rem', minHeight: '44px', display: 'inline-flex', alignItems: 'center' }}>Choisir mes notifications dans Paramètres</Link>
       </div>
       {!donnees && <p>Chargement…</p>}
-      {aPlanifier.length > 0 && <h3 style={{ margin: '0 0 8px', fontSize: '1rem' }}>À planifier</h3>}
-      {aPlanifier.map(ligne)}
-      {planifiees.length > 0 && <h3 style={{ margin: '16px 0 8px', fontSize: '1rem' }}>Planifiées</h3>}
-      {planifiees.map(ligne)}
-      {ignorees.length > 0 && <h3 style={{ margin: '16px 0 8px', fontSize: '1rem' }}>Pas planifiées</h3>}
-      {ignorees.map(ligne)}
+      {donnees && actif && (
+        <>
+          <nav style={{ display: 'grid', gridTemplateColumns: `repeat(${groupes.length}, 1fr)`, gap: '8px', marginBottom: 'var(--espace-3)' }}>
+            {groupes.map((g) => (
+              <button key={g.cle} type="button" className={`btn${g === actif ? ' contour-actif' : ''}`} aria-pressed={g === actif}
+                onClick={() => setOnglet(g.cle)} style={{ minHeight: '44px', padding: '8px 6px', fontSize: '0.9rem' }}>
+                {g.nom} ({g.liste.filter((a) => voirPassees || !passee(a)).length})
+              </button>
+            ))}
+          </nav>
+          {visibles.map(ligne)}
+          {!visibles.length && <p style={{ color: 'var(--texte-secondaire)' }}>Aucune activité.</p>}
+          {nbPassees > 0 && (
+            <button type="button" role="switch" aria-checked={voirPassees} onClick={() => setVoirPassees((v) => !v)} className="interrupteur" style={{ marginTop: '8px' }}>
+              <span className="interrupteur-piste" aria-hidden="true"><span className="interrupteur-bouton" /></span>
+              Voir les activités passées ({nbPassees})
+            </button>
+          )}
+        </>
+      )}
     </div>
   );
 }

@@ -5,6 +5,7 @@ import { cloturerEpreuves } from '@/lib/clotures';
 import { avancerCombats } from '@/lib/combats';
 import { avancerTournois } from '@/lib/tournois';
 import { verdictsARendre } from '@/lib/verdictsARendre';
+import { annoncerVerdictsBientot } from '@/lib/annonces';
 
 async function avancer(activite) {
   const a = lireActivite(activite);
@@ -17,6 +18,7 @@ export async function GET(req) {
   const user = await getUser();
   if (!user) return NextResponse.json({ error: 'Non autorisé' }, { status: 401 });
   const q = new URL(req.url).searchParams;
+  if (q.get('a_rendre')) annoncerVerdictsBientot();
   if (q.get('a_rendre')) return NextResponse.json({ activites: await verdictsARendre(user.id) });
   const activite = q.get('activite');
   await avancer(activite);

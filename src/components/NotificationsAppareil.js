@@ -1,5 +1,4 @@
 'use client';
-import { useAccord } from '@/components/Genre';
 import { useEffect, useState } from 'react';
 import { Bell, BellOff } from 'lucide-react';
 import { CLE_NOTIFS_DESACTIVEES } from './ReabonnementNotifications';
@@ -10,7 +9,6 @@ const versOctets = (base64) => {
 };
 
 export default function NotificationsAppareil({ clePublique }) {
-  const acc = useAccord();
   const [etat, setEtat] = useState('verification');
   const [message, setMessage] = useState('');
 
@@ -63,11 +61,9 @@ export default function NotificationsAppareil({ clePublique }) {
       )}
       {etat === 'inactives' && (
         <>
-          <button type="button" className="btn" style={bouton} onClick={activer}><Bell size={18} aria-hidden="true" /> Activer les notifications sur cet appareil</button>
+          <button type="button" className="btn" style={bouton} onClick={activer}><Bell size={18} aria-hidden="true" /> Activer les notifications</button>
           <small style={{ ...aide, background: 'var(--accent-doux)', borderRadius: 'var(--rayon-m)', padding: '10px 12px', lineHeight: 1.45 }}>
-            <b style={{ color: 'var(--texte-principal)' }}>Ne rate plus rien de Kromadex !</b> Sois {acc('prévenue', 'prévenu')} dès qu’une nouvelle missive arrive,
-            qu’on t’invite en duel ou que l’Invocatrice répond à ta demande. Tu choisis exactement ce que tu reçois,
-            et tu peux tout désactiver en un geste.
+            Missives, combats, verdicts, réponses : tu choisis ce que tu reçois.
           </small>
         </>
       )}

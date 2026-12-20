@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { rappelsDuJour, notifierAujourdhui } from '@/lib/planification';
 import { prevenirMaintenant } from '@/lib/push';
 import { nettoyer } from '@/lib/nettoyage';
-import { annoncerActivites } from '@/lib/annonces';
+import { annoncerActivites, annoncerVerdicts } from '@/lib/annonces';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,6 +13,7 @@ export async function GET(req) {
   }
   const nettoyage = await nettoyer();
   const annonces = await annoncerActivites().catch((e) => { console.error('Annonce des activités :', e); return 0; });
+  await annoncerVerdicts().catch((e) => console.error('Annonce des verdicts :', e));
   const rappels = await rappelsDuJour();
   if (!notifierAujourdhui(rappels)) return NextResponse.json({ ok: true, rappels: rappels.length, envoyes: 0, annonces, nettoyage });
   const texte = rappels.length === 1 ? rappels[0].texte : `${rappels.length} activités à planifier. ${rappels[0].texte}`;

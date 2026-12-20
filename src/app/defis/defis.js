@@ -74,6 +74,7 @@ export default function Defis({ monId, integre }) {
   const charge = donnees !== null && bingos !== null;
   useEffect(() => {
     if (!charge || onglet !== null) return;
+    if (new URLSearchParams(window.location.search).get('onglet') === 'verdicts') { setOnglet('verdicts'); return; }
     const premier = ['mois', 'groupe', 'bingos', 'aventures', 'combats'].find((cle) => NOMBRES[cle] > 0);
     if (premier) ouvrir(premier); else setOnglet('verdicts');
   }, [charge]); // eslint-disable-line react-hooks/exhaustive-deps

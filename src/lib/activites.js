@@ -26,7 +26,7 @@ export const VICTOIRES_EXPERT_JOUTE = 5;
 export const TITRE_EXPERT_JOUTE = 'Expert de la joute';
 export const THEMES_DUEL = [
   { valeur: 'couleur', label: 'Couleur', aide: 'ex. un vert sapin' },
-  { valeur: 'personnage', label: 'Personnage', aide: 'ex. Stitch' },
+  { valeur: 'personnage', label: 'Personnage', aide: 'ex. Dragon' },
   { valeur: 'ambiance', label: 'Ambiance', aide: 'ex. une nuit étoilée' },
 ];
 // Les joutes acceptent en plus un thème libre : n'importe quel coloriage convient.

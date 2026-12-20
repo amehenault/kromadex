@@ -39,7 +39,7 @@ export default function Albums({ id, moi, titre }) {
         <FolderHeart size={20} aria-hidden="true" style={{ color: 'var(--btn)' }} /> {titre || (moi ? 'Mes albums' : 'Albums')}
       </b>
       {moi && !albums.length && (
-        <small style={{ color: 'var(--texte-secondaire)' }}>Regroupe tes coloriages en collections, par exemple Halloween 2026 ou Mes Stitch.</small>
+        <small style={{ color: 'var(--texte-secondaire)' }}>Regroupe tes coloriages en collections, par exemple Halloween 2026 ou Mes dragons.</small>
       )}
       {albums.length > 0 && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '8px' }}>

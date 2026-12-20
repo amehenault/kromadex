@@ -70,7 +70,7 @@ export default function MotsCles({ tomeId, possede }) {
                   Ajoute des mots-clefs pour faciliter la recherche de page ou de livre lors des différentes activités.
                 </small>
                 <label style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontWeight: 600 }}>Mot-clef
-                  <input value={mot} onChange={(e) => setMot(e.target.value)} maxLength={40} placeholder="ex. Stitch" required />
+                  <input value={mot} onChange={(e) => setMot(e.target.value)} maxLength={40} placeholder="ex. Dragon" required />
                 </label>
                 <label style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontWeight: 600 }}>Numéro de page (facultatif)
                   <input value={page} onChange={(e) => setPage(e.target.value.replace(/\D/g, ''))} inputMode="numeric" maxLength={4} placeholder="Tout le livre si vide" />

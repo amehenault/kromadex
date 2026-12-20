@@ -167,7 +167,7 @@ function AjoutTome({ apres }) {
       <label style={champ}>
         Auteur ou collection (facultatif)
         <input type="text" value={auteur} onChange={(e) => setAuteur(e.target.value)} maxLength={80}
-          placeholder={type === 'cozy' ? 'Ex. : Jade Summer' : 'Ex. : Disney'} />
+          placeholder="Ex. : Animaux" />
       </label>
       <div style={champ}>
         Couverture

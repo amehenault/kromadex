@@ -521,7 +521,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
           ) : (
             <>
               <label>Titre de la page *
-                <input placeholder="ex: Scooby-Doo" value={f.title} onChange={(e) => set('title', e.target.value)} required />
+                <input placeholder="ex. Paysage" value={f.title} onChange={(e) => set('title', e.target.value)} required />
               </label>
 
               <div className="deux">

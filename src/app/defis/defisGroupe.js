@@ -36,7 +36,7 @@ export default function DefisGroupe({ defis, monId, onChange }) {
         <form onSubmit={enregistrer} className="carte" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <b>{form.id ? 'Modifier mon épreuve de groupe' : 'Nouvelle épreuve de groupe'}</b>
           <label style={champ}>Thème
-            <input value={form.titre} onChange={(e) => setForm({ ...form, titre: e.target.value })} maxLength={100} placeholder="ex. Un tome Disney en entier" />
+            <input value={form.titre} onChange={(e) => setForm({ ...form, titre: e.target.value })} maxLength={100} placeholder="ex. Un tome en entier" />
           </label>
           <label style={champ}>Catégorie
             <Deroulant titre="Catégorie" value={form.categorie} onChange={(v) => setForm({ ...form, categorie: v })}

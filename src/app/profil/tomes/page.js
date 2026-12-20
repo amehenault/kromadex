@@ -162,7 +162,7 @@ export default function CatalogueTomesPage() {
           <Search size={16} style={{ position: 'absolute', left: '10px', color: 'var(--texte-secondaire)' }} />
           <input
             type="search"
-            placeholder="Rechercher par nom ou mot-clef (ex. Stitch)"
+            placeholder="Rechercher par nom ou mot-clef (ex. Chat)"
             value={recherche}
             onChange={(e) => setRecherche(e.target.value)}
             style={{ width: '100%', paddingLeft: '32px' }}

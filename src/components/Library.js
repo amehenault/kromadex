@@ -244,7 +244,7 @@ export default function Library({ pages = [] }) {
               rarete={rareteColoriage(p)}
               nom={p.title || p.titre || 'Sans titre'}
               stat={difficulte(p) > 0 ? <><Star aria-label="Difficulté moyenne" fill="currentColor" /> {String(Math.round(difficulte(p) * 10) / 10).replace('.', ',')}</> : null}
-              image={p.has_image ? `/api/pages/${p.id}/image?s=${p.img_size || 0}` : '/couverture-par-defaut.jpg'}
+              image={p.has_image ? `/api/pages/${p.id}/image?vignette=1&s=${p.img_size || 0}-${p.vign_size || 0}` : '/couverture-par-defaut.jpg'}
               bandeau={p.tome || 'Sans tome'}
               lignes={[
                 p.page_no ? { icone: <BookOpen aria-hidden="true" />, titre: 'Page', valeur: p.page_no } : null,

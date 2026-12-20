@@ -322,7 +322,11 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
   const pageFinale = double && doublePossible ? numeroDoublePage(premiere) : f.page_no;
   const [groupes, setGroupes] = useState(() => normaliser(page?.codes));
   const [image, setImage] = useState(null);
-  const [apercu, setApercu] = useState(page?.has_image ? `/api/pages/${page.id}/image?s=${page.img_size || 0}` : null);
+  // Deux photos : la version recadrée (format des cartes, vue dans Coloriages) et l'originale (vue dans Communauté).
+  const [apercu, setApercu] = useState(page?.has_image ? `/api/pages/${page.id}/image?vignette=1&s=${page.img_size || 0}-${page.vign_size || 0}` : null);
+  const [apercuOriginal, setApercuOriginal] = useState(page?.has_image ? `/api/pages/${page.id}/image?s=${page.img_size || 0}` : null);
+  const [vignette, setVignette] = useState(null);
+  const [photoVue, setPhotoVue] = useState(0);
   const [photoOrigine, setPhotoOrigine] = useState(null);
   const [aRecadrer, setARecadrer] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -380,11 +384,14 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
 
   async function choisir(e) {
     const x = e.target.files[0]; e.target.value = ''; if (!x) return;
-    const b = await reduire(x); setARecadrer(b);
+    const b = await reduire(x);
+    const url = URL.createObjectURL(b);
+    setImage(b); setPhotoOrigine(b); setApercuOriginal(url); setApercu(url); setVignette(null);
+    setARecadrer(b);
   }
   function recadree(b) {
-    setPhotoOrigine(aRecadrer); setARecadrer(null);
-    setImage(b); setApercu(URL.createObjectURL(b));
+    setARecadrer(null);
+    setVignette(b); setApercu(URL.createObjectURL(b));
   }
 
   const majGroupe = (g) => setGroupes((l) => l.map((x) => (x.id === g.id ? g : x)));
@@ -461,6 +468,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
     fd.append('palette_id', palette ? String(palette.id) : '');
     fd.append('personnages', '[]');
     if (image) fd.append('image', image, 'image.jpg');
+    if (vignette) fd.append('vignette', vignette, 'vignette.jpg');
     if (!page) fd.append('mots_cles_attente', JSON.stringify(motsAttente));
 
     const res = await fetch(page ? `/api/pages/${page.id}` : '/api/pages', { method: page ? 'PUT' : 'POST', body: fd, cache: 'no-store' });
@@ -499,12 +507,28 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
     <>
       <div className="haut">
         <div className="gauche">
-          <div className="cadre-image">
-            {apercu ? <img key={apercu} src={apercu} alt="" /> : <span>Ajoute ton image</span>}
-          </div>
+          {exp || !apercu ? (
+            <div className="cadre-image">
+              {apercu ? <img key={apercu} src={exp ? (apercuOriginal || apercu) : apercu} alt="" /> : <span>Ajoute ton image</span>}
+            </div>
+          ) : (
+            <>
+              {/* Glisser vers la gauche : la photo originale. */}
+              <div className="cadre-image carrousel-photos" aria-label="Photos du coloriage"
+                onScroll={(e) => setPhotoVue(Math.round(e.currentTarget.scrollLeft / Math.max(1, e.currentTarget.clientWidth)))}>
+                <img key={apercu} src={apercu} alt="Photo recadrée" />
+                {apercuOriginal && apercuOriginal !== apercu && <img key={apercuOriginal} src={apercuOriginal} alt="Photo originale" className="originale" />}
+              </div>
+              {apercuOriginal && apercuOriginal !== apercu && (
+                <div className="points-photos" aria-hidden="true">
+                  <i className={photoVue === 0 ? 'actif' : ''} /><i className={photoVue === 1 ? 'actif' : ''} />
+                </div>
+              )}
+            </>
+          )}
           {!exp && <label className="btn alt">Choisir une photo<input type="file" accept="image/*" hidden onChange={choisir} /></label>}
           {!exp && apercu && (
-            <button type="button" className="btn alt" onClick={() => setARecadrer(photoOrigine || apercu)}>
+            <button type="button" className="btn alt" onClick={() => setARecadrer(photoOrigine || apercuOriginal || apercu)}>
               <Crop size={16} aria-hidden="true" style={{ verticalAlign: 'middle', marginRight: '6px' }} />Recadrer
             </button>
           )}
@@ -681,7 +705,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
           style={{ flex: 1, minHeight: '48px' }}>{busy ? 'Enregistrement...' : 'Enregistrer'}</button>
       </div>
 
-      {aRecadrer &&<Recadrage source={aRecadrer} onValider={recadree} onFermer={() => setARecadrer(null)} />}
+      {aRecadrer &&<Recadrage source={aRecadrer} ratio={4 / 3} onValider={recadree} onFermer={() => setARecadrer(null)} />}
 
       {enExport && (
         <div aria-hidden="true" style={{ position: 'fixed', left: '-10000px', top: 0, pointerEvents: 'none' }}>

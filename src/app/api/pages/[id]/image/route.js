@@ -11,7 +11,9 @@ export async function GET(req, { params }) {
   const user = await getUser();
   if (!user || !isId(id)) return new Response(null, { status: 404 });
 
-  const r = await sql`select image_b64 from pages p
+  // ?vignette=1 : la version recadrée (format des cartes) si elle existe, sinon la photo originale.
+  const vignette = new URL(req.url).searchParams.has('vignette');
+  const r = await sql`select case when ${vignette} then coalesce(vignette_b64, image_b64) else image_b64 end as image_b64 from pages p
     where p.id = ${id} and p.image_b64 is not null
       and (p.user_id = ${user.id} or p.publiee
         or exists (select 1 from defi_participations where page_id = p.id)

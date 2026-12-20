@@ -38,12 +38,13 @@ export async function POST(req) {
     }
 
     const image = await imageDuFormulaire(file, { coteMax: COTE.coloriage });
+    const vignette = image ? await imageDuFormulaire(formData.get('vignette'), { coteMax: COTE.coloriage }) : null;
     const base64 = image?.b64 ?? null;
     const imageType = image?.type ?? null;
 
     const [nouvelle] = await sql`
-      INSERT INTO pages (user_id, title, tome, page_no, memo, difficulty, codes, image_b64, image_type, publiee, type_coloriage, publiee_le, palette_id)
-      VALUES (${user.id}, ${title}, ${tome}, ${page_no}, ${memo}, ${difficulte ?? 0}, ${codes}::jsonb, ${base64}, ${imageType},
+      INSERT INTO pages (user_id, title, tome, page_no, memo, difficulty, codes, image_b64, image_type, vignette_b64, vignette_type, publiee, type_coloriage, publiee_le, palette_id)
+      VALUES (${user.id}, ${title}, ${tome}, ${page_no}, ${memo}, ${difficulte ?? 0}, ${codes}::jsonb, ${base64}, ${imageType}, ${vignette?.b64 ?? null}, ${vignette?.type ?? null},
               ${pub.publiee}, ${pub.type}, ${pub.publiee ? new Date().toISOString() : null}, ${paletteId})
       RETURNING id
     `;

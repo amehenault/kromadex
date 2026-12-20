@@ -205,6 +205,15 @@
   background: var(--blanc); 
 }
 .cadre-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Fiche d'un coloriage : même format que les cartes ; on glisse pour voir la photo originale. */
+.gauche > .cadre-image { aspect-ratio: 4 / 3; }
+.carrousel-photos { display: flex; place-items: initial; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.carrousel-photos::-webkit-scrollbar { display: none; }
+.carrousel-photos > img { flex: 0 0 100%; scroll-snap-align: start; }
+.carrousel-photos > img.originale { object-fit: contain; background: var(--blanc); }
+.points-photos { display: flex; justify-content: center; gap: 6px; margin-top: -4px; }
+.points-photos > i { width: 8px; height: 8px; border-radius: 50%; background: rgb(11 31 42 / 0.2); }
+.points-photos > i.actif { background: var(--gris); }
 
 .droite {
   display: flex;

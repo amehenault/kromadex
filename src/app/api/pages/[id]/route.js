@@ -30,6 +30,8 @@ export async function PUT(req, { params }) {
 
     const [avant] = await sql`SELECT codes FROM pages WHERE id = ${id} AND user_id = ${user.id}`;
     const image = await imageDuFormulaire(file, { coteMax: COTE.coloriage });
+    // Version recadrée (format des cartes). Une nouvelle photo sans recadrage efface l'ancienne vignette.
+    const vignette = await imageDuFormulaire(formData.get('vignette'), { coteMax: COTE.coloriage });
     if (image) {
       const base64 = image.b64;
       const imageType = image.type;
@@ -46,7 +48,9 @@ export async function PUT(req, { params }) {
             type_coloriage = ${pub.type},
             publiee_le = CASE WHEN ${pub.publiee} THEN COALESCE(publiee_le, now()) ELSE NULL END, 
             image_b64 = ${base64}, 
-            image_type = ${imageType}
+            image_type = ${imageType},
+            vignette_b64 = ${vignette?.b64 ?? null},
+            vignette_type = ${vignette?.type ?? null}
         WHERE id = ${id} AND user_id = ${user.id}
       `;
       const [p] = await sql`SELECT 1 FROM pages WHERE id = ${id} AND user_id = ${user.id}`;
@@ -65,6 +69,7 @@ export async function PUT(req, { params }) {
             publiee_le = CASE WHEN ${pub.publiee} THEN COALESCE(publiee_le, now()) ELSE NULL END
         WHERE id = ${id} AND user_id = ${user.id}
       `;
+      if (vignette) await sql`UPDATE pages SET vignette_b64 = ${vignette.b64}, vignette_type = ${vignette.type} WHERE id = ${id} AND user_id = ${user.id}`;
     }
 
     await ajusterXPDoublePage(user.id, id).catch(() => {});

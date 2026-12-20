@@ -842,3 +842,7 @@ alter table aventures add column if not exists fond_maj timestamptz;
 
 -- Couleur de chaque aventure
 alter table aventures add column if not exists couleur text;
+
+-- 2026-12-20 : image recadrée de chaque coloriage
+ALTER TABLE pages ADD COLUMN IF NOT EXISTS vignette_b64 text;
+ALTER TABLE pages ADD COLUMN IF NOT EXISTS vignette_type text;

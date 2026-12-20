@@ -100,9 +100,6 @@
   transition: background-color 160ms ease, border-color 160ms ease;
 }
 
-.btn:where(:not(.alt):not(.btn-save):not(.danger):not(:disabled)):hover {
-  background: var(--btn-principal-survol);
-}
 
 .btn svg {
   width: 22px;
@@ -117,19 +114,12 @@
   border: 1px solid var(--btn-secondaire-bordure); 
 }
 
-.btn.alt:not(:disabled):hover,
-.ajout-groupe:not(:disabled):hover {
-  background-color: var(--btn-secondaire-survol) !important;
-}
 
 .btn.btn-save {
   background: var(--btn-save);
   color: var(--noir);
 }
 
-.btn.btn-save:not(:disabled):hover {
-  background: var(--btn-principal-survol);
-}
 
 .btn.danger { 
   background: var(--danger);
@@ -583,10 +573,6 @@
   color: var(--noir);
 }
 
-.btn.btn-corail:not(:disabled):hover {
-  background: var(--framboise-clair);
-  border-color: var(--framboise-clair);
-}
 
 .edition-profil > .carte {
   border: 2px solid var(--couleur-secondaire);
@@ -896,9 +882,6 @@ html { -webkit-tap-highlight-color: transparent; }
 .btn.alt[class*="teinte-"], .profil-acces > .profil-acces-lien[class*="teinte-"] {
   background-color: var(--teinte-pale) !important; border: none; color: var(--noir);
 }
-.btn.alt[class*="teinte-"]:not(:disabled):hover, .profil-acces > .profil-acces-lien[class*="teinte-"]:not(:disabled):hover {
-  background-color: var(--teinte) !important;
-}
 .btn[class*="teinte-"]:not(.alt) { background: var(--teinte); border: none; color: var(--teinte-texte, var(--noir)); }
 /* Bloc de couleur pleine pâle (sans contour), aux couleurs d'une section. */
 .carte[class*="teinte-"] { background: var(--teinte-pale); }
@@ -915,7 +898,6 @@ html { -webkit-tap-highlight-color: transparent; }
 .btn.alt:not([class*="teinte-"]), .ajout-groupe, .onglets button, .choix button, input, select, textarea { background-color: var(--accent-doux) !important; }
 .carte .btn.alt:not([class*="teinte-"]), .carte input, .carte select, .carte textarea,
 .tuile input, .feuille .carte input { background-color: var(--blanc) !important; }
-.btn.alt:not([class*="teinte-"]):not(:disabled):hover { background-color: var(--turquoise-clair) !important; }
 input[type="checkbox"], input[type="radio"], input[type="range"], input[type="color"], input[type="file"] { background-color: transparent !important; }
 
 /* --- ANNONCES : une couleur par sorte --- */
@@ -989,7 +971,18 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
 .zone-communaute { --fond-bloc: var(--section-communaute-pale); --fond-carte: var(--section-communaute-pale); }
 
 /* Page active : contour gris foncé (trait intérieur, ne change pas la taille du bouton). */
-.contour-actif { outline: 2.5px solid var(--gris); outline-offset: -2.5px; }
+/* Bouton de la page ouverte : même couleur de fond, seulement un contour foncé qui scintille
+   (un reflet clair fait le tour du contour). Le fond ne change jamais, même au survol. */
+@property --angle-contour { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.contour-actif { position: relative; outline: 2.5px solid var(--gris); outline-offset: -2.5px; }
+.contour-actif::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 2.5px; pointer-events: none; z-index: 2;
+  background: conic-gradient(from var(--angle-contour), transparent 0deg, transparent 250deg, rgb(247 243 234 / 0.95) 300deg, transparent 350deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: scintille-contour 2.4s linear infinite;
+}
+@keyframes scintille-contour { to { --angle-contour: 360deg; } }
 
 /* --- BARRES DE RECHERCHE : blanches avec un contour gris foncé, texte plus petit --- */
 input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"]):not(#_):not(#__) {
@@ -1080,7 +1073,6 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
 }
 .aventure-coloree .btn:not(.alt) { background-color: var(--av-fonce) !important; color: var(--blanc) !important; }
 .aventure-coloree .btn.alt, .aventure-coloree input, .aventure-coloree select, .aventure-coloree textarea { background-color: var(--av-pale) !important; }
-.aventure-coloree .btn.alt:not(:disabled):hover { background-color: var(--av-clair) !important; }
 .aventure-coloree .carte .btn.alt { background-color: var(--av-pale) !important; }
 .aventure-coloree .profil-xp-barre { background: var(--av-tres-pale) !important; }
 .aventure-coloree .profil-xp-remplissage { background: var(--av-fonce) !important; }

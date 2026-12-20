@@ -936,7 +936,7 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
 /* --- EFFET MÉTAL ---
    Les boutons pleins sont en couleur unie avec une texture de métal en transparence
    (image /fonds/metal.jpg en « overlay ») et un reflet clair en haut.
-   Couleurs : turquoise par défaut, framboise pour Verdicts à rendre, vert (lime) pour Activités en cours,
+   Couleurs : turquoise par défaut, framboise pour Verdicts à rendre, jaune ocre clair pour Activités en cours,
    la couleur d'Activités pour toute sa grille, la couleur de la section pour les boutons de section. */
 .btn:not(.alt), .grille-degrade > .btn[class*="teinte-"] {
   background-image: linear-gradient(180deg, rgb(247 243 234 / 0.35) 0%, rgb(247 243 234 / 0) 50%, rgb(11 31 42 / 0.12) 100%), var(--metal, url("/fonds/metal.jpg")) !important;
@@ -954,7 +954,7 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
 .btn:nth-child(5n) { --metal-pos: 5% 75%; }
 .btn:not(.alt):not(.btn-corail):not(.btn-encours):not(.danger):not([class*="teinte-"]) { background-color: var(--turquoise); }
 .btn.btn-corail { background-color: var(--framboise); color: var(--blanc); }
-.btn.btn-encours { background-color: var(--lime); color: var(--noir); }
+.btn.btn-encours { background-color: var(--ocre-clair); color: var(--noir); }
 .btn[class*="teinte-"]:not(.alt) { background-color: var(--teinte); }
 /* Grosse case = ton plein, case moyenne (grilles) = ton clair, petite case (filtres) = ton pâle. */
 .grille-degrade > .btn[class*="teinte-"] { background-color: var(--teinte-clair) !important; color: var(--teinte-clair-texte, var(--noir)); }
@@ -1086,5 +1086,5 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
 .profil-acces > .profil-acces-lien:nth-child(4n+2) { background-color: var(--turquoise) !important; color: var(--noir) !important; }
 .profil-acces > .profil-acces-lien:nth-child(4n+3) { background-color: var(--mauve) !important; color: var(--blanc) !important; }
 .profil-acces > .profil-acces-lien:nth-child(4n+4) { background-color: var(--lime) !important; color: var(--noir) !important; }
-.profil-acces > .profil-acces-admin { background-color: #F6DE68 !important; color: var(--noir) !important; }
+.profil-acces > .profil-acces-admin { background-color: var(--ocre) !important; color: var(--noir) !important; }
 .profil-acces > .profil-acces-plein { background-color: var(--violet) !important; color: var(--blanc) !important; }

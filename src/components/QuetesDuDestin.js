@@ -39,8 +39,8 @@ export default function QuetesDuDestin({ quetes: initiales, titre = 'Quêtes du 
           tu as 14 jours pour la colorier et gagner {XP_QUETE_DESTIN} XP.
         </small>
       )}
-      {quetes.map((q) => (
-        <div key={q.id} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
+      {quetes.map((q, i) => (
+        <div key={q.id} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', ...(i > 0 ? { paddingTop: '12px', boxShadow: 'inset 0 1.5px 0 rgb(11 31 42 / 0.25)' } : {}) }}>
           <span style={{ flex: '0 0 auto', width: 20, height: 20, borderRadius: '50%', border: '2px solid var(--bordure-carte)' }} aria-hidden="true" />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px' }}>
@@ -56,7 +56,7 @@ export default function QuetesDuDestin({ quetes: initiales, titre = 'Quêtes du 
               </button>
             )}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 16px' }}>
-              <Link href={`/pages/new?tome=${encodeURIComponent(q.tome)}&page=${q.page_no}`}
+              <Link href={q.page_id ? `/pages/${q.page_id}` : `/pages/new?tome=${encodeURIComponent(q.tome)}&page=${q.page_no}`}
                 style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', minHeight: '44px', fontWeight: 700, fontSize: '0.85rem', color: 'inherit' }}>
                 <Pencil size={14} aria-hidden="true" /> Ajouter ce coloriage
               </Link>

@@ -106,6 +106,9 @@
   --section-communaute-clair: var(--turquoise-clair);
   --section-communaute-pale: var(--turquoise-pale);
 
+  /* Jaune ocre (demandé) : foncé pour Espace de l'Invocatrice, clair pour Activités en cours. */
+  --ocre: #B9871F;
+  --ocre-clair: #E6C463;
   --section-activites: var(--violet);         /* tout ce qui est dans Activités */
   --section-activites-clair: var(--violet-clair);
   --section-activites-pale: var(--violet-pale);

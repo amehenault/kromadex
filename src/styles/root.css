@@ -1,11 +1,11 @@
 :root {
   --blanc: #fbfbfb;
-  --noir: #273136;
+  --noir: #245B50;
   --couleur-principale: #ffa17a;
   --couleur-secondaire: #4bbca1;
 
   --accent-primaire: var(--couleur-secondaire);
-  --accent-doux: #e4f5ef;
+  --accent-doux: #CDF4EA;
 
   --btn: var(--couleur-secondaire);
   --btn-save: var(--couleur-secondaire);
@@ -16,11 +16,11 @@
 
   --btn-principal-fond: var(--couleur-secondaire);
   --btn-principal-texte: var(--noir);
-  --btn-principal-survol: #65c9b1;
+  --btn-principal-survol: #88DDD0;
 
-  --btn-secondaire-fond: #ffffff;
-  --btn-secondaire-texte: #245b50;
-  --btn-secondaire-bordure: #a9cfc3;
+  --btn-secondaire-fond: var(--blanc);
+  --btn-secondaire-texte: var(--noir);
+  --btn-secondaire-bordure: #88DDD0;
   --btn-secondaire-survol: var(--accent-doux);
 
   /* Rôles */
@@ -33,21 +33,21 @@
   --fond-page: var(--blanc);
   --texte-principal: var(--noir);
   --texte: var(--texte-principal);
-  --texte-secondaire: #5f6b70;
-  --carte: #ffffff;
-  --fond-carte: #ffffff;
-  --bordure: #dbe9e4;
+  --texte-secondaire: #4B786F;
+  --carte: var(--blanc);
+  --fond-carte: var(--blanc);
+  --bordure: #B3EDE1;
   --bordure-carte: var(--bordure);
 
   /* Roue du Destin */
   --roue-1: var(--couleur-principale);
-  --roue-2: #ffd166;
+  --roue-2: #FDD871;
   --roue-3: var(--couleur-secondaire);
-  --roue-4: #7ec8f0;
-  --roue-5: #f48fb1;
-  --roue-6: #a5d86e;
-  --roue-7: #ffb347;
-  --roue-8: #6fd3c9;
+  --roue-4: #6CACE0;
+  --roue-5: #F67FA3;
+  --roue-6: #9279C2;
+  --roue-7: #FDC3A4;
+  --roue-8: #88DDD0;
 
   /* Alertes */
   --danger: #9c033b;
@@ -68,6 +68,6 @@
   --espace-5: 24px;
 
   --cible-tactile: 44px;
-  --ombre: 0 4px 14px rgb(39 49 54 / 0.07);
+  --ombre: 0 4px 14px rgb(36 91 80 / 0.07);
   --largeur-max: 980px;
 }

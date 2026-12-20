@@ -57,7 +57,7 @@ export default function Inscription({ onConnexion, parrain = '' }) {
   const puce = (actif) => ({
     minHeight: '44px', padding: '8px 14px', borderRadius: '999px', fontSize: '0.9rem', cursor: 'pointer',
     border: actif ? '2px solid var(--btn)' : '1px solid var(--bordure-carte)', background: actif ? 'var(--btn)' : 'var(--carte)',
-    color: actif ? '#ffffff' : 'var(--texte-principal)', fontWeight: actif ? 'bold' : 'normal',
+    color: actif ? 'var(--blanc)' : 'var(--texte-principal)', fontWeight: actif ? 'bold' : 'normal',
   });
 
   return (

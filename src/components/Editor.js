@@ -646,18 +646,18 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
       )}
 
       {erreur && (
-        <div style={{ background: '#fee2e2', color: '#dc2626', padding: '12px 16px', borderRadius: '8px', border: '1px solid #fca5a5', margin: '12px 0', fontWeight: 'bold', textAlign: 'center' }}>
+        <div style={{ background: '#FCD6E2', color: 'var(--danger)', padding: '12px 16px', borderRadius: '8px', border: '1px solid #FBBDD1', margin: '12px 0', fontWeight: 'bold', textAlign: 'center' }}>
           <AlertTriangle size={16} aria-hidden="true" style={{ verticalAlign: 'middle', marginRight: '6px' }} />
           {erreur}
         </div>
       )}
 
-      <div className="zone-export-conteneur" style={{ background: 'var(--arriere-plan, #e4f0ec)', padding: 'var(--espace-2)' }}>
+      <div className="zone-export-conteneur" style={{ background: 'var(--arriere-plan, #CDF4EA)', padding: 'var(--espace-2)' }}>
         {contenu(false)}
       </div>
 
       {erreur && (
-        <div role="alert" style={{ background: '#fee2e2', color: '#dc2626', padding: '12px 16px', borderRadius: '8px', border: '1px solid #fca5a5', margin: '12px 0 0', fontWeight: 'bold', textAlign: 'center' }}>
+        <div role="alert" style={{ background: '#FCD6E2', color: 'var(--danger)', padding: '12px 16px', borderRadius: '8px', border: '1px solid #FBBDD1', margin: '12px 0 0', fontWeight: 'bold', textAlign: 'center' }}>
           <AlertTriangle size={16} aria-hidden="true" style={{ verticalAlign: 'middle', marginRight: '6px' }} />
           {erreur}
         </div>

@@ -14,7 +14,7 @@ export default function PhotoEtCadre({ cadres, cadre, genre, children }) {
         {children}
         <span aria-hidden="true" style={{
           position: 'absolute', top: 0, right: 0, width: 24, height: 24, borderRadius: '50%',
-          background: 'var(--btn)', color: '#ffffff', border: '2px solid var(--fond-carte)',
+          background: 'var(--btn)', color: 'var(--blanc)', border: '2px solid var(--fond-carte)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
         }}>
           <Camera size={12} />

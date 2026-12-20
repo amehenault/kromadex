@@ -281,7 +281,7 @@ export default function EditeurPersonnage({ personnage, coloriages, mesColoriage
         </div>
       )}
       {erreur && (
-        <div role="alert" style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#fee2e2', color: '#dc2626', padding: '10px 14px', borderRadius: 'var(--rayon-m)', fontWeight: 700 }}>
+        <div role="alert" style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#FCD6E2', color: 'var(--danger)', padding: '10px 14px', borderRadius: 'var(--rayon-m)', fontWeight: 700 }}>
           <AlertTriangle size={16} aria-hidden="true" /> {erreur}
         </div>
       )}

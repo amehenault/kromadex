@@ -18,7 +18,7 @@ export default function ChoixImageRecompense({ dossier, genre, valeur, onChange 
     padding: '6px', borderRadius: 'var(--rayon-m)', background: 'var(--fond-carte)', textAlign: 'center', position: 'relative',
     border: actif ? '3px solid var(--btn)' : '1px solid var(--bordure-carte)',
   });
-  const coche = <span style={{ position: 'absolute', top: 4, right: 4, width: 22, height: 22, borderRadius: '50%', background: 'var(--btn)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Check size={14} aria-hidden="true" /></span>;
+  const coche = <span style={{ position: 'absolute', top: 4, right: 4, width: 22, height: 22, borderRadius: '50%', background: 'var(--btn)', color: 'var(--blanc)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Check size={14} aria-hidden="true" /></span>;
 
   if (!images.length) {
     return <small style={{ color: 'var(--texte-secondaire)' }}>Aucune image dans public/recompenses-activites/{dossier} pour l’instant : dépose un fichier dans ce dossier, il apparaîtra ici au prochain déploiement.</small>;

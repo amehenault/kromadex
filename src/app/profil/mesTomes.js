@@ -131,7 +131,7 @@ export default function MesTomes({ tomes }) {
     maxHeight: '90dvh',
     overflowY: 'auto',
     background: 'var(--fond-carte, #ffffff)',
-    color: 'var(--noir, #273136)',
+    color: 'var(--noir, #245B50)',
     border: '2px solid var(--couleur-secondaire, #4bbca1)',
     borderBottom: 0,
     borderRadius: 'var(--rayon-l, 16px) var(--rayon-l, 16px) 0 0',
@@ -145,8 +145,8 @@ export default function MesTomes({ tomes }) {
   const titrePanneau = {
     margin: 0,
     padding: '4px 0 12px',
-    borderBottom: '1px solid var(--bordure-carte, #bacdc1)',
-    color: 'var(--noir, #273136)',
+    borderBottom: '1px solid var(--bordure-carte, #B3EDE1)',
+    color: 'var(--noir, #245B50)',
     fontSize: '1.1rem',
     fontWeight: 700,
     lineHeight: 1.35,
@@ -286,7 +286,7 @@ export default function MesTomes({ tomes }) {
                   alignItems: 'center',
                   justifyContent: 'center',
                   cursor: 'pointer',
-                  color: '#1a202c',
+                  color: 'var(--noir)',
                 }}
               >
                 <MoreHorizontal size={20} aria-hidden="true" />
@@ -351,7 +351,7 @@ export default function MesTomes({ tomes }) {
               style={{
                 ...ligneMenu,
                 background: 'var(--danger, #9c033b)',
-                color: '#ffffff',
+                color: 'var(--blanc)',
               }}
               onClick={() => retirer(menu)}
             >

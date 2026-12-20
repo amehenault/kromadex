@@ -247,7 +247,7 @@ export default function Palettes() {
 
       {onglet === 'mes' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <button type="button" className="btn btn-corail" onClick={() => { setErreurCreation(''); setCreation({ nom: '', couleurs: ['#F4C7C3', '#B5D8CC', '#F9E2AE'], packs: [], ambiance: '', fete: '' }); }}
+          <button type="button" className="btn btn-corail" onClick={() => { setErreurCreation(''); setCreation({ nom: '', couleurs: ['#FBBDD1', '#B3EDE1', '#FDE89E'], packs: [], ambiance: '', fete: '' }); }}
             style={{ minHeight: '48px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
             <Plus size={18} aria-hidden="true" /> Créer ma palette
           </button>
@@ -349,7 +349,7 @@ export default function Palettes() {
                 <Codes codes={codesCreation} nomsPacks={nomsDe(creation.packs)} />
               </>
             )}
-            {erreurCreation && <p style={{ margin: 0, color: 'var(--danger, #b3261e)', fontWeight: 700 }}><TexteErreur texte={erreurCreation} /></p>}
+            {erreurCreation && <p style={{ margin: 0, color: 'var(--danger, #9C033B)', fontWeight: 700 }}><TexteErreur texte={erreurCreation} /></p>}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
               <button type="button" className="btn" style={{ ...petit, justifyContent: 'center' }} onClick={() => enregistrerCreation(false)}>
                 <Save size={16} aria-hidden="true" /> Enregistrer

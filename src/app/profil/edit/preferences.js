@@ -73,7 +73,7 @@ export default function Preferences() {
       ? '2px solid var(--btn)'
       : '1px solid var(--bordure-carte)',
     background: actif ? 'var(--btn)' : 'var(--carte)',
-    color: actif ? '#ffffff' : 'var(--texte-principal)',
+    color: actif ? 'var(--blanc)' : 'var(--texte-principal)',
     fontWeight: actif ? 'bold' : 'normal',
   });
 

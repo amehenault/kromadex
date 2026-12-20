@@ -99,7 +99,7 @@ export default function Bingo({ bingo }) {
                   background: a.background || 'var(--fond-carte)',
                 }}>
                 <span style={a.rectangle ? { background: a.rectangle, padding: '3px 6px', borderRadius: 'var(--rayon-s)' } : undefined}>{tache}</span>
-                {e && (() => { const { Icone } = ETAT[e]; return <Icone size={18} aria-hidden="true" style={{ position: 'absolute', top: 4, right: 4, color: '#ffffff', filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.7))' }} />; })()}
+                {e && (() => { const { Icone } = ETAT[e]; return <Icone size={18} aria-hidden="true" style={{ position: 'absolute', top: 4, right: 4, color: 'var(--blanc)', filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.7))' }} />; })()}
               </button>
               <button type="button" onClick={() => setConditions(i)} aria-label={`Voir les conditions : ${tache}`}
                 style={{

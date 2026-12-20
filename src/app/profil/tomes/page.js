@@ -120,7 +120,7 @@ export default function CatalogueTomesPage() {
     fontSize: '0.85rem',
     border: actif ? '2px solid var(--btn)' : '1px solid var(--bordure-carte)',
     background: actif ? 'var(--btn)' : 'var(--carte)',
-    color: actif ? '#ffffff' : 'var(--texte-principal)',
+    color: actif ? 'var(--blanc)' : 'var(--texte-principal)',
     fontWeight: actif ? 'bold' : 'normal',
     cursor: 'pointer',
     whiteSpace: 'nowrap',
@@ -213,7 +213,7 @@ export default function CatalogueTomesPage() {
                 {possede && (
                   <span style={{
                     position: 'absolute', top: '6px', right: '6px', width: '22px', height: '22px', borderRadius: '50%',
-                    background: 'var(--btn)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center'
+                    background: 'var(--btn)', color: 'var(--blanc)', display: 'flex', alignItems: 'center', justifyContent: 'center'
                   }}>
                     <Check size={14} />
                   </span>
@@ -247,8 +247,8 @@ export default function CatalogueTomesPage() {
                 {!possede && (
                   <button type="button" onClick={() => basculerSouhait(Number(t.id))} className="btn alt"
                     aria-label={souhaits.has(Number(t.id)) ? `Retirer ${t.nom} de ma liste de souhaits` : `Je veux ${t.nom}`} aria-pressed={souhaits.has(Number(t.id))}
-                    style={{ flex: '0 0 auto', minWidth: '44px', minHeight: '44px', padding: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: souhaits.has(Number(t.id)) ? '#e0457b' : 'var(--texte-secondaire)' }}>
-                    <Heart size={18} fill={souhaits.has(Number(t.id)) ? '#e0457b' : 'none'} aria-hidden="true" />
+                    style={{ flex: '0 0 auto', minWidth: '44px', minHeight: '44px', padding: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: souhaits.has(Number(t.id)) ? '#F67FA3' : 'var(--texte-secondaire)' }}>
+                    <Heart size={18} fill={souhaits.has(Number(t.id)) ? '#F67FA3' : 'none'} aria-hidden="true" />
                   </button>
                 )}
               </div>

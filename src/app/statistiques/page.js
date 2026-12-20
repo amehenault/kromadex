@@ -204,7 +204,7 @@ export default async function StatistiquesPage() {
               <span key={iso} title={fait ? 'Journée coloriée' : undefined} style={{
                 aspectRatio: '1 / 1', borderRadius: 'var(--rayon-s)', display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontSize: '0.75rem', fontWeight: iso === aujourdhui ? 800 : 400,
-                background: fait ? 'var(--btn)' : 'var(--fond-carte)', color: fait ? '#ffffff' : 'var(--texte-secondaire)',
+                background: fait ? 'var(--btn)' : 'var(--fond-carte)', color: fait ? 'var(--blanc)' : 'var(--texte-secondaire)',
                 border: iso === aujourdhui ? '2px solid var(--texte-principal)' : '1px solid var(--bordure-carte)',
               }}>{i + 1}</span>
             );

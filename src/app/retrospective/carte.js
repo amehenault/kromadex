@@ -48,7 +48,7 @@ export default function CarteRetrospective({ donnees: d, nom }) {
       <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 'var(--espace-3)' }}>
         <div ref={carte} style={{
           width: '100%', maxWidth: '360px', aspectRatio: '4 / 5', boxSizing: 'border-box', padding: '24px 20px', borderRadius: '20px',
-          background: 'linear-gradient(160deg, #ffa17a 0%, #ffc6a8 45%, #4bbca1 100%)', color: '#1d1d1d',
+          background: 'linear-gradient(160deg, #ffa17a 0%, #FDC3A4 45%, #4bbca1 100%)', color: 'var(--noir)',
           display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '12px', overflow: 'hidden',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>

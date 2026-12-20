@@ -333,8 +333,8 @@ export default function CollectionCrayonsPage() {
               flexDirection: 'column',
               alignItems: 'center',
               padding: '10px 6px',
-              background: '#ffffff',
-              border: idsRacheter.has(Number(c.id)) ? '2px solid var(--couleur-principale)' : '1px solid #e2e8f0',
+              background: 'var(--blanc)',
+              border: idsRacheter.has(Number(c.id)) ? '2px solid var(--couleur-principale)' : '1px solid var(--bordure)',
               borderRadius: 'var(--rayon-s)',
               textAlign: 'center',
               font: 'inherit',
@@ -355,7 +355,7 @@ export default function CollectionCrayonsPage() {
               boxShadow: '0 2px 4px rgba(0,0,0,0.12)'
             }} />
 
-            <b style={{ fontSize: '0.95rem', color: '#1a202c', letterSpacing: '0.5px' }}>
+            <b style={{ fontSize: '0.95rem', color: 'var(--noir)', letterSpacing: '0.5px' }}>
               {c.color_code}
             </b>
           </button>
@@ -541,7 +541,7 @@ export default function CollectionCrayonsPage() {
                                 minHeight: '44px', padding: '8px 10px', fontSize: '0.9rem', borderRadius: '8px',
                                 border: possede ? '2px solid var(--btn)' : '1px solid var(--bordure-carte)',
                                 background: possede ? 'var(--btn)' : 'var(--carte)',
-                                color: possede ? '#ffffff' : 'var(--texte-principal)',
+                                color: possede ? 'var(--blanc)' : 'var(--texte-principal)',
                                 fontWeight: possede ? 'bold' : 'normal', cursor: 'pointer',
                                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', textAlign: 'center',
                                 flex: 1, minWidth: 0
@@ -554,8 +554,8 @@ export default function CollectionCrayonsPage() {
                                 aria-label={voulu ? `Retirer ${b.range_name} de ma liste de souhaits` : `Je veux ${b.range_name}`} aria-pressed={voulu}
                                 style={{ flex: '0 0 auto', minWidth: '44px', minHeight: '44px', borderRadius: '8px', cursor: 'pointer',
                                   border: '1px solid var(--bordure-carte)', background: 'var(--carte)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                                  color: voulu ? '#e0457b' : 'var(--texte-secondaire)' }}>
-                                <Heart size={18} fill={voulu ? '#e0457b' : 'none'} aria-hidden="true" />
+                                  color: voulu ? '#F67FA3' : 'var(--texte-secondaire)' }}>
+                                <Heart size={18} fill={voulu ? '#F67FA3' : 'none'} aria-hidden="true" />
                               </button>
                             )}
                             </div>

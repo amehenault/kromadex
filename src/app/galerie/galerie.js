@@ -31,7 +31,7 @@ export default function Galerie({ tome, couverture, type, total, pageInitiale })
   const puce = (actif) => ({
     position: 'relative', minHeight: '44px', minWidth: 0, borderRadius: 'var(--rayon-m)', fontWeight: 800, cursor: 'pointer',
     border: actif ? '2px solid var(--btn)' : '1px solid var(--bordure-carte)', background: actif ? 'var(--btn)' : 'var(--fond-carte)',
-    color: actif ? '#ffffff' : 'var(--texte-principal)',
+    color: actif ? 'var(--blanc)' : 'var(--texte-principal)',
   });
 
   return (
@@ -79,7 +79,7 @@ export default function Galerie({ tome, couverture, type, total, pageInitiale })
             style={{ all: 'unset', cursor: 'pointer', minWidth: 0, background: 'var(--fond-carte)', border: '1px solid var(--bordure-carte)', borderRadius: 'var(--rayon-m)', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
             <span style={{ position: 'relative', display: 'block', aspectRatio: '1 / 1', background: 'var(--carte)' }}>
               <img src={imagePage(f)} alt={f.title || ''} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              {f.page_no && <small style={{ position: 'absolute', left: 4, bottom: 4, background: 'rgba(255,255,255,0.88)', color: '#1d1d1d', borderRadius: 'var(--rayon-s)', padding: '0 5px', fontWeight: 700 }}>p. {f.page_no}</small>}
+              {f.page_no && <small style={{ position: 'absolute', left: 4, bottom: 4, background: 'rgba(255,255,255,0.88)', color: 'var(--noir)', borderRadius: 'var(--rayon-s)', padding: '0 5px', fontWeight: 700 }}>p. {f.page_no}</small>}
             </span>
             <span style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '6px 8px', minWidth: 0 }}>
               <Avatar x={f} taille={20} />

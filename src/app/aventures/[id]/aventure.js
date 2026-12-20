@@ -90,11 +90,11 @@ function Soumission({ a, etape, attaque, onFini, onFermer }) {
 
 // Couleur de chaque sorte de contrainte, avec la couleur du texte posé dessus.
 const COULEURS_CONTRAINTE = {
-  obligatoire: ['var(--couleur-principale)', '#1d1d1d'],
-  secondaire: ['var(--btn)', '#ffffff'],
-  facile: ['var(--btn)', '#ffffff'],
-  intermediaire: ['#f2b233', '#1d1d1d'],
-  difficile: ['var(--danger)', '#ffffff'],
+  obligatoire: ['var(--couleur-principale)', 'var(--noir)'],
+  secondaire: ['var(--btn)', 'var(--blanc)'],
+  facile: ['var(--btn)', 'var(--blanc)'],
+  intermediaire: ['#FDD871', 'var(--noir)'],
+  difficile: ['var(--danger)', 'var(--blanc)'],
 };
 
 export function Puce({ children, fond = 'var(--accent-doux)', texte = 'var(--texte-principal)' }) {
@@ -137,7 +137,7 @@ function EnTeteEtape({ numero, titre, dates, statut }) {
     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
       <span aria-hidden="true" style={{
         flex: '0 0 auto', width: 42, height: 42, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '1.05rem',
-        background: faite ? 'var(--btn)' : verrou ? 'var(--carte)' : 'var(--couleur-principale)', color: faite ? '#ffffff' : verrou ? 'var(--texte-secondaire)' : '#1d1d1d',
+        background: faite ? 'var(--btn)' : verrou ? 'var(--carte)' : 'var(--couleur-principale)', color: faite ? 'var(--blanc)' : verrou ? 'var(--texte-secondaire)' : 'var(--noir)',
       }}>
         {faite ? <Check size={20} /> : verrou ? <Lock size={18} /> : numero}
       </span>
@@ -145,7 +145,7 @@ function EnTeteEtape({ numero, titre, dates, statut }) {
         <b style={{ display: 'block', overflowWrap: 'anywhere' }}>{titre}</b>
         {dates && <small style={{ color: 'var(--texte-secondaire)' }}>{dates}</small>}
       </span>
-      <Puce fond={faite ? 'var(--btn)' : verrou ? 'var(--carte)' : 'var(--accent-doux)'} texte={faite ? '#ffffff' : 'var(--texte-principal)'}>
+      <Puce fond={faite ? 'var(--btn)' : verrou ? 'var(--carte)' : 'var(--accent-doux)'} texte={faite ? 'var(--blanc)' : 'var(--texte-principal)'}>
         {faite ? 'Accomplie' : verrou ? 'À venir' : 'À faire'}
       </Puce>
     </div>
@@ -231,7 +231,7 @@ export default function Aventure({ id, test: modeTest = false }) {
       {liste.map((s) => (
         <span key={s.page_id} style={{ position: 'relative', aspectRatio: '1 / 1', borderRadius: 'var(--rayon-s)', overflow: 'hidden', background: 'var(--carte)' }}>
           <img src={image(s)} alt="Mon coloriage" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-          {s.degats > 0 && <small style={{ position: 'absolute', left: 0, right: 0, bottom: 0, background: 'rgba(255,255,255,0.85)', color: '#1d1d1d', textAlign: 'center', fontWeight: 700 }}>{s.degats} pts</small>}
+          {s.degats > 0 && <small style={{ position: 'absolute', left: 0, right: 0, bottom: 0, background: 'rgba(255,255,255,0.85)', color: 'var(--noir)', textAlign: 'center', fontWeight: 700 }}>{s.degats} pts</small>}
         </span>
       ))}
     </div>
@@ -279,7 +279,7 @@ export default function Aventure({ id, test: modeTest = false }) {
         {!terminee && <TempsRestant fin={a.fin_instant} />}
         {(a.description || a.instructions) && (
           <div style={fondExpedition ? { backgroundImage: `url(${fondExpedition})`, backgroundSize: 'cover', backgroundPosition: 'center', borderRadius: 'var(--rayon-m)', padding: '14px' } : undefined}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', ...(fondExpedition ? { background: 'rgba(255,255,255,0.88)', color: '#1d1d1d', borderRadius: 'var(--rayon-m)', padding: '12px' } : {}) }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', ...(fondExpedition ? { background: 'rgba(255,255,255,0.88)', color: 'var(--noir)', borderRadius: 'var(--rayon-m)', padding: '12px' } : {}) }}>
               {a.description && (
                 <div style={{ padding: '10px 12px', borderRadius: 'var(--rayon-m)', background: fondExpedition ? 'transparent' : 'var(--accent-doux)' }}>
                   <button type="button" onClick={() => setHistoireOuverte(!histoireVisible)} aria-expanded={histoireVisible}

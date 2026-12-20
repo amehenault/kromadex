@@ -14,6 +14,7 @@ const jour = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('fr-CA', { day:
 export default function ListeAventures() {
   const acc = useAccord();
   const [donnees, setDonnees] = useState(null);
+  const [voirTerminees, setVoirTerminees] = useState(false);
 
   useEffect(() => {
     fetch('/api/aventures').then((r) => (r.ok ? r.json() : null)).then((d) => setDonnees(d || { aventures: [], parchemins: 0 }));
@@ -22,7 +23,10 @@ export default function ListeAventures() {
   }, []);
 
   if (!donnees) return <p>Chargement…</p>;
-  const { aventures, parchemins } = donnees;
+  const { parchemins } = donnees;
+  // Les aventures terminées sont cachées, sauf si on coche « Voir les aventures terminées ».
+  const nbTerminees = donnees.aventures.filter((a) => a.terminee).length;
+  const aventures = donnees.aventures.filter((a) => voirTerminees || !a.terminee);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -43,6 +47,12 @@ export default function ListeAventures() {
         <p style={{ color: 'var(--texte-secondaire)', margin: 0 }}>
           Aucune aventure en cours. Les expéditions arrivent à chaque fête, les épopées à chaque saison et la prophétie une fois par année.
         </p>
+      )}
+      {nbTerminees > 0 && (
+        <label style={{ display: 'flex', alignItems: 'center', gap: '10px', minHeight: '44px', fontWeight: 700, cursor: 'pointer' }}>
+          <input type="checkbox" checked={voirTerminees} onChange={(e) => setVoirTerminees(e.target.checked)} style={{ width: '22px', height: '22px', margin: 0, flex: '0 0 auto' }} />
+          Voir les aventures terminées ({nbTerminees})
+        </label>
       )}
       {aventures.map((a) => {
         const Icone = ICONES[a.genre];

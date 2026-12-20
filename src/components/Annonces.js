@@ -6,6 +6,8 @@ import { TempsRestant } from '@/components/Fuseau';
 import { NOMS_AVENTURES } from '@/lib/activites';
 
 const ICONES_AVENTURES = { expedition: Compass, epopee: Shield, prophetie: Sparkles };
+// Une couleur par sorte d'annonce : la carte pâle, l'étiquette et le bouton en couleur pleine.
+const TEINTES_AVENTURES = { expedition: 'teinte-expedition', epopee: 'teinte-epopee', prophetie: 'teinte-prophetie' };
 
 const json = (url) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 const poster = (url, corps) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) });
@@ -33,7 +35,7 @@ export default function Annonces() {
   if (!aventures.length && !missives.length && !avertissements.length && !reponses && !invitations) return null;
 
   const carte = {
-    background: 'var(--fond-carte)', border: '1px solid var(--bordure-carte)', borderRadius: 'var(--rayon-m)',
+    background: 'var(--teinte-pale, var(--fond-carte))', border: 'none', borderRadius: 'var(--rayon-m)',
     padding: '10px 12px', display: 'flex', gap: '10px', alignItems: 'flex-start', minWidth: 0,
   };
   const fermer = {
@@ -44,7 +46,7 @@ export default function Annonces() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: 'var(--espace-3)' }}>
       {avertissements.length > 0 && (
-        <div style={{ ...carte, border: '2px solid var(--danger)' }}>
+        <div className="teinte-alerte" style={carte}>
           <AlertTriangle size={20} style={{ flex: '0 0 auto', color: 'var(--danger)', marginTop: '2px' }} />
           <div style={{ flex: 1, minWidth: 0 }}>
             <b style={{ display: 'block' }}>Avertissement de la modération</b>
@@ -57,14 +59,14 @@ export default function Annonces() {
         </div>
       )}
       {invitations > 0 && (
-        <Link href="/combats" style={{ ...carte, textDecoration: 'none', color: 'inherit', border: '2px solid var(--btn)' }}>
-          <Swords size={20} aria-hidden="true" style={{ flex: '0 0 auto', color: 'var(--btn)', marginTop: '2px' }} />
+        <Link href="/combats" className="teinte-combats" style={{ ...carte, textDecoration: 'none', color: 'inherit' }}>
+          <Swords size={20} aria-hidden="true" style={{ flex: '0 0 auto', marginTop: '2px' }} />
           <b>{invitations > 1 ? `${invitations} invitations` : 'Une invitation'} à un combat</b>
         </Link>
       )}
       {reponses > 0 && (
-        <Link href="/aide" style={{ ...carte, textDecoration: 'none', color: 'inherit', border: '2px solid var(--btn)' }}>
-          <MessageCircle size={20} style={{ flex: '0 0 auto', color: 'var(--btn)', marginTop: '2px' }} />
+        <Link href="/aide" className="teinte-aide" style={{ ...carte, textDecoration: 'none', color: 'inherit' }}>
+          <MessageCircle size={20} style={{ flex: '0 0 auto', marginTop: '2px' }} />
           <b>{reponses > 1 ? `${reponses} nouvelles réponses` : 'Nouvelle réponse'} à tes demandes d'aide</b>
         </Link>
       )}
@@ -72,26 +74,29 @@ export default function Annonces() {
         const Icone = ICONES_AVENTURES[a.genre] || Compass;
         const type = NOMS_AVENTURES[a.genre]?.singulier || 'aventure';
         return (
-          <Link key={a.id} href="/aventures" style={{ ...carte, textDecoration: 'none', color: 'inherit', border: '2px solid var(--btn)' }}>
-            <Icone size={20} aria-hidden="true" style={{ flex: '0 0 auto', color: 'var(--btn)', marginTop: '2px' }} />
+          <Link key={a.id} href="/aventures" className={TEINTES_AVENTURES[a.genre] || 'teinte-epopee'} style={{ ...carte, textDecoration: 'none', color: 'inherit' }}>
+            <Icone size={20} aria-hidden="true" style={{ flex: '0 0 auto', marginTop: '2px' }} />
             <div style={{ minWidth: 0 }}>
-              <small style={{ textTransform: 'uppercase', fontWeight: 700, color: 'var(--texte-secondaire)' }}>{type} · {a.titre}</small>
+              <span style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '4px 8px', marginBottom: '4px' }}>
+                <small className="etiquette-teinte">{type}</small>
+                <small style={{ fontWeight: 700, overflowWrap: 'anywhere' }}>{a.titre}</small>
+              </span>
               <b style={{ display: 'block' }}>Une nouvelle aventure est disponible ! Vas-tu y participer pour gagner des XP et une récompense spéciale ?</b>
               <TempsRestant fin={a.fin_instant} style={{ display: 'flex', margin: '4px 0' }} />
-              <small style={{ color: 'var(--btn)', fontWeight: 700 }}>{a.inscrit ? 'Tu participes · voir l’aventure' : 'Voir l’aventure'}</small>
+              <span className="bouton-teinte">{a.inscrit ? 'Tu participes · voir l’aventure' : 'Voir l’aventure'}</span>
             </div>
           </Link>
         );
       })}
       {missives.length > 0 && (
-        <Link href={`/missives#missive-${missives[0].id}`} style={{ ...carte, textDecoration: 'none', color: 'inherit', border: '2px solid var(--btn)' }}>
-          <Mail size={20} style={{ flex: '0 0 auto', color: 'var(--btn)', marginTop: '2px' }} />
+        <Link href={`/missives#missive-${missives[0].id}`} className="parchemin" style={{ ...carte, background: undefined, textDecoration: 'none', color: 'inherit' }}>
+          <Mail size={20} style={{ flex: '0 0 auto', marginTop: '2px' }} />
           <div style={{ minWidth: 0 }}>
             <b style={{ display: 'block' }}>
               {missives.length > 1 ? `${missives.length} missives non lues` : 'Nouvelle missive'}
             </b>
             <small style={{ display: 'block', overflowWrap: 'anywhere' }}>{missives[0].titre}</small>
-            <small style={{ color: 'var(--btn)', fontWeight: 700 }}>Lire dans Missives</small>
+            <span className="bouton-teinte" style={{ '--teinte': '#FFA17A' }}>Lire dans Missives</span>
           </div>
         </Link>
       )}

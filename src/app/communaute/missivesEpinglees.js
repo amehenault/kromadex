@@ -46,21 +46,18 @@ export default function MissivesEpinglees({ monId, seulementEpinglees, vide, ges
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: seulementEpinglees ? 'var(--espace-3)' : 0 }}>
       {missives.map((m) => (
-        <div key={m.id} id={`missive-${m.id}`} style={{
-          background: 'var(--fond-carte)', borderRadius: 'var(--rayon-m)', padding: '10px 12px', minWidth: 0,
-          border: m.lue ? '1px solid var(--bordure-carte)' : '2px solid var(--btn)',
-        }}>
+        <div key={m.id} id={`missive-${m.id}`} className="parchemin" style={{ minWidth: 0 }}>
           <button type="button" onClick={() => ouvrir(m)}
             style={{ all: 'unset', cursor: 'pointer', display: 'flex', gap: '8px', alignItems: 'flex-start', width: '100%' }}>
             {m.epinglee
-              ? <Pin size={18} aria-label="Épinglée" style={{ flex: '0 0 auto', color: 'var(--btn)', marginTop: '2px' }} />
+              ? <Pin size={18} aria-label="Épinglée" style={{ flex: '0 0 auto', marginTop: '2px' }} />
               : <Mail size={18} aria-hidden="true" style={{ flex: '0 0 auto', color: 'var(--texte-secondaire)', marginTop: '2px' }} />}
             <span style={{ flex: 1, minWidth: 0 }}>
               <span style={{ display: 'flex', justifyContent: 'space-between', gap: '8px' }}>
                 <small style={{ color: 'var(--texte-secondaire)' }}>{date(m.cree_le)}</small>
                 <small style={{
                   fontWeight: 700, padding: '0 8px', borderRadius: '999px',
-                  background: m.lue ? 'transparent' : 'var(--btn)', color: m.lue ? 'var(--texte-secondaire)' : 'var(--blanc)',
+                  background: m.lue ? 'transparent' : '#FFA17A', color: m.lue ? 'var(--texte-secondaire)' : 'var(--noir)',
                 }}>{m.lue ? 'Lue' : 'Non lue'}</small>
               </span>
               <b style={{ display: 'block', overflowWrap: 'anywhere' }}>{m.titre}</b>
@@ -70,7 +67,7 @@ export default function MissivesEpinglees({ monId, seulementEpinglees, vide, ges
                   ...(ouverte === m.id ? {} : { WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }),
                 }}>{m.contenu}</span>
               )}
-              {!m.lue && <small style={{ display: 'block', marginTop: '4px', color: 'var(--btn)', fontWeight: 700 }}>Touche pour lire</small>}
+              {!m.lue && <small style={{ display: 'block', marginTop: '4px', fontWeight: 700, fontStyle: 'italic' }}>Touche pour dérouler</small>}
             </span>
           </button>
 

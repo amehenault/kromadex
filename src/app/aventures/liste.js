@@ -7,6 +7,7 @@ import { TempsRestant } from '@/components/Fuseau';
 import { FETES, NOMS_AVENTURES } from '@/lib/activites';
 
 const ICONES = { expedition: Compass, epopee: Shield, prophetie: Sparkles };
+const TEINTES = { expedition: 'teinte-expedition', epopee: 'teinte-epopee', prophetie: 'teinte-prophetie' };
 const jour = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('fr-CA', { day: 'numeric', month: 'long' });
 
 export default function ListeAventures() {
@@ -46,18 +47,18 @@ export default function ListeAventures() {
         const Icone = ICONES[a.genre];
         const fete = FETES.find((f) => f.valeur === a.fete);
         return (
-          <Link key={a.id} href={`/aventures/${a.id}`} className="carte"
+          <Link key={a.id} href={`/aventures/${a.id}`} className={`carte ${TEINTES[a.genre] || ''}`}
             style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'inherit', textDecoration: 'none', opacity: a.terminee ? 0.7 : 1 }}>
-            <span style={{ width: 44, height: 44, flex: '0 0 auto', borderRadius: '50%', background: 'var(--carte)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: 'var(--btn)' }}>
+            <span style={{ width: 44, height: 44, flex: '0 0 auto', borderRadius: '50%', background: 'var(--teinte)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: 'var(--noir)' }}>
               <Icone size={22} aria-hidden="true" />
             </span>
             <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '2px' }}>
-              <small style={{ textTransform: 'uppercase', fontWeight: 700, color: 'var(--btn)' }}>{NOMS_AVENTURES[a.genre].singulier}{fete ? ` · ${fete.nom}` : ''}</small>
+              <small><span className="etiquette-teinte">{NOMS_AVENTURES[a.genre].singulier}</span>{fete ? <b style={{ marginLeft: '6px' }}>{fete.nom}</b> : null}</small>
               <b style={{ overflowWrap: 'anywhere' }}>{a.titre}</b>
               <small style={{ color: 'var(--texte-secondaire)' }}>Du {jour(a.debut)} au {jour(a.fin)}{a.terminee ? ' · terminée' : ''}</small>
               {!a.terminee && <TempsRestant fin={a.fin_instant} />}
               {(a.mes_soumissions > 0 || a.inscrit) && (
-                <small style={{ display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 700, color: 'var(--btn)' }}>
+                <small style={{ display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 700 }}>
                   <Check size={14} aria-hidden="true" /> {a.mes_soumissions ? `${a.mes_soumissions} coloriage${a.mes_soumissions > 1 ? 's' : ''} soumis` : acc('Inscrite', 'Inscrit')}
                 </small>
               )}

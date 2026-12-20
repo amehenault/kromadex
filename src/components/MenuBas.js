@@ -19,12 +19,12 @@ export default function MenuBas({ avatar }) {
   }, [chemin]);
 
   return (
-    <nav className="menu-bas" aria-label="Navigation principale">
+    <nav className="menu-bas garde-contour" aria-label="Navigation principale">
       <Link href="/" aria-label="Épreuves" aria-current={surDefis ? 'page' : undefined}
         className={`menu-bas-lien${surDefis ? ' actif' : ''}`}>
         <Trophy size={28} aria-hidden="true" />
       </Link>
-      <Link href="/pages/new" className="menu-bas-plus" aria-label="Ajouter un coloriage">
+      <Link href="/pages/new" className="menu-bas-plus garde-contour" aria-label="Ajouter un coloriage">
         <Plus size={32} aria-hidden="true" />
       </Link>
       <Link href="/profil" aria-label={aLire ? 'Profil, contenu à lire' : 'Profil'} aria-current={surProfil ? 'page' : undefined}

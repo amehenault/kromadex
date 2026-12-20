@@ -954,7 +954,7 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
 /* --- EFFET MÉTAL ---
    Les boutons pleins sont en couleur unie avec une texture de métal en transparence
    (image /fonds/metal.jpg en « overlay ») et un reflet clair en haut.
-   Couleurs : turquoise par défaut, framboise pour Verdicts à rendre, mauve pour Activités en cours,
+   Couleurs : turquoise par défaut, violet pour Verdicts à rendre (pas collé au framboise de Communauté), mauve pour Activités en cours,
    lime pour toute la grille d'Activités, la couleur de la section pour les boutons de section. */
 .btn:not(.alt), .grille-degrade > .btn[class*="teinte-"] {
   background-image: linear-gradient(180deg, rgb(247 243 234 / 0.35) 0%, rgb(247 243 234 / 0) 50%, rgb(11 31 42 / 0.12) 100%), url("/fonds/metal.jpg") !important;
@@ -963,7 +963,7 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
   background-blend-mode: soft-light, soft-light !important;
 }
 .btn:not(.alt):not(.btn-corail):not(.btn-encours):not(.danger):not([class*="teinte-"]) { background-color: var(--turquoise); }
-.btn.btn-corail { background-color: var(--framboise); color: var(--blanc); }
+.btn.btn-corail { background-color: var(--violet); color: var(--blanc); }
 .btn.btn-encours { background-color: var(--mauve); color: var(--blanc); }
 .btn[class*="teinte-"]:not(.alt) { background-color: var(--teinte); }
 .grille-degrade > .btn[class*="teinte-"] { background-color: var(--lime) !important; }

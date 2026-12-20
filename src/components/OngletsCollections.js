@@ -2,7 +2,6 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, BookOpen, Pencil, Heart, ArrowLeftRight } from 'lucide-react';
-import { ChessQueen as IconePersonnage } from 'lucide-react';
 import { VALEURS_TYPES, nomCollections, nomMesTomes } from '@/lib/typesColoriage';
 import Retour from '@/components/Retour';
 
@@ -17,7 +16,7 @@ export default function OngletsCollections({ actif, visibles: visiblesDonnes }) 
 
   const tomes = nomMesTomes(visibles);
   const onglet = (href, actifIci, contenu, petit) => (
-    <Link href={href} aria-current={actifIci ? 'page' : undefined} className={actifIci ? 'btn' : 'btn alt'} replace
+    <Link href={href} aria-current={actifIci ? 'page' : undefined} className={`${petit ? 'btn alt' : 'btn'}${actifIci ? ' contour-actif' : ''}`} replace
       style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', minHeight: petit ? '44px' : '48px', minWidth: 0,
         fontWeight: 700, fontSize: petit ? '0.85rem' : '0.95rem', textAlign: 'center', padding: '6px 8px' }}>
       {contenu}
@@ -36,14 +35,10 @@ export default function OngletsCollections({ actif, visibles: visiblesDonnes }) 
         {onglet('/profil/collection', actif === 'crayons', <><Pencil size={18} aria-hidden="true" /> Crayons</>)}
         {onglet('/profil/progression', actif !== 'crayons', <><BookOpen size={18} aria-hidden="true" /> {tomes}</>)}
       </nav>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '6px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '6px' }}>
         <Link href="/profil/souhaits" className="btn alt"
           style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', minHeight: '44px', fontWeight: 700, fontSize: '0.9rem', minWidth: 0, textAlign: 'center' }}>
           <Heart size={18} aria-hidden="true" style={{ flex: '0 0 auto' }} /> Ma liste de souhaits
-        </Link>
-        <Link href="/profil/personnages" className="btn alt"
-          style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', minHeight: '44px', fontWeight: 700, fontSize: '0.9rem', minWidth: 0, textAlign: 'center' }}>
-          <IconePersonnage size={18} aria-hidden="true" style={{ flex: '0 0 auto' }} /> Personnages
         </Link>
       </div>
       {actif === 'crayons' && (

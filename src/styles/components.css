@@ -980,7 +980,7 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
   background: conic-gradient(from var(--angle-contour), transparent 0deg, transparent 250deg, rgb(247 243 234 / 0.95) 300deg, transparent 350deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation: scintille-contour 2.4s linear infinite;
+  animation: scintille-contour 5s linear infinite;
 }
 @keyframes scintille-contour { to { --angle-contour: 360deg; } }
 
@@ -1002,10 +1002,10 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
   content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
   background: linear-gradient(110deg, transparent 30%, rgb(247 243 234 / 0.55) 48%, rgb(247 243 234 / 0.15) 54%, transparent 68%);
   transform: translateX(-110%);
-  animation: reflet-metal 4s ease-in-out infinite;
+  animation: reflet-metal 8s ease-in-out infinite;
 }
-.btn.btn-encours::after, .profil-acces > .profil-acces-plein::after { animation-delay: 0.6s; }
-.profil-acces > .profil-acces-long::after { animation-delay: 1.2s; }
+.btn.btn-encours::after, .profil-acces > .profil-acces-plein::after { animation-delay: 1.2s; }
+.profil-acces > .profil-acces-long::after { animation-delay: 2.4s; }
 @keyframes reflet-metal { 0% { transform: translateX(-110%); } 45%, 100% { transform: translateX(110%); } }
 
 /* --- DÉS : deux dés qui se brassent, échangent leur place (mélange), puis retombent --- */

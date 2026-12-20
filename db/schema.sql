@@ -823,3 +823,5 @@ create index if not exists personnage_signalements_a_traiter on personnage_signa
 alter table personnages alter column user_id drop not null;
 alter table personnages drop constraint if exists personnages_user_id_fkey;
 alter table personnages add constraint personnages_user_id_fkey foreign key (user_id) references users(id) on delete set null;
+alter table roue_tirages add column if not exists prolongations int not null default 0
+;

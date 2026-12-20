@@ -55,7 +55,7 @@ export default function Defis({ monId, integre }) {
   }
 
   const ONGLETS = [['mois', 'Épreuves', Trophy], ['groupe', 'Épreuves de groupe', Users], ['bingos', 'Bingos', Grid3x3], ['aventures', 'Aventures', Compass], ['combats', 'Combats', Swords], ['roue', 'Roue du Destin', Dices, '/roue']];
-  // Tout ce qui est dans Activités a la même couleur (violet), sauf Verdicts à rendre et Activités en cours.
+  // Tout ce qui est dans Activités a la même couleur (lime), sauf Verdicts à rendre et Activités en cours.
   const TEINTE = { mois: 'teinte-activites', groupe: 'teinte-activites', bingos: 'teinte-activites', aventures: 'teinte-activites', combats: 'teinte-activites', roue: 'teinte-activites' };
   const pastilleDe = (cle) => (SORTE_DE[cle] && nonVues[SORTE_DE[cle]] > 0);
   const totalNonVues = nonVues.epreuves + nonVues.bingos + nonVues.aventures;

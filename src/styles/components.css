@@ -888,7 +888,7 @@ html { -webkit-tap-highlight-color: transparent; }
 /* --- TEINTES PAR SECTION (palette Kromadex) --- */
 /* Les couleurs viennent de la partie 3 de root.css (COULEUR DE CHAQUE SECTION). */
 .teinte-communaute { --teinte: var(--section-communaute); --teinte-clair: var(--section-communaute-clair); --teinte-pale: var(--section-communaute-pale); }
-.teinte-activites, .teinte-aventures, .teinte-combats { --teinte-texte: var(--blanc); --teinte-clair-texte: var(--blanc); --teinte: var(--section-activites); --teinte-clair: var(--section-activites-clair); --teinte-pale: var(--section-activites-pale); }
+.teinte-activites, .teinte-aventures, .teinte-combats { --teinte-texte: var(--noir); --teinte-clair-texte: var(--noir); --teinte: var(--section-activites); --teinte-clair: var(--section-activites-clair); --teinte-pale: var(--section-activites-pale); }
 .teinte-coloriages { --teinte: var(--section-coloriages); --teinte-clair: var(--section-coloriages-clair); --teinte-pale: var(--section-coloriages-pale); }
 .teinte-personnages { --teinte: var(--section-personnages); --teinte-clair: var(--section-personnages-clair); --teinte-pale: var(--section-personnages-pale); }
 .teinte-defis { --teinte-texte: var(--blanc); --teinte: var(--section-palettes); --teinte-clair: var(--section-palettes-clair); --teinte-pale: var(--section-palettes-pale); }
@@ -954,7 +954,7 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
 /* --- EFFET MÉTAL ---
    Les boutons pleins sont en couleur unie avec une texture de métal en transparence
    (image /fonds/metal.jpg en « overlay ») et un reflet clair en haut.
-   Couleurs : turquoise par défaut, framboise pour Verdicts à rendre, couleur d'Activités (violet) pour Activités en cours,
+   Couleurs : turquoise par défaut, framboise pour Verdicts à rendre et Activités en cours,
    la couleur d'Activités pour toute sa grille, la couleur de la section pour les boutons de section. */
 .btn:not(.alt), .grille-degrade > .btn[class*="teinte-"] {
   background-image: linear-gradient(180deg, rgb(247 243 234 / 0.35) 0%, rgb(247 243 234 / 0) 50%, rgb(11 31 42 / 0.12) 100%), var(--metal, url("/fonds/metal.jpg")) !important;
@@ -972,19 +972,19 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
 .btn:nth-child(5n) { --metal-pos: 5% 75%; }
 .btn:not(.alt):not(.btn-corail):not(.btn-encours):not(.danger):not([class*="teinte-"]) { background-color: var(--turquoise); }
 .btn.btn-corail { background-color: var(--framboise); color: var(--blanc); }
-.btn.btn-encours { background-color: var(--section-activites); color: var(--blanc); }
+.btn.btn-encours { background-color: var(--framboise); color: var(--blanc); }
 .btn[class*="teinte-"]:not(.alt) { background-color: var(--teinte); }
 /* Grosse case = ton plein, case moyenne (grilles) = ton clair, petite case (filtres) = ton pâle. */
 .grille-degrade > .btn[class*="teinte-"] { background-color: var(--teinte-clair) !important; color: var(--teinte-clair-texte, var(--noir)); }
 
 /* Tout ce qui s'affiche dans Activités (bingos, épreuves, combats…) est sur le ton pâle de la section. */
-.zone-activites { --fond-bloc: var(--section-activites-pale); --fond-carte: var(--section-activites-pale); --btn: var(--section-activites); --accent-primaire: var(--section-activites); --couleur-secondaire: var(--section-activites);
+.zone-activites { --fond-bloc: var(--section-activites-pale); --fond-carte: var(--section-activites-pale); --btn: var(--section-activites); --accent-primaire: var(--section-activites); --couleur-secondaire: var(--gris);
   --accent-doux: var(--section-activites-pale); --trait: var(--section-activites-clair);
   --btn-save: var(--section-activites); --btn-principal-fond: var(--section-activites); --btn-principal-clair: var(--section-activites-clair);
   --btn-principal-survol: var(--section-activites-clair); --btn-secondaire-fond: var(--section-activites-pale); --btn-secondaire-survol: var(--section-activites-clair); }
 /* Dans Activités, seuls Verdicts, En cours et la grille ont le métal : tous les autres boutons sont unis. */
 .zone-activites .btn:not(.btn-corail):not(.btn-encours):not(.grille-degrade > .btn) { background-image: none !important; }
-.zone-activites .btn:not(.aventure-coloree, .aventure-coloree *):not(.alt):not(.btn-corail):not(.btn-encours):not(.danger):not([class*="teinte-"]) { background-color: var(--section-activites); color: var(--blanc); }
+.zone-activites .btn:not(.aventure-coloree, .aventure-coloree *):not(.alt):not(.btn-corail):not(.btn-encours):not(.danger):not([class*="teinte-"]) { background-color: var(--section-activites); color: var(--noir); }
 /* Et tout ce qui s'affiche dans Communauté est sur le ton pâle de la section. */
 .zone-communaute { --fond-bloc: var(--section-communaute-pale); --fond-carte: var(--section-communaute-pale); }
 

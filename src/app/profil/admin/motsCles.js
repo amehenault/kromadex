@@ -68,10 +68,10 @@ export default function MotsCles() {
   return (
     <div className="carte" style={colonne}>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
-        <button type="button" className={filtre === 'signales' ? 'btn' : 'btn alt'} style={{ minHeight: '44px' }} onClick={() => setFiltre('signales')}>
+        <button type="button" className={`btn${filtre === 'signales' ? ' contour-actif' : ''}`} style={{ minHeight: '44px' }} onClick={() => setFiltre('signales')}>
           <Flag size={16} aria-hidden="true" /> Signalés ({mots.filter((m) => m.signalements > 0).length})
         </button>
-        <button type="button" className={filtre === 'tous' ? 'btn' : 'btn alt'} style={{ minHeight: '44px' }} onClick={() => setFiltre('tous')}>
+        <button type="button" className={`btn${filtre === 'tous' ? ' contour-actif' : ''}`} style={{ minHeight: '44px' }} onClick={() => setFiltre('tous')}>
           Tous ({mots.length})
         </button>
       </div>

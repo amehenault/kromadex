@@ -115,7 +115,7 @@ export default function Roue({ tomes }) {
   );
 
   const onglet = (cle, label, Icone) => (
-    <button type="button" onClick={() => { setMode(cle); setResultat(null); setMessage(''); }} className={mode === cle ? 'btn' : 'btn alt'}
+    <button type="button" onClick={() => { setMode(cle); setResultat(null); setMessage(''); }} className={`btn${mode === cle ? ' contour-actif' : ''}`}
       style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', minHeight: '48px', minWidth: 0 }}>
       <Icone size={18} aria-hidden="true" /> {label}
     </button>
@@ -143,7 +143,7 @@ export default function Roue({ tomes }) {
       {mode === 'libre' && typesPresents.length > 1 && (
         <div role="group" aria-label="Type de coloriage" style={{ display: 'grid', gridTemplateColumns: `repeat(${typesPresents.length + 1}, minmax(0, 1fr))`, gap: '6px', margin: '0 0 var(--espace-3)' }}>
           {[...typesPresents, { valeur: 'tous', label: 'Peu importe' }].map((t) => (
-            <button key={t.valeur} type="button" className={filtreLibre === t.valeur ? 'btn' : 'btn alt'} aria-pressed={filtreLibre === t.valeur}
+            <button key={t.valeur} type="button" className={`btn${filtreLibre === t.valeur ? ' contour-actif' : ''}`} aria-pressed={filtreLibre === t.valeur}
               onClick={() => { setTypeLibre(t.valeur); setResultat(null); setMessage(''); }}
               style={{ minHeight: '48px', fontSize: '0.88rem', minWidth: 0 }}>
               {t.label}
@@ -162,7 +162,7 @@ export default function Roue({ tomes }) {
           )}
           <div style={{ display: 'grid', gridTemplateColumns: `repeat(${typesPresents.length || 1}, minmax(0, 1fr))`, gap: '6px' }}>
             {typesPresents.map((t) => (
-              <button key={t.valeur} type="button" className={typeChoisi === t.valeur ? 'btn' : 'btn alt'} aria-pressed={typeChoisi === t.valeur}
+              <button key={t.valeur} type="button" className={`btn${typeChoisi === t.valeur ? ' contour-actif' : ''}`} aria-pressed={typeChoisi === t.valeur}
                 onClick={() => { setTypeChoisi((x) => (x === t.valeur ? '' : t.valeur)); setRecherche(''); }}
                 style={{ minHeight: '48px', fontSize: '0.88rem', minWidth: 0 }}>
                 {t.label}

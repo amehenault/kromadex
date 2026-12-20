@@ -59,7 +59,7 @@ export default function SignalerPersonnage({ personnage }) {
               <small style={{ color: 'var(--texte-secondaire)' }}>Qu’est-ce qui ne va pas avec « {personnage.nom} » ?</small>
               {[['double', 'Il est en double'], ['inapproprie', 'Il est inapproprié']].map(([v, l]) => (
                 <button key={v} type="button" role="radio" aria-checked={raison === v} onClick={() => setRaison(v)}
-                  className={raison === v ? 'btn' : 'btn alt'} style={{ justifyContent: 'flex-start', textAlign: 'left', minHeight: '44px', fontSize: '0.9rem' }}>
+                  className={`btn${raison === v ? ' contour-actif' : ''}`} style={{ justifyContent: 'flex-start', textAlign: 'left', minHeight: '44px', fontSize: '0.9rem' }}>
                   {l}
                 </button>
               ))}

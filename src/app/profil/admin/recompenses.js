@@ -55,7 +55,7 @@ export default function Recompenses() {
         <div role="group" aria-label="Taille d’affichage" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '6px' }}>
           {TAILLES.map((t) => (
             <button key={t.px} type="button" onClick={() => setTaille(t.px)} aria-pressed={taille === t.px}
-              className={taille === t.px ? 'btn' : 'btn alt'} style={{ minHeight: '44px', fontSize: '0.85rem', minWidth: 0 }}>
+              className={`btn${taille === t.px ? ' contour-actif' : ''}`} style={{ minHeight: '44px', fontSize: '0.85rem', minWidth: 0 }}>
               {t.label}
             </button>
           ))}

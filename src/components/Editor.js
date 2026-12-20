@@ -625,7 +625,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                           {typesProposes.map((t) => (
                             <button key={t.valeur} type="button" onClick={() => setTypeColo(t.valeur)}
-                              className={typeFinal === t.valeur ? 'btn uni contour-actif' : 'btn alt'}
+                              className={`btn${typeFinal === t.valeur ? ' contour-actif' : ''}`}
                               style={{ minHeight: '44px', borderRadius: '999px', fontSize: '0.85rem' }}>
                               {t.label}
                             </button>

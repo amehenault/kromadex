@@ -58,8 +58,8 @@ function Attribution({ membres, estAdmin, recharger }) {
       </p>
       <BarreRecherche valeur={recherche} onChange={setRecherche} />
       <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-        <button type="button" className={!nouveaux ? 'btn' : 'btn alt'} style={puceFiltre()} onClick={() => setNouveaux(false)}>Tous</button>
-        <button type="button" className={nouveaux ? 'btn' : 'btn alt'} style={puceFiltre()} onClick={() => setNouveaux(true)}>Nouveaux (7 derniers jours)</button>
+        <button type="button" className={`btn${!nouveaux ? ' contour-actif' : ''}`} style={puceFiltre()} onClick={() => setNouveaux(false)}>Tous</button>
+        <button type="button" className={`btn${nouveaux ? ' contour-actif' : ''}`} style={puceFiltre()} onClick={() => setNouveaux(true)}>Nouveaux (7 derniers jours)</button>
       </div>
       {message && <small>{message}</small>}
       {!recherche.trim() && !nouveaux && <small style={aide}>Écris un pseudo pour trouver un membre, ou affiche les nouveaux membres.</small>}
@@ -155,7 +155,7 @@ export default function Membres({ role }) {
     <div style={colonne}>
       <div role="tablist" aria-label="Postes" style={{ display: 'grid', gridTemplateColumns: `repeat(${VUES.length}, minmax(0, 1fr))`, gap: '6px' }}>
         {VUES.map(([cle, label, Icone]) => (
-          <button key={cle} type="button" role="tab" aria-selected={vue === cle} onClick={() => setVue(cle)} className={vue === cle ? 'btn' : 'btn alt'}
+          <button key={cle} type="button" role="tab" aria-selected={vue === cle} onClick={() => setVue(cle)} className={`btn${vue === cle ? ' contour-actif' : ''}`}
             style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '2px', minHeight: '54px', padding: '6px 4px', fontSize: '0.78rem', lineHeight: 1.2, minWidth: 0, overflowWrap: 'normal', wordBreak: 'normal' }}>
             <Icone size={18} aria-hidden="true" /> {label}
           </button>

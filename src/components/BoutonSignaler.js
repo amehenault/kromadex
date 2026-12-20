@@ -47,7 +47,7 @@ export default function BoutonSignaler({ genre, cible, petit = false, libelle })
               <small style={{ color: 'var(--texte-secondaire)' }}>Pourquoi ce contenu contrevient-il aux règles d’utilisation ?</small>
               {RAISONS_SIGNALEMENT.map((r) => (
                 <button key={r} type="button" role="radio" aria-checked={raison === r} onClick={() => setRaison(r)}
-                  className={raison === r ? 'btn' : 'btn alt'} style={{ justifyContent: 'flex-start', textAlign: 'left', minHeight: '44px', fontSize: '0.9rem' }}>
+                  className={`btn${raison === r ? ' contour-actif' : ''}`} style={{ justifyContent: 'flex-start', textAlign: 'left', minHeight: '44px', fontSize: '0.9rem' }}>
                   {r}
                 </button>
               ))}

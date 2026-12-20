@@ -28,7 +28,7 @@ export default function ChoixCadre({ cadres, cadre: cadreInitial, genre }) {
           const choisi = libre && cadre === c;
           return (
             <button key={c} type="button" onClick={() => libre && choisirCadre(c)} aria-pressed={choisi} aria-disabled={!libre}
-              className={choisi ? 'btn' : 'btn alt'}
+              className={`btn${choisi ? ' contour-actif' : ''}`}
               style={{ position: 'relative', flexDirection: 'column', justifyContent: 'flex-start', gap: '8px', padding: '16px 8px', minHeight: '120px', fontSize: '0.8rem', minWidth: 0, cursor: libre ? 'pointer' : 'default' }}>
               <span style={{ filter: libre ? 'none' : 'grayscale(1)', opacity: libre ? 1 : 0.45, display: 'inline-flex' }}>
                 <PhotoCadre cadre={c === 'aucun' ? null : c} taille={40}>

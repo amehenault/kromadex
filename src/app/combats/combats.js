@@ -196,7 +196,7 @@ export default function Combats({ inviter, integre }) {
         <Feuille titre="Lancer un combat" onFermer={() => setForm(null)}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
             {[['duel', 'Duel chromatique'], ['joute', 'Joute ouverte']].map(([g, l]) => (
-              <button key={g} type="button" className={form.genre === g ? 'btn' : 'btn alt'} onClick={() => setForm({
+              <button key={g} type="button" className={`btn${form.genre === g ? ' contour-actif' : ''}`} onClick={() => setForm({
                 ...form, genre: g,
                 ...(g === 'duel' && form.themeType === 'libre' ? { themeType: 'couleur' } : {}),
               })} style={{ minHeight: '48px', fontWeight: 700 }}>{l}</button>

@@ -145,12 +145,12 @@ export default function Palettes() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
       <b>Pack de crayons à utiliser</b>
       <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-        <button type="button" className={!valeur.length ? 'btn' : 'btn alt'} aria-pressed={!valeur.length} onClick={() => onChange([])}
+        <button type="button" className={`btn${!valeur.length ? ' contour-actif' : ''}`} aria-pressed={!valeur.length} onClick={() => onChange([])}
           style={{ minHeight: '44px', fontSize: '0.85rem', padding: '6px 10px' }}>Sans coffrets de crayons</button>
         {packs.map((p) => {
           const actif = valeur.includes(p.id);
           return (
-            <button key={p.id} type="button" className={actif ? 'btn' : 'btn alt'} aria-pressed={actif}
+            <button key={p.id} type="button" className={`btn${actif ? ' contour-actif' : ''}`} aria-pressed={actif}
               onClick={() => onChange(actif ? valeur.filter((x) => x !== p.id) : [...valeur, p.id])}
               style={{ minHeight: '44px', fontSize: '0.85rem', padding: '6px 10px', textAlign: 'left', overflowWrap: 'anywhere', maxWidth: '100%' }}>
               {nomPack(p)}
@@ -202,7 +202,7 @@ export default function Palettes() {
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '6px', marginBottom: 'var(--espace-3)' }}>
         {ONGLETS.map(([cle, label, Icone]) => (
-          <button key={cle} type="button" onClick={() => { setOnglet(cle); setMessage(''); }} className={onglet === cle ? 'btn' : 'btn alt'}
+          <button key={cle} type="button" onClick={() => { setOnglet(cle); setMessage(''); }} className={`btn${onglet === cle ? ' contour-actif' : ''}`}
             style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '2px', minHeight: '54px', padding: '6px 4px', fontSize: '0.82rem', minWidth: 0 }}>
             <Icone size={18} aria-hidden="true" /> {label}
           </button>

@@ -364,13 +364,13 @@ export default function EditeurPersonnage({ personnage, coloriages, mesColoriage
 
       <h3 style={{ margin: '4px 0 0' }}>Couleurs</h3>
       <div style={{ display: 'flex', gap: '8px' }}>
-        <button type="button" className={voirAutres ? 'btn' : 'btn alt'} aria-pressed={voirAutres} onClick={() => setVoirAutres((v) => !v)}
+        <button type="button" className={`btn${voirAutres ? ' contour-actif' : ''}`} aria-pressed={voirAutres} onClick={() => setVoirAutres((v) => !v)}
           style={{ flex: 1, minHeight: '44px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
           {voirAutres ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
           {voirAutres ? 'Cacher le code des autres' : 'Voir le code des autres utilisateurs'}
         </button>
         {voirAutres && (
-          <button type="button" className={filtres || mesCrayons ? 'btn' : 'btn alt'} aria-expanded={filtres} onClick={() => setFiltres((x) => !x)}
+          <button type="button" className={`btn${filtres || mesCrayons ? ' contour-actif' : ''}`} aria-expanded={filtres} onClick={() => setFiltres((x) => !x)}
             style={{ minHeight: '44px', display: 'inline-flex', alignItems: 'center', gap: '6px', flex: '0 0 auto', padding: '4px 12px' }}>
             <SlidersHorizontal size={16} aria-hidden="true" /> Filtre{mesCrayons ? ' (1)' : ''}
           </button>

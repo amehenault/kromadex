@@ -128,7 +128,7 @@ export default function Missives({ role, monId }) {
             <div role="radiogroup" aria-label="Nombre de réponses permises" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
               {[[false, 'Une seule réponse'], [true, 'Plusieurs réponses']].map(([v, l]) => (
                 <button key={l} type="button" role="radio" aria-checked={sondage.multiple === v} onClick={() => setSondage({ ...sondage, multiple: v })}
-                  className={sondage.multiple === v ? 'btn' : 'btn alt'} style={{ minHeight: '44px', fontSize: '0.85rem', minWidth: 0 }}>{l}</button>
+                  className={`btn${sondage.multiple === v ? ' contour-actif' : ''}`} style={{ minHeight: '44px', fontSize: '0.85rem', minWidth: 0 }}>{l}</button>
               ))}
             </div>
             <label style={champ}>Durée du sondage

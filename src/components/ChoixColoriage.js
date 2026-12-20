@@ -49,8 +49,8 @@ export default function ChoixColoriage({ titre = 'Choisis ton coloriage', type, 
       {aide && <small style={{ color: 'var(--texte-secondaire)' }}>{aide}</small>}
       {tomes && (
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
-          <button type="button" className={!tout ? 'btn' : 'btn alt'} style={{ minHeight: '44px' }} onClick={() => setTout(false)}>Par tome / livre</button>
-          <button type="button" className={tout ? 'btn' : 'btn alt'} style={{ minHeight: '44px' }} onClick={() => setTout(true)}>Tout mélangé</button>
+          <button type="button" className={`btn${!tout ? ' contour-actif' : ''}`} style={{ minHeight: '44px' }} onClick={() => setTout(false)}>Par tome / livre</button>
+          <button type="button" className={`btn${tout ? ' contour-actif' : ''}`} style={{ minHeight: '44px' }} onClick={() => setTout(true)}>Tout mélangé</button>
         </div>
       )}
       {!fiches && <p style={{ margin: 0 }}>Chargement…</p>}

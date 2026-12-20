@@ -69,7 +69,7 @@ export default function MesRecompenses({ recompenses, titre = 'Mes récompenses'
             {modifiable && (
               <button type="button" onClick={() => basculer(g)} aria-pressed={epingle}
                 aria-label={epingle ? `Retirer l’épingle : ${nomRecompense(g, g.nombre)}` : `Épingler : ${nomRecompense(g, g.nombre)}`}
-                className={epingle ? 'btn' : 'btn alt'}
+                className={`btn${epingle ? ' contour-actif' : ''}`}
                 style={{ minWidth: '44px', minHeight: '44px', padding: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto' }}>
                 {epingle ? <PinOff size={18} aria-hidden="true" /> : <Pin size={18} aria-hidden="true" />}
               </button>

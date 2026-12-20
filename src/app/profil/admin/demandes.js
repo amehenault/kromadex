@@ -38,7 +38,7 @@ export default function Demandes() {
         {GROUPES_DEMANDE.map((g, i) => {
           const aTraiter = duGroupe(g.cle).filter((d) => !estArchivee(d.statut)).length;
           return (
-            <button key={g.cle} type="button" className={groupe === g.cle ? 'btn' : 'btn alt'} onClick={() => setGroupe(g.cle)}
+            <button key={g.cle} type="button" className={`btn${groupe === g.cle ? ' contour-actif' : ''}`} onClick={() => setGroupe(g.cle)}
               style={{ ...bouton, overflowWrap: 'normal', gridColumn: i === GROUPES_DEMANDE.length - 1 && i % 2 === 0 ? '1 / -1' : undefined }}>
               {g.label}{aTraiter ? ` (${aTraiter})` : ''}
             </button>
@@ -46,10 +46,10 @@ export default function Demandes() {
         })}
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
-        <button type="button" className={!archives ? 'btn' : 'btn alt'} style={bouton} onClick={() => setArchives(false)}>
+        <button type="button" className={`btn${!archives ? ' contour-actif' : ''}`} style={bouton} onClick={() => setArchives(false)}>
           <Inbox size={16} aria-hidden="true" /> À traiter
         </button>
-        <button type="button" className={archives ? 'btn' : 'btn alt'} style={bouton} onClick={() => setArchives(true)}>
+        <button type="button" className={`btn${archives ? ' contour-actif' : ''}`} style={bouton} onClick={() => setArchives(true)}>
           <Archive size={16} aria-hidden="true" /> Archivées
         </button>
       </div>

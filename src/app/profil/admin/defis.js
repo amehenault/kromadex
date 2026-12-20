@@ -117,7 +117,7 @@ export default function Defis({ role, monId }) {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '8px' }}>
               {NUMEROS_SCEAUX.map((n) => (
                 <button key={n} type="button" onClick={() => setForm({ ...form, sceau: n })} aria-pressed={form.sceau === n}
-                  aria-label={`Sceau ${n}`} className={form.sceau === n ? 'btn' : 'btn alt'}
+                  aria-label={`Sceau ${n}`} className={`btn${form.sceau === n ? ' contour-actif' : ''}`}
                   style={{ flexDirection: 'column', gap: '4px', padding: '8px', minHeight: '88px', minWidth: 0 }}>
                   <img src={imageSceau(n)} alt="" style={{ width: '56px', height: '56px', objectFit: 'contain' }} />
                   <small style={{ fontSize: '0.75rem' }}>Sceau {n}</small>

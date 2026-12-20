@@ -58,7 +58,7 @@ export default function KromadexPlus({ membres: membresDonnes }) {
       <div role="group" aria-label="Filtres Kromadex+" style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
         {FILTRES.map(([cle, label]) => (
           <button key={cle} type="button" onClick={() => { setFiltre(cle); setMessage(''); if (cle !== 'offrir' && !form?.modification) setForm(null); }} aria-pressed={filtre === cle}
-            className={filtre === cle ? 'btn' : 'btn alt'} style={{ flex: '0 0 auto', minHeight: '44px', borderRadius: '999px', fontSize: '0.85rem', padding: '4px 14px' }}>
+            className={`btn${filtre === cle ? ' contour-actif' : ''}`} style={{ flex: '0 0 auto', minHeight: '44px', borderRadius: '999px', fontSize: '0.85rem', padding: '4px 14px' }}>
             {label}{cle === 'ont' ? ` (${ontPlus.length})` : cle === 'offerts' ? ` (${offerts.length})` : ''}
           </button>
         ))}

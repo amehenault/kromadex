@@ -155,7 +155,7 @@ export default function CatalogueTomesPage() {
             <button
               key={t.valeur}
               type="button"
-              className={type === t.valeur ? 'btn' : 'btn alt'}
+              className={`btn${type === t.valeur ? ' contour-actif' : ''}`}
               onClick={() => { setType(t.valeur); setCollection(''); }}
               style={{ fontSize: '0.9rem', padding: '10px 8px', justifyContent: 'center' }}
             >

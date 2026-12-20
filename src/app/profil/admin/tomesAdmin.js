@@ -41,7 +41,7 @@ export default function TomesAdmin() {
     {enAttente > 0 && <MiseAJour nb={enAttente} apres={charger} />}
     <div role="tablist" aria-label="Tomes et livres" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '6px' }}>
       {[['ajouter', 'Ajouter', Plus], ['pages', 'Nb de pages', Hash]].map(([cle, label, Icone]) => (
-        <button key={cle} type="button" role="tab" aria-selected={vue === cle} onClick={() => setVue(cle)} className={vue === cle ? 'btn' : 'btn alt'}
+        <button key={cle} type="button" role="tab" aria-selected={vue === cle} onClick={() => setVue(cle)} className={`btn${vue === cle ? ' contour-actif' : ''}`}
           style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', minHeight: '44px', padding: '6px 4px', fontSize: '0.85rem', minWidth: 0 }}>
           <Icone size={16} aria-hidden="true" /> {label}
         </button>
@@ -145,7 +145,7 @@ function AjoutTome({ apres }) {
   }
 
   const choix = (valeur, label) => (
-    <button type="button" className={type === valeur ? 'btn' : 'btn alt'} aria-pressed={type === valeur} onClick={() => setType(valeur)}
+    <button type="button" className={`btn${type === valeur ? ' contour-actif' : ''}`} aria-pressed={type === valeur} onClick={() => setType(valeur)}
       style={{ ...petitBtn, justifyContent: 'center', flex: 1 }}>{label}</button>
   );
 

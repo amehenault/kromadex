@@ -84,7 +84,7 @@ export default function EspaceAdmin({ role, monId }) {
           marginBottom: 'var(--espace-3)',
         }}>
           {onglets.map(({ cle, label, icone: Icone }) => (
-            <button key={cle} type="button" onClick={() => choisirOnglet(cle)} className={actif === cle ? 'btn' : 'btn alt'}
+            <button key={cle} type="button" onClick={() => choisirOnglet(cle)} className={`btn${actif === cle ? ' contour-actif' : ''}`}
               aria-label={aTraiter[cle] > 0 ? `${label}, ${aTraiter[cle]} à traiter` : undefined}
               style={{
                 position: 'relative',

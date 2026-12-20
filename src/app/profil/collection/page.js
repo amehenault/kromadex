@@ -258,7 +258,7 @@ export default function CollectionCrayonsPage() {
                   key={b.id}
                   type="button"
                   onClick={() => setSetActif(Number(b.id))}
-                  className={estActif ? 'btn contour-actif' : 'btn alt'}
+                  className={`btn${estActif ? ' contour-actif' : ''}`}
                   style={{
                     width: '100%',
                     justifyContent: 'flex-start',
@@ -454,7 +454,7 @@ export default function CollectionCrayonsPage() {
             <div style={{ display: 'flex', gap: 'var(--espace-2)', marginBottom: 'var(--espace-3)' }}>
               <button 
                 type="button" 
-                className={!modeCreationCustom ? 'btn' : 'btn alt'}
+                className={`btn${!modeCreationCustom ? ' contour-actif' : ''}`}
                 onClick={() => setModeCreationCustom(false)}
                 style={{ flex: 1, fontSize: '0.85rem' }}
               >
@@ -462,7 +462,7 @@ export default function CollectionCrayonsPage() {
               </button>
               <button 
                 type="button" 
-                className={modeCreationCustom ? 'btn' : 'btn alt'}
+                className={`btn${modeCreationCustom ? ' contour-actif' : ''}`}
                 onClick={() => setModeCreationCustom(true)}
                 style={{ flex: 1, fontSize: '0.85rem', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}
               >

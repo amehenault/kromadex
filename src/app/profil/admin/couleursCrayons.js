@@ -225,8 +225,8 @@ export default function CouleursCrayons() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
-        <button type="button" className={vue === 'recherche' ? 'btn' : 'btn alt'} onClick={() => setVue('recherche')} style={{ minHeight: '44px' }}>Rechercher</button>
-        <button type="button" className={vue === 'douteuses' ? 'btn' : 'btn alt'} onClick={() => setVue('douteuses')} style={{ minHeight: '44px' }}>
+        <button type="button" className={`btn${vue === 'recherche' ? ' contour-actif' : ''}`} onClick={() => setVue('recherche')} style={{ minHeight: '44px' }}>Rechercher</button>
+        <button type="button" className={`btn${vue === 'douteuses' ? ' contour-actif' : ''}`} onClick={() => setVue('douteuses')} style={{ minHeight: '44px' }}>
           Douteuses{douteuses ? ` (${douteuses.length})` : ''}
         </button>
       </div>

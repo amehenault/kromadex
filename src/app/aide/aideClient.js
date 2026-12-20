@@ -78,7 +78,7 @@ export default function AideClient() {
             const Icone = ICONES[t.valeur];
             const actif = type === t.valeur;
             return (
-              <button key={t.valeur} type="button" onClick={() => setType(t.valeur)} className={actif ? 'btn' : 'btn alt'}
+              <button key={t.valeur} type="button" onClick={() => setType(t.valeur)} className={`btn${actif ? ' contour-actif' : ''}`}
                 style={{ display: 'flex', alignItems: 'center', gap: '10px', justifyContent: 'flex-start', minHeight: '48px', textAlign: 'left' }}>
                 <Icone size={18} style={{ flex: '0 0 auto' }} /> {t.label}
               </button>

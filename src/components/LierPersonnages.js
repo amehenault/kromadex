@@ -115,7 +115,7 @@ export function ChoixPersonnages({ titre, choisis, onBasculer, onFermer, unique 
         {!semblables && !nouveau && visibles.map((p) => {
           const actif = choisis.has(p.id);
           return (
-            <button key={p.id} type="button" onClick={() => choisir(p)} aria-pressed={actif} className={actif ? 'btn' : 'btn alt'}
+            <button key={p.id} type="button" onClick={() => choisir(p)} aria-pressed={actif} className={`btn${actif ? ' contour-actif' : ''}`}
               style={{ minHeight: '48px', display: 'flex', alignItems: 'center', gap: '10px', textAlign: 'left', padding: '6px 10px' }}>
               <VignetteTag tag={p} petit style={{ width: 48 }} />
               <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>

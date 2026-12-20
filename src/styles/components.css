@@ -1074,11 +1074,11 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
   --teinte: var(--av-fonce); --teinte-clair: var(--av-clair); --teinte-pale: var(--av-pale); --teinte-texte: var(--blanc);
 }
 
-/* --- PROFIL : une couleur différente par tuile (4 couleurs qui alternent), texte gris foncé, effet métal --- */
-.profil-acces > .profil-acces-lien { color: var(--noir) !important; }
-.profil-acces > .profil-acces-lien:nth-child(4n+1) { background-color: var(--framboise-clair) !important; }
-.profil-acces > .profil-acces-lien:nth-child(4n+2) { background-color: var(--turquoise-clair) !important; }
-.profil-acces > .profil-acces-lien:nth-child(4n+3) { background-color: var(--lime) !important; }
-.profil-acces > .profil-acces-lien:nth-child(4n+4) { background-color: var(--violet-pale) !important; }
+/* --- PROFIL : une couleur foncée différente par tuile (4 qui alternent), effet métal ---
+   (Les tons clairs sont réservés aux sous-boutons de l'accueil.) */
+.profil-acces > .profil-acces-lien:nth-child(4n+1) { background-color: var(--framboise) !important; color: var(--blanc) !important; }
+.profil-acces > .profil-acces-lien:nth-child(4n+2) { background-color: var(--turquoise) !important; color: var(--noir) !important; }
+.profil-acces > .profil-acces-lien:nth-child(4n+3) { background-color: var(--mauve) !important; color: var(--blanc) !important; }
+.profil-acces > .profil-acces-lien:nth-child(4n+4) { background-color: var(--lime) !important; color: var(--noir) !important; }
 .profil-acces > .profil-acces-admin { background-color: var(--framboise) !important; color: var(--blanc) !important; }
 .profil-acces > .profil-acces-plein { background-color: var(--violet) !important; color: var(--blanc) !important; }

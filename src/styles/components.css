@@ -1123,7 +1123,7 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
   --btn-principal-fond: var(--z); --btn-principal-clair: var(--z-clair); --btn-secondaire-fond: var(--z-pale);
 }
 /* Dans ces pages, tous les boutons sont unis (sans texture de métal). */
-[class*="zone-c-"] .btn.btn { background-image: none !important; }
+[class*="zone-c-"] .btn.btn, .btn.btn.uni { background-image: none !important; }
 [class*="zone-c-"] .btn.btn::after { content: none; }
 /* Le bouton d'action principal (framboise ailleurs) prend la couleur de la page. */
 [class*="zone-c-"] .btn.btn-corail { background-color: var(--z); color: var(--z-texte); }

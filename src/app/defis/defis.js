@@ -20,15 +20,18 @@ export default function Defis({ monId, integre }) {
   const [role, setRole] = useState('tous');
 
   const [aventures, setAventures] = useState([]);
+  const [nbCombats, setNbCombats] = useState(0);
   const [nonVues, setNonVues] = useState({ epreuves: 0, bingos: 0, aventures: 0 });
 
   async function charger() {
-    const [d, b, a, v] = await Promise.all([
+    const [d, b, a, v, c] = await Promise.all([
       fetch('/api/defis').then((r) => (r.ok ? r.json() : null)),
       fetch('/api/bingos').then((r) => (r.ok ? r.json() : null)),
       fetch('/api/aventures').then((r) => (r.ok ? r.json() : null)),
       fetch('/api/activites-vues').then((r) => (r.ok ? r.json() : null)),
+      fetch('/api/combats').then((r) => (r.ok ? r.json() : null)).catch(() => null),
     ]);
+    setNbCombats((c?.combats || []).filter((x) => ['invitation', 'soumission', 'ouvert', 'verdict'].includes(x.statut)).length);
     setDonnees(d || { defis: [] });
     setBingos(b?.bingos || []);
     setAventures((a?.aventures || []).filter((x) => !x.terminee));
@@ -52,6 +55,14 @@ export default function Defis({ monId, integre }) {
   const totalNonVues = nonVues.epreuves + nonVues.bingos + nonVues.aventures;
   const duMois = (donnees?.defis || []).filter((d) => role === 'tous' || ROLE_DU_GENRE[d.genre] === role);
   const groupe = (donnees?.defis || []).filter((d) => d.genre === 'groupe');
+  const enCours = (d) => !d.cloture && !d.programme;
+  const NOMBRES = {
+    mois: (donnees?.defis || []).filter((d) => d.genre !== 'groupe' && enCours(d)).length,
+    groupe: groupe.filter(enCours).length,
+    bingos: (bingos || []).filter((b) => !b.programme).length,
+    aventures: aventures.length,
+    combats: nbCombats,
+  };
 
   return (
     <div style={{ maxWidth: 'var(--largeur-max)', margin: '0 auto', padding: integre ? 0 : 'var(--espace-3)' }}>
@@ -85,7 +96,7 @@ export default function Defis({ monId, integre }) {
             : (
               <button key={cle} type="button" onClick={() => ouvrir(cle)} className={onglet === cle ? 'btn' : 'btn alt'} style={style}
                 aria-label={pastilleDe(cle) ? `${label}, nouveautés à voir` : undefined}>
-                <Icone size={18} /> {label}
+                <Icone size={18} /> {label} ({NOMBRES[cle] ?? 0})
                 {pastilleDe(cle) && <span className="pastille" aria-hidden="true" style={{ position: 'absolute', top: 6, right: 6 }} />}
               </button>
             );

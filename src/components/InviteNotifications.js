@@ -22,7 +22,7 @@ export default function InviteNotifications({ clePublique }) {
       <Bell size={18} aria-hidden="true" style={{ flex: '0 0 auto' }} />
       <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '2px' }}>
         <b style={{ fontSize: '0.95rem' }}>Ne rate plus rien</b>
-        <small style={{ color: 'var(--texte-secondaire)', lineHeight: 1.3 }}>Sois {acc('avisée', 'avisé')} dès qu’une joute commence ou qu’un verdict t’attend, pour ne jamais manquer ta chance de gagner.</small>
+        <small style={{ color: 'var(--texte-secondaire)', lineHeight: 1.3 }}>Sois {acc('avisée', 'avisé')} dès qu’une activité commence ou qu’un verdict t’attend.</small>
       </span>
       <NotificationsAppareil clePublique={clePublique} onEtat={setEtat} compact />
       <button type="button" onClick={fermer} aria-label="Fermer et ne plus me le demander"

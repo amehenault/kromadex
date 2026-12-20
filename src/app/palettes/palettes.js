@@ -83,6 +83,7 @@ export default function Palettes() {
   async function basculerPartage(p) {
     const r = await json('/api/palettes', 'PUT', { id: p.id, partagee: !p.partagee });
     if (r.ok) { chargerMes(); chargerCommunaute(); setMessage(p.partagee ? 'Palette retirée de la communauté.' : 'Palette partagée avec la communauté.'); }
+    else setMessage(r.error || 'Partage impossible, réessaie.');
   }
   async function supprimer(p) {
     if (!confirm('Supprimer cette palette ?')) return;

@@ -64,7 +64,7 @@ export default function ListeAventures() {
         return (
           <Link key={a.id} href={`/aventures/${a.id}`} className={`carte ${TEINTES[a.genre] || ''}`}
             style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'inherit', textDecoration: 'none', opacity: a.terminee ? 0.7 : 1, background: fondAventure(a) }}>
-            <span style={{ '--fond-icone': 'none', width: 44, height: 44, flex: '0 0 auto', borderRadius: '50%', background: 'var(--teinte)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: 'var(--teinte-texte, var(--noir))' }}>
+            <span style={{ width: 44, height: 44, flex: '0 0 auto', borderRadius: '50%', background: 'var(--teinte)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: 'var(--teinte-texte, var(--noir))' }}>
               <Icone size={22} aria-hidden="true" />
             </span>
             <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '2px' }}>

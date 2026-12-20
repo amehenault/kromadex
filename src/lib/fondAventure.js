@@ -11,3 +11,13 @@ export function fondAventure(a) {
   const voile = `color-mix(in srgb, ${couleur} 55%, transparent)`;
   return `linear-gradient(${voile}, ${voile}), url("/api/aventures/illustration?champ=fond&id=${a.id}&v=${a.fond}") center / cover, ${couleur}`;
 }
+
+// Toute la page d'une aventure prend sa couleur : cartes dans la couleur, accents dans un ton foncé de cette couleur.
+export function couleursPage(a) {
+  if (!estHex(a?.couleur)) return {};
+  const fonce = `color-mix(in srgb, ${a.couleur} 45%, var(--gris))`;
+  return {
+    '--fond-bloc': a.couleur, '--fond-carte': a.couleur, '--accent-doux': a.couleur, '--btn': fonce, '--accent-primaire': fonce,
+    '--teinte': fonce, '--teinte-clair': a.couleur, '--teinte-pale': a.couleur, '--teinte-texte': 'var(--blanc)',
+  };
+}

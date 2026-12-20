@@ -2,9 +2,9 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Compass, Shield, Sparkles, Lock, Check, Gift, KeyRound, Swords, Image as ImageIcon, Trophy, Eye, RotateCcw, Footprints, BookOpen, ChevronUp, ChevronDown, ScrollText } from 'lucide-react';
+import { ArrowLeft, Compass, Shield, Sparkles, Lock, Check, Gift, KeyRound, Swords, Image as ImageIcon, Trophy, Eye, RotateCcw, Footprints, BookOpen, ChevronUp, ChevronDown, Info } from 'lucide-react';
 import { TempsRestant } from '@/components/Fuseau';
-import { fondAventure } from '@/lib/fondAventure';
+import { fondAventure, couleursPage } from '@/lib/fondAventure';
 import Feuille from '@/components/Feuille';
 import ChoixColoriage from '@/components/ChoixColoriage';
 import { FETES, NOMS_AVENTURES, DEGATS, XP_EPOPEE, XP_PROPHETIE } from '@/lib/activites';
@@ -173,6 +173,7 @@ export default function Aventure({ id, test: modeTest = false }) {
   const [reponse, setReponse] = useState('');
   const [enigmeTest, setEnigmeTest] = useState(false);
   const [histoireOuverte, setHistoireOuverte] = useState(null);
+  const [aideOuverte, setAideOuverte] = useState(false);
 
   async function charger() {
     const r = await fetch(`/api/aventures?id=${id}${modeTest ? '&test=1' : ''}`);
@@ -251,9 +252,9 @@ export default function Aventure({ id, test: modeTest = false }) {
   }
 
   return (
-    <div className="zone-activites" style={{ maxWidth: 'var(--largeur-max)', margin: '0 auto', padding: 'var(--espace-3)' }}>
+    <div className="zone-activites" style={{ ...couleursPage(a), maxWidth: 'var(--largeur-max)', margin: '0 auto', padding: 'var(--espace-3)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: 'var(--espace-3)' }}>
-        <Link href={a.test ? '/profil/admin' : '/aventures'} className="btn alt teinte-activites" aria-label={a.test ? 'Retour à l’Espace de l’Invocatrice' : 'Retour aux aventures'} style={{ display: 'inline-flex', alignItems: 'center' }}>
+        <Link href={a.test ? '/profil/admin' : '/aventures'} className={a.couleur ? 'btn alt' : 'btn alt teinte-activites'} aria-label={a.test ? 'Retour à l’Espace de l’Invocatrice' : 'Retour aux aventures'} style={{ display: 'inline-flex', alignItems: 'center', ...(a.couleur ? { backgroundColor: a.couleur } : {}) }}>
           <ArrowLeft size={16} aria-hidden="true" />
         </Link>
         <h2 style={{ margin: 0, fontSize: '1.2rem', minWidth: 0, overflowWrap: 'anywhere' }}>{a.titre}</h2>
@@ -274,10 +275,19 @@ export default function Aventure({ id, test: modeTest = false }) {
       <div className="carte" style={{ ...carteEtape, background: fondAventure(a) }}>
         <small style={{ display: 'flex', alignItems: 'center', gap: '6px', textTransform: 'uppercase', fontWeight: 700, color: 'var(--btn)' }}>
           <Icone size={16} aria-hidden="true" /> {NOMS_AVENTURES[a.genre].singulier}{fete ? `, ${fete.nom}` : ''}
+          {a.instructions && (
+            <button type="button" onClick={() => setAideOuverte((v) => !v)} aria-expanded={aideOuverte} aria-label="Instructions de l’aventure"
+              style={{ all: 'unset', cursor: 'pointer', marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minWidth: 44, minHeight: 44, color: 'var(--noir)' }}>
+              <Info size={22} aria-hidden="true" />
+            </button>
+          )}
         </small>
+        {aideOuverte && a.instructions && (
+          <p style={{ margin: 0, padding: '10px 12px', borderRadius: 'var(--rayon-m)', background: 'var(--blanc-voile)', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', lineHeight: 1.55 }}>{a.instructions}</p>
+        )}
         <small style={{ color: 'var(--texte-secondaire)' }}>Du {jour(a.debut)} au {jour(a.fin)}{terminee ? ', terminée' : ''}</small>
         {!terminee && <TempsRestant fin={a.fin_instant} sansFin />}
-        {(a.description || a.instructions) && (
+        {a.description && (
           <div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {a.description && (
@@ -290,12 +300,6 @@ export default function Aventure({ id, test: modeTest = false }) {
                   {histoireVisible
                     ? <p style={{ margin: 0, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', lineHeight: 1.55 }}>{a.description}</p>
                     : <small style={{ color: 'var(--texte-secondaire)' }}>Touche pour relire l’histoire.</small>}
-                </div>
-              )}
-              {a.instructions && (
-                <div style={{ padding: '10px 12px', borderRadius: 'var(--rayon-m)', border: '2px solid var(--btn)' }}>
-                  <b style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}><ScrollText size={18} aria-hidden="true" style={{ color: 'var(--btn)' }} /> Instructions globales</b>
-                  <p style={{ margin: 0, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', lineHeight: 1.55 }}>{a.instructions}</p>
                 </div>
               )}
             </div>

@@ -13,7 +13,8 @@ export default async function PersonnagePage({ params }) {
   const user = await getUser();
   if (!user) redirect('/login');
   const [p] = await sql`
-    SELECT id, user_id, nom, univers, maj_le, EXISTS (SELECT 1 FROM page_personnages ppv JOIN pages pgv ON pgv.id = ppv.page_id WHERE ppv.personnage_id = personnages.id AND pgv.publiee AND pgv.image_b64 IS NOT NULL) AS a_image
+    SELECT id, user_id, nom, univers, maj_le, (personnages.image_b64 IS NOT NULL OR EXISTS (SELECT 1 FROM page_personnages ppv JOIN pages pgv ON pgv.id = ppv.page_id WHERE ppv.personnage_id = personnages.id AND pgv.publiee AND pgv.image_b64 IS NOT NULL)) AS a_image,
+      (image_b64 IS NOT NULL) AS image_propre, EXISTS (SELECT 1 FROM page_personnages ppv JOIN pages pgv ON pgv.id = ppv.page_id WHERE ppv.personnage_id = personnages.id AND pgv.publiee AND pgv.image_b64 IS NOT NULL) AS a_image_coloriage
     FROM personnages WHERE id = ${parseInt(id, 10) || 0}`;
   if (!p) notFound();
   await sql`INSERT INTO personnage_fiches (user_id, personnage_id) VALUES (${user.id}, ${p.id}) ON CONFLICT (user_id, personnage_id) DO NOTHING`;
@@ -27,7 +28,7 @@ export default async function PersonnagePage({ params }) {
   const [fiche] = await sql`SELECT codes, partagee FROM personnage_fiches WHERE user_id = ${user.id} AND personnage_id = ${p.id}`;
   const role = (await getUserProfile(user.id))?.role || '';
   const personnage = {
-    id: p.id, nom: p.nom, univers: p.univers, maj_le: p.maj_le, a_image: p.a_image,
+    id: p.id, nom: p.nom, univers: p.univers, maj_le: p.maj_le, a_image: p.a_image, image_propre: p.image_propre, a_image_coloriage: p.a_image_coloriage,
     codes: fiche.codes, partagee: fiche.partagee,
     peutRenommer: String(p.user_id) === String(user.id) || role === 'admin',
   };

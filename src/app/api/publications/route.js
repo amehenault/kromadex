@@ -59,7 +59,7 @@ export async function GET(req) {
     ORDER BY p.publiee_le DESC LIMIT 20`;
   const participations = await participationsActivites(moi, { visibles, avant, suivis });
   const personnages = await sql`
-    SELECT 'personnage' AS sorte, f.id AS fiche_id, pe.id, pe.nom, pe.univers, f.codes, pe.maj_le, f.publie_le AS date, EXISTS (SELECT 1 FROM page_personnages ppv JOIN pages pgv ON pgv.id = ppv.page_id WHERE ppv.personnage_id = pe.id AND pgv.publiee AND pgv.image_b64 IS NOT NULL) AS a_image,
+    SELECT 'personnage' AS sorte, f.id AS fiche_id, pe.id, pe.nom, pe.univers, f.codes, pe.maj_le, f.publie_le AS date, (pe.image_b64 IS NOT NULL OR EXISTS (SELECT 1 FROM page_personnages ppv JOIN pages pgv ON pgv.id = ppv.page_id WHERE ppv.personnage_id = pe.id AND pgv.publiee AND pgv.image_b64 IS NOT NULL)) AS a_image,
            u.id AS auteur_id, u.pseudo, u.name, u.role, (u.avatar_b64 IS NOT NULL) AS a_avatar, u.avatar_maj,
            (SELECT count(*)::int FROM personnage_fiche_likes l WHERE l.fiche_id = f.id) AS likes,
            EXISTS (SELECT 1 FROM personnage_fiche_likes l WHERE l.fiche_id = f.id AND l.user_id = ${moi}) AS aime

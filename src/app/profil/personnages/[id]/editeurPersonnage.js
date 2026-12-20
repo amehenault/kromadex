@@ -1,10 +1,12 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, X, Plus, Check, AlertTriangle, SlidersHorizontal, Eye, EyeOff, FolderInput, Copy, GripVertical, Paintbrush } from 'lucide-react';
+import { ArrowLeft, Crop, Trash2, X, Plus, Check, AlertTriangle, SlidersHorizontal, Eye, EyeOff, FolderInput, Copy, GripVertical, Paintbrush } from 'lucide-react';
 import Feuille from '@/components/Feuille';
 import { ChampCodeCouleur } from '@/components/Editor';
 import VignetteTag from '@/components/VignetteTag';
+import Recadrage from '@/components/Recadrage';
+import { compresserImage } from '@/lib/compressionImage';
 import { slugTag } from '@/lib/tags';
 import Deroulant from '@/components/Deroulant';
 import SignalerPersonnage from '@/components/SignalerPersonnage';
@@ -197,7 +199,31 @@ export default function EditeurPersonnage({ personnage, coloriages, mesColoriage
   const [erreur, setErreur] = useState('');
   const [enregistre, setEnregistre] = useState(false);
 
-  const etat = JSON.stringify({ f, lignes });
+  // Image du personnage : touchée pour en choisir une, recadrable ; sans image choisie, le dernier coloriage publié.
+  const [image, setImage] = useState(null);
+  const [retirerImage, setRetirerImage] = useState(false);
+  const [apercu, setApercu] = useState(null);
+  const [aRecadrer, setARecadrer] = useState(null);
+  const [photoOrigine, setPhotoOrigine] = useState(null);
+  const imageConfirmee = useRef(false);
+  function confirmerImage() {
+    if (imageConfirmee.current) return true;
+    imageConfirmee.current = window.confirm(`Es-tu ${acc('sûre', 'sûr')} de vouloir changer l’image ? Tous les utilisateurs verront ces modifications.`);
+    return imageConfirmee.current;
+  }
+  async function choisirPhoto(e) {
+    const x = e.target.files[0]; e.target.value = ''; if (!x || !confirmerImage()) return;
+    setARecadrer(await compresserImage(x, 1400, 0.82));
+  }
+  function recadree(b) {
+    if (aRecadrer instanceof Blob) setPhotoOrigine(aRecadrer);
+    setARecadrer(null);
+    setImage(b); setApercu(URL.createObjectURL(b)); setRetirerImage(false);
+  }
+  const sourceRecadrage = photoOrigine || apercu || (personnage.a_image && !retirerImage ? `/api/personnages/${personnage.id}/image?t=${Date.now()}` : null);
+  const aImagePropre = Boolean(image) || (personnage.image_propre && !retirerImage);
+
+  const etat = JSON.stringify({ f, lignes, image: Boolean(image), retirerImage });
   const [depart, setDepart] = useState(etat);
   const { liberer } = useGardeQuitter(etat !== depart, `Es-tu ${acc('sûre', 'sûr')} de vouloir quitter ? Tes changements ne sont pas enregistrés.`);
 
@@ -226,6 +252,8 @@ export default function EditeurPersonnage({ personnage, coloriages, mesColoriage
     fd.append('univers', f.univers);
     fd.append('partagee', f.partagee ? '1' : '0');
     fd.append('codes', JSON.stringify(enGroupes(lignes)));
+    if (image) fd.append('image', image, 'image.jpg');
+    if (retirerImage) fd.append('retirer_image', '1');
     const r = await fetch('/api/personnages', { method: 'POST', body: fd });
     const d = await r.json().catch(() => ({}));
     setBusy(false);
@@ -283,8 +311,27 @@ export default function EditeurPersonnage({ personnage, coloriages, mesColoriage
 
       <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
         <div style={{ width: '40%', flex: '0 0 auto', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-          <VignetteTag tag={personnage} />
-          <small style={{ color: 'var(--texte-secondaire)', fontSize: '0.75rem', lineHeight: 1.3 }}>Image : le dernier coloriage publié avec ce personnage.</small>
+          <label aria-label="Changer l’image du personnage" style={{ cursor: 'pointer', display: 'block' }}>
+            {apercu
+              ? <img src={apercu} alt="" style={{ width: '100%', aspectRatio: '3 / 4', objectFit: 'cover', borderRadius: 'var(--rayon-m)', display: 'block' }} />
+              : <VignetteTag tag={retirerImage ? { ...personnage, a_image: personnage.a_image_coloriage } : personnage} key={retirerImage ? 'sans' : 'avec'} />}
+            <input type="file" accept="image/*" hidden onChange={choisirPhoto} />
+          </label>
+          {(sourceRecadrage || aImagePropre) && (
+            <div style={{ display: 'flex', gap: '6px' }}>
+              {sourceRecadrage && (
+                <button type="button" className="btn alt" aria-label="Recadrer" onClick={() => confirmerImage() && setARecadrer(sourceRecadrage)} style={{ flex: 1, minHeight: '44px' }}>
+                  <Crop size={16} aria-hidden="true" />
+                </button>
+              )}
+              {aImagePropre && (
+                <button type="button" className="btn alt" aria-label="Retirer l’image choisie"
+                  onClick={() => { if (!confirmerImage()) return; setImage(null); setApercu(null); setPhotoOrigine(null); setRetirerImage(true); }} style={{ flex: 1, minHeight: '44px' }}>
+                  <Trash2 size={16} aria-hidden="true" />
+                </button>
+              )}
+            </div>
+          )}
           <Link href={`/tag/${slugTag(personnage.nom)}`} className="btn alt" style={{ minHeight: '44px', fontSize: '0.85rem' }}>Voir la galerie</Link>
         </div>
         <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -377,6 +424,11 @@ export default function EditeurPersonnage({ personnage, coloriages, mesColoriage
       </div>
 
       <SignalerPersonnage personnage={personnage} />
+
+      {aRecadrer && (
+        <Recadrage source={aRecadrer} onValider={recadree} onFermer={() => setARecadrer(null)}
+          aide="Glisse la photo et pince pour zoomer. Tout ce qui est dans le cadre sera l’image du personnage." />
+      )}
 
     </div>
   );

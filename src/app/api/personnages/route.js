@@ -3,7 +3,7 @@ import { sql } from '@/lib/db';
 import { getUser } from '@/lib/auth';
 import { getUserProfile } from '@/lib/user';
 import { prevenir } from '@/lib/push';
-import { ErreurImage, reponseErreurImage } from '@/lib/images';
+import { imageDuFormulaire, ErreurImage, reponseErreurImage, COTE } from '@/lib/images';
 import { lireCodesPersonnage, crayonsDe, ecrireFiche, personnagesSemblables, fusionnerPersonnages, cleNom } from '@/lib/personnages';
 import { ajouterCouleurs, lignesDe, enGroupes } from '@/lib/couleursPersonnage';
 import { partPossedee, TOLERANCE_MANQUANTS } from '@/lib/possession';
@@ -32,7 +32,7 @@ export async function GET(req) {
   // Mes personnages : ceux dont j'ai une fiche.
   if (vue === 'mes') {
     const personnages = await sql`
-      SELECT p.id, p.nom, p.univers, p.maj_le, EXISTS (SELECT 1 FROM page_personnages ppv JOIN pages pgv ON pgv.id = ppv.page_id WHERE ppv.personnage_id = p.id AND pgv.publiee AND pgv.image_b64 IS NOT NULL) AS a_image, f.id AS fiche_id, f.codes, f.partagee,
+      SELECT p.id, p.nom, p.univers, p.maj_le, (p.image_b64 IS NOT NULL OR EXISTS (SELECT 1 FROM page_personnages ppv JOIN pages pgv ON pgv.id = ppv.page_id WHERE ppv.personnage_id = p.id AND pgv.publiee AND pgv.image_b64 IS NOT NULL)) AS a_image, f.id AS fiche_id, f.codes, f.partagee,
              (SELECT count(*)::int FROM page_personnages pp JOIN pages pg ON pg.id = pp.page_id WHERE pp.personnage_id = p.id AND pg.user_id = ${moi}) AS nb_coloriages
       FROM personnage_fiches f JOIN personnages p ON p.id = f.personnage_id
       WHERE f.user_id = ${moi} ORDER BY lower(p.nom)`;
@@ -48,7 +48,7 @@ export async function GET(req) {
   // Tous les personnages, pour les lier à un coloriage.
   if (vue === 'tous') {
     const personnages = await sql`
-      SELECT p.id, p.nom, p.univers, p.maj_le, EXISTS (SELECT 1 FROM page_personnages ppv JOIN pages pgv ON pgv.id = ppv.page_id WHERE ppv.personnage_id = p.id AND pgv.publiee AND pgv.image_b64 IS NOT NULL) AS a_image,
+      SELECT p.id, p.nom, p.univers, p.maj_le, (p.image_b64 IS NOT NULL OR EXISTS (SELECT 1 FROM page_personnages ppv JOIN pages pgv ON pgv.id = ppv.page_id WHERE ppv.personnage_id = p.id AND pgv.publiee AND pgv.image_b64 IS NOT NULL)) AS a_image,
              EXISTS (SELECT 1 FROM personnage_fiches f WHERE f.personnage_id = p.id AND f.user_id = ${moi}) AS mien,
              (SELECT count(*)::int FROM page_personnages pp WHERE pp.personnage_id = p.id) AS usage_count
       FROM personnages p ORDER BY usage_count DESC, lower(p.nom) LIMIT 2000`;
@@ -75,7 +75,7 @@ export async function GET(req) {
   if (vue === 'communaute') {
     const recherche = txt(q.get('q'), 60);
     const liste = await sql`
-      SELECT f.id AS fiche_id, p.id, p.nom, p.univers, p.maj_le, EXISTS (SELECT 1 FROM page_personnages ppv JOIN pages pgv ON pgv.id = ppv.page_id WHERE ppv.personnage_id = p.id AND pgv.publiee AND pgv.image_b64 IS NOT NULL) AS a_image, f.codes, u.id AS auteur_id, u.pseudo, u.name, u.role, (u.avatar_b64 IS NOT NULL) AS a_avatar, u.avatar_maj,
+      SELECT f.id AS fiche_id, p.id, p.nom, p.univers, p.maj_le, (p.image_b64 IS NOT NULL OR EXISTS (SELECT 1 FROM page_personnages ppv JOIN pages pgv ON pgv.id = ppv.page_id WHERE ppv.personnage_id = p.id AND pgv.publiee AND pgv.image_b64 IS NOT NULL)) AS a_image, f.codes, u.id AS auteur_id, u.pseudo, u.name, u.role, (u.avatar_b64 IS NOT NULL) AS a_avatar, u.avatar_maj,
              (SELECT count(*)::int FROM personnage_fiche_likes l WHERE l.fiche_id = f.id) AS likes,
              EXISTS (SELECT 1 FROM personnage_fiche_likes l WHERE l.fiche_id = f.id AND l.user_id = ${moi}) AS aime
       FROM personnage_fiches f JOIN personnages p ON p.id = f.personnage_id JOIN users u ON u.id = f.user_id
@@ -100,12 +100,12 @@ export async function GET(req) {
     if (!['admin', 'modo'].includes(role)) return NextResponse.json({ error: 'Accès restreint' }, { status: 403 });
     const [signales, tous] = await Promise.all([
       sql`
-        SELECT p.id, p.nom, p.univers, p.maj_le, EXISTS (SELECT 1 FROM page_personnages ppv JOIN pages pgv ON pgv.id = ppv.page_id WHERE ppv.personnage_id = p.id AND pgv.publiee AND pgv.image_b64 IS NOT NULL) AS a_image,
+        SELECT p.id, p.nom, p.univers, p.maj_le, (p.image_b64 IS NOT NULL OR EXISTS (SELECT 1 FROM page_personnages ppv JOIN pages pgv ON pgv.id = ppv.page_id WHERE ppv.personnage_id = p.id AND pgv.publiee AND pgv.image_b64 IS NOT NULL)) AS a_image,
                json_agg(json_build_object('raison', s.raison, 'details', s.details, 'doublon_de', s.doublon_de, 'pseudo', r.pseudo, 'name', r.name) ORDER BY s.cree_le) AS signalements
         FROM personnage_signalements s JOIN personnages p ON p.id = s.personnage_id LEFT JOIN users r ON r.id = s.user_id
         WHERE NOT s.traite GROUP BY p.id ORDER BY max(s.cree_le) DESC`,
       sql`
-        SELECT p.id, p.nom, p.univers, p.maj_le, EXISTS (SELECT 1 FROM page_personnages ppv JOIN pages pgv ON pgv.id = ppv.page_id WHERE ppv.personnage_id = p.id AND pgv.publiee AND pgv.image_b64 IS NOT NULL) AS a_image,
+        SELECT p.id, p.nom, p.univers, p.maj_le, (p.image_b64 IS NOT NULL OR EXISTS (SELECT 1 FROM page_personnages ppv JOIN pages pgv ON pgv.id = ppv.page_id WHERE ppv.personnage_id = p.id AND pgv.publiee AND pgv.image_b64 IS NOT NULL)) AS a_image,
                (SELECT count(*)::int FROM personnage_fiches f WHERE f.personnage_id = p.id) AS nb_fiches,
                (SELECT count(*)::int FROM page_personnages pp WHERE pp.personnage_id = p.id) AS nb_coloriages
         FROM personnages p ORDER BY lower(p.nom)`,
@@ -116,7 +116,7 @@ export async function GET(req) {
   // Une fiche de la communauté (par son numéro de fiche).
   const ficheId = parseInt(q.get('fiche'), 10) || 0;
   const [fiche] = await sql`
-    SELECT f.id AS fiche_id, f.user_id, p.id, p.nom, p.univers, p.maj_le, EXISTS (SELECT 1 FROM page_personnages ppv JOIN pages pgv ON pgv.id = ppv.page_id WHERE ppv.personnage_id = p.id AND pgv.publiee AND pgv.image_b64 IS NOT NULL) AS a_image, f.codes, f.partagee, u.id AS auteur_id, u.pseudo, u.name, u.role, (u.avatar_b64 IS NOT NULL) AS a_avatar, u.avatar_maj,
+    SELECT f.id AS fiche_id, f.user_id, p.id, p.nom, p.univers, p.maj_le, (p.image_b64 IS NOT NULL OR EXISTS (SELECT 1 FROM page_personnages ppv JOIN pages pgv ON pgv.id = ppv.page_id WHERE ppv.personnage_id = p.id AND pgv.publiee AND pgv.image_b64 IS NOT NULL)) AS a_image, f.codes, f.partagee, u.id AS auteur_id, u.pseudo, u.name, u.role, (u.avatar_b64 IS NOT NULL) AS a_avatar, u.avatar_maj,
            (SELECT count(*)::int FROM personnage_fiche_likes l WHERE l.fiche_id = f.id) AS likes,
            EXISTS (SELECT 1 FROM personnage_fiche_likes l WHERE l.fiche_id = f.id AND l.user_id = ${moi}) AS aime,
            (f.user_id = ${moi}) AS mien
@@ -218,8 +218,8 @@ export async function POST(req) {
     return NextResponse.json({ ok: true, id: cree.id, nom: cree.nom });
   }
 
-  // Enregistrer la fiche : couleurs et partage pour moi ; nom et univers par la créatrice ou l'admin.
-  // Pas d'image : la vignette vient des coloriages publiés par les membres.
+  // Enregistrer la fiche : couleurs et partage pour moi ; image pour tout le monde (sinon la vignette vient du dernier coloriage publié) ;
+  // nom et univers par la créatrice ou l'admin.
   try {
     const f = await req.formData();
     const id = parseInt(f.get('id'), 10) || 0;
@@ -228,8 +228,13 @@ export async function POST(req) {
     const peutRenommer = String(p.user_id) === String(moi) || (await roleDe(moi)) === 'admin';
     const nom = txt(f.get('nom'), 80);
     if (peutRenommer && !nom) return NextResponse.json({ error: 'Écris le nom du personnage' }, { status: 400 });
+    const image = await imageDuFormulaire(f.get('image'), { coteMax: COTE.couverture });
+    const retirerImage = f.get('retirer_image') === '1';
 
     if (peutRenommer) await sql`UPDATE personnages SET nom = ${nom}, univers = ${txt(f.get('univers'), 80)} WHERE id = ${id}`;
+    if (image || retirerImage) {
+      await sql`UPDATE personnages SET maj_le = now(), image_b64 = ${image?.b64 ?? null}, image_type = ${image?.type ?? null} WHERE id = ${id}`;
+    }
     await sql`INSERT INTO personnage_fiches (user_id, personnage_id) VALUES (${moi}, ${id}) ON CONFLICT (user_id, personnage_id) DO NOTHING`;
     await sql`UPDATE personnage_fiches SET partagee = ${f.get('partagee') === '1'} WHERE user_id = ${moi} AND personnage_id = ${id}`;
     const [ancienne] = await sql`SELECT codes FROM personnage_fiches WHERE user_id = ${moi} AND personnage_id = ${id}`;

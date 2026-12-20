@@ -830,3 +830,5 @@ alter table tome_catalog add column if not exists ajoute_le timestamptz;
 create or replace view books as
   select id, ean as isbn, nom as title, editeur as publisher, couverture as cover_url, nb_pages as page_count, type
   from tome_catalog;
+alter table roue_tirages add column if not exists prolongations int not null default 0
+;

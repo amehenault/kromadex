@@ -80,7 +80,7 @@ export default function ListeSouhaits({ id, moi, titre }) {
           {liste.coffrets.map((c) => (
             <div key={c.id} className="deroulant-choix" style={{ cursor: 'default' }}>
               <span style={{ minWidth: 0 }}>
-                <b style={{ display: 'block', overflowWrap: 'anywhere' }}>{[c.marque, c.sorte].filter(Boolean).join(' ')} - {c.gamme}</b>
+                <b style={{ display: 'block', overflowWrap: 'anywhere' }}>{[c.marque, c.sorte, c.gamme].filter(Boolean).join(' - ')}</b>
                 {c.nb_couleurs > 0 && <small style={{ color: 'var(--texte-secondaire)' }}>{c.nb_couleurs} couleurs</small>}
               </span>
               {petitX(`Retirer ${c.gamme}`, { brandId: c.id })}

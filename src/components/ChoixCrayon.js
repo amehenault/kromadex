@@ -15,7 +15,7 @@ const charger = () => (Promise.all([lire('/api/palettes?vue=crayons'), lire('/ap
   };
 }));
 
-const nomPack = (p) => [p.marque, p.sorte, p.gamme].filter(Boolean).join(' ');
+const nomPack = (p) => [p.marque, p.sorte, p.gamme].filter(Boolean).join(' - ');
 
 export default function ChoixCrayon({ onChoisir, onFermer, onManuel, rappel }) {
   const [donnees, setDonnees] = useState(null);

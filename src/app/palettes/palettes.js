@@ -18,7 +18,7 @@ import Retour from '@/components/Retour';
 const json = (url, method = 'GET', corps) =>
   fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: corps && JSON.stringify(corps) }).then(async (r) => ({ ok: r.ok, ...(await r.json().catch(() => ({}))) }));
 
-const nomPack = (p) => [p.marque, p.sorte, p.gamme].filter(Boolean).join(' ');
+const nomPack = (p) => [p.marque, p.sorte, p.gamme].filter(Boolean).join(' - ');
 
 function codesPour(couleurs, packs, crayons) {
   return crayonsPourCouleurs(couleurs, crayons.filter((c) => packs.includes(c.pack)));

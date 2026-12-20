@@ -270,7 +270,7 @@ export default function CollectionCrayonsPage() {
                     minHeight: '48px'
                   }}
                 >
-                  {b.brand_name} - {b.sub_type ? `${b.sub_type} ` : ''}{b.range_name}
+                  {b.brand_name} - {b.sub_type ? `${b.sub_type} - ` : ''}{b.range_name}
                 </button>
               );
             })}
@@ -288,7 +288,7 @@ export default function CollectionCrayonsPage() {
         <div className="carte" style={{ marginBottom: 'var(--espace-4)' }}>
           <div style={{ display: 'flex', gap: 'var(--espace-3)', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between' }}>
             <h3 style={{ margin: 0, overflowWrap: 'anywhere', minWidth: 0 }}>
-              {setActifInfo.brand_name} - {setActifInfo.sub_type ? `${setActifInfo.sub_type} ` : ''}{setActifInfo.range_name}
+              {setActifInfo.brand_name} - {setActifInfo.sub_type ? `${setActifInfo.sub_type} - ` : ''}{setActifInfo.range_name}
             </h3>
 
             <div style={{ display: 'flex', gap: 'var(--espace-2)', flexWrap: 'wrap', alignItems: 'center' }}>

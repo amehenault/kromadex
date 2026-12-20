@@ -7,7 +7,7 @@ import { familleCrayon, NOMS_FAMILLES } from '@/lib/famillesCrayons';
 export const dynamic = 'force-dynamic';
 
 const DISTANCE_MAX = 20;
-const nomPack = (b) => [b.brand_name, b.sub_type, b.range_name].filter(Boolean).join(' ');
+const nomPack = (b) => [b.brand_name, b.sub_type, b.range_name].filter(Boolean).join(' - ');
 
 export async function GET(req) {
   const user = await getUser();

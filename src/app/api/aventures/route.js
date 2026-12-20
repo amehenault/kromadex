@@ -30,6 +30,10 @@ async function vueMembre(a, userId) {
     if (a.genre === 'prophetie' && e.debut && e.debut > aujourdhui) cache = true;
     if (a.genre === 'epopee' && e.ordre === 1 && !inscription?.enigme_ok) cache = true;
     if (a.genre === 'epopee' && e.ordre === 2 && !epopee.routeOuverte) cache = true;
+    if (a.genre === 'expedition') {
+      const precedente = a.etapes.find((x) => x.ordre === e.ordre - 1);
+      if (precedente && !faites.has(precedente.id)) cache = true;
+    }
     return cache
       ? { id: e.id, ordre: e.ordre, nom: a.genre === 'prophetie' ? `Étape ${e.ordre}` : e.nom, debut: e.debut, fin: e.fin, cache: true, contraintes: [] }
       : { ...e, message: faites.has(e.id) ? e.message : '' };

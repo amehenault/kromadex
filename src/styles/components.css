@@ -1057,3 +1057,13 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
 }
 .interrupteur[aria-checked="true"] .interrupteur-piste { background: var(--teinte, var(--btn)); }
 .interrupteur[aria-checked="true"] .interrupteur-bouton { transform: translateX(20px); }
+
+/* --- AVENTURE AVEC SA COULEUR ---
+   Tout ce qui est sur la page est un ton de la couleur choisie (variables posées par couleursPage). */
+.aventure-coloree [class*="teinte-"], .aventure-coloree.zone-activites [class*="teinte-"] {
+  --teinte: var(--av-fonce); --teinte-clair: var(--av-clair); --teinte-pale: var(--av-pale); --teinte-texte: var(--blanc);
+}
+.aventure-coloree .btn:not(.alt) { background-color: var(--av-fonce) !important; color: var(--blanc) !important; }
+.aventure-coloree .btn.alt, .aventure-coloree input, .aventure-coloree select, .aventure-coloree textarea { background-color: var(--av-pale) !important; }
+.aventure-coloree .btn.alt:not(:disabled):hover { background-color: var(--av-clair) !important; }
+.aventure-coloree .carte .btn.alt { background-color: var(--av-pale) !important; }

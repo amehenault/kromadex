@@ -94,7 +94,7 @@ const COULEURS_CONTRAINTE = {
   obligatoire: ['var(--couleur-principale)', 'var(--noir)'],
   secondaire: ['var(--btn)', 'var(--blanc)'],
   facile: ['var(--btn)', 'var(--blanc)'],
-  intermediaire: ['var(--mauve)', 'var(--blanc)'],
+  intermediaire: ['var(--av-intermediaire, var(--mauve))', 'var(--blanc)'],
   difficile: ['var(--danger)', 'var(--blanc)'],
 };
 
@@ -252,7 +252,7 @@ export default function Aventure({ id, test: modeTest = false }) {
   }
 
   return (
-    <div className="zone-activites" style={{ ...couleursPage(a), maxWidth: 'var(--largeur-max)', margin: '0 auto', padding: 'var(--espace-3)' }}>
+    <div className={a.couleur ? 'zone-activites aventure-coloree' : 'zone-activites'} style={{ ...couleursPage(a), maxWidth: 'var(--largeur-max)', margin: '0 auto', padding: 'var(--espace-3)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: 'var(--espace-3)' }}>
         <Link href={a.test ? '/profil/admin' : '/aventures'} className={a.couleur ? 'btn alt' : 'btn alt teinte-activites'} aria-label={a.test ? 'Retour à l’Espace de l’Invocatrice' : 'Retour aux aventures'} style={{ display: 'inline-flex', alignItems: 'center', ...(a.couleur ? { backgroundColor: a.couleur } : {}) }}>
           <ArrowLeft size={16} aria-hidden="true" />

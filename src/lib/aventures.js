@@ -80,6 +80,13 @@ export async function soumettre(a, userId, { etapeId, pageId, contraintes = [], 
   if (!etape) return { erreur: 'Étape introuvable' };
   if (etape.debut && etape.debut > aujourdhui) return { erreur: 'Cette étape n’est pas encore révélée' };
   if (etape.fin && etape.fin < aujourdhui) return { erreur: 'Cette étape est terminée' };
+  if (a.genre === 'expedition') {
+    const precedente = a.etapes.find((e) => e.ordre === etape.ordre - 1);
+    if (precedente) {
+      const [faite] = await sql`SELECT 1 FROM aventure_soumissions WHERE aventure_id = ${a.id} AND user_id = ${userId} AND etape_id = ${precedente.id}`;
+      if (!faite) return { erreur: 'Accomplis d’abord l’étape précédente' };
+    }
+  }
 
   const [p] = await sql`SELECT id, COALESCE(NULLIF(type_coloriage, ''), (SELECT c.type FROM tome_catalog c WHERE lower(c.nom) = lower(tome) LIMIT 1), '') AS type_coloriage, tome FROM pages WHERE id = ${pageId} AND user_id = ${userId} AND image_b64 IS NOT NULL`;
   if (!p) return { erreur: 'Coloriage introuvable' };

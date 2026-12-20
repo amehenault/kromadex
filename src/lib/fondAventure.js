@@ -12,12 +12,17 @@ export function fondAventure(a) {
   return `linear-gradient(${voile}, ${voile}), url("/api/aventures/illustration?champ=fond&id=${a.id}&v=${a.fond}") center / cover, ${couleur}`;
 }
 
-// Toute la page d'une aventure prend sa couleur : cartes dans la couleur, accents dans un ton foncé de cette couleur.
+// Toute la page d'une aventure prend sa couleur : tout est un ton de cette couleur, plus pâle ou plus foncé.
 export function couleursPage(a) {
   if (!estHex(a?.couleur)) return {};
-  const fonce = `color-mix(in srgb, ${a.couleur} 45%, var(--gris))`;
+  const c = a.couleur;
+  const pale = `color-mix(in srgb, ${c} 55%, var(--blanc))`;
+  const clair = `color-mix(in srgb, ${c} 75%, var(--gris))`;
+  const moyen = `color-mix(in srgb, ${c} 58%, var(--gris))`;
+  const fonce = `color-mix(in srgb, ${c} 42%, var(--gris))`;
   return {
-    '--fond-bloc': a.couleur, '--fond-carte': a.couleur, '--accent-doux': a.couleur, '--btn': fonce, '--accent-primaire': fonce,
-    '--teinte': fonce, '--teinte-clair': a.couleur, '--teinte-pale': a.couleur, '--teinte-texte': 'var(--blanc)',
+    '--av': c, '--av-pale': pale, '--av-clair': clair, '--av-moyen': moyen, '--av-fonce': fonce,
+    '--fond-bloc': c, '--fond-carte': c, '--accent-doux': pale, '--btn': fonce, '--accent-primaire': fonce,
+    '--couleur-principale': clair, '--danger': fonce, '--av-intermediaire': moyen,
   };
 }

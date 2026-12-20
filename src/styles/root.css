@@ -27,7 +27,7 @@
   --coloriste: var(--noir);
   --chef: #a46500;
   --sentinelle: #15a281;
-  --admin: #8a0043;
+  --admin: var(--danger);
 
   /* Surfaces et textes */
   --fond-page: var(--blanc);

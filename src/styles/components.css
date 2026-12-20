@@ -774,3 +774,55 @@ div.vide {
   font: inherit; text-align: left; overflow-wrap: anywhere; cursor: pointer;
 }
 .deroulant-choix.actif { border: 2px solid var(--btn); background: var(--accent-doux); }
+
+/* --- ANIMATIONS (pensées pour le mobile : réaction au toucher, courtes, transform et opacité seulement) --- */
+html { -webkit-tap-highlight-color: transparent; }
+
+@keyframes apparaitre { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes fondu { from { opacity: 0; } to { opacity: 1; } }
+@keyframes monter { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes zoomer { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes rebond { 0% { transform: scale(0.3); opacity: 0; } 55% { transform: scale(1.18); opacity: 1; } 75% { transform: scale(0.94); } 100% { transform: scale(1); } }
+@keyframes pulsation { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+@keyframes remplir { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes sautiller { 0%, 100% { transform: none; } 40% { transform: translateY(-4px); } }
+
+/* Réaction au toucher */
+.btn, .btn-icon, .menu-bas-lien, .menu-bas-plus, .deroulant-choix, .code-rempli, .profil-acces > * {
+  transition: background-color 160ms ease, border-color 160ms ease, transform 120ms ease;
+}
+.btn:not(:disabled):active, .btn-icon:not(:disabled):active, .deroulant-choix:active, .code-rempli:active,
+.profil-acces > *:not(:disabled):active, .menu-bas-lien:active { transform: scale(0.95); }
+.menu-bas-plus:active { transform: scale(0.88) rotate(90deg); }
+
+/* Apparitions */
+.carte { animation: apparaitre 280ms ease-out backwards; }
+.carte:nth-child(2) { animation-delay: 40ms; }
+.carte:nth-child(3) { animation-delay: 80ms; }
+.carte:nth-child(4) { animation-delay: 120ms; }
+.carte:nth-child(n+5) { animation-delay: 160ms; }
+.grille-mes-tomes > *, .grille-personnages > * { animation: zoomer 260ms ease-out backwards; }
+.grille-mes-tomes > :nth-child(2), .grille-personnages > :nth-child(2) { animation-delay: 40ms; }
+.grille-mes-tomes > :nth-child(3), .grille-personnages > :nth-child(3) { animation-delay: 80ms; }
+.grille-mes-tomes > :nth-child(n+4), .grille-personnages > :nth-child(n+4) { animation-delay: 120ms; }
+
+/* Fenêtres du bas : le fond s'assombrit, la fenêtre monte */
+.fond-feuille { animation: fondu 200ms ease-out backwards; }
+.feuille { animation: monter 280ms cubic-bezier(0.2, 0.9, 0.3, 1) backwards; }
+@media (min-width: 600px) { .feuille { animation-name: zoomer; } }
+
+/* Menu du bas : l'onglet actif sautille quand on y arrive */
+.menu-bas-lien.actif svg { animation: sautiller 360ms ease-out; }
+
+/* Pastilles de nouveautés : trois petits battements */
+.pastille { animation: pulsation 900ms ease-in-out 3; }
+
+/* Barre d'XP qui se remplit */
+.profil-xp-remplissage { transform-origin: left center; animation: remplir 900ms cubic-bezier(0.2, 0.9, 0.3, 1) 150ms backwards; }
+
+/* Récompenses */
+.rebond { animation: rebond 600ms ease-out backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

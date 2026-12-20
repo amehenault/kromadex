@@ -16,13 +16,15 @@ export function fondAventure(a) {
 export function couleursPage(a) {
   if (!estHex(a?.couleur)) return {};
   const c = a.couleur;
+  const tresPale = `color-mix(in srgb, ${c} 35%, var(--blanc))`;
   const pale = `color-mix(in srgb, ${c} 55%, var(--blanc))`;
   const clair = `color-mix(in srgb, ${c} 75%, var(--gris))`;
   const moyen = `color-mix(in srgb, ${c} 58%, var(--gris))`;
   const fonce = `color-mix(in srgb, ${c} 42%, var(--gris))`;
   return {
     '--av': c, '--av-pale': pale, '--av-clair': clair, '--av-moyen': moyen, '--av-fonce': fonce,
-    '--fond-bloc': c, '--fond-carte': c, '--accent-doux': pale, '--btn': fonce, '--accent-primaire': fonce,
+    '--av-tres-pale': tresPale, '--boite-claire': tresPale,
+    '--fond-bloc': c, '--fond-carte': c, '--accent-doux': tresPale, '--btn': fonce, '--accent-primaire': fonce,
     '--couleur-principale': clair, '--danger': fonce, '--av-intermediaire': moyen,
   };
 }

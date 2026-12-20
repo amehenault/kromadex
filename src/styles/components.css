@@ -1067,3 +1067,5 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
 .aventure-coloree .btn.alt, .aventure-coloree input, .aventure-coloree select, .aventure-coloree textarea { background-color: var(--av-pale) !important; }
 .aventure-coloree .btn.alt:not(:disabled):hover { background-color: var(--av-clair) !important; }
 .aventure-coloree .carte .btn.alt { background-color: var(--av-pale) !important; }
+.aventure-coloree .profil-xp-barre { background: var(--av-tres-pale) !important; }
+.aventure-coloree .profil-xp-remplissage { background: var(--av-fonce) !important; }

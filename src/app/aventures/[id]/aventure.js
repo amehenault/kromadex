@@ -306,19 +306,19 @@ export default function Aventure({ id, test: modeTest = false }) {
           </div>
         )}
         {/* Boîte claire par-dessus le fond (image) : les récompenses se lisent bien. */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '12px', borderRadius: 'var(--rayon-m)', background: 'var(--blanc-voile)' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '12px', borderRadius: 'var(--rayon-m)', background: 'var(--boite-claire, var(--blanc-voile))' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
           <Gift size={18} aria-hidden="true" style={{ color: 'var(--btn)' }} />
           <b>Récompenses</b>
           {gains.map((g) => <Puce key={g}>{g}</Puce>)}
           {maximumXP ? <small style={{ flexBasis: '100%', color: 'var(--texte-secondaire)' }}>Tu peux gagner un maximum de {maximumXP} XP</small> : null}
         </div>
+        </div>
         {a.parchemins > 0 && (
-          <small style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700 }}>
+          <small style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700, padding: '12px', borderRadius: 'var(--rayon-m)', background: 'var(--boite-claire, var(--blanc-voile))' }}>
             <img src="/inventaire/kromadex-parchemin.svg" alt="" aria-hidden="true" style={{ width: 20, height: 20 }} /> {a.parchemins} Parchemin{a.parchemins > 1 ? 's' : ''} du Destin disponible{a.parchemins > 1 ? 's' : ''}
           </small>
         )}
-        </div>
       </div>
       {message && <p className="carte" style={{ margin: '0 0 var(--espace-3)', fontWeight: 700 }}><TexteErreur texte={message} /></p>}
 
@@ -348,6 +348,7 @@ export default function Aventure({ id, test: modeTest = false }) {
       {a.genre === 'expedition' && a.etapes.map((e, i) => {
         const plusieurs = a.etapes.length > 1;
         const faite = mes(e.id).length > 0;
+        if (e.cache) return null; // révélée seulement quand la précédente est accomplie
         const titre = plusieurs ? (/^Étape \d+$/.test(e.nom) || !e.nom ? `Étape ${i + 1}` : `Étape ${i + 1} : ${e.nom}`) : (e.nom === 'Expédition' ? 'Coloriage demandé' : e.nom);
         return (
           <div key={e.id} className="carte" style={{ ...carteEtape, gap: '12px' }}>

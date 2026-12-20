@@ -1121,6 +1121,7 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
 .zone-c-turquoise { --z: var(--turquoise); --z-clair: var(--turquoise-clair); --z-pale: var(--turquoise-pale); --z-texte: var(--blanc); --z-clair-texte: var(--noir); --z-accent: var(--turquoise); }
 .zone-c-mauve { --z: var(--mauve); --z-clair: var(--mauve-clair); --z-pale: var(--mauve-pale); --z-texte: var(--blanc); --z-clair-texte: var(--blanc); --z-accent: var(--mauve); }
 .zone-c-lime { --z-alt-carte: var(--lime-clair); --z: var(--lime); --z-clair: var(--lime-clair); --z-pale: var(--lime-pale); --z-texte: var(--noir); --z-clair-texte: var(--noir); --z-accent: var(--gris); }
+.zone-c-parchemin { --z: var(--parchemin-rouleau); --z-clair: var(--parchemin-papier); --z-pale: var(--parchemin-centre); --z-texte: var(--noir); --z-clair-texte: var(--noir); --z-accent: var(--parchemin-brule); }
 .zone-c-violet { --z: var(--violet); --z-clair: var(--violet-clair); --z-pale: var(--violet-pale); --z-texte: var(--blanc); --z-clair-texte: var(--blanc); --z-accent: var(--violet); }
 [class*="zone-c-"] {
   --section-communaute: var(--z); --section-communaute-clair: var(--z-clair); --section-communaute-pale: var(--z-pale);

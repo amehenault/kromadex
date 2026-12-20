@@ -98,6 +98,7 @@ export default function EspaceAdmin({ role, monId }) {
         </div>
       )}
 
+      <div className={`zone-c-${onglets.find((o) => o.cle === actif)?.couleur || 'turquoise'}`}>
       {actif === 'demandes' && <Demandes />}
       {actif === 'membres' && <Membres role={role} />}
       {actif === 'moderation' && <Moderation role={role} monId={monId} />}
@@ -138,6 +139,7 @@ export default function EspaceAdmin({ role, monId }) {
       {actif === 'recompenses' && <Recompenses />}
       {actif === 'tomes' && <TomesAdmin />}
       {actif === 'crayons' && <CouleursCrayons />}
+      </div>
     </>
   );
 }

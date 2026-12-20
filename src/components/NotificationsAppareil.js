@@ -8,8 +8,9 @@ const versOctets = (base64) => {
   return Uint8Array.from(atob(b), (c) => c.charCodeAt(0));
 };
 
-export default function NotificationsAppareil({ clePublique }) {
+export default function NotificationsAppareil({ clePublique, onEtat }) {
   const [etat, setEtat] = useState('verification');
+  useEffect(() => { onEtat?.(etat); }, [etat]); // eslint-disable-line react-hooks/exhaustive-deps
   const [message, setMessage] = useState('');
 
   useEffect(() => {

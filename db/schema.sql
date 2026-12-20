@@ -846,3 +846,6 @@ alter table aventures add column if not exists couleur text;
 -- 2026-12-20 : image recadrée de chaque coloriage
 ALTER TABLE pages ADD COLUMN IF NOT EXISTS vignette_b64 text;
 ALTER TABLE pages ADD COLUMN IF NOT EXISTS vignette_type text;
+
+-- Bandeau d'invitation aux notifications fermé
+ALTER TABLE users ADD COLUMN IF NOT EXISTS invite_notifs_fermee boolean NOT NULL DEFAULT false;

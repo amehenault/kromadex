@@ -2,9 +2,10 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
-  Sparkles, Star, Map, Plus, BookOpen, Users, Mail, Trophy, Grid3x3, Swords, Compass, Crown, HelpCircle, Rocket, ArrowLeft, ArrowRight, X,
+  Sparkles, Star, Map, Plus, BookOpen, Users, Mail, Trophy, Grid3x3, Swords, Compass, Crown, HelpCircle, Rocket, ArrowLeft, ArrowRight, X, Bell,
 } from 'lucide-react';
 import Dices from '@/components/DesLances';
+import NotificationsAppareil from '@/components/NotificationsAppareil';
 
 const ECRANS = [
   {
@@ -90,6 +91,10 @@ const ECRANS = [
     ],
   },
   {
+    icone: Bell, titre: 'Les notifications', notifications: true,
+    texte: 'Active-les pour savoir quand une missive arrive, qu’une joute commence ou qu’un verdict t’attend.',
+  },
+  {
     icone: HelpCircle, titre: 'Besoin d’aide ?',
     texte: 'Dans ton profil, tu trouveras Aide. Tu pourras y poser une question, signaler un bug ou proposer une idée. Tu peux aussi revoir cette présentation à tout moment depuis cette même page.',
   },
@@ -99,7 +104,7 @@ const ECRANS = [
   },
 ];
 
-export default function Tutoriel({ ouvertAuDepart }) {
+export default function Tutoriel({ ouvertAuDepart, clePublique }) {
   const router = useRouter();
   const [ouvert, setOuvert] = useState(ouvertAuDepart);
   const [i, setI] = useState(0);
@@ -151,6 +156,7 @@ export default function Tutoriel({ ouvertAuDepart }) {
             {e.points.map((p) => <li key={p}>{p}</li>)}
           </ul>
         )}
+        {e.notifications && <NotificationsAppareil clePublique={clePublique} />}
         {e.roles && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
             {e.roles.map(([couleur, nom, detail]) => (

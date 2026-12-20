@@ -1084,11 +1084,33 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
 
 /* --- PROFIL : une couleur foncée différente par tuile (4 qui alternent), effet métal ---
    (Les tons clairs sont réservés aux sous-boutons de l'accueil.) */
-/* Cycle de 5 couleurs sur 2 colonnes : jamais la même couleur à côté ni au-dessus, et chaque colonne varie. */
-.profil-acces > .profil-acces-lien:nth-child(5n+1) { background-color: var(--framboise) !important; color: var(--blanc) !important; }
-.profil-acces > .profil-acces-lien:nth-child(5n+2) { background-color: var(--turquoise) !important; color: var(--blanc) !important; }
-.profil-acces > .profil-acces-lien:nth-child(5n+3) { background-color: var(--mauve) !important; color: var(--blanc) !important; }
-.profil-acces > .profil-acces-lien:nth-child(5n+4) { background-color: var(--lime) !important; color: var(--noir) !important; }
-.profil-acces > .profil-acces-lien:nth-child(5n+5) { background-color: var(--violet) !important; color: var(--blanc) !important; }
+/* Chaque tuile a sa couleur, et la page qu'elle ouvre garde la même (zone-c-… dans le layout de la page).
+   Placées pour que deux tuiles voisines, côte à côte ou l'une sous l'autre, n'aient jamais la même couleur. */
+.profil-acces > .tuile-framboise { background-color: var(--framboise) !important; color: var(--blanc) !important; }
+.profil-acces > .tuile-turquoise { background-color: var(--turquoise) !important; color: var(--blanc) !important; }
+.profil-acces > .tuile-mauve { background-color: var(--mauve) !important; color: var(--blanc) !important; }
+.profil-acces > .tuile-lime { background-color: var(--lime) !important; color: var(--noir) !important; }
+.profil-acces > .tuile-violet { background-color: var(--violet) !important; color: var(--blanc) !important; }
 .profil-acces > .profil-acces-admin { background-color: var(--ocre) !important; color: var(--noir) !important; }
 .profil-acces > .profil-acces-plein { background-color: var(--ocre-clair) !important; color: var(--noir) !important; }
+
+/* --- PAGE AUX COULEURS DE SA TUILE ---
+   Toutes les sections prennent la même couleur dans la page : boutons, onglets, filtres, cartes. */
+.zone-c-framboise { --z: var(--framboise); --z-clair: var(--framboise-clair); --z-pale: var(--framboise-pale); --z-texte: var(--blanc); --z-clair-texte: var(--noir); --z-accent: var(--framboise); }
+.zone-c-turquoise { --z: var(--turquoise); --z-clair: var(--turquoise-clair); --z-pale: var(--turquoise-pale); --z-texte: var(--blanc); --z-clair-texte: var(--noir); --z-accent: var(--turquoise); }
+.zone-c-mauve { --z: var(--mauve); --z-clair: var(--mauve-clair); --z-pale: var(--mauve-pale); --z-texte: var(--blanc); --z-clair-texte: var(--blanc); --z-accent: var(--mauve); }
+.zone-c-lime { --z: var(--lime); --z-clair: var(--lime-clair); --z-pale: var(--lime-pale); --z-texte: var(--noir); --z-clair-texte: var(--noir); --z-accent: var(--gris); }
+.zone-c-violet { --z: var(--violet); --z-clair: var(--violet-clair); --z-pale: var(--violet-pale); --z-texte: var(--blanc); --z-clair-texte: var(--blanc); --z-accent: var(--violet); }
+[class*="zone-c-"] {
+  --section-communaute: var(--z); --section-communaute-clair: var(--z-clair); --section-communaute-pale: var(--z-pale);
+  --section-activites: var(--z); --section-activites-clair: var(--z-clair); --section-activites-pale: var(--z-pale);
+  --section-coloriages: var(--z); --section-coloriages-clair: var(--z-clair); --section-coloriages-pale: var(--z-pale);
+  --section-personnages: var(--z); --section-personnages-clair: var(--z-clair); --section-personnages-pale: var(--z-pale);
+  --section-palettes: var(--z); --section-palettes-clair: var(--z-clair); --section-palettes-pale: var(--z-pale);
+  --section-abonnement: var(--z); --section-abonnement-clair: var(--z-clair); --section-abonnement-pale: var(--z-pale);
+  --fond-bloc: var(--z-pale); --fond-carte: var(--z-pale); --accent-doux: var(--z-pale); --trait: var(--z-clair);
+  --btn: var(--z-accent); --btn-save: var(--z); --accent-primaire: var(--z-accent); --couleur-secondaire: var(--z-accent); --couleur-principale: var(--z-clair);
+  --btn-principal-fond: var(--z); --btn-principal-clair: var(--z-clair); --btn-secondaire-fond: var(--z-pale);
+}
+:where([class*="zone-c-"]) [class*="teinte-"] { --teinte-texte: var(--z-texte); --teinte-clair-texte: var(--z-clair-texte); }
+:where([class*="zone-c-"]) .btn:not(.aventure-coloree, .aventure-coloree *):not(.alt):not(.btn-corail):not(.btn-encours):not(.btn-deconnexion):not(.danger):not([class*="teinte-"]) { background-color: var(--z) !important; color: var(--z-texte); }

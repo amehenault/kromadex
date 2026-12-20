@@ -712,6 +712,9 @@ div.vide {
 .mode-export .grille-codes-deux-colonnes { flex-direction: row !important; }
 .mode-export .colonne-codes { gap: 4px; }
 .mode-export .groupe { padding: 6px 8px; }
+/* Export : seulement le fond turquoise, pas de cartes par-dessus. */
+.mode-export .haut, .mode-export .groupe { background: transparent !important; }
+.mode-export .haut { border: none !important; }
 .mode-export .groupe-tete { margin-bottom: 4px; }
 .code-export { display: grid; grid-template-columns: 28px 1fr; gap: 6px; align-items: center; min-width: 0; }
 .code-export .symbole-btn { width: 28px; height: 28px; flex-basis: 28px; font-size: 0.95rem; }

@@ -1141,5 +1141,7 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
 /* Dans un bloc pâle : boutons pâles et champs en blanc, sauf sur le vert où le blanc ne ressort pas (vert clair). */
 [class*="zone-c-"] .carte .btn.alt:not([class*="teinte-"]), [class*="zone-c-"] .carte .deroulant,
 [class*="zone-c-"] .carte input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]), [class*="zone-c-"] .carte select, [class*="zone-c-"] .carte textarea { background-color: var(--z-alt-carte, var(--blanc)) !important; }
+/* Palettes : blocs blancs avec un contour vert vif, pour ne pas fausser les couleurs des palettes. */
+.page-palettes .carte { background: var(--blanc) !important; outline: 2.5px solid var(--z, var(--lime)); outline-offset: -2.5px; }
 :where([class*="zone-c-"]) [class*="teinte-"] { --teinte-texte: var(--z-texte); --teinte-clair-texte: var(--z-clair-texte); }
 :where([class*="zone-c-"]) .btn:not(.aventure-coloree, .aventure-coloree *):not(.alt):not(.btn-corail):not(.btn-encours):not(.btn-deconnexion):not(.danger):not([class*="teinte-"]) { background-color: var(--z) !important; color: var(--z-texte); }

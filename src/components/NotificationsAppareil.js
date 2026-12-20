@@ -8,7 +8,7 @@ const versOctets = (base64) => {
   return Uint8Array.from(atob(b), (c) => c.charCodeAt(0));
 };
 
-export default function NotificationsAppareil({ clePublique, onEtat }) {
+export default function NotificationsAppareil({ clePublique, onEtat, compact }) {
   const [etat, setEtat] = useState('verification');
   useEffect(() => { onEtat?.(etat); }, [etat]); // eslint-disable-line react-hooks/exhaustive-deps
   const [message, setMessage] = useState('');
@@ -50,6 +50,14 @@ export default function NotificationsAppareil({ clePublique, onEtat }) {
 
   const bouton = { minHeight: '48px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', fontWeight: 700 };
   const aide = { color: 'var(--texte-secondaire)' };
+  if (compact) {
+    return etat === 'inactives' ? (
+      <>
+        <button type="button" className="btn" style={{ ...bouton, minHeight: '40px', padding: '0 14px', fontSize: '0.9rem' }} onClick={activer}>Activer</button>
+        {message && <small style={{ color: 'var(--danger)', flexBasis: '100%' }}>{message}</small>}
+      </>
+    ) : null;
+  }
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
       {etat === 'indisponible' && (

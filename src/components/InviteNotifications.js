@@ -16,16 +16,14 @@ export default function InviteNotifications({ clePublique }) {
 
   if (ferme || etat === 'actives' || etat === 'refusees' || etat === 'indisponible') return null;
   return (
-    <div className="carte" style={{ display: etat === 'inactives' ? 'flex' : 'none', flexDirection: 'column', gap: '8px', marginBottom: 'var(--espace-3)' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <Bell size={20} aria-hidden="true" />
-        <b style={{ flex: 1 }}>Ne rate plus rien</b>
-        <button type="button" onClick={fermer} aria-label="Fermer et ne plus me le demander"
-          style={{ background: 'none', border: 0, padding: 0, width: '44px', height: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'inherit', cursor: 'pointer', marginRight: '-10px' }}>
-          <X size={20} aria-hidden="true" />
-        </button>
-      </div>
-      <NotificationsAppareil clePublique={clePublique} onEtat={setEtat} />
+    <div className="carte" style={{ display: etat === 'inactives' ? 'flex' : 'none', flexWrap: 'wrap', alignItems: 'center', gap: '8px', padding: '8px 4px 8px 14px', marginBottom: 'var(--espace-3)' }}>
+      <Bell size={18} aria-hidden="true" style={{ flex: '0 0 auto' }} />
+      <b style={{ flex: 1, minWidth: 0, fontSize: '0.95rem' }}>Ne rate plus rien</b>
+      <NotificationsAppareil clePublique={clePublique} onEtat={setEtat} compact />
+      <button type="button" onClick={fermer} aria-label="Fermer et ne plus me le demander"
+        style={{ background: 'none', border: 0, padding: 0, width: '40px', height: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'inherit', cursor: 'pointer' }}>
+        <X size={18} aria-hidden="true" />
+      </button>
     </div>
   );
 }

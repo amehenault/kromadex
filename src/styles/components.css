@@ -982,6 +982,8 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
   --accent-doux: var(--section-activites-pale); --trait: var(--section-activites-clair);
   --btn-save: var(--section-activites); --btn-principal-fond: var(--section-activites); --btn-principal-clair: var(--section-activites-clair);
   --btn-principal-survol: var(--section-activites-clair); --btn-secondaire-fond: var(--section-activites-pale); --btn-secondaire-survol: var(--section-activites-clair); }
+/* Dans Activités, seuls Verdicts, En cours et la grille ont le métal : tous les autres boutons sont unis. */
+.zone-activites .btn:not(.btn-corail):not(.btn-encours):not(.grille-degrade > .btn) { background-image: none !important; }
 .zone-activites .btn:not(.aventure-coloree, .aventure-coloree *):not(.alt):not(.btn-corail):not(.btn-encours):not(.danger):not([class*="teinte-"]) { background-color: var(--section-activites); color: var(--blanc); }
 /* Et tout ce qui s'affiche dans Communauté est sur le ton pâle de la section. */
 .zone-communaute { --fond-bloc: var(--section-communaute-pale); --fond-carte: var(--section-communaute-pale); }

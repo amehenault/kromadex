@@ -124,7 +124,7 @@ export default function Combats({ inviter, integre }) {
   const verdicts = liste.filter((c) => c.statut === 'verdict');
 
   return (
-    <div style={{ maxWidth: 'var(--largeur-max)', margin: '0 auto', padding: integre ? 0 : 'var(--espace-3)' }}>
+    <div className="zone-activites" style={{ maxWidth: 'var(--largeur-max)', margin: '0 auto', padding: integre ? 0 : 'var(--espace-3)' }}>
       {!integre && (
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: 'var(--espace-3)' }}>
           <Link href="/profil" className="btn alt teinte-activites" aria-label="Retour au profil" style={{ display: 'inline-flex', alignItems: 'center' }}>
@@ -135,7 +135,7 @@ export default function Combats({ inviter, integre }) {
       )}
       <div role="tablist" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', marginBottom: 'var(--espace-3)' }}>
         {[['combats', 'Duels et joutes', Swords], ['tournois', 'Tournois', Crown]].map(([cle, label, Icone]) => (
-          <button key={cle} type="button" role="tab" aria-selected={onglet === cle} className={onglet === cle ? 'btn' : 'btn alt'} onClick={() => setOnglet(cle)}
+          <button key={cle} type="button" role="tab" aria-selected={onglet === cle} className={`btn alt teinte-activites${onglet === cle ? ' contour-actif' : ''}`} onClick={() => setOnglet(cle)}
             style={{ minHeight: '48px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontWeight: 700, minWidth: 0 }}>
             <Icone size={18} aria-hidden="true" /> {label}
           </button>

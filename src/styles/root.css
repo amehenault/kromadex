@@ -138,9 +138,9 @@
   --annonce-prophetie-pale: var(--turquoise-pale);
 
   /* Cartes à collectionner : une couleur par rareté */
-  --rarete-commune: var(--turquoise);
-  --rarete-rare: var(--framboise);
-  --rarete-precieuse: var(--mauve);
+  --rarete-commune: var(--framboise);
+  --rarete-rare: var(--lime);
+  --rarete-precieuse: var(--violet);
 
   /* Podium : or, argent, bronze (il manque ces couleurs, la palette fait l'intérim) */
   --podium-or: var(--mauve);

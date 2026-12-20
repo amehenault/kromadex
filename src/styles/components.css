@@ -815,21 +815,21 @@ html { -webkit-tap-highlight-color: transparent; }
 .carte-collection {
   position: relative; display: block; min-width: 0; overflow: hidden;
   padding: 6px; border-radius: 14px; background: var(--cc-couleur);
-  --cc-couleur: var(--rarete-commune); --cc-pale: color-mix(in srgb, var(--rarete-commune) 14%, var(--blanc));
+  --cc-texte: var(--blanc); --cc-couleur: var(--rarete-commune); --cc-pale: color-mix(in srgb, var(--rarete-commune) 14%, var(--blanc));
   color: var(--noir); text-decoration: none;
   transition: transform 140ms ease;
   animation: zoomer 260ms ease-out backwards;
 }
 .carte-collection:active { transform: scale(0.96) rotate(-1.5deg); }
 /* Une couleur par rareté : cadre, image, bandeau et icônes ; le centre est une version très pâle de la même couleur. */
-.carte-collection.rarete-rare { --cc-texte: var(--blanc); --cc-couleur: var(--rarete-rare); --cc-pale: color-mix(in srgb, var(--rarete-rare) 12%, var(--blanc)); }
+.carte-collection.rarete-rare { --cc-texte: var(--noir); --cc-couleur: var(--rarete-rare); --cc-pale: color-mix(in srgb, var(--rarete-rare) 12%, var(--blanc)); }
 .carte-collection.rarete-precieuse { --cc-texte: var(--blanc); --cc-couleur: var(--rarete-precieuse); --cc-pale: color-mix(in srgb, var(--rarete-precieuse) 12%, var(--blanc)); }
 .cc-interieur {
   position: relative; display: flex; flex-direction: column; gap: 5px; min-width: 0; height: 100%;
   padding: 6px 7px 5px; border-radius: 9px; background: var(--cc-pale);
 }
 .cc-tete { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; min-width: 0; }
-.cc-nom { font-size: 0.92rem; line-height: 1.15; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cc-nom { font-size: 0.92rem; line-height: 1.15; min-width: 0; overflow-wrap: anywhere; }
 .cc-stat { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 2px; font-family: var(--typo-code); font-size: 0.85rem; color: var(--noir); }
 .cc-stat svg { width: 13px; height: 13px; }
 .cc-image {
@@ -865,6 +865,14 @@ html { -webkit-tap-highlight-color: transparent; }
   transform: translateX(-130%); animation: reflet 1200ms ease-in-out 350ms backwards;
 }
 .carte-collection.rarete-rare:active::after, .carte-collection.rarete-precieuse:active::after { animation: reflet 700ms ease-in-out; }
+/* Précieuses : aspect holographique sur le cadre, un arc-en-ciel des couleurs de la marque qui glisse doucement. */
+.carte-collection.rarete-precieuse .cc-interieur { z-index: 1; }
+.carte-collection.rarete-precieuse::before {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(115deg, var(--turquoise-clair) 0%, var(--lime-clair) 18%, var(--framboise-clair) 36%, var(--violet-clair) 54%, var(--turquoise-clair) 72%, var(--lime-clair) 90%, var(--framboise-clair) 100%);
+  background-size: 300% 100%; mix-blend-mode: hard-light; opacity: 0.5;
+  animation: holo 6s ease-in-out infinite alternate;
+}
 
 .grille-cartes { gap: 10px; }
 .cc-legende { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.8rem; color: var(--texte-secondaire); margin: 0 0 var(--espace-2); }

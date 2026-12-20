@@ -1002,8 +1002,14 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
 
 /* --- DÉS : deux dés qui se brassent, échangent leur place (mélange), puis retombent --- */
 .des-lances svg { transform-origin: 50% 50%; }
-/* Chaque dé a un fond uni : quand ils se croisent, celui de devant cache celui de derrière. */
-.des-lances svg rect { fill: var(--blanc); }
+/* Chaque dé a un fond uni, de la couleur du bouton (sans texture) : quand ils se croisent,
+   celui de devant cache celui de derrière. */
+.des-lances svg rect { fill: var(--fond-sous-des, var(--fond-carte)); }
+.btn:not(.alt) .des-lances { --fond-sous-des: var(--turquoise); }
+.btn[class*="teinte-"]:not(.alt) .des-lances { --fond-sous-des: var(--teinte); }
+.btn.alt .des-lances { --fond-sous-des: var(--btn-secondaire-fond); }
+.btn.alt[class*="teinte-"] .des-lances { --fond-sous-des: var(--teinte-pale); }
+.grille-degrade > .btn[class*="teinte-"] .des-lances { --fond-sous-des: var(--teinte-clair); }
 .des-lances .de-a { animation: de-a 3.2s ease-in-out infinite; }
 .des-lances .de-b { animation: de-b 3.2s ease-in-out infinite; }
 @keyframes de-a {
@@ -1051,18 +1057,3 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
 }
 .interrupteur[aria-checked="true"] .interrupteur-piste { background: var(--teinte, var(--btn)); }
 .interrupteur[aria-checked="true"] .interrupteur-bouton { transform: translateX(20px); }
-
-/* --- FOND BLANC DANS LES ICÔNES ---
-   Chaque icône est remplie de blanc, en suivant sa propre forme (pas de carré ni de rond autour).
-   Pas pour les icônes faites de simples traits (flèches, crochet, croix, plus…),
-   ni là où l'icône est déjà blanche (texte blanc sur couleur foncée). */
-svg.lucide[fill="none"] { fill: var(--fond-icone, var(--blanc)); }
-svg.lucide[class*="lucide-arrow"], svg.lucide[class*="lucide-chevron"], svg.lucide-check, svg.lucide-x, svg.lucide-plus,
-svg.lucide-minus, svg.lucide-menu, svg.lucide-external-link, svg.lucide-log-out, svg.lucide-log-in, svg.lucide-trending-up,
-svg.lucide-trending-down, svg.lucide-pencil, svg.lucide-pen, svg.lucide-brush, svg.lucide-paintbrush, svg.lucide-gavel,
-svg.lucide-hammer, svg.lucide-swords, svg.lucide-sword, svg.lucide-wand-sparkles, svg.lucide-search, svg.lucide-rotate-ccw,
-svg.lucide-rotate-cw, svg.lucide-refresh-cw, svg.lucide-undo, svg.lucide-redo, svg.lucide-grip-vertical, svg.lucide-ellipsis,
-svg.lucide-loader-circle, svg.lucide-crop, svg.lucide-link, svg.lucide-share, svg.lucide-share-2, svg.lucide-reply { fill: none; }
-.entete, .menu-bas, .btn.btn-corail, .btn.btn-encours,
-.teinte-activites.btn:not(.alt), .teinte-expedition.btn:not(.alt), .teinte-epopee.btn:not(.alt), .teinte-alerte.btn:not(.alt),
-.teinte-defis.btn:not(.alt), .teinte-corail.btn:not(.alt), .etiquette-teinte, .bouton-teinte { --fond-icone: none; }

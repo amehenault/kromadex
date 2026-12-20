@@ -3,7 +3,7 @@ export const TEXTE_MENTION_LEGALE = 'Les noms, titres, personnages et images son
 
 export default function MentionLegale({ style }) {
   return (
-    <p style={{ margin: 'var(--espace-4) 0 0', fontSize: '0.72rem', lineHeight: 1.4, color: 'var(--texte-secondaire)', textAlign: 'center', ...style }}>
+    <p style={{ margin: 'var(--espace-4) 0 0', fontSize: '0.6rem', lineHeight: 1.35, color: 'var(--texte-secondaire)', textAlign: 'center', ...style }}>
       {TEXTE_MENTION_LEGALE}
     </p>
   );

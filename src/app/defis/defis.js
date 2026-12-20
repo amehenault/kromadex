@@ -13,7 +13,8 @@ const ROLE_DU_GENRE = { officiel: 'admin', modo: 'modo', cheffe: 'cheffe', menes
 const FILTRES_ROLE = [['tous', 'Toutes'], ['admin', 'Invocatrice'], ['modo', 'Sentinelles'], ['cheffe', 'Cheffes'], ['menestrel', 'Ménestrelles'], ['communaute', 'Communauté']];
 
 export default function Defis({ monId, integre }) {
-  const [onglet, setOnglet] = useState('verdicts');
+  // Par défaut : le premier bouton d'Activités qui a quelque chose en cours (sinon Verdicts à rendre).
+  const [onglet, setOnglet] = useState(null);
   const [aVoter, setAVoter] = useState(null);
   const [donnees, setDonnees] = useState(null);
   const [bingos, setBingos] = useState(null);
@@ -24,13 +25,15 @@ export default function Defis({ monId, integre }) {
   const [nonVues, setNonVues] = useState({ epreuves: 0, bingos: 0, aventures: 0 });
 
   async function charger() {
-    const [d, b, a, v, c] = await Promise.all([
+    const [d, b, a, v, c, vr] = await Promise.all([
       fetch('/api/defis').then((r) => (r.ok ? r.json() : null)),
       fetch('/api/bingos').then((r) => (r.ok ? r.json() : null)),
       fetch('/api/aventures').then((r) => (r.ok ? r.json() : null)),
       fetch('/api/activites-vues').then((r) => (r.ok ? r.json() : null)),
       fetch('/api/combats').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch('/api/verdicts?a_rendre=1').then((r) => (r.ok ? r.json() : null)).catch(() => null),
     ]);
+    if (vr) setAVoter((vr.activites || []).filter((x) => !x.votee).length);
     setNbCombats((c?.combats || []).filter((x) => ['invitation', 'soumission', 'ouvert', 'verdict'].includes(x.statut)).length);
     setDonnees(d || { defis: [] });
     setBingos(b?.bingos || []);
@@ -65,6 +68,13 @@ export default function Defis({ monId, integre }) {
     aventures: aventures.length,
     combats: nbCombats,
   };
+
+  const charge = donnees !== null && bingos !== null;
+  useEffect(() => {
+    if (!charge || onglet !== null) return;
+    const premier = ['mois', 'groupe', 'bingos', 'aventures', 'combats'].find((cle) => NOMBRES[cle] > 0);
+    if (premier) ouvrir(premier); else setOnglet('verdicts');
+  }, [charge]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div style={{ maxWidth: 'var(--largeur-max)', margin: '0 auto', padding: integre ? 0 : 'var(--espace-3)' }}>
@@ -134,7 +144,7 @@ export default function Defis({ monId, integre }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           <div role="group" aria-label="Trier par rôle" style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
             {FILTRES_ROLE.map(([cle, label]) => (
-              <button key={cle} type="button" onClick={() => setRole(cle)} aria-pressed={role === cle} className={role === cle ? 'btn' : 'btn alt'}
+              <button key={cle} type="button" onClick={() => setRole(cle)} aria-pressed={role === cle} className={`btn alt teinte-activites${role === cle ? ' contour-actif' : ''}`}
                 style={{ minHeight: '44px', borderRadius: '999px', fontSize: '0.85rem', padding: '4px 14px' }}>
                 {label}
               </button>

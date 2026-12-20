@@ -31,7 +31,7 @@ export default function VerdictsARendre({ onNombre }) {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
       <div role="group" aria-label="Filtrer les verdicts" style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
         {FILTRES.map(([cle, label]) => (
-          <button key={cle} type="button" onClick={() => setFiltre(cle)} aria-pressed={filtre === cle} className={filtre === cle ? 'btn' : 'btn alt'}
+          <button key={cle} type="button" onClick={() => setFiltre(cle)} aria-pressed={filtre === cle} className={`btn alt teinte-activites${filtre === cle ? ' contour-actif' : ''}`}
             style={{ minHeight: '44px', borderRadius: '999px', fontSize: '0.85rem', padding: '4px 14px' }}>
             {label} ({activites.filter((a) => cle === 'tous' || (cle === 'votees' ? a.votee : !a.votee)).length})
           </button>

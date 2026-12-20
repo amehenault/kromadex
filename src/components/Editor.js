@@ -566,6 +566,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
 
               <div>
                 <span style={{ fontWeight: 700 }}>Difficulté</span>
+                <small style={{ display: 'block', color: 'var(--texte-secondaire)' }}>1 étoile : la plus facile, 5 étoiles : la plus difficile</small>
                 <div role="radiogroup" aria-label="Difficulté" style={{ display: 'flex', gap: '2px' }}>
                   {[1, 2, 3, 4, 5].map((n) => (
                     <button key={n} type="button" role="radio" aria-checked={Number(f.difficulty) === n} aria-label={`${n} étoile${n > 1 ? 's' : ''}`}

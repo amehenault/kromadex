@@ -128,6 +128,30 @@
     "hauteur": 500
   },
   {
+    "chemin": "/fonds/metal.jpg",
+    "fichier": "metal.jpg",
+    "type": "Fonds",
+    "octets": 123236
+  },
+  {
+    "chemin": "/fonds/metal2.jpg",
+    "fichier": "metal2.jpg",
+    "type": "Fonds",
+    "octets": 90577
+  },
+  {
+    "chemin": "/fonds/metal3.jpg",
+    "fichier": "metal3.jpg",
+    "type": "Fonds",
+    "octets": 97581
+  },
+  {
+    "chemin": "/fonds/parchemin.jpg",
+    "fichier": "parchemin.jpg",
+    "type": "Fonds",
+    "octets": 63091
+  },
+  {
     "chemin": "/inventaire/kromadex-parchemin.svg",
     "fichier": "kromadex-parchemin.svg",
     "type": "Inventaire",

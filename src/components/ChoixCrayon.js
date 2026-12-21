@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowLeft, Search, ChevronRight } from 'lucide-react';
 import Feuille from './Feuille';
 import { libelleMarque } from '@/lib/libelleCrayon';
+import { styleCorps } from './CarteCode';
 
 const UNITE = 'unite';
 const lire = (url) => fetch(url).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
@@ -17,20 +18,55 @@ const charger = () => (Promise.all([lire('/api/palettes?vue=crayons'), lire('/ap
 
 const nomPack = (p) => [p.marque, p.sorte, p.gamme].filter(Boolean).join(' - ');
 
+// Dernier coffret utilisé : il s'ouvre tout de suite au prochain choix de crayon.
+const CLE_DERNIER = 'kromadex:dernier-coffret';
+const lireDernier = () => { try { return localStorage.getItem(CLE_DERNIER); } catch { return null; } };
+const garderDernier = (id) => { try { localStorage.setItem(CLE_DERNIER, String(id)); } catch {} };
+const nomMarque = (p) => p.marque || 'Autres';
+// Sur la page d'une marque : ce qui distingue ses coffrets (ex. « Acrylique brush 408 », « High Gloss 168 »).
+const nomCoffret = (p) => [p.sorte, p.gamme].filter(Boolean).join(' - ') || nomPack(p);
+
 export default function ChoixCrayon({ onChoisir, onFermer, onManuel, rappel }) {
   const [donnees, setDonnees] = useState(null);
+  const [marque, setMarque] = useState(null);
   const [pack, setPack] = useState(null);
   const [recherche, setRecherche] = useState('');
 
-  useEffect(() => { charger().then(setDonnees); }, []);
+  useEffect(() => {
+    charger().then((d) => {
+      setDonnees(d);
+      const dernier = d.packs.find((p) => String(p.id) === lireDernier());
+      if (dernier) { setMarque(nomMarque(dernier)); setPack(dernier); }
+    });
+  }, []);
 
   const q = recherche.trim().toLowerCase();
   const marqueDe = (c) => (pack?.id === UNITE ? c.marque : (pack?.marque ? libelleMarque(pack.marque, pack.sorte) : nomPack(pack || {})));
-  const packs = useMemo(() => (donnees?.packs || []).filter((p) => !q || nomPack(p).toLowerCase().includes(q)), [donnees, q]);
+  const packsDe = (m) => (donnees?.packs || []).filter((p) => nomMarque(p) === m);
+  const marques = useMemo(() => [...new Set((donnees?.packs || []).filter((p) => !q || nomPack(p).toLowerCase().includes(q)).map(nomMarque))], [donnees, q]);
+  const packs = useMemo(() => packsDe(marque).filter((p) => !q || nomPack(p).toLowerCase().includes(q)), [donnees, marque, q]);
   const crayons = useMemo(() => (donnees?.crayons || [])
     .filter((c) => c.pack === pack?.id)
     .filter((c) => !q || `${c.code || ''} ${c.nom || ''} ${pack?.id === UNITE ? c.marque : ''}`.toLowerCase().includes(q))
     .sort((a, b) => String(a.code).localeCompare(String(b.code), 'fr', { numeric: true })), [donnees, pack, q]);
+  const nbCouleurs = (ids) => (donnees?.crayons || []).filter((c) => ids.includes(c.pack)).length;
+
+  const ouvrirMarque = (m) => {
+    setRecherche('');
+    const liste = packsDe(m);
+    setMarque(m);
+    if (liste.length === 1) setPack(liste[0]);
+  };
+  const retour = () => {
+    setRecherche('');
+    if (pack && packsDe(marque).length > 1) setPack(null);
+    else { setPack(null); setMarque(null); }
+  };
+  const choisir = (c) => {
+    garderDernier(pack.id);
+    const gamme = pack.id === UNITE ? '' : (pack.gamme || c.gamme || '');
+    onChoisir({ code: c.code || c.nom || '', marque: marqueDe(c), hex: c.hex, nom: c.code ? (c.nom || '') : '', gamme });
+  };
 
   const barre = (
     <label style={{ display: 'flex', alignItems: 'center', gap: '6px', margin: 0 }}>
@@ -40,9 +76,23 @@ export default function ChoixCrayon({ onChoisir, onFermer, onManuel, rappel }) {
         aria-label={pack ? 'Rechercher un numéro de couleur' : 'Rechercher un coffret'} />
     </label>
   );
+  const ligne = (cle, libelle, nb, onClick) => (
+    <button key={cle} type="button" onClick={onClick}
+      style={{ all: 'unset', boxSizing: 'border-box', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', minHeight: '48px', padding: '6px 4px', borderBottom: '1px solid var(--bordure-carte)' }}>
+      <span style={{ flex: 1, minWidth: 0, fontWeight: 600, overflowWrap: 'anywhere' }}>{libelle}</span>
+      <small style={{ color: 'var(--texte-secondaire)', flex: '0 0 auto' }}>{nb} couleurs</small>
+      <ChevronRight size={18} aria-hidden="true" style={{ flex: '0 0 auto' }} />
+    </button>
+  );
+  const boutonRetour = (texte) => (
+    <button type="button" className="btn alt" onClick={retour}
+      style={{ minHeight: '44px', display: 'inline-flex', alignItems: 'center', gap: '6px', alignSelf: 'flex-start' }}>
+      <ArrowLeft size={16} aria-hidden="true" /> {texte}
+    </button>
+  );
 
   return (
-    <Feuille haute titre={pack ? nomPack(pack) : 'Mes packs de couleurs'} onFermer={onFermer}>
+    <Feuille haute titre={pack ? nomPack(pack) : marque || 'Mes packs de couleurs'} onFermer={onFermer}>
       {rappel && (
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 12px', borderRadius: 'var(--rayon-m)', background: 'var(--accent-doux)', fontWeight: 700 }}>
           {rappel}
@@ -59,18 +109,22 @@ export default function ChoixCrayon({ onChoisir, onFermer, onManuel, rappel }) {
         </>
       )}
 
-      {donnees && donnees.packs.length > 0 && !pack && (
+      {donnees && donnees.packs.length > 0 && !marque && (
         <>
           {barre}
           <div style={{ display: 'flex', flexDirection: 'column' }}>
-            {packs.map((p) => (
-              <button key={p.id} type="button" onClick={() => { setPack(p); setRecherche(''); }}
-                style={{ all: 'unset', boxSizing: 'border-box', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', minHeight: '48px', padding: '6px 4px', borderBottom: '1px solid var(--bordure-carte)' }}>
-                <span style={{ flex: 1, minWidth: 0, fontWeight: 600, overflowWrap: 'anywhere' }}>{nomPack(p)}</span>
-                <small style={{ color: 'var(--texte-secondaire)', flex: '0 0 auto' }}>{donnees.crayons.filter((c) => c.pack === p.id).length} couleurs</small>
-                <ChevronRight size={18} aria-hidden="true" style={{ flex: '0 0 auto' }} />
-              </button>
-            ))}
+            {marques.map((m) => ligne(m, m, nbCouleurs(packsDe(m).map((p) => p.id)), () => ouvrirMarque(m)))}
+            {!marques.length && <small style={{ color: 'var(--texte-secondaire)', padding: '8px 0' }}>Aucun coffret trouvé.</small>}
+          </div>
+        </>
+      )}
+
+      {marque && !pack && (
+        <>
+          {boutonRetour('Changer de marque')}
+          {barre}
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
+            {packs.map((p) => ligne(p.id, nomCoffret(p), nbCouleurs([p.id]), () => { setPack(p); setRecherche(''); }))}
             {!packs.length && <small style={{ color: 'var(--texte-secondaire)', padding: '8px 0' }}>Aucun coffret trouvé.</small>}
           </div>
         </>
@@ -78,28 +132,24 @@ export default function ChoixCrayon({ onChoisir, onFermer, onManuel, rappel }) {
 
       {pack && (
         <>
-          <button type="button" className="btn alt" onClick={() => { setPack(null); setRecherche(''); }}
-            style={{ minHeight: '44px', display: 'inline-flex', alignItems: 'center', gap: '6px', alignSelf: 'flex-start' }}>
-            <ArrowLeft size={16} aria-hidden="true" /> Changer de coffret
-          </button>
+          {boutonRetour(packsDe(marque).length > 1 ? 'Changer de coffret' : 'Changer de marque')}
           {barre}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(76px, 1fr))', gap: '8px' }}>
+          <div className="grille-choix-crayons">
             {crayons.map((c) => (
-              <button key={c.id} type="button" onClick={() => onChoisir({ code: c.code || c.nom || '', marque: marqueDe(c), hex: c.hex })}
-                aria-label={`${c.code || ''} ${c.nom || ''} ${marqueDe(c)}`.trim()}
-                style={{
-                  all: 'unset', boxSizing: 'border-box', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center',
-                  gap: '4px', padding: '8px 4px', minHeight: '96px', minWidth: 0, textAlign: 'center',
-                  background: 'var(--fond-carte)', border: '1px solid var(--bordure-carte)', borderRadius: 'var(--rayon-m)',
-                }}>
-                <span aria-hidden="true" style={{ width: 34, height: 34, borderRadius: '50%', background: c.hex || 'var(--turquoise-clair)', border: '1px solid rgb(11 31 42 / 0.15)', boxShadow: '0 2px 4px rgb(11 31 42 / 0.12)' }} />
-                <b style={{ fontSize: '0.9rem', overflowWrap: 'anywhere', lineHeight: 1.2 }}>{c.code || c.nom}</b>
-                <small style={{ fontSize: '0.7rem', color: 'var(--texte-secondaire)', overflowWrap: 'anywhere', lineHeight: 1.2 }}>{marqueDe(c)}</small>
+              <button key={c.id} type="button" className="choix-crayon" style={styleCorps(c.hex)} onClick={() => choisir(c)}
+                aria-label={`${c.code || ''} ${c.nom || ''} ${marqueDe(c)}`.trim()}>
+                <b className="code">{c.code || c.nom}</b>
+                {c.nom && c.code && <b className="nom">{c.nom}</b>}
+                <small>{marqueDe(c)}</small>
               </button>
             ))}
           </div>
           {!crayons.length && <small style={{ color: 'var(--texte-secondaire)' }}>Aucune couleur trouvée avec ce numéro.</small>}
         </>
+      )}
+
+      {donnees && donnees.packs.length > 0 && onManuel && (
+        <button type="button" className="btn alt" onClick={onManuel} style={{ minHeight: '44px', flex: '0 0 auto' }}>Écrire le code manuellement</button>
       )}
     </Feuille>
   );

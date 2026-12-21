@@ -1,17 +1,20 @@
-export function appliquerCode(groupes, rowId, num, hex) {
+// Le code d'une ligne va aussi aux autres lignes de la même lettre, sauf aux lignes désynchronisées
+// (une ligne désynchronisée ne change qu'elle-même).
+export function appliquerCode(groupes, rowId, num, hex, extra = {}) {
+  const crayon = { num, hex, nom: extra?.nom || '', gamme: extra?.gamme || '', code: extra?.code || '', marque: extra?.marque || '' };
   const cible = groupes.flatMap((g) => g.rows || []).find((r) => r.id === rowId);
-  const sym = cible?.sym || '';
+  const sym = cible?.desync ? '' : cible?.sym || '';
   const ancien = cible?.num || '';
   return groupes.map((g) => ({
     ...g,
-    rows: (g.rows || []).map((r) => (r.id === rowId || (sym && r.sym === sym && [ancien, ''].includes(r.num || '')) ? { ...r, num, hex } : r)),
+    rows: (g.rows || []).map((r) => (r.id === rowId || (sym && !r.desync && r.sym === sym && [ancien, ''].includes(r.num || '')) ? { ...r, ...crayon } : r)),
   }));
 }
 
 export function codeDuSymbole(groupes, sym, saufId) {
   if (!sym) return null;
-  const r = groupes.flatMap((g) => g.rows || []).find((x) => x.id !== saufId && x.sym === sym && x.num);
-  return r ? { num: r.num, hex: r.hex || '' } : null;
+  const r = groupes.flatMap((g) => g.rows || []).find((x) => x.id !== saufId && !x.desync && x.sym === sym && x.num);
+  return r ? { num: r.num, hex: r.hex || '', nom: r.nom || '', gamme: r.gamme || '', code: r.code || '', marque: r.marque || '' } : null;
 }
 
 const norme = (s) => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();

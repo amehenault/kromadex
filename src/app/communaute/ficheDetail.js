@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { X, AlertTriangle } from 'lucide-react';
 import { Glyph } from '@/components/SymbolPicker';
+import CartesCodesLecture from '@/components/CarteCode';
 import { Avatar, BoutonJaime, nomAuteur, nomType, imagePage, poster } from './outils';
 import CommentairesFiche from './commentairesFiche';
 import Pseudo from '@/components/Pseudo';
@@ -20,33 +21,7 @@ export function AvisModifie({ fiche }) {
   );
 }
 
-export function CodesLecture({ codes }) {
-  const groupes = (Array.isArray(codes) ? codes : []).filter((g) => (g.rows || []).some((r) => r.num || r.label));
-  if (!groupes.length) return <small style={{ color: 'var(--texte-secondaire)' }}>Aucun code couleur noté.</small>;
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-      {groupes.map((g, i) => (
-        <div key={g.id || i}>
-          {g.name && <b style={{ display: 'block', marginBottom: '4px' }}>{g.name}</b>}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '4px 10px' }}>
-            {(g.rows || []).filter((r) => r.num || r.label).map((r, j) => (
-              <div key={r.id || j} style={{ display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0 }}>
-                <span style={{ flex: '0 0 auto', minWidth: '26px', textAlign: 'center' }}><Glyph v={r.sym} /></span>
-                <span style={{ minWidth: 0, overflowWrap: 'anywhere', fontSize: '0.9rem' }}>
-                  {r.label && <small style={{ display: 'block', color: 'var(--texte-secondaire)' }}>{r.label}</small>}
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                    {/^#[0-9a-f]{6}$/i.test(r.hex || '') && <span aria-hidden="true" style={{ width: 14, height: 14, flex: '0 0 auto', borderRadius: '50%', background: r.hex, border: '1px solid rgb(11 31 42 / 0.15)' }} />}
-                    {r.num || '?'}
-                  </span>
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
+export const CodesLecture = CartesCodesLecture;
 
 function PaletteInspiration({ palette }) {
   return (

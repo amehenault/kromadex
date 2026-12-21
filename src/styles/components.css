@@ -302,7 +302,50 @@
   margin-top: var(--espace-1); 
 }
 
-.ligne textarea { 
+/* Codes couleurs en lecture : une tuile par lettre, couleur en haut, code en bas. */
+.legende-codes { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+.tuile-code { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--bordure-carte); border-radius: var(--rayon-s); overflow: hidden; background: var(--blanc); }
+.tuile-code-haut { min-height: 44px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.5rem; line-height: 1; padding: 4px; }
+.tuile-code-haut .glyphe { color: inherit; }
+.tuile-code-bas { padding: 6px 4px; text-align: center; font-weight: 800; font-size: 0.85rem; line-height: 1.15; overflow-wrap: anywhere; }
+.tuile-code-utilisation { display: block; font-weight: 600; font-size: 0.72rem; color: var(--texte-secondaire); margin-bottom: 2px; }
+.mode-export .legende-codes { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; }
+
+/* Codes d’un coloriage en cartes : symbole en haut, crayon en couleur, utilisation en bas. */
+.grille-cartes-codes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: var(--espace-1); }
+.carte-code { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--bordure-carte); border-radius: var(--rayon-m); overflow: hidden; background: var(--blanc); }
+.carte-code.glisser { opacity: 0.35; }
+.carte-code-tete { display: flex; align-items: center; gap: 0; min-height: 40px; padding: 0 2px 0 0; font-weight: 800; }
+.carte-code-tete .symbole-btn, .carte-code-sym { flex: 0 0 auto; width: 40px; height: 40px; display: grid; place-items: center; background: transparent; border: none; border-radius: 0; color: inherit; font-family: inherit; font-size: 1.35rem; font-weight: 800; }
+.carte-code-tete .glyphe { color: inherit; }
+.carte-code-tete .icone { flex: 0 0 auto; width: 24px; height: 36px; padding: 0; margin: 0; border: none; background: none; color: inherit; opacity: 0.75; display: grid; place-items: center; cursor: pointer; }
+.carte-code-tete .icone:disabled { opacity: 0.2; cursor: default; }
+.carte-code-tete .icone.desync { opacity: 1; color: var(--danger); background: var(--blanc); border-radius: 50%; width: 26px; height: 26px; }
+.carte-code-corps { box-sizing: border-box; width: 100%; flex: 1; min-height: 96px; margin: 0; padding: 2px 10px 8px; border: none; border-radius: 0; font: inherit; text-align: left;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; cursor: pointer; overflow-wrap: anywhere; line-height: 1.15; }
+button.carte-code-corps:active { transform: none; }
+.carte-code-corps .code { font-weight: 800; font-size: 1.25rem; }
+.carte-code-corps .nom { font-weight: 700; font-size: 0.9rem; }
+.carte-code-corps .marque { font-weight: 600; font-size: 0.85rem; }
+.carte-code-corps .gamme { font-size: 0.8rem; }
+.carte-code-fois { margin-top: auto; display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border: 1px solid currentColor; border-radius: 999px; font-size: 0.75rem; font-weight: 800; }
+.carte-code-vide { flex-direction: row; align-items: center; justify-content: center; gap: 4px; text-align: center; font-weight: 700; color: var(--btn);
+  background: repeating-linear-gradient(135deg, var(--carte), var(--carte) 6px, var(--blanc) 6px, var(--blanc) 12px); }
+.carte-code-manuel { cursor: default; background: var(--blanc); justify-content: center; }
+.carte-code-manuel textarea { margin: 0; width: 100%; box-sizing: border-box; text-align: center; resize: none; }
+.carte-code .champ-etiquette { margin: 0; border: none; border-top: 1px solid var(--bordure-carte); border-radius: 0; padding: 6px 8px; }
+.carte-code-utilisation { border-top: 1px solid var(--bordure-carte); padding: 5px 8px; font-size: 0.8rem; color: var(--texte-secondaire); overflow-wrap: anywhere; }
+.carte-code-ajout { min-height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px;
+  border: 2px dashed var(--bordure-carte); border-radius: var(--rayon-m); background: transparent; color: var(--texte-secondaire); font: inherit; font-weight: 700; cursor: pointer; }
+.carte-code-ajout-sym { font-family: inherit; font-size: 1.35rem; font-weight: 800; color: var(--texte-principal); }
+.grille-choix-crayons { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.choix-crayon { box-sizing: border-box; min-width: 0; min-height: 110px; margin: 0; padding: 8px; border: 1px solid rgb(11 31 42 / 0.12); border-radius: var(--rayon-m);
+  font: inherit; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; line-height: 1.15; overflow-wrap: anywhere; }
+.choix-crayon .code { font-size: 1rem; }
+.choix-crayon .nom { font-size: 0.8rem; }
+.choix-crayon small { font-size: 0.7rem; }
+
+.ligne textarea {
   margin: 0; 
   min-width: 0; 
   text-align: center; 

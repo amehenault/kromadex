@@ -13,7 +13,9 @@ import { TYPES_COLORIAGE } from '@/lib/typesColoriage';
 import { compresserImage } from '@/lib/compressionImage';
 import { appliquerCode, codeDuSymbole, appliquerCombinaison } from '@/lib/codesCouleurs';
 import { debutDoublePage, estDoublePage, numeroDoublePage } from '@/lib/doublePage';
-import { X, Camera, AlertTriangle, Check, Crop, Star } from 'lucide-react';
+import { X, Camera, AlertTriangle, Check, Crop, Star, Link2, Unlink, Plus, ChevronLeft, ChevronRight, Trash2 } from 'lucide-react';
+import { CorpsCarteCode, styleCorps, styleTete } from './CarteCode';
+import { foisDuCrayon } from '@/lib/couleurTexte';
 import Deroulant from './Deroulant';
 import { PersonnageSection } from './LierPersonnages';
 import { ChessQueen as IconePersonnage } from 'lucide-react';
@@ -71,8 +73,13 @@ function normaliser(codes) {
       label: r.label || '',
       sym: r.sym || '', 
       num: String(r.num || ''),
-      hex: String(r.hex || '')
-    })) 
+      hex: String(r.hex || ''),
+      ...(r.nom ? { nom: String(r.nom) } : {}),
+      ...(r.gamme ? { gamme: String(r.gamme) } : {}),
+      ...(r.code ? { code: String(r.code) } : {}),
+      ...(r.marque ? { marque: String(r.marque) } : {}),
+      ...(r.desync ? { desync: true } : {}),
+    }))
   }));
 }
 
@@ -171,18 +178,18 @@ function ChampEtiquette({ value, onChange }) {
   );
 }
 
-function Groupe({ g, maj, retirer, enExport, colonnes = 2, changerCode, codePour = () => null }) {
+function Groupe({ g, maj, retirer, enExport, changerCode, codePour = () => null, foisDe = () => 0 }) {
   const [glisserIndex, setGlisserIndex] = useState(null);
 
   const setRow = (id, k, v) => maj({ ...g, rows: g.rows.map((r) => {
     if (r.id !== id) return r;
-    if (k !== 'sym') return { ...r, [k]: v };
+    if (k !== 'sym' || r.desync) return { ...r, [k]: v };
     // Couleur sans lettre qui a déjà son crayon (importée d'un personnage) : elle le garde.
     if (!r.sym && r.num) return { ...r, sym: v };
     // Nouvelle lettre : elle prend le crayon déjà donné à cette lettre ailleurs dans le coloriage.
     // Sans crayon pour cette lettre, le crayon repris de l'ancienne lettre disparaît (celui choisi pour cette ligne seulement reste).
     const code = codePour(v, id);
-    if (code) return { ...r, sym: v, num: code.num, hex: code.hex };
+    if (code) return { ...r, sym: v, ...code };
     const repris = !!r.num && codePour(r.sym, id)?.num === r.num;
     return repris ? { ...r, sym: v, num: '', hex: '' } : { ...r, sym: v };
   }) });
@@ -202,7 +209,7 @@ function Groupe({ g, maj, retirer, enExport, colonnes = 2, changerCode, codePour
   const ajouter = () => {
     const sym = suivant(g.rows.at(-1)?.sym);
     const code = codePour(sym);
-    maj({ ...g, rows: [...g.rows, { id: uid(), label: '', sym, num: code?.num || '', hex: code?.hex || '' }] });
+    maj({ ...g, rows: [...g.rows, { id: uid(), label: '', sym, num: '', hex: '', ...(code || {}) }] });
   };
 
   const deplacer = (from, to) => {
@@ -219,62 +226,27 @@ function Groupe({ g, maj, retirer, enExport, colonnes = 2, changerCode, codePour
     }
   };
 
-  const nbColonnes = enExport ? colonnes : 2;
-  const parColonne = Math.ceil(g.rows.length / nbColonnes);
-  const colonnesCodes = Array.from({ length: nbColonnes }, (_, c) => g.rows.slice(c * parColonne, (c + 1) * parColonne));
+  // Désynchroniser une ligne : son code ne suit plus les autres lignes de la même lettre (et inversement).
+  const desynchroniser = (r) => {
+    if (r.desync) { window.alert('Cette ligne est désynchronisée. Supprime-la pour la synchroniser automatiquement de nouveau.'); return; }
+    if (window.confirm('Voulez-vous désynchroniser cette ligne ? Vous devrez la supprimer pour la synchroniser automatiquement de nouveau.')) {
+      maj({ ...g, rows: g.rows.map((x) => (x.id === r.id ? { ...x, desync: true } : x)) });
+    }
+  };
 
+
+  // Export : une tuile par code, la couleur et le symbole en haut, le code en bas.
   const RendreLigneExport = (r) => (
-    <div className="code-export" key={r.id}>
-      <SymbolPicker value={r.sym} onChange={() => {}} />
-      <div style={{ minWidth: 0 }}>
-        {r.label?.trim() && <div className="code-export-nom">{r.label}</div>}
-        <ChampCodeCouleur value={r.num} hex={r.hex} enExport />
+    <div key={r.id} className="tuile-code">
+      <div className="tuile-code-haut" style={styleCorps(r.hex)}><Glyph v={r.sym} /></div>
+      <div className="tuile-code-bas">
+        {r.label?.trim() && <span className="tuile-code-utilisation">{r.label}</span>}
+        {r.num || '?'}
       </div>
     </div>
   );
 
-  const RendreLigne = (r, reelIdx) => enExport ? RendreLigneExport(r) : (
-    <div 
-      className={`item-code-bloc ${glisserIndex === reelIdx ? 'glisser' : ''}`} 
-      key={r.id}
-      draggable={!enExport}
-      onDragStart={() => setGlisserIndex(reelIdx)}
-      onDragOver={(e) => e.preventDefault()}
-      onDrop={() => {
-        if (glisserIndex !== null && glisserIndex !== reelIdx) {
-          deplacer(glisserIndex, reelIdx);
-        }
-        setGlisserIndex(null);
-      }}
-      style={{ display: 'flex', flexDirection: enExport ? 'column' : 'row', alignItems: 'stretch', gap: '2px', margin: '6px 0', minWidth: 0 }}
-    >
-      <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
-        {enExport ? (
-          r.label?.trim() ? (
-            <div style={{ fontWeight: 'bold', fontSize: '0.85rem', margin: '4px 0 2px 0', textTransform: 'capitalize' }}>
-              {r.label}
-            </div>
-          ) : null
-        ) : (
-          <ChampEtiquette value={r.label || ''} onChange={(v) => setRow(r.id, 'label', v)} />
-        )}
-
-        <div className="ligne">
-          <SymbolPicker value={r.sym} onChange={(v) => setRow(r.id, 'sym', v)} />
-          <ChampCodeCouleur value={r.num} hex={r.hex} enExport={enExport} sym={r.sym} label={r.label}
-            onChange={(num, hex) => changerCode(r.id, num, hex)} />
-        </div>
-      </div>
-
-      {!enExport && (
-        <div className="actions-code">
-          <button type="button" className="fleche" disabled={reelIdx === 0} aria-label="Monter" onClick={() => deplacer(reelIdx, reelIdx - 1)}>▲</button>
-          <button type="button" className="fleche" disabled={reelIdx === g.rows.length - 1} aria-label="Descendre" onClick={() => deplacer(reelIdx, reelIdx + 1)}>▼</button>
-          <button type="button" className="retirer" aria-label="Retirer la ligne" onClick={() => retirerLigne(r.id)}><X size={14} aria-hidden="true" /></button>
-        </div>
-      )}
-    </div>
-  );
+  const prochain = suivant(g.rows.at(-1)?.sym);
 
   return (
     <section className="groupe">
@@ -288,16 +260,77 @@ function Groupe({ g, maj, retirer, enExport, colonnes = 2, changerCode, codePour
       </div>
       {!enExport && <div style={{ display: 'flex', margin: '4px 0 6px' }}><PersonnageSection valeur={g.personnage || null} onChange={lierPersonnage} /></div>}
 
-      <div className="grille-codes-deux-colonnes">
-        {colonnesCodes.map((liste, c) => (
-          <div className="colonne-codes" key={c}>
-            {liste.map((r, i) => RendreLigne(r, c * parColonne + i))}
-          </div>
-        ))}
-      </div>
-
-      <button type="button" className="plus" aria-label="Ajouter une ligne" onClick={ajouter}>+</button>
+      {enExport ? (
+        <div className="legende-codes">{g.rows.filter((r) => r.num || r.sym).map(RendreLigneExport)}</div>
+      ) : (
+        <div className="grille-cartes-codes">
+          {g.rows.map((r, i) => (
+            <CarteCodeEdition key={r.id} r={r} fois={foisDe(r.num)}
+              glisse={glisserIndex === i}
+              onDragStart={() => setGlisserIndex(i)}
+              onDrop={() => { if (glisserIndex !== null && glisserIndex !== i) deplacer(glisserIndex, i); setGlisserIndex(null); }}
+              premier={i === 0} dernier={i === g.rows.length - 1}
+              onSym={(v) => setRow(r.id, 'sym', v)}
+              onLabel={(v) => setRow(r.id, 'label', v)}
+              onCode={(num, hex, extra) => changerCode(r.id, num, hex, extra)}
+              onAvant={() => deplacer(i, i - 1)} onApres={() => deplacer(i, i + 1)}
+              onRetirer={() => retirerLigne(r.id)} onDesync={() => desynchroniser(r)} />
+          ))}
+          <button type="button" className="carte-code-ajout" onClick={ajouter} aria-label="Ajouter une couleur">
+            <span className="carte-code-ajout-sym"><Glyph v={prochain} /></span>
+            <Plus size={22} aria-hidden="true" />
+            <span>Ajouter</span>
+          </button>
+        </div>
+      )}
     </section>
+  );
+}
+
+// Une couleur du coloriage en carte : symbole en haut, crayon choisi en couleur, utilisation en bas.
+function CarteCodeEdition({ r, fois, glisse, onDragStart, onDrop, premier, dernier, onSym, onLabel, onCode, onAvant, onApres, onRetirer, onDesync }) {
+  const [packs, setPacks] = useState(false);
+  const [manuel, setManuel] = useState(false);
+  const champ = useHauteurAuto([r.num, manuel]);
+  const rempli = Boolean(String(r.num || '').trim()) && !manuel;
+  return (
+    <div className={`carte-code${glisse ? ' glisser' : ''}`} draggable onDragStart={onDragStart} onDragOver={(e) => e.preventDefault()} onDrop={onDrop}>
+      <div className="carte-code-tete" style={styleTete(r.hex)}>
+        <SymbolPicker value={r.sym} onChange={onSym} />
+        <span style={{ flex: 1 }} />
+        <button type="button" className="icone" disabled={premier} aria-label="Déplacer avant" onClick={onAvant}><ChevronLeft size={16} aria-hidden="true" /></button>
+        <button type="button" className="icone" disabled={dernier} aria-label="Déplacer après" onClick={onApres}><ChevronRight size={16} aria-hidden="true" /></button>
+        <button type="button" className={`icone${r.desync ? ' desync' : ''}`} onClick={onDesync}
+          aria-label={r.desync ? 'Ligne désynchronisée' : 'Désynchroniser cette ligne'} title={r.desync ? 'Ligne désynchronisée' : 'Désynchroniser cette ligne'}>
+          {r.desync ? <Unlink size={15} aria-hidden="true" /> : <Link2 size={15} aria-hidden="true" />}
+        </button>
+        <button type="button" className="icone" aria-label="Retirer la couleur" onClick={onRetirer}><Trash2 size={15} aria-hidden="true" /></button>
+      </div>
+      {manuel ? (
+        <div className="carte-code-corps carte-code-manuel">
+          <textarea ref={champ} rows={1} autoFocus maxLength={120} placeholder="ex: PC-242" aria-label="Code de couleur"
+            value={r.num} onChange={(e) => onCode(e.target.value, '')} onBlur={() => r.num.trim() && setManuel(false)} />
+        </div>
+      ) : rempli ? (
+        <button type="button" className="carte-code-corps" style={styleCorps(r.hex)} aria-label={`Code de couleur : ${r.num}. Toucher pour le modifier`}
+          onClick={() => { if (window.confirm('Voulez-vous modifier le code de couleur ?')) setPacks(true); }}>
+          <CorpsCarteCode r={r} fois={fois} />
+        </button>
+      ) : (
+        <button type="button" className="carte-code-corps carte-code-vide" onClick={() => setPacks(true)}>
+          Choisir un crayon <ChevronRight size={16} aria-hidden="true" />
+        </button>
+      )}
+      <ChampEtiquette value={r.label || ''} onChange={onLabel} />
+      {packs && (
+        <ChoixCrayon
+          rappel={<>Couleur pour <span style={{ fontSize: '1.4rem', fontWeight: 800, minWidth: '28px', textAlign: 'center', lineHeight: 1 }}><Glyph v={r.sym} /></span>{r.label?.trim() ? <span style={{ fontWeight: 400, overflowWrap: 'anywhere' }}>{r.label}</span> : null}</>}
+          onFermer={() => setPacks(false)}
+          onManuel={() => { setPacks(false); onCode(r.hex ? '' : r.num, ''); setManuel(true); }}
+          onChoisir={(c) => { onCode(`${c.code} ${c.marque}`.trim(), c.hex || '', { nom: c.nom, gamme: c.gamme, code: c.code, marque: c.marque }); setPacks(false); }}
+        />
+      )}
+    </div>
   );
 }
 
@@ -403,7 +436,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
   }
 
   const majGroupe = (g) => setGroupes((l) => l.map((x) => (x.id === g.id ? g : x)));
-  const changerCode = (rowId, num, hex) => setGroupes((l) => appliquerCode(l, rowId, num, hex));
+  const changerCode = (rowId, num, hex, extra) => setGroupes((l) => appliquerCode(l, rowId, num, hex, extra));
   const retirerGroupe = (g) => {
     if (g.rows.length && !confirm('Retirer cette sous-catégorie et ses codes?')) return;
     setGroupes((l) => l.filter((x) => x.id !== g.id));
@@ -468,7 +501,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
     fd.set('page_no', pageFinale);
     const groupesPropres = groupes.map((g) => ({
       ...g,
-      rows: (g.rows || []).map((row) => ({ id: row.id || uid(), label: row.label || '', sym: row.sym || '', num: row.num || '', hex: /^#[0-9a-f]{6}$/i.test(row.hex || '') ? row.hex : '' })),
+      rows: (g.rows || []).map((row) => ({ id: row.id || uid(), label: row.label || '', sym: row.sym || '', num: row.num || '', hex: /^#[0-9a-f]{6}$/i.test(row.hex || '') ? row.hex : '', ...(row.nom ? { nom: row.nom } : {}), ...(row.gamme ? { gamme: row.gamme } : {}), ...(row.code ? { code: row.code } : {}), ...(row.marque ? { marque: row.marque } : {}), ...(row.desync ? { desync: true } : {}) })),
     }));
     fd.append('codes', JSON.stringify(groupesPropres));
     fd.append('publiee', publiee ? '1' : '0');
@@ -623,7 +656,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
                 <span>Pour lier un personnage, touche « Lier cette sous-catégorie à un personnage » dans les codes couleurs plus bas.</span>
               </small>
 
-              <label style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', fontWeight: 700, cursor: 'pointer', border: '1px solid var(--bordure-carte)', borderRadius: 'var(--rayon-m)', padding: '10px 12px' }}>
+              <label style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', gap: '10px', fontWeight: 700, cursor: 'pointer', border: '1px solid var(--bordure-carte)', borderRadius: 'var(--rayon-m)', padding: '10px 12px' }}>
                 <input type="checkbox" checked={modifie} onChange={(e) => setModifie(e.target.checked)} style={{ width: '22px', height: '22px', margin: 0, flex: '0 0 auto' }} />
                 <span style={{ minWidth: 0 }}>J’ai modifié ce coloriage
                   <small style={{ display: 'block', fontWeight: 400, color: 'var(--texte-secondaire)' }}>Changer les couleurs, ajouter des éléments, etc.</small>
@@ -665,7 +698,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
 
       <div className="liste-sous-categories">
         {groupes.map((g) => (
-          <Groupe key={g.id} g={g} maj={majGroupe} retirer={() => retirerGroupe(g)} enExport={exp} colonnes={exportColonnes} changerCode={changerCode} codePour={(sym, saufId) => codeDuSymbole(groupes, sym, saufId)} />
+          <Groupe key={g.id} g={g} maj={majGroupe} retirer={() => retirerGroupe(g)} enExport={exp} changerCode={changerCode} codePour={(sym, saufId) => codeDuSymbole(groupes, sym, saufId)} foisDe={(num) => foisDuCrayon(groupes, num)} />
         ))}
         {!exp && (
           <button type="button" className="btn alt ajout-groupe ajout-groupe-bas" onClick={() => setGroupes((l) => { const g = groupeVide(); Object.assign(g.rows[0], codeDuSymbole(l, g.rows[0].sym) || {}); return [...l, g]; })}>

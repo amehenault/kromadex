@@ -34,6 +34,8 @@ function LigneCrayon({ c, onClick }) {
 // Pipette : toucher l'image prend la couleur moyenne d'un petit carré sous le doigt.
 // Zoom avec deux doigts, la molette ou les boutons ; une fois zoomé, glisser déplace l'image.
 const ZOOM_MAX = 8;
+// Correction d'éclairage : chaque canal est ramené comme si le blanc du papier était vraiment blanc.
+const corriger = (rvb, blanc) => (blanc ? rvb.map((v, k) => Math.min(255, v * 255 / Math.max(1, blanc[k]))) : rvb);
 function Pipette({ src, onCouleur }) {
   const cadre = useRef(null);
   const toile = useRef(null);
@@ -43,9 +45,13 @@ function Pipette({ src, onCouleur }) {
   const [largeurDispo, setLargeurDispo] = useState(0);
   const [vue, setVue] = useState({ z: 1, tx: 0, ty: 0 });
   const [point, setPoint] = useState(null);
+  // Blanc du papier touché : les couleurs prises sont corrigées pour que ce papier devienne blanc (éclairage de la photo).
+  const [blanc, setBlanc] = useState(null);
+  const [attendBlanc, setAttendBlanc] = useState(false);
+  const dernier = useRef(null);
 
   useEffect(() => {
-    setNat(null); setPoint(null); setVue({ z: 1, tx: 0, ty: 0 });
+    setNat(null); setPoint(null); setVue({ z: 1, tx: 0, ty: 0 }); setBlanc(null); setAttendBlanc(false); dernier.current = null;
     const img = new Image();
     img.onload = () => {
       const k = Math.min(1, 2400 / Math.max(img.naturalWidth, img.naturalHeight));
@@ -89,14 +95,25 @@ function Pipette({ src, onCouleur }) {
     if (!c || !W) return;
     const fx = Math.min(1, Math.max(0, (px - v.tx) / (W * v.z)));
     const fy = Math.min(1, Math.max(0, (py - v.ty) / (H * v.z)));
-    const x = Math.min(c.width - 5, Math.max(0, Math.floor(fx * c.width) - 2));
-    const y = Math.min(c.height - 5, Math.max(0, Math.floor(fy * c.height) - 2));
-    const d = c.getContext('2d', { willReadFrequently: true }).getImageData(x, y, 5, 5).data;
-    let rr = 0; let gg = 0; let bb = 0;
-    for (let i = 0; i < d.length; i += 4) { rr += d[i]; gg += d[i + 1]; bb += d[i + 2]; }
-    const n = d.length / 4;
-    onCouleur(versHex(rr / n, gg / n, bb / n));
+    // Un carré d'environ 8 points d'écran sous le doigt (plus petit dans l'image quand on zoome).
+    const cote = Math.max(1, Math.min(15, Math.round(8 * c.width / (W * v.z))));
+    const x = Math.min(c.width - cote, Math.max(0, Math.floor(fx * c.width) - Math.floor(cote / 2)));
+    const y = Math.min(c.height - cote, Math.max(0, Math.floor(fy * c.height) - Math.floor(cote / 2)));
+    const d = c.getContext('2d', { willReadFrequently: true }).getImageData(x, y, cote, cote).data;
+    // Les pixels du milieu (par clarté) seulement : un trait de contour ou un grain du papier ne fausse pas la couleur.
+    const px3 = [];
+    for (let i = 0; i < d.length; i += 4) px3.push([d[i], d[i + 1], d[i + 2]]);
+    px3.sort((a, b) => (a[0] * 0.299 + a[1] * 0.587 + a[2] * 0.114) - (b[0] * 0.299 + b[1] * 0.587 + b[2] * 0.114));
+    const milieu = px3.length >= 4 ? px3.slice(Math.floor(px3.length / 4), Math.ceil(px3.length * 3 / 4)) : px3;
+    const brut = [0, 1, 2].map((k) => milieu.reduce((s, p) => s + p[k], 0) / milieu.length);
     setPoint({ x: fx, y: fy });
+    if (attendBlanc) {
+      setBlanc(brut); setAttendBlanc(false);
+      if (dernier.current) onCouleur(versHex(...corriger(dernier.current, brut)));
+      return;
+    }
+    dernier.current = brut;
+    onCouleur(versHex(...corriger(brut, blanc)));
   }
 
   useEffect(() => {
@@ -174,6 +191,17 @@ function Pipette({ src, onCouleur }) {
           }} />
         )}
         {!nat && <small style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center' }}>Chargement…</small>}
+      </div>
+      <div style={{ display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}>
+        <button type="button" className={`btn alt${attendBlanc ? ' contour-actif' : ''}`} onClick={() => setAttendBlanc((x) => !x)} style={{ minHeight: '44px' }}>
+          {attendBlanc ? 'Touche le papier blanc…' : 'Corriger avec le blanc du papier'}
+        </button>
+        {blanc && (
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <Pastille hex={versHex(...blanc)} taille={24} />
+            <button type="button" className="btn alt" onClick={() => { setBlanc(null); if (dernier.current) onCouleur(versHex(...dernier.current)); }} style={{ minHeight: '44px' }}>Sans correction</button>
+          </span>
+        )}
       </div>
       <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
         <button type="button" className="btn alt" aria-label="Dézoomer" onClick={() => zoomBouton(0.8)} disabled={vue.z <= 1} style={{ minHeight: '44px', minWidth: '44px' }}><ZoomOut size={18} aria-hidden="true" /></button>

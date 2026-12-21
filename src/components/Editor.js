@@ -313,6 +313,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
   const tomeChoisi = bibliotheque.find((t) => t.nom.toLowerCase() === (f.tome || '').toLowerCase());
   const typesProposes = TYPES_COLORIAGE.filter((t) => !mesTypes.length || mesTypes.includes(t.valeur));
   const [publiee, setPubliee] = useState(page ? Boolean(page.publiee) : true);
+  const [modifie, setModifie] = useState(Boolean(page?.modifie));
   const [typeColo, setTypeColo] = useState(page?.type_coloriage || '');
   const typeDuTome = ['mystere', 'cozy', 'autre'].includes(tomeChoisi?.type) ? tomeChoisi.type : '';
   const typeFinal = typeColo || typeDuTome || (typesProposes.length === 1 ? typesProposes[0].valeur : '');
@@ -356,7 +357,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
       window.history.replaceState(null, '', window.location.pathname);
     }
   }, []);
-  const etat = (idPalette) => JSON.stringify({ f, double, groupes, publiee, typeColo, palette: idPalette, image: Boolean(image) });
+  const etat = (idPalette) => JSON.stringify({ f, double, groupes, publiee, modifie, typeColo, palette: idPalette, image: Boolean(image) });
   const etatPage = etat(palette?.id || null);
   const etatDepart = useRef(page ? etat(page.palette_id || null) : etatPage);
   const { confirmer: confirmerQuitter, liberer: libererPage } = useGardeQuitter(etatPage !== etatDepart.current,
@@ -471,6 +472,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
     }));
     fd.append('codes', JSON.stringify(groupesPropres));
     fd.append('publiee', publiee ? '1' : '0');
+    fd.append('modifie', modifie ? '1' : '0');
     fd.append('type_coloriage', typeFinal);
     fd.append('palette_id', palette ? String(palette.id) : '');
     fd.append('personnages', '[]');
@@ -620,6 +622,13 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
                 <IconePersonnage size={16} aria-hidden="true" style={{ flex: '0 0 auto', marginTop: '2px' }} />
                 <span>Pour lier un personnage, touche « Lier cette sous-catégorie à un personnage » dans les codes couleurs plus bas.</span>
               </small>
+
+              <label style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', fontWeight: 700, cursor: 'pointer', border: '1px solid var(--bordure-carte)', borderRadius: 'var(--rayon-m)', padding: '10px 12px' }}>
+                <input type="checkbox" checked={modifie} onChange={(e) => setModifie(e.target.checked)} style={{ width: '22px', height: '22px', margin: 0, flex: '0 0 auto' }} />
+                <span style={{ minWidth: 0 }}>J’ai modifié ce coloriage
+                  <small style={{ display: 'block', fontWeight: 400, color: 'var(--texte-secondaire)' }}>Changer les couleurs, ajouter des éléments, etc.</small>
+                </span>
+              </label>
 
               <div style={{ border: '1px solid var(--bordure-carte)', borderRadius: 'var(--rayon-m)', padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <label style={{ display: 'flex', alignItems: 'center', gap: '10px', fontWeight: 700, cursor: 'pointer' }}>

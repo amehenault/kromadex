@@ -132,6 +132,7 @@ alter table demandes add column if not exists reponse_vue boolean not null defau
 ;
 alter table pages add column if not exists publiee boolean not null default false;
 alter table pages add column if not exists type_coloriage text not null default '';
+alter table pages add column if not exists modifie boolean not null default false;
 alter table pages add column if not exists publiee_le timestamptz;
 create index if not exists pages_publiees_idx on pages (publiee_le desc) where publiee;
 create table if not exists page_likes (

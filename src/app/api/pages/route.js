@@ -48,6 +48,7 @@ export async function POST(req) {
               ${pub.publiee}, ${pub.type}, ${pub.publiee ? new Date().toISOString() : null}, ${paletteId})
       RETURNING id
     `;
+    if (formData.get('modifie') === '1') await sql`UPDATE pages SET modifie = true WHERE id = ${nouvelle.id} AND user_id = ${user.id}`;
 
     if (image) await accorderXPColoriage(user.id, nouvelle.id).catch(() => {});
     if (image && pub.publiee) await verifierParrainage(user.id).catch(() => {});

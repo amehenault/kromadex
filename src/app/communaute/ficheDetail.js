@@ -1,13 +1,24 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { X } from 'lucide-react';
+import { X, AlertTriangle } from 'lucide-react';
 import { Glyph } from '@/components/SymbolPicker';
 import { Avatar, BoutonJaime, nomAuteur, nomType, imagePage, poster } from './outils';
 import CommentairesFiche from './commentairesFiche';
 import Pseudo from '@/components/Pseudo';
 import BoutonSignaler from '@/components/BoutonSignaler';
 import AvecMesCrayons from '@/components/AvecMesCrayons';
+
+// Coloriage modifié par la personne qui le partage : ses codes ne correspondent peut-être plus au modèle.
+export function AvisModifie({ fiche }) {
+  if (!fiche?.modifie) return null;
+  return (
+    <div role="note" style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', background: 'var(--accent-doux)', padding: '8px 10px', borderRadius: 'var(--rayon-m)', fontWeight: 700, fontSize: '0.9rem', marginBottom: '8px' }}>
+      <AlertTriangle size={16} aria-hidden="true" style={{ flex: '0 0 auto', marginTop: '2px' }} />
+      <span>Ce coloriage a été modifié, vérifie si le code actuel te plaît avant de l’utiliser.</span>
+    </div>
+  );
+}
 
 export function CodesLecture({ codes }) {
   const groupes = (Array.isArray(codes) ? codes : []).filter((g) => (g.rows || []).some((r) => r.num || r.label));
@@ -105,7 +116,7 @@ export default function FicheDetail({ id, onFermer, onLike }) {
               </div>
             )}
             {fiche.palette && <PaletteInspiration palette={fiche.palette} />}
-            <div className="carte"><b style={{ display: 'block', marginBottom: '8px' }}>Codes couleurs</b><CodesLecture codes={fiche.codes} /><div style={{ marginTop: '10px' }}><AvecMesCrayons codes={fiche.codes} /></div></div>
+            <div className="carte"><b style={{ display: 'block', marginBottom: '8px' }}>Codes couleurs</b><AvisModifie fiche={fiche} /><CodesLecture codes={fiche.codes} /><div style={{ marginTop: '10px' }}><AvecMesCrayons codes={fiche.codes} /></div></div>
             <CommentairesFiche pageId={fiche.id} />
           </div>
         )}

@@ -9,7 +9,7 @@ import { pagesDuNumero } from '@/lib/doublePage';
 const pagesDe = (no) => { const n = pagesDuNumero(no); return n.length ? n.map(String) : [String(no || '').trim()]; };
 import { TYPES_COLORIAGE } from '@/lib/typesColoriage';
 import { Avatar, BoutonJaime, imagePage, poster } from './outils';
-import { CodesLecture } from './ficheDetail';
+import { CodesLecture, AvisModifie } from './ficheDetail';
 import useTypesVisibles from '@/components/useTypesVisibles';
 import Pseudo from '@/components/Pseudo';
 import AvecMesCrayons from '@/components/AvecMesCrayons';
@@ -84,6 +84,7 @@ export default function CodesCouleurs() {
                 </div>
                 <BoutonJaime aime={f.aime} likes={f.likes} onClick={() => aimer(f)} />
               </div>
+              <AvisModifie fiche={f} />
               <CodesLecture codes={f.codes} />
               <AvecMesCrayons codes={f.codes} />
             </div>

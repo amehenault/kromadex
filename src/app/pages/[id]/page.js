@@ -50,7 +50,7 @@ export default async function Fiche({ params, searchParams }) {
   let page = null;
   if (id !== 'new') {
     if (!isId(id)) notFound();
-    const r = await sql`select id, title, tome, page_no, memo, codes, difficulty, publiee, type_coloriage, image_type is not null as has_image, octet_length(image_b64) as img_size, octet_length(vignette_b64) as vign_size, palette_id
+    const r = await sql`select id, title, tome, page_no, memo, codes, difficulty, publiee, type_coloriage, modifie, image_type is not null as has_image, octet_length(image_b64) as img_size, octet_length(vignette_b64) as vign_size, palette_id
       from pages where id = ${id} and user_id = ${user.id}`;
     if (!r.length) notFound();
     page = r[0];

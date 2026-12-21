@@ -78,6 +78,7 @@ export async function PUT(req, { params }) {
     if (avant && codes) await nomsColoriageVersFiches(user.id, avant.codes, codes).catch((e) => console.error('Synchro des noms :', e));
     if (formData.has('personnages')) await lierPersonnages(user.id, id, formData.get('personnages'), formData.get('codes')).catch(() => {});
     if (changePalette) await sql`UPDATE pages SET palette_id = ${paletteId} WHERE id = ${id} AND user_id = ${user.id}`;
+    if (formData.has('modifie')) await sql`UPDATE pages SET modifie = ${formData.get('modifie') === '1'} WHERE id = ${id} AND user_id = ${user.id}`;
     if (tome) await sql`DELETE FROM user_tomes_masques WHERE user_id = ${String(user.id)} AND lower(nom) = lower(${tome})`;
     revalidatePath('/');
     revalidatePath(`/pages/${id}`);

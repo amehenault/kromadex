@@ -38,7 +38,8 @@ function LigneCrayon({ c, onClick }) {
 const ZOOM_MAX = 8;
 // Correction d'éclairage : chaque canal est ramené comme si le blanc du papier était vraiment blanc.
 const corriger = (rvb, blanc) => (blanc ? rvb.map((v, k) => Math.min(255, v * 255 / Math.max(1, blanc[k]))) : rvb);
-function Pipette({ src, onCouleur }) {
+// comparer : la couleur de la pastille, montrée dans un rond juste à droite du point visé.
+function Pipette({ src, onCouleur, comparer }) {
   const cadre = useRef(null);
   const toile = useRef(null);
   const pointeurs = useRef(new Map());
@@ -195,6 +196,12 @@ function Pipette({ src, onCouleur }) {
             borderRadius: '50%', border: '2px solid #fff', outline: '2px solid #000', pointerEvents: 'none', background: teinte || 'transparent',
           }} />
         )}
+        {point && W > 0 && comparer && (
+          <span aria-hidden="true" style={{
+            position: 'absolute', left: vue.tx + point.x * W * vue.z + 26, top: vue.ty + point.y * H * vue.z, width: 22, height: 22, marginLeft: -11, marginTop: -11,
+            borderRadius: '50%', border: '3px solid #fff', boxSizing: 'border-box', pointerEvents: 'none', background: comparer,
+          }} />
+        )}
         {!nat && <small style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center' }}>Chargement…</small>}
       </div>
       <div style={{ display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}>
@@ -287,7 +294,7 @@ function Editeur({ crayon, onRetour, onEnregistre }) {
             ))}
           </div>
         )}
-        {image && <Pipette src={`/api/pages/${image}/image`} onCouleur={choisir} />}
+        {image && <Pipette src={`/api/pages/${image}/image`} onCouleur={choisir} comparer={estHex(hex) ? hex : null} />}
       </section>
 
       <section className="carte">

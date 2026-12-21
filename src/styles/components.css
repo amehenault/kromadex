@@ -211,6 +211,9 @@
 .carrousel-photos::-webkit-scrollbar { display: none; }
 .carrousel-photos > img { flex: 0 0 100%; scroll-snap-align: start; }
 .carrousel-photos > img.originale { object-fit: contain; background: var(--blanc); }
+.photo-grande { position: fixed; inset: 0; z-index: 1100; background: rgb(11 31 42 / 0.92); display: grid; place-items: center; padding: 12px; touch-action: pinch-zoom; }
+.photo-grande img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.photo-grande .fermer { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--blanc); color: var(--gris); display: grid; place-items: center; cursor: pointer; }
 .points-photos { display: flex; justify-content: center; gap: 6px; margin-top: -4px; }
 .points-photos > i { width: 8px; height: 8px; border-radius: 50%; background: rgb(11 31 42 / 0.2); }
 .points-photos > i.actif { background: var(--gris); }

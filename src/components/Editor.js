@@ -312,7 +312,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
   const [double, setDouble] = useState(estDoublePage(pageDepart));
   const tomeChoisi = bibliotheque.find((t) => t.nom.toLowerCase() === (f.tome || '').toLowerCase());
   const typesProposes = TYPES_COLORIAGE.filter((t) => !mesTypes.length || mesTypes.includes(t.valeur));
-  const [publiee, setPubliee] = useState(Boolean(page?.publiee));
+  const [publiee, setPubliee] = useState(page ? Boolean(page.publiee) : true);
   const [typeColo, setTypeColo] = useState(page?.type_coloriage || '');
   const typeDuTome = ['mystere', 'cozy', 'autre'].includes(tomeChoisi?.type) ? tomeChoisi.type : '';
   const typeFinal = typeColo || typeDuTome || (typesProposes.length === 1 ? typesProposes[0].valeur : '');
@@ -327,6 +327,13 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
   const [apercuOriginal, setApercuOriginal] = useState(page?.has_image ? `/api/pages/${page.id}/image?s=${page.img_size || 0}` : null);
   const [vignette, setVignette] = useState(null);
   const [photoVue, setPhotoVue] = useState(0);
+  const [photoGrande, setPhotoGrande] = useState(null);
+  useEffect(() => {
+    if (!photoGrande) return;
+    const echap = (e) => { if (e.key === 'Escape') setPhotoGrande(null); };
+    window.addEventListener('keydown', echap);
+    return () => window.removeEventListener('keydown', echap);
+  }, [photoGrande]);
   const [photoOrigine, setPhotoOrigine] = useState(null);
   const [aRecadrer, setARecadrer] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -516,8 +523,10 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
               {/* Glisser vers la gauche : la photo originale. */}
               <div className="cadre-image carrousel-photos" aria-label="Photos du coloriage"
                 onScroll={(e) => setPhotoVue(Math.round(e.currentTarget.scrollLeft / Math.max(1, e.currentTarget.clientWidth)))}>
-                <img key={apercu} src={apercu} alt="Photo recadrée" onError={() => apercuOriginal && apercu !== apercuOriginal && setApercu(apercuOriginal)} />
-                {apercuOriginal && apercuOriginal !== apercu && <img key={apercuOriginal} src={apercuOriginal} alt="Photo originale" className="originale" />}
+                <img key={apercu} src={apercu} alt="Photo recadrée" onClick={() => setPhotoGrande(apercuOriginal || apercu)} style={{ cursor: 'zoom-in' }}
+                  onError={() => apercuOriginal && apercu !== apercuOriginal && setApercu(apercuOriginal)} />
+                {apercuOriginal && apercuOriginal !== apercu && <img key={apercuOriginal} src={apercuOriginal} alt="Photo originale" className="originale"
+                  onClick={() => setPhotoGrande(apercuOriginal)} style={{ cursor: 'zoom-in' }} />}
               </div>
               {apercuOriginal && apercuOriginal !== apercu && (
                 <div className="points-photos" aria-hidden="true">
@@ -704,6 +713,13 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
         <button className="btn btn-save" onClick={enregistrer} disabled={busy || !f.title.trim() || (publiee && !typeFinal)}
           style={{ flex: 1, minHeight: '48px' }}>{busy ? 'Enregistrement...' : 'Enregistrer'}</button>
       </div>
+
+      {photoGrande && (
+        <div className="photo-grande" role="dialog" aria-label="Photo du coloriage" onClick={() => setPhotoGrande(null)}>
+          <img src={photoGrande} alt="Photo du coloriage" />
+          <button type="button" className="fermer" aria-label="Fermer" onClick={() => setPhotoGrande(null)}><X size={24} aria-hidden="true" /></button>
+        </div>
+      )}
 
       {aRecadrer &&<Recadrage source={aRecadrer} ratio={4 / 3} onValider={recadree} onFermer={() => setARecadrer(null)} />}
 

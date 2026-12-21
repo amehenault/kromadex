@@ -178,7 +178,7 @@ function ChampEtiquette({ value, onChange }) {
   );
 }
 
-function Groupe({ g, maj, retirer, enExport, changerCode, codePour = () => null, foisDe = () => 0 }) {
+function Groupe({ g, maj, retirer, enExport, changerCode, codePour = () => null, foisDe = () => 0, couleursSym = {} }) {
   const [glisserIndex, setGlisserIndex] = useState(null);
 
   const setRow = (id, k, v) => maj({ ...g, rows: g.rows.map((r) => {
@@ -265,7 +265,7 @@ function Groupe({ g, maj, retirer, enExport, changerCode, codePour = () => null,
       ) : (
         <div className="grille-cartes-codes">
           {g.rows.map((r, i) => (
-            <CarteCodeEdition key={r.id} r={r} fois={foisDe(r.num)}
+            <CarteCodeEdition key={r.id} r={r} fois={foisDe(r.num)} couleursSym={couleursSym}
               glisse={glisserIndex === i}
               onDragStart={() => setGlisserIndex(i)}
               onDrop={() => { if (glisserIndex !== null && glisserIndex !== i) deplacer(glisserIndex, i); setGlisserIndex(null); }}
@@ -288,7 +288,7 @@ function Groupe({ g, maj, retirer, enExport, changerCode, codePour = () => null,
 }
 
 // Une couleur du coloriage en carte : symbole en haut, crayon choisi en couleur, utilisation en bas.
-function CarteCodeEdition({ r, fois, glisse, onDragStart, onDrop, premier, dernier, onSym, onLabel, onCode, onAvant, onApres, onRetirer, onDesync }) {
+function CarteCodeEdition({ r, fois, couleursSym, glisse, onDragStart, onDrop, premier, dernier, onSym, onLabel, onCode, onAvant, onApres, onRetirer, onDesync }) {
   const [packs, setPacks] = useState(false);
   const [manuel, setManuel] = useState(false);
   const champ = useHauteurAuto([r.num, manuel]);
@@ -296,7 +296,7 @@ function CarteCodeEdition({ r, fois, glisse, onDragStart, onDrop, premier, derni
   return (
     <div className={`carte-code${glisse ? ' glisser' : ''}`} draggable onDragStart={onDragStart} onDragOver={(e) => e.preventDefault()} onDrop={onDrop}>
       <div className="carte-code-tete" style={styleTete(r.hex)}>
-        <SymbolPicker value={r.sym} onChange={onSym} />
+        <SymbolPicker value={r.sym} onChange={onSym} couleurs={couleursSym} />
         <span style={{ flex: 1 }} />
         <button type="button" className="icone" disabled={premier} aria-label="Déplacer avant" onClick={onAvant}><ChevronLeft size={16} aria-hidden="true" /></button>
         <button type="button" className="icone" disabled={dernier} aria-label="Déplacer après" onClick={onApres}><ChevronRight size={16} aria-hidden="true" /></button>
@@ -355,6 +355,9 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
     && (!tomeChoisi?.total || premiere < tomeChoisi.total);
   const pageFinale = double && doublePossible ? numeroDoublePage(premiere) : f.page_no;
   const [groupes, setGroupes] = useState(() => normaliser(page?.codes));
+  // Couleur déjà donnée à chaque symbole (lignes synchronisées), pour la montrer dans le choix des symboles.
+  const couleursSym = {};
+  for (const r of groupes.flatMap((g) => g.rows || [])) if (r.sym && !r.desync && r.hex && !couleursSym[r.sym]) couleursSym[r.sym] = r.hex;
   const [image, setImage] = useState(null);
   // Deux photos : la version recadrée (format des cartes, vue dans Coloriages) et l'originale (vue dans Communauté).
   const [apercu, setApercu] = useState(page?.has_image ? `/api/pages/${page.id}/image?vignette=1&s=${page.img_size || 0}-${page.vign_size || 0}` : null);
@@ -698,7 +701,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
 
       <div className="liste-sous-categories">
         {groupes.map((g) => (
-          <Groupe key={g.id} g={g} maj={majGroupe} retirer={() => retirerGroupe(g)} enExport={exp} changerCode={changerCode} codePour={(sym, saufId) => codeDuSymbole(groupes, sym, saufId)} foisDe={(num) => foisDuCrayon(groupes, num)} />
+          <Groupe key={g.id} g={g} maj={majGroupe} retirer={() => retirerGroupe(g)} enExport={exp} changerCode={changerCode} codePour={(sym, saufId) => codeDuSymbole(groupes, sym, saufId)} foisDe={(num) => foisDuCrayon(groupes, num)} couleursSym={couleursSym} />
         ))}
         {!exp && (
           <button type="button" className="btn alt ajout-groupe ajout-groupe-bas" onClick={() => setGroupes((l) => { const g = groupeVide(); Object.assign(g.rows[0], codeDuSymbole(l, g.rows[0].sym) || {}); return [...l, g]; })}>

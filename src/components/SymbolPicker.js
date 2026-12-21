@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { LETTRES, CHIFFRES, SYMBOLES } from '@/lib/symboles';
+import { estHex, texteSur } from '@/lib/couleurTexte';
 
 export function Glyph({ v }) {
   if (!v) return <span className="glyphe vide">?</span>;
@@ -13,7 +14,8 @@ export function Glyph({ v }) {
 
 const ONGLETS = [['lettres', 'Lettres'], ['chiffres', 'Chiffres'], ['symboles', 'Symboles']];
 
-export default function SymbolPicker({ value, onChange }) {
+// couleurs : symbole → couleur du crayon déjà donné à ce symbole dans le coloriage.
+export default function SymbolPicker({ value, onChange, couleurs = {} }) {
   const [ouvert, setOuvert] = useState(false);
   const [onglet, setOnglet] = useState(() => /^\d$/.test(value || '') ? 'chiffres' : (value || '').startsWith('s:') ? 'symboles' : 'lettres');
   const choix = onglet === 'lettres' ? LETTRES.map((x) => [x, x]) : onglet === 'chiffres' ? CHIFFRES.map((x) => [x, x]) : SYMBOLES.map((s) => ['s:' + s.id, s.nom]);
@@ -28,7 +30,8 @@ export default function SymbolPicker({ value, onChange }) {
             </div>
             <div className="choix">
               {choix.map(([v, nom]) => (
-                <button type="button" key={v} className={v === value ? 'actif' : ''} aria-label={nom} onClick={() => { onChange(v); setOuvert(false); }}><Glyph v={v} /></button>
+                <button type="button" key={v} className={`${v === value ? 'actif' : ''}${estHex(couleurs[v]) ? ' attribue' : ''}`} aria-label={nom}
+                  style={estHex(couleurs[v]) ? { '--sym-fond': couleurs[v], '--sym-texte': texteSur(couleurs[v]) } : undefined} onClick={() => { onChange(v); setOuvert(false); }}><Glyph v={v} /></button>
               ))}
             </div>
           </div>

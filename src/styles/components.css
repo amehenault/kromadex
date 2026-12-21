@@ -1220,3 +1220,18 @@ input:is([type="search"], [aria-label^="Rechercher"], [placeholder^="Rechercher"
 .btn.admin-parchemin { background-color: var(--parchemin-rouleau) !important; color: var(--noir) !important; }
 .admin-calme .contour-actif::before { content: none; }
 .admin-calme .btn, .admin-calme .btn::before, .admin-calme .btn::after { animation: none !important; }
+
+/* --- Sélecteur de couleur (carré de nuances + barre de teintes) --- */
+.selecteur-couleur { display: grid; gap: 10px; }
+.selecteur-couleur .sc-carre { position: relative; height: 180px; border-radius: var(--rayon-s); cursor: crosshair; touch-action: none; overflow: hidden; }
+.selecteur-couleur .sc-blanc, .selecteur-couleur .sc-noir { position: absolute; inset: 0; pointer-events: none; }
+.selecteur-couleur .sc-blanc { background-image: linear-gradient(to right, #fff, rgb(255 255 255 / 0)); }
+.selecteur-couleur .sc-noir { background-image: linear-gradient(to top, #000, rgb(0 0 0 / 0)); }
+.selecteur-couleur .sc-point { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 3px solid var(--blanc); outline: 1.5px solid var(--gris); border-radius: 50%; pointer-events: none; box-sizing: border-box; }
+.selecteur-couleur .sc-teinte { -webkit-appearance: none; appearance: none; width: 100%; height: 18px; margin: 0; padding: 0; border-radius: 9px; outline: none;
+  background-image: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+.selecteur-couleur .sc-teinte::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: var(--blanc); border: 2.5px solid var(--gris); cursor: pointer; }
+.selecteur-couleur .sc-teinte::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--blanc); border: 2.5px solid var(--gris); cursor: pointer; }
+.selecteur-couleur .sc-ligne { display: flex; align-items: center; gap: 8px; }
+.selecteur-couleur .sc-apercu { width: 44px; height: 44px; border-radius: var(--rayon-s); flex: none; }
+.selecteur-couleur .sc-ligne input { flex: 1; min-width: 0; margin: 0; font-family: var(--typo-code); }

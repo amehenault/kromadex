@@ -1,4 +1,5 @@
 'use client';
+import SelecteurCouleur from '@/components/SelecteurCouleur';
 import { useEffect, useRef, useState } from 'react';
 import { Search, ArrowLeft, Pipette as IconePipette, Check, AlertTriangle, ChevronRight, ZoomIn, ZoomOut } from 'lucide-react';
 
@@ -289,12 +290,8 @@ function Editeur({ crayon, onRetour, onEnregistre }) {
         {image && <Pipette src={`/api/pages/${image}/image`} onCouleur={choisir} />}
       </section>
 
-      <section className="carte" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-        <input type="color" aria-label="Ajuster la couleur" value={estHex(hex) ? hex.toLowerCase() : '#000000'} onChange={(e) => choisir(e.target.value.toUpperCase())}
-          style={{ width: 56, height: 48, padding: 0, border: 'none', background: 'none', cursor: 'pointer', margin: 0 }} />
-        <input aria-label="Code hexadécimal" value={texteHex} maxLength={7} placeholder="#RRGGBB"
-          onChange={(e) => { const v = e.target.value.trim().toUpperCase(); setTexteHex(v); const h = v.startsWith('#') ? v : `#${v}`; if (estHex(h)) setHex(h); }}
-          style={{ width: '120px', margin: 0, fontFamily: 'var(--typo-code)' }} />
+      <section className="carte">
+        <SelecteurCouleur valeur={hex} onChange={choisir} />
       </section>
 
       <section className="carte" style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>

@@ -855,3 +855,4 @@ create table if not exists crayons_douteux_colories (
   marker_id int primary key references marker_colors(id) on delete cascade,
   depuis timestamptz not null default now()
 );
+alter table marker_colors add column if not exists pastille_verifiee boolean not null default false;

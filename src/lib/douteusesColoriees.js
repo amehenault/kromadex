@@ -6,6 +6,11 @@ import { estDouteuse } from '@/lib/couleursDouteuses';
 import { prevenir } from '@/lib/push';
 
 const premierMot = (s) => String(s || '').trim().split(/\s+/)[0].toLowerCase();
+const estHex = (h) => /^#[0-9A-F]{6}$/i.test(h || '');
+
+// Douteux tant que la pastille n'est pas corrigée : tous les High Gloss (pastilles génériques), et les noms qui ne vont pas avec la couleur.
+const crayonDouteux = (m) => !m.verifiee
+  && (/high gloss/i.test(m.sub_type || '') || (Boolean(m.color_name) && estHex(m.hex) && estDouteuse(m.color_name, m.hex)));
 
 // Crayons d'un coloriage : leur code et le premier mot de leur marque (« 733 Guangna » → 733, guangna).
 export function crayonsDesCodes(codes) {
@@ -24,12 +29,12 @@ const correspond = (m, c) => normeCode(m.color_code) === c.code && (!c.marque ||
 // Toutes les couleurs douteuses, une ligne par crayon (marque, sorte, code), avec leurs coffrets.
 export async function couleursDouteuses() {
   const toutes = await sql`
-    SELECT b.brand_name, coalesce(b.sub_type, '') AS sub_type, c.color_code, c.color_name, upper(c.hex_value) AS hex,
-      array_agg(c.id ORDER BY c.id) AS ids, array_agg(DISTINCT b.range_name) AS coffrets
+    SELECT b.brand_name, coalesce(b.sub_type, '') AS sub_type, c.color_code, c.color_name, upper(coalesce(c.hex_value, '')) AS hex,
+      array_agg(c.id ORDER BY c.id) AS ids, array_agg(DISTINCT b.range_name) AS coffrets, bool_and(c.pastille_verifiee) AS verifiee
     FROM marker_colors c JOIN marker_brands b ON b.id = c.brand_id
-    WHERE c.color_name IS NOT NULL AND c.hex_value ~ '^#[0-9A-Fa-f]{6}$'
+    WHERE (c.color_name IS NOT NULL AND c.hex_value ~ '^#[0-9A-Fa-f]{6}$') OR b.sub_type ILIKE '%high gloss%'
     GROUP BY 1, 2, 3, 4, 5 ORDER BY b.brand_name, sub_type, c.color_code`;
-  return toutes.filter((l) => estDouteuse(l.color_name, l.hex)).map((l) => ({ ...l, cle: l.ids.join('-') }));
+  return toutes.filter(crayonDouteux).map(({ verifiee, ...l }) => ({ ...l, cle: l.ids.join('-') }));
 }
 
 // Coloriages avec photo que l'admin peut ouvrir à la pipette : les publiés et les siens.
@@ -58,10 +63,11 @@ export async function douteusesParColoriage() {
 // Nombre de couleurs encore douteuses qui ont un coloriage (pastille de l'admin).
 export async function nbDouteusesColoriees() {
   const lignes = await sql`
-    SELECT DISTINCT b.brand_name, coalesce(b.sub_type, '') AS sub_type, c.color_code, c.color_name, upper(c.hex_value) AS hex
+    SELECT b.brand_name, coalesce(b.sub_type, '') AS sub_type, c.color_code, c.color_name, upper(coalesce(c.hex_value, '')) AS hex,
+      bool_and(c.pastille_verifiee) AS verifiee
     FROM crayons_douteux_colories d JOIN marker_colors c ON c.id = d.marker_id JOIN marker_brands b ON b.id = c.brand_id
-    WHERE c.color_name IS NOT NULL AND c.hex_value ~ '^#[0-9A-Fa-f]{6}$'`;
-  return lignes.filter((l) => estDouteuse(l.color_name, l.hex)).length;
+    GROUP BY 1, 2, 3, 4, 5`;
+  return lignes.filter(crayonDouteux).length;
 }
 
 // Après l'enregistrement d'un coloriage avec photo : les couleurs douteuses qui y paraissent pour la première fois
@@ -74,11 +80,12 @@ export async function signalerDouteusesColoriees(pageId) {
   if (!crayons.length) return;
   const codes = [...new Set(crayons.map((c) => c.code))];
   const candidats = await sql`
-    SELECT c.id, c.color_code, c.color_name, upper(c.hex_value) AS hex, b.brand_name,
+    SELECT c.id, c.color_code, c.color_name, upper(coalesce(c.hex_value, '')) AS hex, b.brand_name,
+      coalesce(b.sub_type, '') AS sub_type, c.pastille_verifiee AS verifiee,
       EXISTS (SELECT 1 FROM crayons_douteux_colories d WHERE d.marker_id = c.id) AS deja
     FROM marker_colors c JOIN marker_brands b ON b.id = c.brand_id
-    WHERE lower(trim(c.color_code)) = ANY(${codes}) AND c.color_name IS NOT NULL AND c.hex_value ~ '^#[0-9A-Fa-f]{6}$'`;
-  const nouveaux = candidats.filter((m) => !m.deja && estDouteuse(m.color_name, m.hex) && crayons.some((c) => correspond(m, c)));
+    WHERE lower(trim(c.color_code)) = ANY(${codes})`;
+  const nouveaux = candidats.filter((m) => !m.deja && crayonDouteux(m) && crayons.some((c) => correspond(m, c)));
   if (!nouveaux.length) return;
   await sql`INSERT INTO crayons_douteux_colories (marker_id) SELECT unnest(${nouveaux.map((m) => m.id)}::int[]) ON CONFLICT DO NOTHING`;
   const noms = [...new Set(nouveaux.map((m) => `${m.color_code}${m.color_name ? ` ${m.color_name}` : ''}`))];

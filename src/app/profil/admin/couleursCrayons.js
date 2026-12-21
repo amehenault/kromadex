@@ -389,7 +389,14 @@ export default function CouleursCrayons() {
         </div>
       )}
       {vue === 'douteuses' && douteuses === null && <small>Chargement…</small>}
-      {liste.map((c) => <LigneCrayon key={c.cle} c={c} onClick={() => { setFait(''); setCrayon(c); }} />)}
+      {vue === 'recherche'
+        ? liste.map((c) => <LigneCrayon key={c.cle} c={c} onClick={() => { setFait(''); setCrayon(c); }} />)
+        : [...new Set(liste.map((c) => c.brand_name))].map((marque) => (
+          <div key={marque} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <h3 style={{ margin: '8px 0 0', fontSize: '1rem' }}>{marque} ({liste.filter((c) => c.brand_name === marque).length})</h3>
+            {liste.filter((c) => c.brand_name === marque).map((c) => <LigneCrayon key={c.cle} c={c} onClick={() => { setFait(''); setCrayon(c); }} />)}
+          </div>
+        ))}
     </div>
   );
 }

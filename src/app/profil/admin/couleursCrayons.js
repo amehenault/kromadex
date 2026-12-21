@@ -165,9 +165,13 @@ function Pipette({ src, onCouleur, comparer }) {
     const dx = p.x - g.depart.x; const dy = p.y - g.depart.y;
     if (!g.bouge && Math.hypot(dx, dy) < 6) return;
     g.bouge = true;
-    // Sans zoom, glisser prend la couleur en continu ; avec zoom, glisser déplace l'image.
+    // Avec zoom, glisser déplace l'image ; sans zoom, glisser fait défiler la page (sans prendre de couleur).
     if (g.v.z > 1) setVue(borner(g.v.z, g.v.tx + dx, g.v.ty + dy));
-    else prendre(p.x, p.y);
+  }
+  // Le navigateur a repris le geste (défilement de la page) : rien n'est pris.
+  function annuler(e) {
+    pointeurs.current.delete(e.pointerId);
+    if (!pointeurs.current.size) geste.current = null;
   }
   function haut(e) {
     const g = geste.current;
@@ -183,23 +187,23 @@ function Pipette({ src, onCouleur, comparer }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
       <div ref={cadre} role="img" aria-label="Toucher l’image pour prendre la couleur"
-        onPointerDown={bas} onPointerMove={bouge} onPointerUp={haut} onPointerCancel={haut}
+        onPointerDown={bas} onPointerMove={bouge} onPointerUp={haut} onPointerCancel={annuler}
         style={{ position: 'relative', overflow: 'hidden', width: W || '100%', height: H || 120, borderRadius: 'var(--rayon-m)', background: 'var(--carte)',
-          touchAction: 'none', cursor: vue.z > 1 ? 'grab' : 'crosshair', userSelect: 'none' }}>
+          touchAction: vue.z > 1 ? 'none' : 'pan-y', cursor: vue.z > 1 ? 'grab' : 'crosshair', userSelect: 'none' }}>
         {nat && W > 0 && (
           <img src={src} alt="" draggable={false} style={{ position: 'absolute', left: 0, top: 0, width: W, height: H, maxWidth: 'none',
             transformOrigin: '0 0', transform: `translate(${vue.tx}px, ${vue.ty}px) scale(${vue.z})`, pointerEvents: 'none' }} />
         )}
         {point && W > 0 && (
-          <span aria-hidden="true" style={{
+          <span aria-hidden="true" className="garde-contour" style={{
             position: 'absolute', left: vue.tx + point.x * W * vue.z, top: vue.ty + point.y * H * vue.z, width: 22, height: 22, marginLeft: -11, marginTop: -11,
             borderRadius: '50%', border: '2px solid #fff', outline: '2px solid #000', pointerEvents: 'none', background: teinte || 'transparent',
           }} />
         )}
         {point && W > 0 && comparer && (
-          <span aria-hidden="true" style={{
+          <span aria-hidden="true" className="garde-contour" style={{
             position: 'absolute', left: vue.tx + point.x * W * vue.z + 34, top: vue.ty + point.y * H * vue.z, width: 30, height: 30, marginLeft: -15, marginTop: -15,
-            borderRadius: '50%', border: '4px solid #fff', outline: '2px solid #000', boxSizing: 'border-box', pointerEvents: 'none', background: comparer,
+            borderRadius: '50%', border: '4px solid #fff', boxSizing: 'border-box', pointerEvents: 'none', background: comparer,
           }} />
         )}
         {!nat && <small style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center' }}>Chargement…</small>}

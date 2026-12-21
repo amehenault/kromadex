@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { Search, ArrowLeft, Pipette as IconePipette, Check, AlertTriangle, ChevronRight } from 'lucide-react';
+import { Search, ArrowLeft, Pipette as IconePipette, Check, AlertTriangle, ChevronRight, ZoomIn, ZoomOut } from 'lucide-react';
 
 const estHex = (h) => /^#[0-9a-f]{6}$/i.test(h || '');
 const versHex = (r, g, b) => `#${[r, g, b].map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`.toUpperCase();
@@ -31,33 +31,64 @@ function LigneCrayon({ c, onClick }) {
   );
 }
 
-// Pipette : toucher (ou glisser sur) l'image prend la couleur moyenne d'un petit carré sous le doigt.
+// Pipette : toucher l'image prend la couleur moyenne d'un petit carré sous le doigt.
+// Zoom avec deux doigts, la molette ou les boutons ; une fois zoomé, glisser déplace l'image.
+const ZOOM_MAX = 8;
 function Pipette({ src, onCouleur }) {
+  const cadre = useRef(null);
   const toile = useRef(null);
+  const pointeurs = useRef(new Map());
+  const geste = useRef(null);
+  const [nat, setNat] = useState(null);
+  const [largeurDispo, setLargeurDispo] = useState(0);
+  const [vue, setVue] = useState({ z: 1, tx: 0, ty: 0 });
   const [point, setPoint] = useState(null);
-  const [pret, setPret] = useState(false);
 
   useEffect(() => {
-    setPret(false); setPoint(null);
+    setNat(null); setPoint(null); setVue({ z: 1, tx: 0, ty: 0 });
     const img = new Image();
     img.onload = () => {
-      const c = toile.current;
-      if (!c) return;
-      const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+      const k = Math.min(1, 2400 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
       c.width = Math.round(img.naturalWidth * k);
       c.height = Math.round(img.naturalHeight * k);
       c.getContext('2d', { willReadFrequently: true }).drawImage(img, 0, 0, c.width, c.height);
-      setPret(true);
+      toile.current = c;
+      setNat({ w: c.width, h: c.height });
     };
     img.src = src;
   }, [src]);
 
-  function prendre(e) {
+  useEffect(() => {
+    const el = cadre.current?.parentElement;
+    if (!el) return undefined;
+    const mesurer = () => setLargeurDispo(el.clientWidth);
+    mesurer();
+    const o = new ResizeObserver(mesurer);
+    o.observe(el);
+    return () => o.disconnect();
+  }, []);
+
+  // Taille affichée : toute la largeur, sans dépasser 65 % de la hauteur de l'écran, proportions gardées.
+  const H = nat && largeurDispo ? Math.min(largeurDispo * nat.h / nat.w, window.innerHeight * 0.65) : 0;
+  const W = nat && H ? H * nat.w / nat.h : 0;
+
+  const borner = (z, tx, ty) => {
+    const zz = Math.min(ZOOM_MAX, Math.max(1, z));
+    return { z: zz, tx: Math.min(0, Math.max(W - W * zz, tx)), ty: Math.min(0, Math.max(H - H * zz, ty)) };
+  };
+  // Zoom autour d'un point du cadre (le point reste sous le doigt).
+  const zoomerVers = (v, z, px, py) => {
+    const zz = Math.min(ZOOM_MAX, Math.max(1, z));
+    return borner(zz, px - (px - v.tx) * zz / v.z, py - (py - v.ty) * zz / v.z);
+  };
+  const local = (e) => { const r = cadre.current.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+
+  function prendre(px, py, v = vue) {
     const c = toile.current;
-    if (!c || !pret) return;
-    const r = c.getBoundingClientRect();
-    const fx = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-    const fy = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+    if (!c || !W) return;
+    const fx = Math.min(1, Math.max(0, (px - v.tx) / (W * v.z)));
+    const fy = Math.min(1, Math.max(0, (py - v.ty) / (H * v.z)));
     const x = Math.min(c.width - 5, Math.max(0, Math.floor(fx * c.width) - 2));
     const y = Math.min(c.height - 5, Math.max(0, Math.floor(fy * c.height) - 2));
     const d = c.getContext('2d', { willReadFrequently: true }).getImageData(x, y, 5, 5).data;
@@ -68,18 +99,88 @@ function Pipette({ src, onCouleur }) {
     setPoint({ x: fx, y: fy });
   }
 
+  useEffect(() => {
+    const el = cadre.current;
+    if (!el) return undefined;
+    const molette = (e) => {
+      e.preventDefault();
+      const p = local(e);
+      setVue((v) => zoomerVers(v, v.z * (e.deltaY < 0 ? 1.25 : 0.8), p.x, p.y));
+    };
+    el.addEventListener('wheel', molette, { passive: false });
+    return () => el.removeEventListener('wheel', molette);
+  });
+
+  function bas(e) {
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    pointeurs.current.set(e.pointerId, local(e));
+    const liste = [...pointeurs.current.values()];
+    if (liste.length === 2) {
+      const [a, b] = liste;
+      geste.current = { pince: true, d: Math.hypot(a.x - b.x, a.y - b.y), v: vue, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 };
+    } else {
+      const p = liste[0];
+      geste.current = { depart: p, v: vue, bouge: false };
+    }
+  }
+  function bouge(e) {
+    if (!pointeurs.current.has(e.pointerId)) return;
+    pointeurs.current.set(e.pointerId, local(e));
+    const g = geste.current;
+    if (!g) return;
+    const liste = [...pointeurs.current.values()];
+    if (g.pince && liste.length >= 2) {
+      const [a, b] = liste;
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      const mx = (a.x + b.x) / 2; const my = (a.y + b.y) / 2;
+      const z = zoomerVers(g.v, g.v.z * d / g.d, g.mx, g.my);
+      setVue(borner(z.z, z.tx + mx - g.mx, z.ty + my - g.my));
+      return;
+    }
+    if (g.pince) return;
+    const p = liste[0];
+    const dx = p.x - g.depart.x; const dy = p.y - g.depart.y;
+    if (!g.bouge && Math.hypot(dx, dy) < 6) return;
+    g.bouge = true;
+    // Sans zoom, glisser prend la couleur en continu ; avec zoom, glisser déplace l'image.
+    if (g.v.z > 1) setVue(borner(g.v.z, g.v.tx + dx, g.v.ty + dy));
+    else prendre(p.x, p.y);
+  }
+  function haut(e) {
+    const g = geste.current;
+    const p = pointeurs.current.get(e.pointerId);
+    pointeurs.current.delete(e.pointerId);
+    if (g && !g.pince && !g.bouge && p) prendre(p.x, p.y);
+    if (!pointeurs.current.size) geste.current = null;
+    else if (g?.pince) geste.current = { pince: true, fini: true };
+  }
+
+  const zoomBouton = (f) => setVue((v) => zoomerVers(v, v.z * f, W / 2, H / 2));
+
   return (
-    <div style={{ position: 'relative', alignSelf: 'center', maxWidth: '100%', lineHeight: 0 }}>
-      <canvas ref={toile} aria-label="Toucher l’image pour prendre la couleur"
-        onPointerDown={(e) => { e.currentTarget.setPointerCapture?.(e.pointerId); prendre(e); }}
-        onPointerMove={(e) => { if (e.buttons) prendre(e); }}
-        style={{ display: 'block', maxWidth: '100%', maxHeight: '65vh', width: 'auto', height: 'auto', borderRadius: 'var(--rayon-m)', touchAction: 'none', cursor: 'crosshair', background: 'var(--carte)' }} />
-      {point && (
-        <span aria-hidden="true" className="garde-contour" style={{
-          position: 'absolute', left: `${point.x * 100}%`, top: `${point.y * 100}%`, width: 22, height: 22, marginLeft: -11, marginTop: -11,
-          borderRadius: '50%', border: '2px solid #fff', boxShadow: '0 0 0 2px #000', pointerEvents: 'none',
-        }} />
-      )}
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+      <div ref={cadre} role="img" aria-label="Toucher l’image pour prendre la couleur"
+        onPointerDown={bas} onPointerMove={bouge} onPointerUp={haut} onPointerCancel={haut}
+        style={{ position: 'relative', overflow: 'hidden', width: W || '100%', height: H || 120, borderRadius: 'var(--rayon-m)', background: 'var(--carte)',
+          touchAction: 'none', cursor: vue.z > 1 ? 'grab' : 'crosshair', userSelect: 'none' }}>
+        {nat && W > 0 && (
+          <img src={src} alt="" draggable={false} style={{ position: 'absolute', left: 0, top: 0, width: W, height: H, maxWidth: 'none',
+            transformOrigin: '0 0', transform: `translate(${vue.tx}px, ${vue.ty}px) scale(${vue.z})`, pointerEvents: 'none' }} />
+        )}
+        {point && W > 0 && (
+          <span aria-hidden="true" style={{
+            position: 'absolute', left: vue.tx + point.x * W * vue.z, top: vue.ty + point.y * H * vue.z, width: 22, height: 22, marginLeft: -11, marginTop: -11,
+            borderRadius: '50%', border: '2px solid #fff', outline: '2px solid #000', pointerEvents: 'none',
+          }} />
+        )}
+        {!nat && <small style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center' }}>Chargement…</small>}
+      </div>
+      <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+        <button type="button" className="btn alt" aria-label="Dézoomer" onClick={() => zoomBouton(0.8)} disabled={vue.z <= 1} style={{ minHeight: '44px', minWidth: '44px' }}><ZoomOut size={18} aria-hidden="true" /></button>
+        <small style={{ minWidth: '48px', textAlign: 'center', fontWeight: 700 }}>{Math.round(vue.z * 100)} %</small>
+        <button type="button" className="btn alt" aria-label="Zoomer" onClick={() => zoomBouton(1.25)} disabled={vue.z >= ZOOM_MAX} style={{ minHeight: '44px', minWidth: '44px' }}><ZoomIn size={18} aria-hidden="true" /></button>
+        <button type="button" className="btn alt" onClick={() => setVue({ z: 1, tx: 0, ty: 0 })} disabled={vue.z === 1} style={{ minHeight: '44px' }}>Image entière</button>
+      </div>
     </div>
   );
 }

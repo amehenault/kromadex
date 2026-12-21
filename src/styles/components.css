@@ -273,6 +273,12 @@
   margin-bottom: var(--espace-2); 
 }
 
+.groupe-tete.avec-poignee { grid-template-columns: var(--cible-tactile) 1fr 28px; }
+.poignee-groupe { width: var(--cible-tactile); min-height: var(--cible-tactile); margin: 0; padding: 0; border: 0; background: transparent; color: var(--texte-secondaire);
+  display: grid; place-items: center; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.groupe-glisse { outline: 2.5px solid var(--gris); outline-offset: -2.5px; opacity: 0.85; }
+.groupe-glisse .poignee-groupe { cursor: grabbing; }
+
 .groupe-tete input { 
   margin: 0; 
   font-weight: bold; 
@@ -695,6 +701,7 @@ button.carte-code-corps:active { transform: none; }
 
 @media (max-width: 600px) {
   .groupe-tete { grid-template-columns: 1fr var(--cible-tactile); }
+  .groupe-tete.avec-poignee { grid-template-columns: var(--cible-tactile) 1fr var(--cible-tactile); }
   .retirer { width: var(--cible-tactile); }
   .fleche { min-width: 32px; min-height: 22px; }
 }

@@ -13,7 +13,7 @@ import { TYPES_COLORIAGE } from '@/lib/typesColoriage';
 import { compresserImage } from '@/lib/compressionImage';
 import { appliquerCode, codeDuSymbole, appliquerCombinaison } from '@/lib/codesCouleurs';
 import { debutDoublePage, estDoublePage, numeroDoublePage } from '@/lib/doublePage';
-import { X, Camera, AlertTriangle, Check, Crop, Star, Link2, Unlink, Plus, ChevronLeft, ChevronRight, Trash2 } from 'lucide-react';
+import { X, Camera, AlertTriangle, Check, Crop, Star, Link2, Unlink, Plus, ChevronLeft, ChevronRight, Trash2, GripVertical } from 'lucide-react';
 import { CorpsCarteCode, styleCorps, styleTete } from './CarteCode';
 import { foisDuCrayon } from '@/lib/couleurTexte';
 import Deroulant from './Deroulant';
@@ -178,7 +178,7 @@ function ChampEtiquette({ value, onChange }) {
   );
 }
 
-function Groupe({ g, maj, retirer, enExport, changerCode, codePour = () => null, foisDe = () => 0, couleursSym = {} }) {
+function Groupe({ g, maj, retirer, enExport, changerCode, codePour = () => null, foisDe = () => 0, couleursSym = {}, poignee = {}, glisse = false }) {
   const [glisserIndex, setGlisserIndex] = useState(null);
 
   const setRow = (id, k, v) => maj({ ...g, rows: g.rows.map((r) => {
@@ -249,8 +249,13 @@ function Groupe({ g, maj, retirer, enExport, changerCode, codePour = () => null,
   const prochain = suivant(g.rows.at(-1)?.sym);
 
   return (
-    <section className="groupe">
-      <div className="groupe-tete">
+    <section className={`groupe${glisse ? ' groupe-glisse' : ''}`} data-groupe={g.id}>
+      <div className={`groupe-tete${enExport ? '' : ' avec-poignee'}`}>
+        {!enExport && (
+          <button type="button" className="poignee-groupe" aria-label="Glisser pour déplacer la sous-catégorie" {...poignee}>
+            <GripVertical size={20} aria-hidden="true" />
+          </button>
+        )}
         {enExport ? (
           <div className="valeur-export-titre-groupe">{g.name || 'Sans nom'}</div>
         ) : (
@@ -439,6 +444,26 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
   }
 
   const majGroupe = (g) => setGroupes((l) => l.map((x) => (x.id === g.id ? g : x)));
+  // Glisser une sous-catégorie par sa poignée (doigt ou souris) : elle prend la place de celle qu'elle survole.
+  const [groupeGlisse, setGroupeGlisse] = useState(null);
+  const poigneeGroupe = (id) => ({
+    onPointerDown: (e) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); setGroupeGlisse(id); },
+    onPointerMove: (e) => {
+      if (groupeGlisse !== id) return;
+      const cible = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-groupe]')?.dataset.groupe;
+      if (!cible || cible === id) return;
+      setGroupes((l) => {
+        const de = l.findIndex((x) => x.id === id);
+        const vers = l.findIndex((x) => x.id === cible);
+        if (de < 0 || vers < 0) return l;
+        const n = [...l];
+        n.splice(vers, 0, n.splice(de, 1)[0]);
+        return n;
+      });
+    },
+    onPointerUp: () => setGroupeGlisse(null),
+    onPointerCancel: () => setGroupeGlisse(null),
+  });
   const changerCode = (rowId, num, hex, extra) => setGroupes((l) => appliquerCode(l, rowId, num, hex, extra));
   const retirerGroupe = (g) => {
     if (g.rows.length && !confirm('Retirer cette sous-catégorie et ses codes?')) return;
@@ -701,7 +726,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
 
       <div className="liste-sous-categories">
         {groupes.map((g) => (
-          <Groupe key={g.id} g={g} maj={majGroupe} retirer={() => retirerGroupe(g)} enExport={exp} changerCode={changerCode} codePour={(sym, saufId) => codeDuSymbole(groupes, sym, saufId)} foisDe={(num) => foisDuCrayon(groupes, num)} couleursSym={couleursSym} />
+          <Groupe key={g.id} g={g} maj={majGroupe} retirer={() => retirerGroupe(g)} enExport={exp} changerCode={changerCode} codePour={(sym, saufId) => codeDuSymbole(groupes, sym, saufId)} foisDe={(num) => foisDuCrayon(groupes, num)} couleursSym={couleursSym} poignee={poigneeGroupe(g.id)} glisse={groupeGlisse === g.id} />
         ))}
         {!exp && (
           <button type="button" className="btn alt ajout-groupe ajout-groupe-bas" onClick={() => setGroupes((l) => { const g = groupeVide(); Object.assign(g.rows[0], codeDuSymbole(l, g.rows[0].sym) || {}); return [...l, g]; })}>

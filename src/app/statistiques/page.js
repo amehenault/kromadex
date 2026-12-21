@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, Flame, CalendarCheck, Heart, MessageCircle, Users, Trophy, Grid3x3, BookOpen, Sparkles, History, Lock, Compass, Swords, Paintbrush } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, Flame, CalendarCheck, Heart, MessageCircle, Users, Trophy, Grid3x3, BookOpen, Sparkles, History, Lock, Compass, Swords, Paintbrush } from 'lucide-react';
 import Dices from '@/components/DesLances';
 import { NOMS_AVENTURES } from '@/lib/activites';
 import { abonnementDe, JOURS_STATS_GRATUIT } from '@/lib/abonnement';
@@ -19,23 +19,48 @@ export const dynamic = 'force-dynamic';
 
 const JOURS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
 const nomMois = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('fr-CA', { month: 'long', year: 'numeric' });
+// « 2026-12-01 » décalé de n mois : « 2026-11-01 » pour n = -1.
+const moisPlus = (iso, n) => {
+  const d = new Date(Date.UTC(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1 + n, 1));
+  return d.toISOString().slice(0, 10);
+};
 
-export default async function StatistiquesPage() {
+export default async function StatistiquesPage({ searchParams }) {
+  const q = (await searchParams) || {};
   const user = await getUser();
   if (!user) redirect('/login');
   const uid = user.id;
   const [{ genre } = {}] = await sql`SELECT genre FROM users WHERE id = ${uid}`;
 
   const aujourdhui = await aujourdhuiLocal();
-  const debutMois = `${aujourdhui.slice(0, 7)}-01`;
+  const moisActuel = `${aujourdhui.slice(0, 7)}-01`;
+  const { plus } = await abonnementDe(uid);
+  // Mois affiché (flèches) : sans Kromadex+, on peut revenir jusqu'au mois dernier seulement.
+  const [{ premier } = {}] = await sql`SELECT to_char(min(created_at AT TIME ZONE ${FUSEAU}), 'YYYY-MM-01') AS premier FROM pages WHERE user_id = ${uid}`;
+  const moisMin = plus ? (premier && premier < moisActuel ? premier : moisActuel) : moisPlus(moisActuel, -1);
+  const demande = /^\d{4}-\d{2}$/.test(String(q.mois || '')) ? `${q.mois}-01` : moisActuel;
+  const debutMois = demande > moisActuel ? moisActuel : demande < moisMin ? moisMin : demande;
+  const finMois = moisPlus(debutMois, 1);
+  const estMoisActuel = debutMois === moisActuel;
+  const vueCrayons = q.crayons === 'mois' ? 'mois' : 'tout';
+  const tousCrayons = q.tous === '1';
+  const lienStats = (changes) => {
+    const p = new URLSearchParams();
+    const v = { mois: debutMois === moisActuel ? '' : debutMois.slice(0, 7), crayons: vueCrayons === 'mois' ? 'mois' : '', tous: tousCrayons ? '1' : '', ...changes };
+    for (const [k, val] of Object.entries(v)) if (val) p.set(k, val);
+    const s = p.toString();
+    return s ? `/statistiques?${s}` : '/statistiques';
+  };
   const anneeRetro = anneeRetrospective(aujourdhui);
   const [colories, connectes, [mois], tomesMois, tomesAvant, topLikes, [inter], defis, bingos, [bonus]] = await Promise.all([
     joursColories(uid),
     joursConnectes(uid),
     sql`SELECT count(*)::int AS coloriages FROM pages
-        WHERE user_id = ${uid} AND (created_at AT TIME ZONE ${FUSEAU})::date >= ${debutMois}::date`,
+        WHERE user_id = ${uid} AND (created_at AT TIME ZONE ${FUSEAU})::date >= ${debutMois}::date
+          AND (created_at AT TIME ZONE ${FUSEAU})::date < ${finMois}::date`,
     sql`SELECT min(tome) AS tome, count(*)::int AS n FROM pages
         WHERE user_id = ${uid} AND tome <> '' AND (created_at AT TIME ZONE ${FUSEAU})::date >= ${debutMois}::date
+          AND (created_at AT TIME ZONE ${FUSEAU})::date < ${finMois}::date
         GROUP BY lower(tome) ORDER BY n DESC, min(tome) LIMIT 3`,
     sql`SELECT min(tome) AS tome, count(*)::int AS n FROM pages
         WHERE user_id = ${uid} AND tome <> ''
@@ -53,17 +78,16 @@ export default async function StatistiquesPage() {
           (SELECT count(*)::int FROM pages WHERE user_id = ${uid} AND publiee) AS publies`,
     sql`SELECT d.id, d.titre, d.genre, (dp.page_id IS NOT NULL) AS envoye FROM defi_participations dp JOIN defis d ON d.id = dp.defi_id
         WHERE dp.user_id = ${uid}
-          AND ((d.genre <> 'groupe' AND d.mois = ${debutMois}::date) OR (d.genre = 'groupe' AND d.fin >= ${aujourdhui}::date))
+          AND ((d.genre <> 'groupe' AND d.mois = ${moisActuel}::date) OR (d.genre = 'groupe' AND d.fin >= ${aujourdhui}::date))
         ORDER BY d.genre, d.titre`,
     sql`SELECT b.id, b.titre, cardinality(b.cases) AS taille,
           (SELECT count(*)::int FROM bingo_cases c WHERE c.bingo_id = b.id AND c.user_id = ${uid}) AS cochees
         FROM bingos b
-        WHERE COALESCE(b.debut, ${debutMois}::date) <= ${aujourdhui}::date
-          AND COALESCE(b.fin, (${debutMois}::date + interval '1 month - 1 day')::date) >= ${aujourdhui}::date`,
+        WHERE COALESCE(b.debut, ${moisActuel}::date) <= ${aujourdhui}::date
+          AND COALESCE(b.fin, (${moisActuel}::date + interval '1 month - 1 day')::date) >= ${aujourdhui}::date`,
     sql`SELECT COALESCE(sum(xp), 0)::int AS xp FROM xp_journal WHERE user_id = ${uid} AND cle LIKE 'serie-%'`,
   ]);
 
-  const { plus } = await abonnementDe(uid);
   const historique = plus
     ? await sql`SELECT to_char(date_trunc('month', created_at AT TIME ZONE ${FUSEAU}), 'YYYY-MM-01') AS mois, count(*)::int AS n
         FROM pages WHERE user_id = ${uid} GROUP BY 1 ORDER BY 1 DESC`
@@ -98,11 +122,17 @@ export default async function StatistiquesPage() {
     : c.soumis ? 'Coloriage envoyé' : 'Coloriage à envoyer';
   const rienEnCours = !defis.length && !bingos.length && !aventures.length && !combats.length && !tournois.length && !tirages.length;
 
-  const [profile, mesTomes, crayonsMois, crayonsTop] = await Promise.all([
+  const LIMITE_CRAYONS = 10;
+  const [profile, mesTomes, crayonsListe] = await Promise.all([
     getUserProfile(uid), listerMesTomes(uid),
-    crayonsLesPlusUtilises(uid, { depuis: debutMois, limite: 1 }),
-    crayonsLesPlusUtilises(uid, { limite: 10 }),
+    crayonsLesPlusUtilises(uid, {
+      ...(vueCrayons === 'mois' ? { depuis: debutMois, jusqu: finMois } : {}),
+      limite: tousCrayons ? 1000 : LIMITE_CRAYONS + 1,
+    }),
   ]);
+  const crayonsTop = tousCrayons ? crayonsListe : crayonsListe.slice(0, LIMITE_CRAYONS);
+  const autresCrayons = !tousCrayons && crayonsListe.length > LIMITE_CRAYONS;
+  const libelleMois = estMoisActuel ? 'ce mois-ci' : `en ${nomMois(debutMois)}`;
   const visibles = typesVisibles(profile?.types_pratiques, profile?.types_vus);
   const voitMystere = visibles.includes('mystere');
   const voitCozy = visibles.includes('cozy');
@@ -118,10 +148,10 @@ export default async function StatistiquesPage() {
   const resteColo = 7 - (serieColo.longueur % 7);
   const resteCo = 7 - (serieCo.longueur % 7);
 
-  const nbJours = new Date(Number(aujourdhui.slice(0, 4)), Number(aujourdhui.slice(5, 7)), 0).getDate();
+  const nbJours = new Date(Number(debutMois.slice(0, 4)), Number(debutMois.slice(5, 7)), 0).getDate();
   const decalage = (new Date(`${debutMois}T12:00:00`).getDay() + 6) % 7;
   const coloriesSet = new Set(colories);
-  const joursMois = colories.filter((j) => j >= debutMois).length;
+  const joursMois = colories.filter((j) => j >= debutMois && j < finMois).length;
 
   const ligneResume = { display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none', color: 'inherit', minHeight: '44px' };
   const texteResume = { flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' };
@@ -134,6 +164,24 @@ export default async function StatistiquesPage() {
       <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{i + 1}. {t.tome}</span>
       <b style={{ flex: '0 0 auto' }}>{t.n} page{t.n > 1 ? 's' : ''}</b>
     </div>
+  );
+
+  const fleche = (href, actif, label, Icone) => actif ? (
+    <Link href={href} scroll={false} aria-label={label} className="btn alt"
+      style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minWidth: '44px', minHeight: '44px', padding: 0 }}>
+      <Icone size={20} aria-hidden="true" />
+    </Link>
+  ) : (
+    <span aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minWidth: '44px', minHeight: '44px', opacity: 0.3 }}>
+      <Icone size={20} />
+    </span>
+  );
+  const ongletCrayons = (cle, label) => (
+    <Link key={cle} href={lienStats({ crayons: cle === 'mois' ? 'mois' : '', tous: '' })} scroll={false}
+      aria-current={vueCrayons === cle ? 'true' : undefined} className={vueCrayons === cle ? 'btn' : 'btn alt'}
+      style={{ flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: '44px', fontSize: '0.85rem', fontWeight: 700 }}>
+      {label}
+    </Link>
   );
 
   const ligneCrayon = (c, i) => (
@@ -194,7 +242,16 @@ export default async function StatistiquesPage() {
       </div>
 
       <div className="carte" style={carte}>
-        <b style={{ textTransform: 'capitalize' }}>{nomMois(debutMois)}</b>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+          {fleche(lienStats({ mois: moisPlus(debutMois, -1).slice(0, 7) }), debutMois > moisMin, 'Mois précédent', ChevronLeft)}
+          <b style={{ textTransform: 'capitalize', textAlign: 'center' }}>{nomMois(debutMois)}</b>
+          {fleche(lienStats({ mois: moisPlus(debutMois, 1) === moisActuel ? '' : moisPlus(debutMois, 1).slice(0, 7) }), !estMoisActuel, 'Mois suivant', ChevronRight)}
+        </div>
+        {!plus && debutMois === moisMin && (
+          <Link href="/kromadex-plus" style={{ ...petit, display: 'inline-flex', alignItems: 'center', gap: '6px', minHeight: '32px', fontWeight: 700, color: 'inherit' }}>
+            <Lock size={14} aria-hidden="true" /> Les mois plus anciens avec Kromadex+
+          </Link>
+        )}
         <small style={petit}>{mois.coloriages} coloriage{mois.coloriages > 1 ? 's' : ''} sur {joursMois} jour{joursMois > 1 ? 's' : ''}</small>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gap: '4px' }}>
           {JOURS.map((j, i) => <small key={i} style={{ ...petit, textAlign: 'center', fontWeight: 700 }}>{j}</small>)}
@@ -216,26 +273,45 @@ export default async function StatistiquesPage() {
 
       <div className="carte" style={carte}>
         <b style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><BookOpen size={18} aria-hidden="true" /> Tomes les plus utilisés</b>
-        <small style={{ ...petit, fontWeight: 700 }}>Ce mois-ci</small>
-        {tomesMois.length ? tomesMois.map(ligneTome) : <small style={petit}>Aucun coloriage ce mois-ci.</small>}
-        <small style={{ ...petit, fontWeight: 700, marginTop: '4px' }}>Le mois dernier</small>
-        {tomesAvant.length ? tomesAvant.map(ligneTome) : <small style={petit}>Aucun coloriage le mois dernier.</small>}
+        <small style={{ ...petit, fontWeight: 700, textTransform: 'capitalize' }}>{estMoisActuel ? 'Ce mois-ci' : nomMois(debutMois)}</small>
+        {tomesMois.length ? tomesMois.map(ligneTome) : <small style={petit}>Aucun coloriage {libelleMois}.</small>}
+        <small style={{ ...petit, fontWeight: 700, marginTop: '4px', textTransform: 'capitalize' }}>{estMoisActuel ? 'Le mois dernier' : nomMois(moisPlus(debutMois, -1))}</small>
+        {tomesAvant.length ? tomesAvant.map(ligneTome) : <small style={petit}>Aucun coloriage {estMoisActuel ? 'le mois dernier' : `en ${nomMois(moisPlus(debutMois, -1))}`}.</small>}
       </div>
 
       <div className="carte" style={carte}>
         <b style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><Paintbrush size={18} aria-hidden="true" /> Crayons les plus utilisés</b>
         <small style={petit}>Tirés des codes couleurs de tes coloriages : un crayon compte une fois par coloriage.</small>
+        <div style={{ display: 'flex', gap: '6px' }}>
+          {ongletCrayons('mois', estMoisActuel ? 'Ce mois-ci' : nomMois(debutMois).replace(/^./, (c) => c.toUpperCase()))}
+          {ongletCrayons('tout', 'Depuis toujours')}
+        </div>
         {crayonsTop.length ? (
           <>
-            <small style={{ ...petit, fontWeight: 700 }}>Ton crayon préféré ce mois-ci</small>
-            {crayonsMois[0] ? ligneCrayon(crayonsMois[0], null) : <small style={petit}>Aucun code couleur ce mois-ci.</small>}
-            <small style={{ ...petit, fontWeight: 700, marginTop: '4px' }}>Les 10 crayons que tu utilises le plus</small>
+            <small style={{ ...petit, fontWeight: 700, marginTop: '4px' }}>
+              {tousCrayons ? `Tous tes crayons (${crayonsTop.length})` : `Les ${Math.min(LIMITE_CRAYONS, crayonsTop.length)} crayons que tu utilises le plus`}
+              {vueCrayons === 'mois' ? ` ${libelleMois}` : ' depuis toujours'}
+            </small>
             {crayonsTop.map(ligneCrayon)}
+            {autresCrayons && (
+              <Link href={lienStats({ tous: '1' })} scroll={false} className="btn alt"
+                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '44px', fontWeight: 700, fontSize: '0.9rem' }}>
+                Voir tous mes crayons
+              </Link>
+            )}
+            {tousCrayons && (
+              <Link href={lienStats({ tous: '' })} scroll={false} className="btn alt"
+                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '44px', fontWeight: 700, fontSize: '0.9rem' }}>
+                Voir seulement les {LIMITE_CRAYONS} premiers
+              </Link>
+            )}
             <Link href="/profil/collection" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', minHeight: '44px', fontWeight: 700, color: 'inherit', fontSize: '0.9rem' }}>
               Voir mes crayons à racheter
             </Link>
           </>
-        ) : <small style={petit}>Ajoute des codes couleurs à tes coloriages pour voir tes crayons préférés.</small>}
+        ) : <small style={petit}>{vueCrayons === 'mois'
+          ? `Aucun code couleur dans tes coloriages ${libelleMois}.`
+          : 'Ajoute des codes couleurs à tes coloriages pour voir tes crayons préférés.'}</small>}
       </div>
 
       <div className="carte" style={carte}>

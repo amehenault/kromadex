@@ -20,5 +20,21 @@ export default function ReabonnementNotifications({ clePublique }) {
       await fetch('/api/push', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(abonnement.toJSON()) });
     })().catch(() => {});
   }, [clePublique]);
+
+  // En ouvrant l'appli, on retire les notifications restées dans le volet du téléphone
+  // et la pastille (« 1 ») sur l'icône : leur contenu est déjà dans l'appli.
+  useEffect(() => {
+    const nettoyer = async () => {
+      if (document.visibilityState !== 'visible') return;
+      try { await navigator.clearAppBadge?.(); } catch {}
+      try {
+        const reg = await navigator.serviceWorker?.getRegistration('/sw.js');
+        for (const n of (await reg?.getNotifications()) || []) n.close();
+      } catch {}
+    };
+    nettoyer();
+    document.addEventListener('visibilitychange', nettoyer);
+    return () => document.removeEventListener('visibilitychange', nettoyer);
+  }, []);
   return null;
 }

@@ -17,7 +17,7 @@ import { ajouterCouleurs, lignesDe, enGroupes, GROUPES, placer } from '@/lib/cou
 import { BandeCouleurs, MemoNumeros, OuLeRetrouver, symboleDans, nomColoriage, pourPersonnage, sectionsDuPersonnage } from '@/components/Personnage';
 import Retour from '@/components/Retour';
 import ExportPersonnage from '@/components/ExportPersonnage';
-import CorpsCodeModifiable from '@/components/CorpsCodeModifiable';
+import CorpsCodeModifiable, { ChampUtilisation } from '@/components/CorpsCodeModifiable';
 import { styleCorps } from '@/components/CarteCode';
 
 const uid = () => crypto.randomUUID();
@@ -105,7 +105,7 @@ function Couleurs({ lignes, setLignes, coloriage, autres, onAppliquer }) {
                   </div>
                   <CorpsCodeModifiable r={r} onCode={(num, hex, extra) => setRow(r.id, { num, hex, ...crayonDe(extra) })}
                     rappel={<>Couleur{r.label?.trim() ? <span style={{ fontWeight: 400, overflowWrap: 'anywhere' }}> : {r.label}</span> : null}</>} />
-                  <textarea rows={1} className="champ-etiquette" placeholder="Utilisation" aria-label="Utilisation de la couleur" maxLength={100}
+                  <ChampUtilisation
                     value={r.label} onFocus={() => { labelAuFocus.current = r.label; }} onChange={(e) => setRow(r.id, { label: e.target.value.replace(/\n/g, ' ') })} onBlur={() => trier(r)} />
                 </div>
               );

@@ -198,8 +198,8 @@ function Pipette({ src, onCouleur, comparer }) {
         )}
         {point && W > 0 && comparer && (
           <span aria-hidden="true" style={{
-            position: 'absolute', left: vue.tx + point.x * W * vue.z + 26, top: vue.ty + point.y * H * vue.z, width: 22, height: 22, marginLeft: -11, marginTop: -11,
-            borderRadius: '50%', border: '3px solid #fff', boxSizing: 'border-box', pointerEvents: 'none', background: comparer,
+            position: 'absolute', left: vue.tx + point.x * W * vue.z + 34, top: vue.ty + point.y * H * vue.z, width: 30, height: 30, marginLeft: -15, marginTop: -15,
+            borderRadius: '50%', border: '4px solid #fff', outline: '2px solid #000', boxSizing: 'border-box', pointerEvents: 'none', background: comparer,
           }} />
         )}
         {!nat && <small style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center' }}>Chargement…</small>}

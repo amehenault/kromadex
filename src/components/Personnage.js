@@ -95,27 +95,31 @@ export function CouleursLecture({ codes, coloriage }) {
       {GROUPES.filter((g) => lignes.some((r) => r.groupe === g)).map((groupe) => (
         <section key={groupe} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <b style={{ fontSize: '1rem', color: 'var(--btn)', borderBottom: '1px solid var(--bordure-carte)', paddingBottom: '2px' }}>{groupe}</b>
+          <div className="grille-couleurs">
       {lignes.filter((r) => r.groupe === groupe).map((r, j) => {
         const sym = coloriage ? symboleDans(coloriage, r.num) : null;
         return (
-          <div key={r.id || j} style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-            {coloriage && (
-              <span title={sym ? 'Numéro dans ce coloriage' : 'Pas dans ce coloriage'} style={{
-                flex: '0 0 auto', minWidth: '32px', height: '32px', borderRadius: 'var(--rayon-s)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                background: sym ? 'var(--fond-carte)' : 'transparent', border: sym ? '2px solid var(--btn)' : '1px solid var(--bordure-carte)',
-                fontFamily: 'var(--typo-code)', fontWeight: 800, color: sym ? 'inherit' : 'var(--texte-secondaire)',
-              }}>
-                {sym ? <Glyph v={sym} /> : '–'}
-              </span>
-            )}
-            <Pastille hex={r.hex} taille={24} />
-            <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
-              {r.label && <span style={{ display: 'block', fontSize: '0.92rem' }}>{r.label}</span>}
+          <div key={r.id || j} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', minWidth: 0, textAlign: 'center' }}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+              {coloriage && (
+                <span title={sym ? 'Numéro dans ce coloriage' : 'Pas dans ce coloriage'} style={{
+                  flex: '0 0 auto', minWidth: '28px', height: '28px', borderRadius: 'var(--rayon-s)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                  background: sym ? 'var(--fond-carte)' : 'transparent', border: sym ? '2px solid var(--btn)' : '1px solid var(--bordure-carte)',
+                  fontFamily: 'var(--typo-code)', fontWeight: 800, color: sym ? 'inherit' : 'var(--texte-secondaire)',
+                }}>
+                  {sym ? <Glyph v={sym} /> : '–'}
+                </span>
+              )}
+              <Pastille hex={r.hex} taille={24} />
+            </span>
+            <span style={{ minWidth: 0, maxWidth: '100%', overflowWrap: 'anywhere', lineHeight: 1.2 }}>
+              {r.label && <span style={{ display: 'block', fontSize: '0.85rem' }}>{r.label}</span>}
               <small style={{ color: 'var(--texte-secondaire)' }}>{r.num || '?'}</small>
             </span>
           </div>
         );
       })}
+          </div>
         </section>
       ))}
     </div>

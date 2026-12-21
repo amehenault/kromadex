@@ -9,15 +9,17 @@ import { Avatar } from '@/app/communaute/outils';
 export function Combinaison({ e, lignes, onAppliquer }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', padding: '8px 10px', border: '1px solid var(--bordure-carte)', borderRadius: 'var(--rayon-m)', background: 'var(--fond-carte)', minWidth: 0 }}>
-      {lignes.map((r, j) => (
-        <div key={r.id || j} style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-          <Pastille hex={r.hex} taille={22} />
-          <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
-            {r.label && <span style={{ display: 'block', fontSize: '0.9rem' }}>{r.label}</span>}
-            <small style={{ color: 'var(--texte-secondaire)' }}>{r.num || '?'}</small>
-          </span>
-        </div>
-      ))}
+      <div className="grille-couleurs">
+        {lignes.map((r, j) => (
+          <div key={r.id || j} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', minWidth: 0, textAlign: 'center' }}>
+            <Pastille hex={r.hex} taille={22} />
+            <span style={{ minWidth: 0, maxWidth: '100%', overflowWrap: 'anywhere', lineHeight: 1.2 }}>
+              {r.label && <span style={{ display: 'block', fontSize: '0.82rem' }}>{r.label}</span>}
+              <small style={{ color: 'var(--texte-secondaire)' }}>{r.num || '?'}</small>
+            </span>
+          </div>
+        ))}
+      </div>
       {onAppliquer && (
         <button type="button" className="btn alt" onClick={onAppliquer}
           style={{ minHeight: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>

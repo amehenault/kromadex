@@ -17,6 +17,7 @@ import { useAccord } from '@/components/Genre';
 import { ajouterCouleurs, lignesDe, enGroupes, GROUPES, placer } from '@/lib/couleursPersonnage';
 import { BandeCouleurs, MemoNumeros, OuLeRetrouver, symboleDans, nomColoriage, pourPersonnage, sectionsDuPersonnage } from '@/components/Personnage';
 import Retour from '@/components/Retour';
+import ExportPersonnage from '@/components/ExportPersonnage';
 
 const uid = () => crypto.randomUUID();
 const ligneVide = (groupe) => ({ id: uid(), label: '', num: '', hex: '', groupe });
@@ -78,36 +79,34 @@ function Couleurs({ lignes, setLignes, coloriage, autres, onAppliquer }) {
               options={GROUPES.map((g) => ({ valeur: g, label: g }))}
               style={{ background: 'transparent', border: 'none', padding: '2px 0', margin: 0, width: 'auto', alignSelf: 'flex-start', gap: '6px',
                 color: 'var(--btn)', fontWeight: 800, fontSize: '1.05rem' }} />}
-            {rows.map((r, i) => {
+            {rows.length > 0 && <div className="grille-couleurs">{rows.map((r) => {
               const sym = coloriage ? symboleDans(coloriage, r.num) : null;
               return (
-                <div key={r.id} data-ligne={r.id} style={{ display: 'flex', gap: '6px', alignItems: 'flex-start', borderTop: '1px solid var(--bordure-carte)', paddingTop: '8px',
-                  ...(glisseId === r.id ? { background: 'var(--accent-doux)', borderRadius: 'var(--rayon-s)', boxShadow: '0 4px 12px rgb(11 31 42 / 0.15)' } : {}) }}>
-                  {rows.length > 1 && (
-                    <button type="button" className="poignee" aria-label="Glisser pour changer l’ordre" title="Glisser pour changer l’ordre"
-                      onPointerDown={(e) => debutGlisser(e, r)} onPointerMove={glisser} onPointerUp={finGlisser} onPointerCancel={finGlisser}>
-                      <GripVertical size={18} aria-hidden="true" />
-                    </button>
-                  )}
-                  {coloriage && (
-                    <span title={sym ? 'Numéro dans ce coloriage' : 'Pas dans ce coloriage'} style={{
-                      flex: '0 0 auto', minWidth: '34px', height: '34px', marginTop: '4px', borderRadius: 'var(--rayon-s)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                      border: sym ? '2px solid var(--btn)' : '1px solid var(--bordure-carte)', fontFamily: 'var(--typo-code)', fontWeight: 800,
-                      color: sym ? 'inherit' : 'var(--texte-secondaire)', background: sym ? 'var(--fond-carte)' : 'transparent',
-                    }}>{sym ? <Glyph v={sym} /> : '–'}</span>
-                  )}
-                  <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                    <input placeholder="Utilisation (ex: Pelage, ombre pelage)" aria-label="Utilisation de la couleur" maxLength={100}
-                      value={r.label} onFocus={() => { labelAuFocus.current = r.label; }} onChange={(e) => setRow(r.id, { label: e.target.value })} onBlur={() => trier(r)} style={{ margin: 0, width: '100%' }} />
-                    <ChampCodeCouleur value={r.num} hex={r.hex} label={r.label} onChange={(num, hex) => setRow(r.id, { num, hex })} />
-                  </div>
-                  <div className="actions-code">
+                <div key={r.id} data-ligne={r.id} className={`tuile-couleur${glisseId === r.id ? ' glisse' : ''}`}>
+                  <div className="tete-tuile">
+                    {rows.length > 1 && (
+                      <button type="button" className="poignee" aria-label="Glisser pour changer l’ordre" title="Glisser pour changer l’ordre"
+                        onPointerDown={(e) => debutGlisser(e, r)} onPointerMove={glisser} onPointerUp={finGlisser} onPointerCancel={finGlisser}>
+                        <GripVertical size={16} aria-hidden="true" />
+                      </button>
+                    )}
+                    {coloriage && (
+                      <span title={sym ? 'Numéro dans ce coloriage' : 'Pas dans ce coloriage'} style={{
+                        flex: '0 0 auto', minWidth: '28px', height: '28px', borderRadius: 'var(--rayon-s)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                        border: sym ? '2px solid var(--btn)' : '1px solid var(--bordure-carte)', fontFamily: 'var(--typo-code)', fontWeight: 800,
+                        color: sym ? 'inherit' : 'var(--texte-secondaire)', background: sym ? 'var(--fond-carte)' : 'transparent',
+                      }}>{sym ? <Glyph v={sym} /> : '–'}</span>
+                    )}
+                    <span style={{ flex: 1 }} />
                     <button type="button" className="fleche" aria-label="Changer de catégorie ou dupliquer" title="Changer de catégorie ou dupliquer" onClick={() => setAClasser(r)}><FolderInput size={15} aria-hidden="true" /></button>
                     <button type="button" className="retirer" aria-label="Retirer la couleur" onClick={() => retirerLigne(r)}><X size={14} aria-hidden="true" /></button>
                   </div>
+                  <textarea rows={2} placeholder="Utilisation" aria-label="Utilisation de la couleur" maxLength={100}
+                    value={r.label} onFocus={() => { labelAuFocus.current = r.label; }} onChange={(e) => setRow(r.id, { label: e.target.value.replace(/\n/g, ' ') })} onBlur={() => trier(r)} />
+                  <ChampCodeCouleur value={r.num} hex={r.hex} label={r.label} onChange={(num, hex) => setRow(r.id, { num, hex })} />
                 </div>
               );
-            })}
+            })}</div>}
             <button type="button" className="btn alt" onClick={() => ajouter(groupe)}
               style={{ minHeight: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
               <Plus size={16} aria-hidden="true" /> Couleur
@@ -408,6 +407,8 @@ export default function EditeurPersonnage({ personnage, coloriages, mesColoriage
           )}
         </Feuille>
       )}
+
+      <ExportPersonnage personnage={personnage} nom={f.nom} univers={f.univers} codes={enGroupes(lignes)} apercu={apercu} />
 
       <OuLeRetrouver coloriages={coloriages} liens />
       {!coloriages.length && <small style={{ color: 'var(--texte-secondaire)' }}>Pour lier ce personnage, ouvre un coloriage et touche « Lier un personnage ».</small>}

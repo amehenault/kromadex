@@ -52,7 +52,7 @@ export default function CarteRetrospective({ donnees: d, nom }) {
           display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '12px', overflow: 'hidden',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <img src="/logo.svg" alt="" style={{ width: 40, height: 40 }} />
+            <img src="/icon.svg" alt="" style={{ width: 'auto', height: 40, flex: '0 0 auto' }} />
             <span style={{ minWidth: 0 }}>
               <b style={{ display: 'block', fontSize: '1.15rem', lineHeight: 1.1 }}>Ma rétrospective {d.annee}</b>
               {nom && <small style={{ fontWeight: 700, overflowWrap: 'anywhere' }}>{nom}</small>}

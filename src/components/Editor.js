@@ -363,7 +363,7 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
     `Es-tu ${acc('sûre', 'sûr')} de vouloir quitter cette page ? Tu perdras tout le contenu de cette page.`);
   const [logoExport, setLogoExport] = useState('/logo.svg');
   useEffect(() => {
-    fetch('/logo.svg').then((r) => r.text())
+    fetch(`/logo.svg?v=${Date.now()}`, { cache: 'no-store' }).then((r) => r.text())
       .then((svg) => setLogoExport(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`))
       .catch(() => {});
   }, []);

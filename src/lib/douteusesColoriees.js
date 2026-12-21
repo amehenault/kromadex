@@ -12,14 +12,14 @@ const estHex = (h) => /^#[0-9A-F]{6}$/i.test(h || '');
 const crayonDouteux = (m) => !m.verifiee
   && (/high gloss/i.test(m.sub_type || '') || (Boolean(m.color_name) && estHex(m.hex) && estDouteuse(m.color_name, m.hex)));
 
-// Crayons d'un coloriage : leur code et le premier mot de leur marque (« 733 Guangna » → 733, guangna).
+// Crayons d'un coloriage : leur code, le premier mot de leur marque (« 733 Guangna » → 733, guangna) et le nom donné dans le coloriage.
 export function crayonsDesCodes(codes) {
   const liste = [];
   for (const r of (Array.isArray(codes) ? codes : []).flatMap((g) => g?.rows || [])) {
     const num = String(r?.num || '').trim();
     if (!num) continue;
     const code = String(r.code || num.split(/\s+/)[0]).trim();
-    liste.push({ code: normeCode(code), marque: premierMot(r.marque || num.slice(code.length)) });
+    liste.push({ code: normeCode(code), marque: premierMot(r.marque || num.slice(code.length)), label: String(r.label || '').trim() });
   }
   return liste;
 }
@@ -52,8 +52,11 @@ export async function douteusesParColoriage() {
   const avec = [];
   const sans = [];
   for (const d of douteuses) {
-    const ok = (parCode.get(normeCode(d.color_code)) || []).some((c) => correspond(d, c));
-    (ok ? avec : sans).push(d);
+    const trouves = (parCode.get(normeCode(d.color_code)) || []).filter((c) => correspond(d, c));
+    if (!trouves.length) { sans.push(d); continue; }
+    const vus = new Map();
+    for (const c of trouves) if (c.label && !vus.has(c.label.toLowerCase())) vus.set(c.label.toLowerCase(), c.label);
+    avec.push({ ...d, noms: [...vus.values()] });
   }
   const ids = avec.flatMap((d) => d.ids);
   if (ids.length) await sql`INSERT INTO crayons_douteux_colories (marker_id) SELECT unnest(${ids}::int[]) ON CONFLICT DO NOTHING`;

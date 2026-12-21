@@ -24,6 +24,7 @@ function LigneCrayon({ c, onClick }) {
         <span style={{ minWidth: 0, textAlign: 'left' }}>
           <b style={{ display: 'block', overflowWrap: 'anywhere' }}>{c.color_code}{c.color_name ? `, ${c.color_name}` : ''}</b>
           <small style={{ color: 'var(--texte-secondaire)', overflowWrap: 'anywhere' }}>{sousTitre(c)} ({c.coffrets.length} coffret{c.coffrets.length > 1 ? 's' : ''})</small>
+          {c.noms?.length > 0 && <small style={{ display: 'block', overflowWrap: 'anywhere' }}>{c.noms.join(', ')}</small>}
         </span>
       </span>
       <ChevronRight size={20} aria-hidden="true" style={{ flex: '0 0 auto' }} />

@@ -240,6 +240,12 @@ export async function POST(req) {
     const image = await imageDuFormulaire(f.get('image'), { coteMax: COTE.couverture });
     const retirerImage = f.get('retirer_image') === '1';
 
+    // Fiche changée depuis l'ouverture de la page (autre onglet, téléphone, coloriage lié) : on n'écrit pas par-dessus.
+    const lu = Date.parse(String(f.get('fiche_maj') || ''));
+    const [actuelle] = await sql`SELECT maj_le FROM personnage_fiches WHERE user_id = ${moi} AND personnage_id = ${id}`;
+    if (lu && actuelle?.maj_le && new Date(actuelle.maj_le).getTime() > lu) {
+      return NextResponse.json({ error: 'Ta fiche a été modifiée ailleurs depuis que tu as ouvert cette page (autre onglet, téléphone ou coloriage lié). Recharge la page avant d’enregistrer, sinon tu perdrais ces changements.' }, { status: 409 });
+    }
     if (peutRenommer) await sql`UPDATE personnages SET nom = ${nom}, univers = ${txt(f.get('univers'), 80)} WHERE id = ${id}`;
     if (image) {
       // Le recadrage est lié au dernier coloriage publié : il disparaît dès qu'un nouveau coloriage est publié.
@@ -256,7 +262,8 @@ export async function POST(req) {
     await ecrireFiche(moi, id, f.get('codes'));
     // Une couleur renommée ici est renommée aussi dans mes coloriages liés à ce personnage.
     await nomsFicheVersColoriages(moi, id, ancienne?.codes, f.get('codes')).catch((e) => console.error('Synchro des noms :', e));
-    return NextResponse.json({ ok: true, id });
+    const [apres] = await sql`SELECT maj_le FROM personnage_fiches WHERE user_id = ${moi} AND personnage_id = ${id}`;
+    return NextResponse.json({ ok: true, id, fiche_maj: apres?.maj_le || null });
   } catch (e) {
     if (e instanceof ErreurImage) return reponseErreurImage(e);
     console.error('Erreur personnage :', e);

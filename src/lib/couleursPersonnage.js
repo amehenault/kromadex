@@ -106,7 +106,8 @@ export function ajouterCouleurs(lignes, nouvelles, nouvelId) {
     if (!n || !label || deja.has(n)) continue;
     deja.add(n);
     const id = nouvelId();
-    resultat = placer([...resultat, { id, label, num: r.num, hex: estHex(r.hex) ? r.hex : '', groupe: groupePour(label) }], id);
+    const crayon = Object.fromEntries(['nom', 'gamme', 'code', 'marque'].filter((k) => r[k]).map((k) => [k, r[k]]));
+    resultat = placer([...resultat, { id, label, num: r.num, hex: estHex(r.hex) ? r.hex : '', ...crayon, groupe: groupePour(label) }], id);
     ajoutees += 1;
   }
   return { lignes: resultat, ajoutees };

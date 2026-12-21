@@ -32,7 +32,7 @@ export function appliquerCombinaison(groupes, { personnage, rows }, uid) {
   const cible = i >= 0 ? groupes[i] : null;
   const deja = new Set((cible && !vierge(cible) ? cible.rows : []).map((r) => norme(r.num)).filter(Boolean));
   const nouvelles = rows.filter((r) => !r.num || !deja.has(norme(r.num)))
-    .map((r) => ({ id: uid(), label: r.label || '', sym: symDe.get(norme(r.num)) || '', num: r.num || '', hex: r.hex || '' }));
+    .map((r) => ({ id: uid(), label: r.label || '', sym: symDe.get(norme(r.num)) || '', num: r.num || '', hex: r.hex || '', nom: r.nom || '', gamme: r.gamme || '', code: r.code || '', marque: r.marque || '' }));
   if (cible) return groupes.map((g, j) => (j === i ? { ...g, rows: vierge(g) ? nouvelles : [...g.rows, ...nouvelles] } : g));
   const section = { id: uid(), name: personnage.nom || '', personnage, rows: nouvelles };
   const seuleVide = groupes.length === 1 && vierge(groupes[0]) && !norme(groupes[0].name) && !groupes[0].personnage;

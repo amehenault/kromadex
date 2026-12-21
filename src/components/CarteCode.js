@@ -28,6 +28,17 @@ export function CorpsCarteCode({ r, fois = 0 }) {
 export const styleCorps = (hex) => (estHex(hex) ? { background: hex, color: texteSur(hex) } : { background: 'var(--carte)', color: 'var(--texte-principal)' });
 export const styleTete = styleCorps;
 
+// Une couleur en lecture : le symbole en haut (s'il y en a un), le crayon en couleur, l'utilisation en bas.
+export function CarteCouleur({ r, sym, fois = 0 }) {
+  return (
+    <div className="carte-code">
+      {sym !== undefined && <div className="carte-code-tete" style={styleCorps(r.hex)}><span className="carte-code-sym" style={sym ? undefined : { opacity: 0.6 }}>{sym ? <Glyph v={sym} /> : '–'}</span></div>}
+      <div className="carte-code-corps" style={{ ...styleCorps(r.hex), cursor: 'default', ...(sym === undefined ? { paddingTop: '8px' } : {}) }}><CorpsCarteCode r={r} fois={fois} /></div>
+      {r.label && <div className="carte-code-utilisation">{r.label}</div>}
+    </div>
+  );
+}
+
 // Codes couleurs en lecture : chaque sous-catégorie et ses cartes (symbole, couleur, nom, code).
 export default function CartesCodesLecture({ codes }) {
   const groupes = (Array.isArray(codes) ? codes : []).map((g) => ({ ...g, rows: (g.rows || []).filter((r) => r.num || r.label) })).filter((g) => g.rows.length);

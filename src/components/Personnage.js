@@ -13,6 +13,7 @@ import SignalerPersonnage from './SignalerPersonnage';
 import { Avatar, BoutonJaime, imagePage, poster } from '@/app/communaute/outils';
 import { normeCode } from '@/lib/possession';
 import { lignesDe, GROUPES } from '@/lib/couleursPersonnage';
+import { CarteCouleur } from './CarteCode';
 
 const estHex = (h) => /^#[0-9a-f]{6}$/i.test(h || '');
 
@@ -96,29 +97,9 @@ export function CouleursLecture({ codes, coloriage }) {
         <section key={groupe} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <b style={{ fontSize: '1rem', color: 'var(--btn)', borderBottom: '1px solid var(--bordure-carte)', paddingBottom: '2px' }}>{groupe}</b>
           <div className="grille-couleurs">
-      {lignes.filter((r) => r.groupe === groupe).map((r, j) => {
-        const sym = coloriage ? symboleDans(coloriage, r.num) : null;
-        return (
-          <div key={r.id || j} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', minWidth: 0, textAlign: 'center' }}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-              {coloriage && (
-                <span title={sym ? 'Numéro dans ce coloriage' : 'Pas dans ce coloriage'} style={{
-                  flex: '0 0 auto', minWidth: '28px', height: '28px', borderRadius: 'var(--rayon-s)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                  background: sym ? 'var(--fond-carte)' : 'transparent', border: sym ? '2px solid var(--btn)' : '1px solid var(--bordure-carte)',
-                  fontFamily: 'var(--typo-code)', fontWeight: 800, color: sym ? 'inherit' : 'var(--texte-secondaire)',
-                }}>
-                  {sym ? <Glyph v={sym} /> : '–'}
-                </span>
-              )}
-              <Pastille hex={r.hex} taille={24} />
-            </span>
-            <span style={{ minWidth: 0, maxWidth: '100%', overflowWrap: 'anywhere', lineHeight: 1.2 }}>
-              {r.label && <span style={{ display: 'block', fontSize: '0.85rem' }}>{r.label}</span>}
-              <small style={{ color: 'var(--texte-secondaire)' }}>{r.num || '?'}</small>
-            </span>
-          </div>
-        );
-      })}
+            {lignes.filter((r) => r.groupe === groupe).map((r, j) => (
+              <CarteCouleur key={r.id || j} r={r} sym={coloriage ? (symboleDans(coloriage, r.num) || null) : undefined} />
+            ))}
           </div>
         </section>
       ))}

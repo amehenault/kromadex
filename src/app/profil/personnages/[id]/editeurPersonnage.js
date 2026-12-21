@@ -3,7 +3,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Crop, Trash2, X, Plus, Check, AlertTriangle, SlidersHorizontal, Eye, EyeOff, FolderInput, Copy, GripVertical, Paintbrush } from 'lucide-react';
 import Feuille from '@/components/Feuille';
-import { ChampCodeCouleur } from '@/components/Editor';
 import VignetteTag from '@/components/VignetteTag';
 import Recadrage from '@/components/Recadrage';
 import { slugTag } from '@/lib/tags';
@@ -18,12 +17,17 @@ import { ajouterCouleurs, lignesDe, enGroupes, GROUPES, placer } from '@/lib/cou
 import { BandeCouleurs, MemoNumeros, OuLeRetrouver, symboleDans, nomColoriage, pourPersonnage, sectionsDuPersonnage } from '@/components/Personnage';
 import Retour from '@/components/Retour';
 import ExportPersonnage from '@/components/ExportPersonnage';
+import CorpsCodeModifiable from '@/components/CorpsCodeModifiable';
+import { styleCorps } from '@/components/CarteCode';
 
 const uid = () => crypto.randomUUID();
 const ligneVide = (groupe) => ({ id: uid(), label: '', num: '', hex: '', groupe });
 
+// Nom de la couleur, code, marque et gamme du crayon choisi (vides quand le code est écrit à la main).
+const crayonDe = (e) => ({ nom: e?.nom || '', gamme: e?.gamme || '', code: e?.code || '', marque: e?.marque || '' });
+
 function normaliser(codes) {
-  return lignesDe(codes).map((r) => ({ id: r.id || uid(), label: r.label || '', num: r.num || '', hex: r.hex || '', groupe: r.groupe }));
+  return lignesDe(codes).map((r) => ({ id: r.id || uid(), label: r.label || '', num: r.num || '', hex: r.hex || '', groupe: r.groupe, ...crayonDe(r) }));
 }
 
 // Couleurs rangées par groupe : utilisation (ex. « Pelage »), puis le code du crayon et le groupe.
@@ -77,33 +81,32 @@ function Couleurs({ lignes, setLignes, coloriage, autres, onAppliquer }) {
             {!rows.length ? <b style={{ color: 'var(--btn)', fontWeight: 800, fontSize: '1.05rem' }}>{groupe}</b> : <Deroulant titre="Changer le groupe" ariaLabel={`Groupe ${groupe} : toucher pour le changer`} value={groupe} recherche={false}
               onChange={(g) => setLignes((l) => l.map((r) => (r.groupe === groupe ? { ...r, groupe: g } : r)))}
               options={GROUPES.map((g) => ({ valeur: g, label: g }))}
-              style={{ background: 'transparent', border: 'none', padding: '2px 0', margin: 0, width: 'auto', alignSelf: 'flex-start', gap: '6px',
+              style={{ background: 'transparent', border: 'none', padding: '2px 8px', margin: 0, width: 'auto', alignSelf: 'flex-start', gap: '6px',
                 color: 'var(--btn)', fontWeight: 800, fontSize: '1.05rem' }} />}
             {rows.length > 0 && <div className="grille-couleurs">{rows.map((r) => {
               const sym = coloriage ? symboleDans(coloriage, r.num) : null;
               return (
-                <div key={r.id} data-ligne={r.id} className={`tuile-couleur${glisseId === r.id ? ' glisse' : ''}`}>
-                  <div className="tete-tuile">
+                <div key={r.id} data-ligne={r.id} className={`carte-code${glisseId === r.id ? ' glisser' : ''}`}>
+                  <div className="carte-code-tete" style={styleCorps(r.hex)}>
                     {rows.length > 1 && (
-                      <button type="button" className="poignee" aria-label="Glisser pour changer l’ordre" title="Glisser pour changer l’ordre"
+                      <button type="button" className="icone poignee" aria-label="Glisser pour changer l’ordre" title="Glisser pour changer l’ordre"
                         onPointerDown={(e) => debutGlisser(e, r)} onPointerMove={glisser} onPointerUp={finGlisser} onPointerCancel={finGlisser}>
                         <GripVertical size={16} aria-hidden="true" />
                       </button>
                     )}
                     {coloriage && (
-                      <span title={sym ? 'Numéro dans ce coloriage' : 'Pas dans ce coloriage'} style={{
-                        flex: '0 0 auto', minWidth: '28px', height: '28px', borderRadius: 'var(--rayon-s)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                        border: sym ? '2px solid var(--btn)' : '1px solid var(--bordure-carte)', fontFamily: 'var(--typo-code)', fontWeight: 800,
-                        color: sym ? 'inherit' : 'var(--texte-secondaire)', background: sym ? 'var(--fond-carte)' : 'transparent',
-                      }}>{sym ? <Glyph v={sym} /> : '–'}</span>
+                      <span className="carte-code-sym" title={sym ? 'Numéro dans ce coloriage' : 'Pas dans ce coloriage'} style={sym ? undefined : { opacity: 0.6 }}>
+                        {sym ? <Glyph v={sym} /> : '–'}
+                      </span>
                     )}
                     <span style={{ flex: 1 }} />
-                    <button type="button" className="fleche" aria-label="Changer de catégorie ou dupliquer" title="Changer de catégorie ou dupliquer" onClick={() => setAClasser(r)}><FolderInput size={15} aria-hidden="true" /></button>
-                    <button type="button" className="retirer" aria-label="Retirer la couleur" onClick={() => retirerLigne(r)}><X size={14} aria-hidden="true" /></button>
+                    <button type="button" className="icone" aria-label="Changer de catégorie ou dupliquer" title="Changer de catégorie ou dupliquer" onClick={() => setAClasser(r)}><FolderInput size={15} aria-hidden="true" /></button>
+                    <button type="button" className="icone" aria-label="Retirer la couleur" onClick={() => retirerLigne(r)}><Trash2 size={15} aria-hidden="true" /></button>
                   </div>
-                  <textarea rows={2} placeholder="Utilisation" aria-label="Utilisation de la couleur" maxLength={100}
+                  <CorpsCodeModifiable r={r} onCode={(num, hex, extra) => setRow(r.id, { num, hex, ...crayonDe(extra) })}
+                    rappel={<>Couleur{r.label?.trim() ? <span style={{ fontWeight: 400, overflowWrap: 'anywhere' }}> : {r.label}</span> : null}</>} />
+                  <textarea rows={1} className="champ-etiquette" placeholder="Utilisation" aria-label="Utilisation de la couleur" maxLength={100}
                     value={r.label} onFocus={() => { labelAuFocus.current = r.label; }} onChange={(e) => setRow(r.id, { label: e.target.value.replace(/\n/g, ' ') })} onBlur={() => trier(r)} />
-                  <ChampCodeCouleur value={r.num} hex={r.hex} label={r.label} onChange={(num, hex) => setRow(r.id, { num, hex })} />
                 </div>
               );
             })}</div>}
@@ -197,6 +200,8 @@ export default function EditeurPersonnage({ personnage, coloriages, mesColoriage
   const [busy, setBusy] = useState(false);
   const [erreur, setErreur] = useState('');
   const [enregistre, setEnregistre] = useState(false);
+  // Version de la fiche ouverte : le serveur refuse d'écrire par-dessus une version plus récente (autre onglet, téléphone…).
+  const [ficheMaj, setFicheMaj] = useState(personnage.fiche_maj || '');
 
   // Image du personnage : toujours le dernier coloriage publié par un membre ; on peut seulement le recadrer.
   const [image, setImage] = useState(null);
@@ -245,12 +250,14 @@ export default function EditeurPersonnage({ personnage, coloriages, mesColoriage
     fd.append('univers', f.univers);
     fd.append('partagee', f.partagee ? '1' : '0');
     fd.append('codes', JSON.stringify(enGroupes(lignes)));
+    fd.append('fiche_maj', ficheMaj ? new Date(ficheMaj).toISOString() : '');
     if (image) fd.append('image', image, 'image.jpg');
     if (retirerImage) fd.append('retirer_image', '1');
     const r = await fetch('/api/personnages', { method: 'POST', body: fd });
     const d = await r.json().catch(() => ({}));
     setBusy(false);
     if (!r.ok) { setErreur(d.error || `Erreur ${r.status}`); return false; }
+    if (d.fiche_maj) setFicheMaj(d.fiche_maj);
     setDepart(etat); setEnregistre(true);
     return true;
   }
@@ -347,7 +354,7 @@ export default function EditeurPersonnage({ personnage, coloriages, mesColoriage
           <label style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', cursor: 'pointer', fontWeight: 700 }}>
             <input type="checkbox" checked={f.partagee} onChange={(e) => setF({ ...f, partagee: e.target.checked })} style={{ width: '22px', height: '22px', margin: 0, flex: '0 0 auto' }} />
             <span style={{ minWidth: 0 }}>Partager dans la communauté
-              <small style={{ display: 'block', fontWeight: 400, color: 'var(--texte-secondaire)' }}>Ta combinaison de couleurs apparaît dans le fil d’actualités et dans Personnages.</small>
+              <small style={{ display: 'block', fontWeight: 400, color: 'var(--texte-secondaire)' }}>Ta combinaison de couleurs apparaît dans Personnages.</small>
             </span>
           </label>
         </div>

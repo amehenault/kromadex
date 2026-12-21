@@ -25,11 +25,11 @@ export default async function PersonnagePage({ params }) {
     ORDER BY lower(pg.tome), pg.page_no, pg.created_at`;
   await ajouterCouleursDesSections(user.id, p.id, coloriages.map((c) => c.codes), { seulementSiVide: true }).catch(() => false);
   const mesColoriages = await sql`SELECT id, title, tome, page_no FROM pages WHERE user_id = ${user.id} ORDER BY created_at DESC`;
-  const [fiche] = await sql`SELECT codes, partagee FROM personnage_fiches WHERE user_id = ${user.id} AND personnage_id = ${p.id}`;
+  const [fiche] = await sql`SELECT codes, partagee, maj_le FROM personnage_fiches WHERE user_id = ${user.id} AND personnage_id = ${p.id}`;
   const role = (await getUserProfile(user.id))?.role || '';
   const personnage = {
     id: p.id, nom: p.nom, univers: p.univers, maj_le: p.maj_le, a_image: p.a_image, image_propre: p.image_propre, a_image_coloriage: p.a_image_coloriage,
-    codes: fiche.codes, partagee: fiche.partagee,
+    codes: fiche.codes, partagee: fiche.partagee, fiche_maj: fiche.maj_le,
     peutRenommer: String(p.user_id) === String(user.id) || role === 'admin',
   };
   return <EditeurPersonnage personnage={JSON.parse(JSON.stringify(personnage))} coloriages={JSON.parse(JSON.stringify(coloriages))} mesColoriages={JSON.parse(JSON.stringify(mesColoriages))} />;

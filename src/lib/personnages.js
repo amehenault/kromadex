@@ -16,6 +16,7 @@ export function lireCodesPersonnage(brut) {
     num: txt(r?.num, 120),
     hex: estHex(r?.hex) ? r.hex : '',
     groupe: r.groupe,
+    ...Object.fromEntries(['nom', 'gamme', 'code', 'marque'].map((k) => [k, txt(r?.[k], 120)]).filter(([, v]) => v)),
   })).filter((r) => r.num || r.label);
   return enGroupes(lignes);
 }

@@ -26,7 +26,7 @@ async function combinaisonAAppliquer(userId, ficheId, personnageId) {
     if (r.num && r.label && !mesNoms.has(normeCode(r.num))) mesNoms.set(normeCode(r.num), r.label);
   }
   const rows = lignesDe(lireCodesPersonnage(f.codes)).filter((r) => r.num || r.label)
-    .map((r) => ({ label: mesNoms.get(normeCode(r.num)) || r.label || r.groupe, num: r.num, hex: r.hex }));
+    .map((r) => ({ label: mesNoms.get(normeCode(r.num)) || r.label || r.groupe, num: r.num, hex: r.hex, nom: r.nom, gamme: r.gamme, code: r.code, marque: r.marque }));
   return rows.length ? { personnage: { id: p.id, nom: p.nom }, rows } : null;
 }
 

@@ -8,6 +8,7 @@ import { accorderXPColoriage } from '@/lib/xpColoriage';
 import { imageDuFormulaire, ErreurImage, reponseErreurImage, COTE } from '@/lib/images';
 import { enregistrerMotsEnAttente } from '@/lib/motsCles';
 import { verifierParrainage } from '@/lib/parrainage';
+import { signalerDouteusesColoriees } from '@/lib/douteusesColoriees';
 import { lierPersonnages } from '@/lib/personnages';
 
 export async function POST(req) {
@@ -52,6 +53,7 @@ export async function POST(req) {
 
     if (image) await accorderXPColoriage(user.id, nouvelle.id).catch(() => {});
     if (image && pub.publiee) await verifierParrainage(user.id).catch(() => {});
+    if (image) await signalerDouteusesColoriees(nouvelle.id).catch((e) => console.error('Couleurs douteuses :', e));
 
     if (tome) await sql`DELETE FROM user_tomes_masques WHERE user_id = ${String(user.id)} AND lower(nom) = lower(${tome})`;
     if (formData.has('personnages')) await lierPersonnages(user.id, nouvelle.id, formData.get('personnages'), formData.get('codes')).catch(() => {});

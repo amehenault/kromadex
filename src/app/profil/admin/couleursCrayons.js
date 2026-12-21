@@ -326,6 +326,8 @@ export default function CouleursCrayons() {
   const [q, setQ] = useState('');
   const [resultats, setResultats] = useState([]);
   const [douteuses, setDouteuses] = useState(null);
+  // Douteuses : celles qui ont un coloriage réalisé (à corriger à la pipette), puis les autres.
+  const [sousVue, setSousVue] = useState('avec');
   const [crayon, setCrayon] = useState(null);
   const [fait, setFait] = useState('');
 
@@ -338,7 +340,9 @@ export default function CouleursCrayons() {
     return () => clearTimeout(minuterie);
   }, [q]);
 
-  const chargerDouteuses = () => fetch('/api/markers/admin?douteuses=1').then((r) => (r.ok ? r.json() : {})).then((d) => setDouteuses(d.crayons || [])).catch(() => setDouteuses([]));
+  const chargerDouteuses = () => fetch('/api/markers/admin?douteuses=1').then((r) => (r.ok ? r.json() : {}))
+    .then((d) => { setDouteuses({ avec: d.avec || [], sans: d.sans || [] }); window.dispatchEvent(new Event('kromadex-lu')); })
+    .catch(() => setDouteuses({ avec: [], sans: [] }));
   useEffect(() => { chargerDouteuses(); }, []);
 
   if (crayon) {
@@ -353,13 +357,13 @@ export default function CouleursCrayons() {
     );
   }
 
-  const liste = vue === 'recherche' ? resultats : (douteuses || []);
+  const liste = vue === 'recherche' ? resultats : (douteuses?.[sousVue] || []);
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
         <button type="button" className={`btn${vue === 'recherche' ? ' contour-actif' : ''}`} onClick={() => setVue('recherche')} style={{ minHeight: '44px' }}>Rechercher</button>
         <button type="button" className={`btn${vue === 'douteuses' ? ' contour-actif' : ''}`} onClick={() => setVue('douteuses')} style={{ minHeight: '44px' }}>
-          Douteuses{douteuses ? ` (${douteuses.length})` : ''}
+          Douteuses{douteuses ? ` (${douteuses.avec.length + douteuses.sans.length})` : ''}
         </button>
       </div>
       {fait && (
@@ -371,6 +375,17 @@ export default function CouleursCrayons() {
         <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
           <Search size={16} aria-hidden="true" style={{ position: 'absolute', left: '10px', color: 'var(--texte-secondaire)' }} />
           <input type="search" placeholder="Code ou nom (ex. BG-265)" value={q} onChange={(e) => setQ(e.target.value)} style={{ width: '100%', margin: 0, paddingLeft: '34px' }} />
+        </div>
+      )}
+      {vue === 'douteuses' && douteuses && (
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
+          <button type="button" className={`btn alt${sousVue === 'avec' ? ' contour-actif' : ''}`} onClick={() => setSousVue('avec')} style={{ minHeight: '44px', position: 'relative' }}>
+            Coloriage réalisé ({douteuses.avec.length})
+            {douteuses.avec.length > 0 && <span className="pastille" aria-hidden="true" style={{ position: 'absolute', top: 6, right: 6 }} />}
+          </button>
+          <button type="button" className={`btn alt${sousVue === 'sans' ? ' contour-actif' : ''}`} onClick={() => setSousVue('sans')} style={{ minHeight: '44px' }}>
+            Aucun coloriage ({douteuses.sans.length})
+          </button>
         </div>
       )}
       {vue === 'douteuses' && douteuses === null && <small>Chargement…</small>}

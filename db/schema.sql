@@ -850,3 +850,8 @@ ALTER TABLE pages ADD COLUMN IF NOT EXISTS vignette_type text;
 
 -- Bandeau d'invitation aux notifications fermé
 ALTER TABLE users ADD COLUMN IF NOT EXISTS invite_notifs_fermee boolean NOT NULL DEFAULT false;
+
+create table if not exists crayons_douteux_colories (
+  marker_id int primary key references marker_colors(id) on delete cascade,
+  depuis timestamptz not null default now()
+);

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { sql } from '@/lib/db';
 import { exigerPoste } from '@/lib/roles';
 import { normeCode } from '@/lib/possession';
-import { estDouteuse } from '@/lib/couleursDouteuses';
+import { douteusesParColoriage } from '@/lib/douteusesColoriees';
 
 export const dynamic = 'force-dynamic';
 
@@ -35,14 +35,8 @@ export async function GET(req) {
   const p = new URL(req.url).searchParams;
 
   if (p.get('douteuses')) {
-    const toutes = await sql`
-      SELECT b.brand_name, coalesce(b.sub_type, '') AS sub_type, c.color_code, c.color_name, upper(c.hex_value) AS hex,
-        array_agg(c.id ORDER BY c.id) AS ids, array_agg(DISTINCT b.range_name) AS coffrets
-      FROM marker_colors c JOIN marker_brands b ON b.id = c.brand_id
-      WHERE c.color_name IS NOT NULL AND c.hex_value ~ '^#[0-9A-Fa-f]{6}$'
-      GROUP BY 1, 2, 3, 4, 5 ORDER BY b.brand_name, sub_type, c.color_code`;
-    const crayons = toutes.filter((l) => estDouteuse(l.color_name, l.hex)).map((l) => ({ ...l, cle: l.ids.join('-') }));
-    return NextResponse.json({ crayons });
+    const { avec, sans } = await douteusesParColoriage();
+    return NextResponse.json({ avec, sans });
   }
 
   const code = String(p.get('code') || '').trim().slice(0, 40);
@@ -52,11 +46,11 @@ export async function GET(req) {
     const crayons = await groupes(marque
       ? sql`lower(c.color_code) = lower(${code}) AND lower(b.brand_name) LIKE ${`${marque}%`}`
       : sql`lower(c.color_code) = lower(${code})`);
-    // Mes coloriages (avec image) où ce code est utilisé : pour prendre la couleur à la pipette.
+    // Coloriages avec image (les miens et ceux publiés) où ce code est utilisé : pour prendre la couleur à la pipette.
     const pages = await sql`
       SELECT id, title, tome, page_no, codes FROM pages
-      WHERE user_id = ${profil.id} AND image_b64 IS NOT NULL AND codes::text ILIKE ${`%${code}%`}
-      ORDER BY created_at DESC LIMIT 60`;
+      WHERE (user_id = ${profil.id} OR publiee) AND image_b64 IS NOT NULL AND codes::text ILIKE ${`%${code}%`}
+      ORDER BY (user_id = ${profil.id}) DESC, created_at DESC LIMIT 60`;
     const images = pages
       .filter((pg) => (Array.isArray(pg.codes) ? pg.codes : []).some((g) => (g?.rows || []).some((r) => memeCode(r.num, code))))
       .slice(0, 24)

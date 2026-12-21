@@ -6,6 +6,7 @@ import { lirePublication, lirePalette } from '@/lib/pages';
 import { accorderXPColoriage, ajusterXPDoublePage, retirerXPColoriage } from '@/lib/xpColoriage';
 import { imageDuFormulaire, ErreurImage, reponseErreurImage, COTE } from '@/lib/images';
 import { verifierParrainage } from '@/lib/parrainage';
+import { signalerDouteusesColoriees } from '@/lib/douteusesColoriees';
 import { lierPersonnages } from '@/lib/personnages';
 import { nomsColoriageVersFiches } from '@/lib/synchroNoms';
 
@@ -78,6 +79,7 @@ export async function PUT(req, { params }) {
     if (avant && codes) await nomsColoriageVersFiches(user.id, avant.codes, codes).catch((e) => console.error('Synchro des noms :', e));
     if (formData.has('personnages')) await lierPersonnages(user.id, id, formData.get('personnages'), formData.get('codes')).catch(() => {});
     if (changePalette) await sql`UPDATE pages SET palette_id = ${paletteId} WHERE id = ${id} AND user_id = ${user.id}`;
+    await signalerDouteusesColoriees(id).catch((e) => console.error('Couleurs douteuses :', e));
     if (formData.has('modifie')) await sql`UPDATE pages SET modifie = ${formData.get('modifie') === '1'} WHERE id = ${id} AND user_id = ${user.id}`;
     if (tome) await sql`DELETE FROM user_tomes_masques WHERE user_id = ${String(user.id)} AND lower(nom) = lower(${tome})`;
     revalidatePath('/');

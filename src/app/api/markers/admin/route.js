@@ -54,9 +54,11 @@ export async function GET(req) {
     const images = pages
       .filter((pg) => (Array.isArray(pg.codes) ? pg.codes : []).some((g) => (g?.rows || []).some((r) => memeCode(r.num, code))))
       .slice(0, 24)
-      // Les noms donnés à ce crayon dans le coloriage (« Barque », « Fleurs »…).
-      .map(({ codes, ...pg }) => ({ ...pg, noms: [...new Set((Array.isArray(codes) ? codes : []).flatMap((g) => g?.rows || [])
-        .filter((r) => memeCode(r.num, code)).map((r) => String(r.label || '').trim()).filter(Boolean))] }));
+      // Où ce crayon est utilisé dans le coloriage : personnage lié (sinon sous-catégorie) et nom donné (« Fond : Barque »).
+      .map(({ codes, ...pg }) => ({ ...pg, noms: [...new Set((Array.isArray(codes) ? codes : []).flatMap((g) => (g?.rows || [])
+        .filter((r) => memeCode(r.num, code))
+        .map((r) => [String(g.personnage?.nom || g.name || '').trim(), String(r.label || '').trim()].filter(Boolean).join(' : ')))
+        .filter(Boolean))] }));
     return NextResponse.json({ crayons, images });
   }
 

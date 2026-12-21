@@ -266,6 +266,9 @@ function Editeur({ crayon, onRetour, onEnregistre }) {
         <div style={{ minWidth: 0 }}>
           <b style={{ display: 'block', fontSize: '1.05rem', overflowWrap: 'anywhere' }}>{crayon.color_code}{crayon.color_name ? `, ${crayon.color_name}` : ''}</b>
           <small style={{ color: 'var(--texte-secondaire)', overflowWrap: 'anywhere' }}>{sousTitre(crayon)}</small>
+          {(images.find((p) => p.id === image)?.noms || []).map((n) => (
+            <small key={n} style={{ display: 'block', fontWeight: 700, overflowWrap: 'anywhere' }}>{n}</small>
+          ))}
         </div>
       </div>
 
@@ -282,9 +285,6 @@ function Editeur({ crayon, onRetour, onEnregistre }) {
               </button>
             ))}
           </div>
-        )}
-        {image && images.find((p) => p.id === image)?.noms?.length > 0 && (
-          <b style={{ overflowWrap: 'anywhere' }}>{images.find((p) => p.id === image).noms.join(', ')}</b>
         )}
         {image && <Pipette src={`/api/pages/${image}/image`} onCouleur={choisir} />}
       </section>

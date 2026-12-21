@@ -684,10 +684,10 @@ export default function Editor({ page, initial, bibliotheque = [], mesTypes = []
                 <span>Pour lier un personnage, touche « Lier cette sous-catégorie à un personnage » dans les codes couleurs plus bas.</span>
               </small>
 
-              <label style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', gap: '10px', fontWeight: 700, cursor: 'pointer', border: '1px solid var(--bordure-carte)', borderRadius: 'var(--rayon-m)', padding: '10px 12px' }}>
+              <label style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '10px', fontWeight: 700, cursor: 'pointer', border: '1px solid var(--bordure-carte)', borderRadius: 'var(--rayon-m)', padding: '10px 12px' }}>
                 <input type="checkbox" checked={modifie} onChange={(e) => setModifie(e.target.checked)} style={{ width: '22px', height: '22px', margin: 0, flex: '0 0 auto' }} />
-                <span style={{ minWidth: 0 }}>J’ai modifié ce coloriage
-                  <small style={{ display: 'block', fontWeight: 400, color: 'var(--texte-secondaire)' }}>Changer les couleurs, ajouter des éléments, etc.</small>
+                <span style={{ minWidth: 0, textAlign: 'left', lineHeight: 1.25 }}>J’ai modifié ce coloriage
+                  <small style={{ display: 'block', margin: '2px 0 0', fontWeight: 400, color: 'var(--texte-secondaire)' }}>Changer les couleurs, ajouter des éléments, etc.</small>
                 </span>
               </label>
 

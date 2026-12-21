@@ -49,9 +49,12 @@ function Pipette({ src, onCouleur }) {
   const [blanc, setBlanc] = useState(null);
   const [attendBlanc, setAttendBlanc] = useState(false);
   const dernier = useRef(null);
+  // Couleur détectée, montrée dans le rond sur l'image pour la comparer à ce qui l'entoure.
+  const [teinte, setTeinte] = useState(null);
+  const envoyer = (h) => { setTeinte(h); onCouleur(h); };
 
   useEffect(() => {
-    setNat(null); setPoint(null); setVue({ z: 1, tx: 0, ty: 0 }); setBlanc(null); setAttendBlanc(false); dernier.current = null;
+    setNat(null); setPoint(null); setTeinte(null); setVue({ z: 1, tx: 0, ty: 0 }); setBlanc(null); setAttendBlanc(false); dernier.current = null;
     const img = new Image();
     img.onload = () => {
       const k = Math.min(1, 2400 / Math.max(img.naturalWidth, img.naturalHeight));
@@ -109,11 +112,11 @@ function Pipette({ src, onCouleur }) {
     setPoint({ x: fx, y: fy });
     if (attendBlanc) {
       setBlanc(brut); setAttendBlanc(false);
-      if (dernier.current) onCouleur(versHex(...corriger(dernier.current, brut)));
+      if (dernier.current) envoyer(versHex(...corriger(dernier.current, brut)));
       return;
     }
     dernier.current = brut;
-    onCouleur(versHex(...corriger(brut, blanc)));
+    envoyer(versHex(...corriger(brut, blanc)));
   }
 
   useEffect(() => {
@@ -187,7 +190,7 @@ function Pipette({ src, onCouleur }) {
         {point && W > 0 && (
           <span aria-hidden="true" style={{
             position: 'absolute', left: vue.tx + point.x * W * vue.z, top: vue.ty + point.y * H * vue.z, width: 22, height: 22, marginLeft: -11, marginTop: -11,
-            borderRadius: '50%', border: '2px solid #fff', outline: '2px solid #000', pointerEvents: 'none',
+            borderRadius: '50%', border: '2px solid #fff', outline: '2px solid #000', pointerEvents: 'none', background: teinte || 'transparent',
           }} />
         )}
         {!nat && <small style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center' }}>Chargement…</small>}
@@ -199,7 +202,7 @@ function Pipette({ src, onCouleur }) {
         {blanc && (
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
             <Pastille hex={versHex(...blanc)} taille={24} />
-            <button type="button" className="btn alt" onClick={() => { setBlanc(null); if (dernier.current) onCouleur(versHex(...dernier.current)); }} style={{ minHeight: '44px' }}>Sans correction</button>
+            <button type="button" className="btn alt" onClick={() => { setBlanc(null); if (dernier.current) envoyer(versHex(...dernier.current)); }} style={{ minHeight: '44px' }}>Sans correction</button>
           </span>
         )}
       </div>

@@ -238,6 +238,7 @@ function Editeur({ crayon, onRetour, onEnregistre }) {
   }, [crayon]);
 
   const choisir = (h) => { setHex(h); setTexteHex(h); };
+  const nomsDonnes = [...new Map([...(crayon.noms || []), ...images.flatMap((p) => p.noms || [])].map((n) => [n.toLowerCase(), n])).values()];
   const basculer = (cle) => setCochees((s) => { const n = new Set(s); if (n.has(cle)) n.delete(cle); else n.add(cle); return n; });
 
   async function enregistrer() {
@@ -266,6 +267,7 @@ function Editeur({ crayon, onRetour, onEnregistre }) {
         <div style={{ minWidth: 0 }}>
           <b style={{ display: 'block', fontSize: '1.05rem', overflowWrap: 'anywhere' }}>{crayon.color_code}{crayon.color_name ? `, ${crayon.color_name}` : ''}</b>
           <small style={{ color: 'var(--texte-secondaire)', overflowWrap: 'anywhere' }}>{sousTitre(crayon)}</small>
+          {nomsDonnes.length > 0 && <small style={{ display: 'block', fontWeight: 700, overflowWrap: 'anywhere' }}>{nomsDonnes.join(', ')}</small>}
         </div>
       </div>
 
@@ -282,6 +284,9 @@ function Editeur({ crayon, onRetour, onEnregistre }) {
               </button>
             ))}
           </div>
+        )}
+        {image && images.find((p) => p.id === image)?.noms?.length > 0 && (
+          <b style={{ overflowWrap: 'anywhere' }}>{images.find((p) => p.id === image).noms.join(', ')}</b>
         )}
         {image && <Pipette src={`/api/pages/${image}/image`} onCouleur={choisir} />}
       </section>

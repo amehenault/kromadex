@@ -54,7 +54,9 @@ export async function GET(req) {
     const images = pages
       .filter((pg) => (Array.isArray(pg.codes) ? pg.codes : []).some((g) => (g?.rows || []).some((r) => memeCode(r.num, code))))
       .slice(0, 24)
-      .map(({ codes, ...pg }) => pg);
+      // Les noms donnés à ce crayon dans le coloriage (« Barque », « Fleurs »…).
+      .map(({ codes, ...pg }) => ({ ...pg, noms: [...new Set((Array.isArray(codes) ? codes : []).flatMap((g) => g?.rows || [])
+        .filter((r) => memeCode(r.num, code)).map((r) => String(r.label || '').trim()).filter(Boolean))] }));
     return NextResponse.json({ crayons, images });
   }
 

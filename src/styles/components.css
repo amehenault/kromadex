@@ -445,10 +445,9 @@ button.carte-code-corps:active { transform: none; }
 .choix { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: var(--espace-2); }
 .choix button { min-height: 56px; border: 1px solid var(--trait); border-radius: var(--rayon-s); background: var(--blanc); color: var(--btn-secondaire-texte); font: inherit; font-size: 1.3rem; display: grid; place-items: center; cursor: pointer; }
 .tiroir .onglets button { background-color: var(--turquoise-clair) !important; font-weight: 700; }
-.tiroir .onglets button.actif { background-color: var(--turquoise) !important; color: var(--gris); }
 .choix button.attribue { background-color: var(--sym-fond) !important; color: var(--sym-texte); }
 .choix button.attribue.actif { outline: 3px solid var(--gris); outline-offset: -3px; }
-.onglets .actif, .choix .actif { background: var(--accent-doux); color: var(--noir); border-color: var(--btn-secondaire-bordure); }
+.choix .actif { background: var(--accent-doux); color: var(--noir); border-color: var(--btn-secondaire-bordure); }
 
 .mode-export {
   width: var(--largeur-export, 390px) !important;

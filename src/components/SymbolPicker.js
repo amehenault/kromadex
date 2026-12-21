@@ -26,7 +26,7 @@ export default function SymbolPicker({ value, onChange, couleurs = {} }) {
         <div className="voile" onClick={() => setOuvert(false)}>
           <div className="tiroir" role="dialog" aria-label="Choisir" onClick={(e) => e.stopPropagation()}>
             <div className="onglets">
-              {ONGLETS.map(([k, t]) => <button type="button" key={k} className={onglet === k ? 'actif' : ''} onClick={() => setOnglet(k)}>{t}</button>)}
+              {ONGLETS.map(([k, t]) => <button type="button" key={k} className={onglet === k ? 'contour-actif' : ''} onClick={() => setOnglet(k)}>{t}</button>)}
             </div>
             <div className="choix">
               {choix.map(([v, nom]) => (

@@ -74,41 +74,39 @@ html body .profil-acces > .tuile-lime svg { color: var(--texte-principal); }
 html body .grille-degrade > .btn[class*="teinte-"] svg { color: var(--teinte); }
 html body .contour-actif:not(#_) { outline: 2.5px solid var(--gris) !important; outline-offset: -2.5px !important; }
 
-/* --- Essai fantasy sur la grille d'Activités : cadre à coins coupés, contour épais coloré,
-   un petit losange au milieu du haut et du bas. L'onglet ouvert : cadre foncé avec le reflet chromé qui fait le tour. --- */
+/* --- Essai fantasy sur la grille d'Activités : plaque à pointes sur les côtés, contour épais coloré
+   et un filet fin à l'intérieur (double cadre). Icône à gauche du texte.
+   L'onglet ouvert : cadre foncé avec le reflet chromé qui fait le tour. --- */
 html body .zone-activites .grille-degrade > .btn:not(#_) {
-  --bord: var(--teinte-clair, var(--violet-clair)); --k: 3px; --c: 12px; --t: 5px;
+  --bord: var(--teinte-clair, var(--violet-clair)); --p: 18px;
   position: relative; isolation: isolate; border: none !important; outline: none !important; border-radius: 0;
-  background: var(--bord) !important; padding-top: calc(var(--t) + 8px); padding-bottom: calc(var(--t) + 8px);
-  clip-path: polygon(
-    var(--c) var(--t), calc(50% - 3.5px) var(--t), 50% 1.5px, calc(50% + 3.5px) var(--t), calc(100% - var(--c)) var(--t),
-    100% calc(var(--t) + var(--c)), 100% calc(100% - var(--t) - var(--c)),
-    calc(100% - var(--c)) calc(100% - var(--t)), calc(50% + 3.5px) calc(100% - var(--t)), 50% calc(100% - 1.5px), calc(50% - 3.5px) calc(100% - var(--t)), var(--c) calc(100% - var(--t)),
-    0 calc(100% - var(--t) - var(--c)), 0 calc(var(--t) + var(--c)));
+  background: var(--bord) !important;
+  flex-direction: row !important; gap: 10px !important; padding: 8px calc(var(--p) + 12px) !important;
+  clip-path: polygon(var(--p) 0, calc(100% - var(--p)) 0, 100% 50%, calc(100% - var(--p)) 100%, var(--p) 100%, 0 50%);
 }
-/* Intérieur du cadre, en blanc */
+/* Intérieur, en blanc (contour de 3 px) */
 html body .zone-activites .grille-degrade > .btn:not(#_)::after {
   content: '' !important; position: absolute; inset: 0; z-index: -1; pointer-events: none; animation: none !important; transform: none !important;
   background: var(--surface) !important; border: none;
-  clip-path: polygon(
-    calc(var(--c) + 1.24px) calc(var(--t) + var(--k)), calc(100% - var(--c) - 1.24px) calc(var(--t) + var(--k)),
-    calc(100% - var(--k)) calc(var(--t) + var(--c) + 1.24px), calc(100% - var(--k)) calc(100% - var(--t) - var(--c) - 1.24px),
-    calc(100% - var(--c) - 1.24px) calc(100% - var(--t) - var(--k)), calc(var(--c) + 1.24px) calc(100% - var(--t) - var(--k)),
-    var(--k) calc(100% - var(--t) - var(--c) - 1.24px), var(--k) calc(var(--t) + var(--c) + 1.24px));
+  clip-path: polygon(calc(var(--p) + 2px) 3px, calc(100% - var(--p) - 2px) 3px, calc(100% - 3.4px) 50%,
+    calc(100% - var(--p) - 2px) calc(100% - 3px), calc(var(--p) + 2px) calc(100% - 3px), 3.4px 50%);
 }
-/* Les deux losanges, posés sur le cadre */
+/* Filet fin à l'intérieur, qui suit la forme */
 html body .zone-activites .grille-degrade > .btn:not(#_)::before {
-  content: '' !important; position: absolute; inset: 0; z-index: 1; pointer-events: none; padding: 0; border-radius: 0;
+  content: '' !important; position: absolute; inset: 0; z-index: 0; pointer-events: none; padding: 0; border-radius: 0;
   -webkit-mask: none; mask: none; animation: none;
-  background: var(--bord);
-  clip-path: polygon(
-    calc(50% - 5px) calc(var(--t) + 1.5px), 50% 1.5px, calc(50% + 5px) calc(var(--t) + 1.5px), 50% calc(var(--t) + 6.5px), 50% calc(100% - var(--t) - 6.5px),
-    calc(50% + 5px) calc(100% - var(--t) - 1.5px), 50% calc(100% - 1.5px), calc(50% - 5px) calc(100% - var(--t) - 1.5px), 50% calc(100% - var(--t) - 6.5px), 50% calc(var(--t) + 6.5px));
+  background: var(--bord); opacity: 0.7;
+  clip-path: polygon(evenodd,
+    calc(var(--p) + 4px) 7px, calc(100% - var(--p) - 4px) 7px, calc(100% - 8px) 50%, calc(100% - var(--p) - 4px) calc(100% - 7px), calc(var(--p) + 4px) calc(100% - 7px), 8px 50%,
+    calc(var(--p) + 4px) 7px,
+    calc(var(--p) + 5px) 8.5px, 9.7px 50%, calc(var(--p) + 5px) calc(100% - 8.5px), calc(100% - var(--p) - 5px) calc(100% - 8.5px), calc(100% - 9.7px) 50%, calc(100% - var(--p) - 5px) 8.5px,
+    calc(var(--p) + 5px) 8.5px);
 }
-/* Onglet ouvert : cadre et losanges foncés, avec un reflet clair qui fait le tour */
+html body .zone-activites .grille-degrade > .btn:not(#_) > * { position: relative; z-index: 1; }
+/* Onglet ouvert : cadre et filet foncés, avec un reflet clair qui fait le tour */
 html body .zone-activites .grille-degrade > .btn.contour-actif:not(#_) {
   --bord: var(--gris);
   background: conic-gradient(from var(--angle-contour), var(--gris) 0deg, var(--gris) 250deg, rgb(247 243 234 / 0.95) 300deg, var(--gris) 350deg) !important;
   animation: scintille-contour 9s ease-in-out infinite;
 }
-html body .zone-activites .grille-degrade > .btn .pastille { z-index: 2; top: 14px !important; right: 16px !important; }
+html body .zone-activites .grille-degrade > .btn .pastille:not(#_) { position: absolute !important; z-index: 2; top: 50% !important; right: calc(var(--p) + 6px) !important; margin-top: -5px; }

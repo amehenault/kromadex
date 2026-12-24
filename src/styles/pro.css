@@ -70,3 +70,18 @@ html body .contour-actif { outline: 2px solid var(--gris) !important; outline-of
 .menu-bas-lien:hover { background: transparent; color: var(--texte-principal); }
 .menu-bas-plus:not(#_) { border-color: var(--surface) !important; border-width: 4px; }
 .pastille-coin { border-color: var(--surface); }
+
+/* --- Côté fantasy : titres et grands boutons dans une police d'inscription ancienne (Cinzel),
+   le reste du texte reste en Nunito pour la lisibilité. --- */
+h1, h2, h3,
+html body .btn.metal, html body .grille-degrade > .btn, html body .profil-acces > .btn,
+html body .btn.btn-corail, html body .btn.btn-encours, .etiquette-teinte {
+  font-family: var(--police-titre), Georgia, serif; letter-spacing: 0.02em;
+}
+h2, h3 { font-weight: 700; }
+html body .btn.metal, html body .grille-degrade > .btn, html body .profil-acces > .btn,
+html body .btn.btn-corail, html body .btn.btn-encours { font-weight: 700; }
+
+/* --- Dés de la Roue du Destin : sur les tuiles blanches, dés blancs dessinés dans la couleur de la section --- */
+html body .btn .des-lances { --fond-sous-des: var(--surface); }
+html body .btn.btn-encours .des-lances, html body .btn.btn-corail .des-lances { --fond-sous-des: transparent; }

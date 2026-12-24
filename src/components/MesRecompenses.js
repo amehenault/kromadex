@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Award, ChevronRight, Pin, PinOff } from 'lucide-react';
 import Feuille from './Feuille';
+import Emplacements from './Emplacements';
 import { IconeQuantite, LigneRecompense } from './Recompense';
 import { regrouperRecompenses, nomRecompense, MAX_EPINGLES } from '@/lib/recompenses';
 
@@ -18,7 +19,7 @@ export default function MesRecompenses({ recompenses, titre = 'Mes récompenses'
     return (
       <section className="carte" style={{ marginBottom: compact ? 0 : 'var(--espace-3)', display: 'flex', flexDirection: 'column', gap: '6px', minWidth: 0 }}>
         <h3 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '8px', fontSize: compact ? '1rem' : undefined }}><Award size={20} aria-hidden="true" style={{ color: 'var(--btn)' }} /> {titre}</h3>
-        <small style={{ color: 'var(--texte-secondaire)' }}>{compact ? 'Tes badges et reliques apparaîtront ici.' : vide}</small>
+        <Emplacements nombre={compact ? 4 : 6} texte={compact ? 'Tes badges et reliques apparaîtront ici.' : vide} />
       </section>
     );
   }

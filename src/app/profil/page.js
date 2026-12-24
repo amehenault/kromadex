@@ -19,6 +19,8 @@ import {
   User,
   BookOpen,
   Sparkles,
+  Gem,
+  BookMarked,
   Palette,
   ArrowLeft,
   Shield,
@@ -52,6 +54,7 @@ import { accord } from '@/lib/genre';
 import { quetesDestin } from '@/lib/quetesDestin';
 import QuetesDuDestin from '@/components/QuetesDuDestin';
 import OngletsQuetesObjectifs from '@/components/OngletsQuetesObjectifs';
+import Jalons from '@/components/Jalons';
 import Parrainage from '@/components/Parrainage';
 import { codeParrainage, filleules } from '@/lib/parrainage';
 import { lireReglage } from '@/lib/reglages';
@@ -104,6 +107,7 @@ export default async function ProfilPage() {
     textAlign: 'center',
     border: '1px solid var(--bordure-carte)',
     minWidth: 0,
+    display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px',
   };
 
   return (
@@ -181,6 +185,7 @@ export default async function ProfilPage() {
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
         <div
+          className={CADRES[cadre] ? undefined : 'avatar-medaillon'}
           style={{
             position: 'relative',
             flex: '0 0 auto',
@@ -223,9 +228,10 @@ export default async function ProfilPage() {
           </PhotoEtCadre>
 
           <span
+            className="ecusson-niveau"
             style={{
               position: 'absolute',
-              bottom: CADRES[cadre]?.image ? '-14px' : '-6px',
+              bottom: CADRES[cadre]?.image ? '-18px' : '-14px',
               left: '50%',
               transform: 'translateX(-50%)',
               background: 'var(--accent-primaire)',
@@ -271,12 +277,10 @@ export default async function ProfilPage() {
               color: 'inherit',
             }}
           >
-            <Sparkles
-              size={13}
-              aria-hidden="true"
-              style={{ flexShrink: 0 }}
-            />
-            {titreAffiche(profile?.title, niv.niveau, profile?.genre)}
+            <span className="ruban-titre">
+              <Sparkles size={13} aria-hidden="true" style={{ flexShrink: 0 }} />
+              {titreAffiche(profile?.title, niv.niveau, profile?.genre)}
+            </span>
           </Link>
 
           {role !== 'admin' && offertActif(profile) && (
@@ -352,12 +356,8 @@ export default async function ProfilPage() {
           }}
         >
           <div style={stat}>
-            <div
-              style={{
-                fontSize: '1.2rem',
-                fontWeight: 'bold',
-              }}
-            >
+            <Gem size={18} aria-hidden="true" className="stat-icone" />
+            <div className="stat-medaillon">
               {xpActuel}
             </div>
 
@@ -373,12 +373,8 @@ export default async function ProfilPage() {
           </div>
 
           <Link href="/profil/progression" style={{ ...stat, color: 'inherit', textDecoration: 'none' }}>
-            <div
-              style={{
-                fontSize: '1.2rem',
-                fontWeight: 'bold',
-              }}
-            >
+            <BookMarked size={18} aria-hidden="true" className="stat-icone" />
+            <div className="stat-medaillon">
               {mesTomes.length}
             </div>
 
@@ -413,16 +409,14 @@ export default async function ProfilPage() {
             </Link>
           </div>
           {prochesQuetes.map((q) => (
-            <div key={q.id} style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px' }}>
+            <div key={q.id} className="fiche-parchemin" style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
                 <b style={{ fontSize: '0.92rem' }}>{q.titre}</b>
-                <small style={{ flex: '0 0 auto', fontWeight: 700 }}>+{q.xp} XP</small>
+                <span className="gemme-xp">+{q.xp} XP</span>
               </div>
               <small style={{ color: 'var(--texte-secondaire)' }}>{q.description}</small>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <div className="profil-xp-barre" style={{ flex: 1, margin: 0 }}>
-                  <div className="profil-xp-remplissage" style={{ width: `${Math.round((q.valeur / q.objectif) * 100)}%` }} />
-                </div>
+                <Jalons valeur={q.valeur} objectif={q.objectif} />
                 <small style={{ flex: '0 0 auto', fontWeight: 700 }}>{q.valeur} / {q.objectif}</small>
               </div>
             </div>

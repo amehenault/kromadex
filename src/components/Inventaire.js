@@ -22,8 +22,11 @@ export default function Inventaire({ objets, compact = false }) {
         {plus && (
           <button type="button" onClick={() => setOuvert(plus)} aria-label={`${plus.nombre > 1 ? `${plus.nombre}x ` : ''}${nom(plus)}`}
             style={{ all: 'unset', cursor: 'pointer', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', textAlign: 'center', minWidth: 0 }}>
-            <IconeRecompense r={plus} taille={64} carre />
-            <small style={{ fontWeight: 600, overflowWrap: 'anywhere', fontSize: '0.75rem' }}>{plus.nombre > 1 && <b style={{ color: 'var(--btn)' }}>{plus.nombre}x </b>}{nom(plus)}</small>
+            <span style={{ position: 'relative', display: 'inline-flex' }}>
+              <span className="case-inventaire"><IconeRecompense r={plus} taille={60} carre /></span>
+              {plus.nombre > 1 && <b className="losange-quantite" aria-hidden="true"><span>{plus.nombre}</span></b>}
+            </span>
+            <small style={{ fontWeight: 600, overflowWrap: 'anywhere', fontSize: '0.75rem' }}>{nom(plus)}</small>
           </button>
         )}
         {groupes.length > 1 && (
@@ -71,13 +74,10 @@ export default function Inventaire({ objets, compact = false }) {
             <button key={`${g.genre}|${g.detail}`} type="button" onClick={() => setOuvert(g)}
               aria-label={`${g.nombre > 1 ? `${g.nombre}x ` : ''}${nom(g)}`}
               style={{ all: 'unset', boxSizing: 'border-box', cursor: 'pointer', position: 'relative', display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '80px', minWidth: 0 }}>
-              <IconeRecompense r={g} taille={72} carre />
-              {g.nombre > 1 && (
-                <b aria-hidden="true" style={{
-                  position: 'absolute', right: '6px', bottom: '2px', padding: '1px 7px', borderRadius: '999px',
-                  background: 'var(--couleur-secondaire)', color: 'var(--noir)', fontSize: '0.75rem',
-                }}>{g.nombre}x</b>
-              )}
+              <span style={{ position: 'relative', display: 'inline-flex' }}>
+                <span className="case-inventaire"><IconeRecompense r={g} taille={64} carre /></span>
+                {g.nombre > 1 && <b className="losange-quantite" aria-hidden="true"><span>{g.nombre}</span></b>}
+              </span>
             </button>
           ))}
         </div>

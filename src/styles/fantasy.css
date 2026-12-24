@@ -75,3 +75,116 @@ html body .zone-activites .grille-degrade > .btn.contour-actif:not(#_)::before {
 .parchemin .btn:not(.alt):not(.danger):not(#_) { background-color: var(--parchemin-brule) !important; background-image: none !important; color: var(--blanc) !important; }
 .parchemin .btn.alt:not(.danger):not(#_) { background-color: var(--parchemin-rouleau-clair) !important; color: var(--noir) !important; }
 .parchemin .btn:disabled:not(#_) { opacity: 0.55; }
+
+/* =========================================================
+   PROFIL FANTASY
+   ========================================================= */
+
+/* --- Avatar en médaillon (seulement sans cadre) : double anneau et trois étincelles (le niveau est en bas) --- */
+.avatar-medaillon::before {
+  content: ''; position: absolute; inset: -6px; border-radius: 50%; pointer-events: none;
+  border: 2px solid var(--turquoise); outline: 2px solid var(--turquoise-clair); outline-offset: 2px;
+}
+.avatar-medaillon::after {
+  content: ''; position: absolute; inset: -22px; pointer-events: none; background: var(--turquoise);
+  -webkit-mask: var(--etincelle) center top / 12px 12px no-repeat, var(--etincelle) left center / 12px 12px no-repeat, var(--etincelle) right center / 12px 12px no-repeat;
+  mask: var(--etincelle) center top / 12px 12px no-repeat, var(--etincelle) left center / 12px 12px no-repeat, var(--etincelle) right center / 12px 12px no-repeat;
+}
+.avatar-medaillon { margin: 14px 10px 6px; }
+
+/* --- Niveau dans un petit écusson --- */
+.ecusson-niveau {
+  z-index: 2; border-radius: 0 !important; padding: 3px 10px 10px !important; line-height: 1.1;
+  background: var(--turquoise) !important; color: var(--blanc) !important;
+  clip-path: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%);
+}
+
+/* --- Titre sur un ruban à bouts en queue d'aronde --- */
+.ruban-titre {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 20px; background: var(--turquoise); color: var(--blanc);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%, 9px 50%); text-decoration: none;
+}
+
+/* --- Barre d'XP du niveau en fiole de potion : bouchon à gauche, bulles qui montent, étincelle au bout --- */
+@keyframes bulles { from { background-position: 0 0, 0 0, 0 0, 0 0; } to { background-position: 0 -40px, 0 -56px, 0 -48px, 0 0; } }
+.profil-niveau .profil-xp-barre { position: relative; overflow: visible; height: 20px; margin: 10px 0 8px 14px; }
+.profil-niveau .profil-xp-barre::before {
+  content: ''; position: absolute; left: -15px; top: 50%; width: 13px; height: 14px; margin-top: -7px;
+  background: var(--mauve-clair); border-radius: 4px 2px 2px 4px;
+}
+.profil-niveau .profil-xp-remplissage {
+  position: relative; min-width: 14px;
+  background:
+    radial-gradient(circle at 20% 70%, rgb(247 243 234 / 0.55) 0 1.6px, transparent 2.2px) 0 0 / 22px 40px repeat,
+    radial-gradient(circle at 60% 40%, rgb(247 243 234 / 0.45) 0 1.2px, transparent 1.8px) 0 0 / 30px 56px repeat,
+    radial-gradient(circle at 85% 80%, rgb(247 243 234 / 0.4) 0 1px, transparent 1.6px) 0 0 / 18px 48px repeat,
+    linear-gradient(180deg, var(--mauve-clair) 0%, var(--mauve) 60%) !important;
+  animation: remplir 900ms cubic-bezier(0.2, 0.9, 0.3, 1) 150ms backwards, bulles 4s linear infinite;
+}
+.profil-niveau .profil-xp-remplissage::after {
+  content: ''; position: absolute; right: -9px; top: 50%; width: 18px; height: 18px; margin-top: -9px;
+  background: var(--framboise);
+  -webkit-mask: var(--etincelle) center / contain no-repeat; mask: var(--etincelle) center / contain no-repeat;
+  animation: scintiller 2.2s ease-in-out infinite;
+}
+
+/* --- XP total et tomes : chiffre dans un médaillon orné, icône au-dessus --- */
+.stat-icone { color: var(--turquoise); }
+.stat-medaillon:not(#_) {
+  display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%;
+  border: 3px solid var(--turquoise) !important; outline: 1.5px solid var(--turquoise-clair); outline-offset: 3px;
+  font-size: 1.15rem; font-weight: 800; margin: 4px 0 6px;
+}
+
+/* --- Emplacements vides (récompenses) : losanges en pointillé --- */
+.emplacements { display: flex; flex-wrap: wrap; gap: 14px; padding: 8px 6px; }
+.emplacement:not(#_) {
+  width: 26px; height: 26px; transform: rotate(45deg); border-radius: 4px;
+  border: 2px dashed var(--btn, var(--turquoise)) !important; opacity: 0.55;
+}
+
+/* --- Inventaire : case à coins coupés, contour épais, quantité dans un losange --- */
+.case-inventaire {
+  position: relative; isolation: isolate; display: inline-flex; padding: 9px; background: var(--btn, var(--turquoise));
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+}
+.case-inventaire::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; background: var(--surface, var(--blanc));
+  clip-path: polygon(13.24px 3px, calc(100% - 13.24px) 3px, calc(100% - 3px) 13.24px, calc(100% - 3px) calc(100% - 13.24px), calc(100% - 13.24px) calc(100% - 3px), 13.24px calc(100% - 3px), 3px calc(100% - 13.24px), 3px 13.24px);
+}
+.losange-quantite {
+  position: absolute; right: -8px; bottom: -8px; width: 26px; height: 26px; display: grid; place-items: center;
+  background: var(--btn, var(--turquoise)); color: var(--blanc); transform: rotate(45deg); border-radius: 4px; font-size: 0.75rem;
+}
+.losange-quantite > span { transform: rotate(-45deg); }
+
+/* --- Quêtes : mini-fiches de parchemin (papier seul, bords déchirés) --- */
+.fiche-parchemin {
+  position: relative; isolation: isolate; padding: 12px 18px;
+}
+.fiche-parchemin::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 90% at 50% 50%, color-mix(in srgb, var(--parchemin-centre) 90%, transparent) 0%, color-mix(in srgb, var(--parchemin-papier) 85%, transparent) 65%, color-mix(in srgb, var(--parchemin-ombre) 85%, transparent) 100%),
+    url("/fonds/parchemin.jpg") center / cover, var(--parchemin-papier);
+  -webkit-mask: linear-gradient(#000 0 0) center / calc(100% - 14px) 100% no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%278%27%20height%3D%2748%27%20viewBox%3D%270%200%208%2048%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M8%2C0%20L3%2C0%20L5%2C4%20L1%2C8%20L4%2C12%20L0%2C17%20L4%2C21%20L2%2C26%20L5%2C30%20L1%2C35%20L4%2C39%20L2%2C44%20L4%2C48%20L8%2C48%20Z%27%2F%3E%3C%2Fsvg%3E") left top / 8px 48px repeat-y, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%278%27%20height%3D%2748%27%20viewBox%3D%270%200%208%2048%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2C0%20L5%2C0%20L3%2C5%20L7%2C9%20L4%2C13%20L8%2C18%20L4%2C22%20L6%2C27%20L3%2C31%20L7%2C36%20L4%2C40%20L6%2C45%20L4%2C48%20L0%2C48%20Z%27%2F%3E%3C%2Fsvg%3E") right top / 8px 48px repeat-y;
+  mask: linear-gradient(#000 0 0) center / calc(100% - 14px) 100% no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%278%27%20height%3D%2748%27%20viewBox%3D%270%200%208%2048%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M8%2C0%20L3%2C0%20L5%2C4%20L1%2C8%20L4%2C12%20L0%2C17%20L4%2C21%20L2%2C26%20L5%2C30%20L1%2C35%20L4%2C39%20L2%2C44%20L4%2C48%20L8%2C48%20Z%27%2F%3E%3C%2Fsvg%3E") left top / 8px 48px repeat-y, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%278%27%20height%3D%2748%27%20viewBox%3D%270%200%208%2048%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2C0%20L5%2C0%20L3%2C5%20L7%2C9%20L4%2C13%20L8%2C18%20L4%2C22%20L6%2C27%20L3%2C31%20L7%2C36%20L4%2C40%20L6%2C45%20L4%2C48%20L0%2C48%20Z%27%2F%3E%3C%2Fsvg%3E") right top / 8px 48px repeat-y;
+}
+.fiche-parchemin small { color: color-mix(in srgb, var(--noir) 75%, var(--parchemin-brule)) !important; }
+
+/* --- Jalons : étincelles éteintes (contour pâle) ou allumées --- */
+@keyframes allumer { from { transform: scale(0.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.jalon path { fill: color-mix(in srgb, var(--parchemin-brule) 22%, transparent); }
+.jalon-fait path { fill: var(--z, var(--lime)); stroke: color-mix(in srgb, var(--z, var(--lime)) 60%, var(--gris)); stroke-width: 1; }
+.jalon-fait { animation: allumer 380ms ease-out backwards; }
+
+/* --- Récompense d'une quête dans une petite gemme --- */
+.gemme-xp {
+  flex: 0 0 auto; display: inline-flex; align-items: center; padding: 3px 14px; font-size: 0.8rem; font-weight: 800;
+  background: var(--z, var(--lime)); color: var(--z-texte, var(--noir));
+  clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 9px 100%, 0 50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profil-niveau .profil-xp-remplissage, .profil-niveau .profil-xp-remplissage::after, .jalon-fait { animation: none !important; }
+}

@@ -37,8 +37,9 @@ html body .btn:not(#_), html body .profil-acces > .btn:not(#_) { background-imag
 .boussole, svg.lucide-compass { animation: none; }
 
 /* --- Cartes blanches avec un trait fin --- */
-.carte:not(.garde-design *):not(.parchemin *):not(#_) { background: var(--surface); outline: 1px solid var(--ligne); outline-offset: -1px; }
-[style*="bordure-carte"]:not(.garde-design *):not(.parchemin *):not(#_) { border-color: var(--ligne) !important; }
+/* Contour épais dans le ton clair de la section (violet clair dans Activités, turquoise clair ailleurs), comme les boutons */
+.carte:not(.garde-design *):not(.parchemin *):not(#_) { background: var(--surface); outline: 3px solid var(--trait, var(--ligne-forte)); outline-offset: -3px; }
+[style*="bordure-carte"]:not(.garde-design *):not(.parchemin *):not(#_) { border: 3px solid var(--trait, var(--ligne-forte)) !important; }
 
 /* --- Champs : blancs avec un trait fin --- */
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not(.garde-design *):not(.parchemin *):not(#_),
@@ -105,12 +106,10 @@ html body .zone-activites .grille-degrade > .btn:not(#_)::before {
 html body .zone-activites .grille-degrade > .btn:not(#_) > * { position: relative; z-index: 1; }
 /* Onglet ouvert : cadre et filet foncés, avec un reflet clair qui fait le tour */
 html body .zone-activites .grille-degrade > .btn.contour-actif:not(#_) {
-  --bord: var(--gris); --k: 6px;
+  --bord: var(--gris);
   background: conic-gradient(from var(--angle-contour), var(--gris) 0deg, var(--gris) 250deg, rgb(247 243 234 / 0.95) 300deg, var(--gris) 350deg) !important;
   animation: scintille-contour 9s ease-in-out infinite;
 }
 html body .zone-activites .grille-degrade > .btn .pastille:not(#_) { position: absolute !important; z-index: 2; top: 50% !important; right: calc(var(--p) + 6px) !important; margin-top: -5px; }
-/* Onglet ouvert : pas de filet fin, seulement le contour épais */
-html body .zone-activites .grille-degrade > .btn.contour-actif:not(#_)::before { content: none !important; }
 /* Plus d'espace entre les boutons de la grille */
 html body .zone-activites .grille-degrade:not(#_) { gap: 14px 12px !important; }

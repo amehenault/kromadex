@@ -1,13 +1,13 @@
 /* =========================================================
    LOOK « PRO » (essai sur la branche look-pro)
    Ajouté par-dessus les autres styles : retirer l'import dans layout.js suffit pour revenir en arrière.
-   Principes : fond crème, cartes blanches avec un trait fin, une seule police moderne,
+   Principes : un seul blanc (celui de la palette) pour la page et les cartes, des traits fins, une seule police moderne,
    la couleur réservée aux boutons importants, aux icônes et aux images. Aucune texture, aucune ombre.
    ========================================================= */
 :root {
-  --surface: #FFFFFF;                    /* seule couleur ajoutée : le blanc des cartes */
-  --ligne: rgb(11 31 42 / 0.10);         /* trait fin des cartes et des champs */
-  --ligne-forte: rgb(11 31 42 / 0.18);
+  --surface: var(--blanc);               /* un seul blanc : celui de la palette */
+  --ligne: rgb(11 31 42 / 0.14);         /* trait fin des cartes et des champs */
+  --ligne-forte: rgb(11 31 42 / 0.22);
   --typo-corps: var(--police-pro), system-ui, sans-serif;
   --typo-code: var(--police-pro), system-ui, sans-serif;
   --fond-page: var(--blanc);
@@ -73,3 +73,13 @@ html body .contour-actif { outline: 2.5px solid var(--gris) !important; outline-
 /* --- Dés de la Roue du Destin : sur les tuiles blanches, dés blancs dessinés dans la couleur de la section --- */
 html body .btn .des-lances:not(#_) { --fond-sous-des: var(--surface); }
 html body .btn.btn-encours .des-lances:not(#_), html body .btn.btn-corail .des-lances:not(#_) { --fond-sous-des: transparent; }
+
+/* --- Touche fantasy : cadre double comme une carte à collectionner.
+   Un second trait fin, dans la couleur de la section, à l'intérieur des grandes tuiles et des cartes. --- */
+html body .btn.metal:not(.alt), html body .grille-degrade > .btn, html body .profil-acces > .btn, .carte:not(#_) { position: relative; }
+html body .btn.metal:not(.alt)::after, html body .grille-degrade > .btn::after, html body .profil-acces > .btn::after, .carte:not(#_)::after {
+  content: '' !important; position: absolute; inset: 4px; pointer-events: none; z-index: 1;
+  border: 1px solid color-mix(in srgb, var(--teinte, var(--btn, var(--turquoise))) 45%, transparent);
+  border-radius: calc(var(--rayon-m) - 4px); background: none !important; animation: none !important; transform: none !important;
+}
+.carte:not(#_)::after { border-radius: calc(var(--rayon-l) - 4px); }

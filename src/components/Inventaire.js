@@ -14,7 +14,7 @@ export default function Inventaire({ objets, compact = false }) {
   if (compact) {
     const plus = [...groupes].sort((a, b) => b.nombre - a.nombre)[0];
     return (
-      <section className="carte" style={{ display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 }}>
+      <section className="carte" style={{ margin: 0, display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 }}>
         <h3 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '6px', fontSize: '1rem' }}>
           <Backpack size={18} aria-hidden="true" style={{ color: 'var(--btn)' }} /> Inventaire
         </h3>

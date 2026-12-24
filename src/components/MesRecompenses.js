@@ -17,8 +17,8 @@ export default function MesRecompenses({ recompenses, titre = 'Mes récompenses'
   if (!recompenses?.length) {
     if (!vide) return null;
     return (
-      <section className="carte" style={{ marginBottom: compact ? 0 : 'var(--espace-3)', display: 'flex', flexDirection: 'column', gap: '6px', minWidth: 0 }}>
-        <h3 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '8px', fontSize: compact ? '1rem' : undefined }}><Award size={20} aria-hidden="true" style={{ color: 'var(--btn)' }} /> {titre}</h3>
+      <section className="carte" style={{ margin: compact ? 0 : undefined, marginBottom: compact ? 0 : 'var(--espace-3)', display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 }}>
+        <h3 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: compact ? '6px' : '8px', fontSize: compact ? '1rem' : undefined }}><Award size={compact ? 18 : 20} aria-hidden="true" style={{ color: 'var(--btn)' }} /> {titre}</h3>
         <Emplacements nombre={compact ? 4 : 6} texte={compact ? 'Tes badges et reliques apparaîtront ici.' : vide} />
       </section>
     );
@@ -84,7 +84,7 @@ export default function MesRecompenses({ recompenses, titre = 'Mes récompenses'
   if (compact) {
     const derniere = recents[0];
     return (
-      <section className="carte" style={{ display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 }}>
+      <section className="carte" style={{ margin: 0, display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 }}>
         <h3 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '6px', fontSize: '1rem' }}><Award size={18} aria-hidden="true" style={{ color: 'var(--btn)' }} /> {titre}</h3>
         <button type="button" onClick={() => setTout(true)} aria-label={`Dernière récompense : ${nomRecompense(derniere, derniere.nombre)}. Voir toutes mes récompenses`}
           style={{ all: 'unset', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', textAlign: 'center', minWidth: 0 }}>

@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Mail, X, AlertTriangle, MessageCircle, Swords, Compass, Shield, Sparkles } from 'lucide-react';
+import { ScrollText, X, AlertTriangle, MessageCircle, Swords, Compass, Shield, Sparkles } from 'lucide-react';
 import { TempsRestant } from '@/components/Fuseau';
 import { NOMS_AVENTURES } from '@/lib/activites';
 import { fondAventure, couleursPage } from '@/lib/fondAventure';
@@ -99,7 +99,7 @@ export default function Annonces() {
       })}
       {missives.length > 0 && (
         <Link href={`/missives#missive-${missives[0].id}`} className="parchemin" style={{ ...carte, background: undefined, padding: undefined, borderRadius: undefined, textDecoration: 'none', color: 'inherit' }}>
-          <Mail size={20} style={{ flex: '0 0 auto', marginTop: '2px' }} />
+          <ScrollText size={20} style={{ flex: '0 0 auto', marginTop: '2px' }} />
           <div style={{ minWidth: 0 }}>
             <b style={{ display: 'block' }}>
               {missives.length > 1 ? `${missives.length} missives non lues` : 'Nouvelle missive'}

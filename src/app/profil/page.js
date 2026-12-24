@@ -25,7 +25,7 @@ import {
   Trophy,
   HelpCircle,
   BarChart3,
-  Mail,
+  ScrollText,
   Images,
   Map,
   Swords,
@@ -34,7 +34,7 @@ import {
   Pencil,
   Paintbrush,
   Compass,
-  CalendarClock,
+  Hourglass,
   AlertTriangle,
   MessageCircle,
 } from 'lucide-react';
@@ -470,7 +470,7 @@ export default async function ProfilPage() {
 
         {role === 'admin' && (
           <Link href="/activites-a-venir" className="btn profil-acces-plein">
-            <CalendarClock size={22} aria-hidden="true" />
+            <Hourglass size={22} aria-hidden="true" />
             <span>Activités à venir</span>
             {nonLus.rappels > 0 && <span className="pastille" aria-hidden="true" />}
           </Link>
@@ -514,7 +514,7 @@ export default async function ProfilPage() {
           className="btn profil-acces-lien teinte-communaute tuile-turquoise"
           aria-label={nonLus.missives ? `Missives, ${nonLus.missives} non lue${nonLus.missives > 1 ? 's' : ''}` : undefined}
         >
-          <Mail size={22} aria-hidden="true" />
+          <ScrollText size={22} aria-hidden="true" />
           <span>Missives</span>
           {nonLus.missives + nonLus.sondages > 0 && <span className="pastille" aria-hidden="true" />}
         </Link>}

@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { Users, Tag, Trophy, Mail, Grid3x3, Compass, ShieldAlert, Inbox, Tags, ClipboardCheck, Flag, Gift, Rocket, Award, BookOpen, Settings, Sparkles, ChevronRight, ArrowLeft, Palette } from 'lucide-react';
+import { Users, Tag, Trophy, ScrollText, Grid3x3, Compass, ShieldAlert, Inbox, Tags, ClipboardCheck, Flag, Gift, Rocket, Award, BookOpen, Settings, Sparkles, ChevronRight, ArrowLeft, Palette } from 'lucide-react';
 import Membres from './membres';
 import Titres from './titres';
 import Defis from './defis';
@@ -32,7 +32,7 @@ const ONGLETS = [
   { cle: 'membres', couleur: 'mauve', label: 'Postes', icone: Users, roles: ['admin', 'modo'] },
   { cle: 'activites', couleur: 'violet', label: 'Activités', icone: Sparkles, roles: ['admin', 'modo', 'cheffe', 'menestrel'] },
   { cle: 'validation', couleur: 'lime', label: 'Validation des bingos', icone: ClipboardCheck, roles: ['admin', 'modo'] },
-  { cle: 'missives', couleur: 'parchemin', label: 'Missives', icone: Mail, roles: ['admin', 'modo'] },
+  { cle: 'missives', couleur: 'parchemin', label: 'Missives', icone: ScrollText, roles: ['admin', 'modo'] },
   { cle: 'lancement', couleur: 'turquoise', label: 'Lancement', icone: Rocket, roles: ['admin'] },
   { cle: 'recompenses', couleur: 'violet', label: 'Récompenses', icone: Award, roles: ['admin'] },
   { cle: 'tomes', couleur: 'mauve', label: 'Tomes et livres', icone: BookOpen, roles: ['admin'] },

@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Pin, Mail, MessageCircle, Send, Trash2, Pencil, Check } from 'lucide-react';
+import { Pin, ScrollText, MessageCircle, Send, Trash2, Pencil, Check } from 'lucide-react';
+import SceauCire from '@/components/SceauCire';
 import { jourQuebec } from '@/lib/temps';
 import { Avatar, BoutonJaime, nomAuteur, poster } from './outils';
 import Pseudo from '@/components/Pseudo';
@@ -51,7 +52,7 @@ export default function MissivesEpinglees({ monId, seulementEpinglees, vide, ges
             style={{ all: 'unset', cursor: 'pointer', display: 'flex', gap: '8px', alignItems: 'flex-start', width: '100%' }}>
             {m.epinglee
               ? <Pin size={18} aria-label="Épinglée" style={{ flex: '0 0 auto', marginTop: '2px' }} />
-              : <Mail size={18} aria-hidden="true" style={{ flex: '0 0 auto', color: 'var(--texte-secondaire)', marginTop: '2px' }} />}
+              : <ScrollText size={18} aria-hidden="true" style={{ flex: '0 0 auto', color: 'var(--texte-secondaire)', marginTop: '2px' }} />}
             <span style={{ flex: 1, minWidth: 0 }}>
               <span style={{ display: 'flex', justifyContent: 'space-between', gap: '8px' }}>
                 <small style={{ color: 'var(--texte-secondaire)' }}>{date(m.cree_le)}</small>
@@ -62,12 +63,15 @@ export default function MissivesEpinglees({ monId, seulementEpinglees, vide, ges
               </span>
               <b style={{ display: 'block', overflowWrap: 'anywhere' }}>{m.titre}</b>
               {m.contenu && (
-                <span style={{
+                <span className="lettrine" style={{
                   display: ouverte === m.id ? 'block' : '-webkit-box', whiteSpace: 'pre-wrap', fontSize: '0.9rem', marginTop: '4px', overflowWrap: 'anywhere',
                   ...(ouverte === m.id ? {} : { WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }),
                 }}>{m.contenu}</span>
               )}
-              {!m.lue && <small style={{ display: 'block', marginTop: '4px', fontWeight: 700, fontStyle: 'italic' }}>Touche pour dérouler</small>}
+              <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginTop: '6px' }}>
+                {!m.lue ? <small style={{ fontWeight: 700, fontStyle: 'italic' }}>Touche pour dérouler</small> : <span />}
+                <SceauCire taille={m.lue ? 36 : 46} />
+              </span>
             </span>
           </button>
 

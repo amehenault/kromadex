@@ -1,0 +1,66 @@
+/* =========================================================
+   TOUCHES FANTASY (essai sur la branche look-pro)
+   Étincelles à 4 branches, séparateurs ornés, lettrine et sceau des missives,
+   rubans des cartes à collectionner, coffre qui s'ouvre quand on gagne des XP.
+   ========================================================= */
+:root { --etincelle: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%27-10%20-10%2020%2020%27%3E%3Cpath%20d%3D%27M0%20-10%20C1%20-3%203%20-1%2010%200%20C3%201%201%203%200%2010%20C-1%203%20-3%201%20-10%200%20C-3%20-1%20-1%20-3%200%20-10Z%27%2F%3E%3C%2Fsvg%3E"); }
+
+/* --- Séparateur orné sous les titres de section : une étincelle puis un trait qui s'efface --- */
+.contenu h3:not(.carte h3):not(.feuille h3):not(.parchemin h3):not(.carte-collection h3)::after {
+  content: ''; display: block; width: 160px; max-width: 100%; height: 12px; margin-top: 5px;
+  background: var(--btn, var(--turquoise));
+  -webkit-mask: var(--etincelle) left center / 12px 12px no-repeat, linear-gradient(90deg, #000, transparent) 16px center / calc(100% - 16px) 2px no-repeat;
+  mask: var(--etincelle) left center / 12px 12px no-repeat, linear-gradient(90deg, #000, transparent) 16px center / calc(100% - 16px) 2px no-repeat;
+}
+
+/* --- Étincelles qui scintillent autour de l'onglet ouvert --- */
+@keyframes scintiller { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
+.contour-actif:not(.zone-activites .grille-degrade > .btn)::after {
+  content: '' !important; position: absolute; inset: 0; z-index: 3; pointer-events: none; border: none; transform: none !important;
+  background: var(--teinte, var(--btn, var(--turquoise))) !important;
+  -webkit-mask: var(--etincelle) 9% 22% / 11px 11px no-repeat, var(--etincelle) 91% 28% / 8px 8px no-repeat, var(--etincelle) 82% 80% / 10px 10px no-repeat;
+  mask: var(--etincelle) 9% 22% / 11px 11px no-repeat, var(--etincelle) 91% 28% / 8px 8px no-repeat, var(--etincelle) 82% 80% / 10px 10px no-repeat;
+  animation: scintiller 2.6s ease-in-out infinite !important;
+}
+/* Grille d'Activités : les étincelles remplacent le filet fin sur l'onglet ouvert */
+html body .zone-activites .grille-degrade > .btn.contour-actif:not(#_)::before {
+  clip-path: none; opacity: 1; z-index: 3; background: var(--teinte, var(--violet-clair));
+  -webkit-mask: var(--etincelle) 24% 20% / 11px 11px no-repeat, var(--etincelle) 78% 24% / 8px 8px no-repeat, var(--etincelle) 70% 80% / 10px 10px no-repeat;
+  mask: var(--etincelle) 24% 20% / 11px 11px no-repeat, var(--etincelle) 78% 24% / 8px 8px no-repeat, var(--etincelle) 70% 80% / 10px 10px no-repeat;
+  animation: scintiller 2.6s ease-in-out infinite;
+}
+
+/* --- Missives : lettrine et sceau de cire --- */
+.lettrine::first-letter {
+  float: left; font-family: Georgia, "Times New Roman", serif; font-size: 2.7em; line-height: 0.82; font-weight: 700;
+  color: var(--framboise); margin: 5px 7px 0 0;
+}
+.sceau-cire { flex: 0 0 auto; transform: rotate(-10deg); }
+
+/* --- Cartes à collectionner : le bandeau devient un ruban qui sort du cadre, avec des bouts en queue d'aronde --- */
+.cc-bandeau {
+  margin: -2px -13px 0 !important; padding: 3px 20px !important; border-radius: 0 !important;
+  background: color-mix(in srgb, var(--cc-couleur) 80%, var(--gris)) !important; color: var(--blanc) !important;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 50%, 100% 100%, 0 100%, 8px 50%);
+}
+
+/* --- Coffre qui s'ouvre (XP gagnés) --- */
+@keyframes coffre-ouvrir { to { transform: translate(-6px, -16px) rotate(-14deg); } }
+@keyframes coffre-gemme { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes coffre-flotter { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes coffre-lueur { from { opacity: 0; transform: scale(0.4); } to { opacity: 0.55; transform: scale(1); } }
+@keyframes coffre-jaillir { from { transform: translate(60px, 58px) scale(0); opacity: 0; } to { transform: translate(var(--x), var(--y)) scale(var(--t)); opacity: 1; } }
+@keyframes coffre-scintiller { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+.coffre-ouvert { overflow: visible; }
+.coffre-couvercle { transform-box: fill-box; transform-origin: 0% 100%; animation: coffre-ouvrir 650ms cubic-bezier(0.3, 1.4, 0.5, 1) 250ms forwards; }
+.coffre-gemme { opacity: 0; animation: coffre-gemme 600ms ease-out 650ms forwards, coffre-flotter 2.4s ease-in-out 1.3s infinite; }
+.coffre-lueur { opacity: 0; transform-box: fill-box; transform-origin: center; animation: coffre-lueur 700ms ease-out 550ms forwards; }
+.coffre-etincelle { opacity: 0; transform: translate(60px, 58px) scale(0); animation: coffre-jaillir 700ms ease-out forwards, coffre-scintiller 2s ease-in-out 1.6s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .coffre-couvercle, .coffre-gemme, .coffre-lueur, .coffre-etincelle, .contour-actif::after, .contour-actif::before { animation: none !important; }
+  .coffre-couvercle { transform: translate(-6px, -16px) rotate(-14deg); }
+  .coffre-gemme, .coffre-etincelle { opacity: 1; }
+  .coffre-etincelle { transform: translate(var(--x), var(--y)) scale(var(--t)); }
+  .coffre-lueur { opacity: 0.55; }
+}

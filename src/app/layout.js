@@ -2,6 +2,7 @@ import '@/styles/root.css';
 import '@/styles/base.css';
 import '@/styles/components.css';
 import '@/styles/pro.css';
+import '@/styles/fantasy.css';
 import { Nunito } from 'next/font/google';
 import Header from '@/components/Header';
 import MentionLegale from '@/components/MentionLegale';

@@ -96,8 +96,8 @@ export default function MissivesEpinglees({ monId, seulementEpinglees, vide, ges
             <Commentaires missive={m} monId={monId} onNombre={(n) => maj(m.id, { nb_commentaires: n })} />
           )}
 
-          {/* Sceau de cire, au centre en bas, seulement quand la missive est déroulée */}
-          {ouverte === m.id && (
+          {/* Sceau de cire au centre, seulement quand la missive est déroulée : juste au-dessus de la barre de commentaire, sinon en bas */}
+          {ouverte === m.id && !m.commentaires && (
             <div style={{ display: 'flex', justifyContent: 'center', marginTop: '14px' }}><SceauCire taille={52} /></div>
           )}
         </div>
@@ -204,12 +204,15 @@ function Commentaires({ missive, monId, onNombre }) {
         </div>
       ))}
       {missive.commentaires ? (
+        <>
+        <div style={{ display: 'flex', justifyContent: 'center', marginTop: '6px' }}><SceauCire taille={52} /></div>
         <form onSubmit={envoyer} style={{ display: 'flex', gap: '6px' }}>
           <input value={texte} onChange={(e) => setTexte(e.target.value)} maxLength={1000} placeholder="Écrire un commentaire" style={{ flex: 1, minWidth: 0 }} />
           <button type="submit" className="btn" disabled={!texte.trim()} aria-label="Envoyer" style={{ minWidth: '44px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
             <Send size={16} />
           </button>
         </form>
+        </>
       ) : <small style={{ color: 'var(--texte-secondaire)' }}>Les commentaires sont fermés pour cette missive.</small>}
       {erreur && <small style={{ color: 'var(--danger)' }}>{erreur}</small>}
     </div>

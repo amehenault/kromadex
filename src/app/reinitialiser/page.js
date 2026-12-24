@@ -2,6 +2,7 @@
 import { Suspense, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
+import MotDePasse from '@/components/MotDePasse';
 
 function Formulaire() {
   const jeton = useSearchParams().get('jeton') || '';
@@ -34,8 +35,8 @@ function Formulaire() {
   return (
     <form className="carte etroite" onSubmit={envoyer}>
       <h2>Nouveau mot de passe</h2>
-      <input name="password" type="password" placeholder="Nouveau mot de passe (8 caractères minimum)" autoComplete="new-password" minLength={8} required />
-      <input name="confirmation" type="password" placeholder="Confirmer le mot de passe" autoComplete="new-password" minLength={8} required />
+      <MotDePasse name="password" placeholder="Nouveau mot de passe (8 caractères minimum)" autoComplete="new-password" minLength={8} required />
+      <MotDePasse name="confirmation" placeholder="Confirmer le mot de passe" autoComplete="new-password" minLength={8} required />
       <p className="erreur">{msg}</p>
       <button className="btn" disabled={busy || !jeton}>{busy ? 'Enregistrement…' : 'Enregistrer'}</button>
       {!jeton && <p className="erreur">Ce lien est incomplet. Refais une demande depuis la page de connexion.</p>}

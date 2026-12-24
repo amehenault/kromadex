@@ -7,6 +7,7 @@ import { PAYS } from '@/lib/pays';
 import { TYPES_COLORIAGE } from '@/lib/typesColoriage';
 import { AGE_MINIMUM, CONDITIONS_UTILISATION, POLITIQUE_CONFIDENTIALITE } from '@/lib/pagesLegales';
 import Deroulant from './Deroulant';
+import MotDePasse from './MotDePasse';
 
 export default function Inscription({ onConnexion, parrain = '' }) {
   const router = useRouter();
@@ -74,11 +75,11 @@ export default function Inscription({ onConnexion, parrain = '' }) {
             <input type="email" autoComplete="email" value={f.email} onChange={(e) => set('email', e.target.value)} required />
           </label>
           <label style={champ}>Mot de passe
-            <input type="password" autoComplete="new-password" minLength={8} value={f.password} onChange={(e) => set('password', e.target.value)} required />
+            <MotDePasse autoComplete="new-password" minLength={8} value={f.password} onChange={(e) => set('password', e.target.value)} required />
             <small style={aide}>8 caractères minimum.</small>
           </label>
           <label style={champ}>Confirme ton mot de passe
-            <input type="password" autoComplete="new-password" value={f.confirmation} onChange={(e) => set('confirmation', e.target.value)}
+            <MotDePasse autoComplete="new-password" value={f.confirmation} onChange={(e) => set('confirmation', e.target.value)}
               aria-invalid={differents} required />
             {differents && <small style={{ color: 'var(--danger)' }}>Les deux mots de passe ne sont pas identiques.</small>}
             {etape1Ok && <small style={{ color: 'var(--accent-primaire)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Check size={14} aria-hidden="true" /> Les mots de passe sont identiques.</small>}

@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import Inscription from './Inscription';
 import { POLITIQUE_CONFIDENTIALITE, CONDITIONS_UTILISATION, MENTIONS_LEGALES } from '@/lib/pagesLegales';
+import MotDePasse from './MotDePasse';
 
 export default function AuthForm() {
   const r = useRouter();
@@ -75,7 +76,7 @@ export default function AuthForm() {
     <form className="carte etroite" onSubmit={envoyer}>
       <h2>Connexion</h2>
       <input name="email" type="email" placeholder="Courriel" autoComplete="email" required />
-      <input name="password" type="password" placeholder="Mot de passe" autoComplete="current-password" required />
+      <MotDePasse name="password" placeholder="Mot de passe" autoComplete="current-password" required />
       <p className="erreur">{msg}</p>
       <button className="btn" disabled={busy}>Se connecter</button>{' '}
       <button type="button" className="btn alt" onClick={() => changer('register')}>Nouveau compte</button>

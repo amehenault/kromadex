@@ -11,6 +11,7 @@ import ChoixCadre from '@/components/ChoixCadre';
 import { useAccord } from '@/components/Genre';
 import Deroulant from '@/components/Deroulant';
 import Retour from '@/components/Retour';
+import MotDePasse from '@/components/MotDePasse';
 
 const enregistrer = (corps) => fetch('/api/user/parametres', {
   method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps),
@@ -129,7 +130,7 @@ function SupprimerCompte({ role }) {
       ) : (
         <form onSubmit={supprimer} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <label>Ton mot de passe, pour confirmer
-            <input type="password" required autoComplete="current-password" value={motDePasse} onChange={(e) => setMotDePasse(e.target.value)} />
+            <MotDePasse required autoComplete="current-password" value={motDePasse} onChange={(e) => setMotDePasse(e.target.value)} />
           </label>
           <button type="submit" className="btn danger" disabled={occupe || !motDePasse} style={{ minHeight: '48px' }}>
             {occupe ? 'Suppression…' : 'Supprimer définitivement mon compte'}

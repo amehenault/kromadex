@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import MotDePasse from '@/components/MotDePasse';
 
 export default function Acces() {
   const [email, setEmail] = useState('');
@@ -28,10 +29,10 @@ export default function Acces() {
         <input type="email" autoComplete="email" placeholder="Changer le courriel" value={email} onChange={(e) => setEmail(e.target.value)} />
       </label>
       <label>Nouveau mot de passe
-        <input type="password" autoComplete="new-password" placeholder="8 caractères minimum" value={password} onChange={(e) => setPassword(e.target.value)} />
+        <MotDePasse autoComplete="new-password" placeholder="8 caractères minimum" value={password} onChange={(e) => setPassword(e.target.value)} />
       </label>
       <label>Mot de passe actuel *
-        <input type="password" required autoComplete="current-password" placeholder="Pour confirmer que c'est bien toi" value={actuel} onChange={(e) => setActuel(e.target.value)} />
+        <MotDePasse required autoComplete="current-password" placeholder="Pour confirmer que c'est bien toi" value={actuel} onChange={(e) => setActuel(e.target.value)} />
       </label>
       <button type="submit" className="btn btn-corail">Sauvegarder</button>
       {message && <p style={{ margin: 0, textAlign: 'center' }}>{message}</p>}

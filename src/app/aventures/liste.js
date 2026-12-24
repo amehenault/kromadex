@@ -29,7 +29,7 @@ export default function ListeAventures() {
   const terminees = donnees.aventures.filter((a) => a.terminee);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+    <div className="garde-design" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
       {!aventures.length && (
         <p style={{ color: 'var(--texte-secondaire)', margin: 0 }}>
           Aucune aventure en cours. Les expéditions arrivent à chaque fête, les épopées à chaque saison et la prophétie une fois par année.

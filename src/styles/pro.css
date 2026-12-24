@@ -22,6 +22,9 @@
 html .zone-activites, html .zone-communaute, html [class*="zone-c-"] {
   --fond-bloc: var(--surface); --fond-carte: var(--surface);
 }
+/* Aventures et parchemins gardent leur design d'origine (pages marquées garde-design). */
+html .garde-design { --fond-bloc: var(--z-pale); --fond-carte: var(--z-pale); --bordure-carte: transparent; }
+html .garde-design .zone-activites { --fond-bloc: var(--section-activites-pale); --fond-carte: var(--section-activites-pale); }
 
 body { font-variant-numeric: tabular-nums; letter-spacing: 0.005em; }
 h2 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.01em; }
@@ -39,12 +42,12 @@ html body .btn, html body .btn.btn, html body .profil-acces > .btn { background-
 .boussole, svg.lucide-compass { animation: none; }
 
 /* --- Cartes blanches avec un trait fin --- */
-.carte:not(#_) { background: var(--surface); outline: 1px solid var(--ligne); outline-offset: -1px; }
-[style*="bordure-carte"]:not(#_) { border-color: var(--ligne) !important; }
+.carte:not(.garde-design *):not(.parchemin *):not(#_) { background: var(--surface); outline: 1px solid var(--ligne); outline-offset: -1px; }
+[style*="bordure-carte"]:not(.garde-design *):not(.parchemin *):not(#_) { border-color: var(--ligne) !important; }
 
 /* --- Champs : blancs avec un trait fin --- */
-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not(#_),
-select:not(#_), textarea:not(#_), .deroulant:not(#_) {
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not(.garde-design *):not(.parchemin *):not(#_),
+select:not(.garde-design *):not(.parchemin *):not(#_), textarea:not(.garde-design *):not(.parchemin *):not(#_), .deroulant:not(.garde-design *):not(.parchemin *):not(#_) {
   background-color: var(--surface) !important; border: 1px solid var(--ligne-forte) !important;
 }
 

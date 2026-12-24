@@ -33,10 +33,9 @@ h3 { font-weight: 800; }
 .entete:not(#_) { border-bottom-color: var(--ligne) !important; }
 .entete-logo { background: transparent; }
 
-/* --- Plus de textures, de reflets ni de scintillement --- */
+/* --- Plus de textures ni de reflets (le contour chromé qui scintille sur l'onglet ouvert est gardé) --- */
 html body .btn, html body .btn.btn, html body .profil-acces > .btn { background-image: none !important; }
 .btn.btn-corail::after, .btn.btn-encours::after, .profil-acces > .profil-acces-long::after { content: none !important; }
-.contour-actif::before { content: none !important; }
 .boussole, svg.lucide-compass { animation: none; }
 
 /* --- Cartes blanches avec un trait fin --- */
@@ -61,7 +60,7 @@ html body .profil-acces > .tuile-framboise svg { color: var(--framboise); }
 html body .profil-acces > .tuile-mauve svg { color: var(--mauve); }
 html body .profil-acces > .tuile-violet svg { color: var(--violet-clair); }
 html body .profil-acces > .tuile-lime svg { color: var(--turquoise); }
-html body .contour-actif { outline: 2px solid var(--gris) !important; outline-offset: -2px !important; }
+html body .contour-actif { outline: 2.5px solid var(--gris) !important; outline-offset: -2.5px !important; }
 
 /* --- Menu du bas : clair, icônes grises, la page ouverte en turquoise --- */
 .menu-bas:not(#_) { background: var(--surface); color: var(--texte-secondaire); border-top: 1px solid var(--ligne) !important; }
@@ -70,17 +69,6 @@ html body .contour-actif { outline: 2px solid var(--gris) !important; outline-of
 .menu-bas-lien:hover { background: transparent; color: var(--texte-principal); }
 .menu-bas-plus:not(#_) { border-color: var(--surface) !important; border-width: 4px; }
 .pastille-coin { border-color: var(--surface); }
-
-/* --- Côté fantasy : titres et grands boutons dans une police d'inscription ancienne (Cinzel),
-   le reste du texte reste en Nunito pour la lisibilité. --- */
-h1, h2, h3,
-html body .btn.metal, html body .grille-degrade > .btn, html body .profil-acces > .btn,
-html body .btn.btn-corail, html body .btn.btn-encours, .etiquette-teinte {
-  font-family: var(--police-titre), Georgia, serif; letter-spacing: 0.02em;
-}
-h2, h3 { font-weight: 700; }
-html body .btn.metal, html body .grille-degrade > .btn, html body .profil-acces > .btn,
-html body .btn.btn-corail, html body .btn.btn-encours { font-weight: 700; }
 
 /* --- Dés de la Roue du Destin : sur les tuiles blanches, dés blancs dessinés dans la couleur de la section --- */
 html body .btn .des-lances { --fond-sous-des: var(--surface); }

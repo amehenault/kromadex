@@ -55,11 +55,6 @@ html body .btn.metal:not(.alt), html body .grille-degrade > .btn[class*="teinte-
   outline: 1px solid var(--ligne); outline-offset: -1px;
 }
 html body .btn.metal:not(.alt) svg, html body .grille-degrade > .btn[class*="teinte-"] svg { color: var(--teinte, var(--turquoise)); }
-html body .profil-acces > .profil-acces-lien svg { color: var(--turquoise); }
-html body .profil-acces > .tuile-framboise svg { color: var(--framboise); }
-html body .profil-acces > .tuile-mauve svg { color: var(--mauve); }
-html body .profil-acces > .tuile-violet svg { color: var(--violet-clair); }
-html body .profil-acces > .tuile-lime svg { color: var(--turquoise); }
 html body .contour-actif { outline: 2.5px solid var(--gris) !important; outline-offset: -2.5px !important; }
 
 /* --- Menu du bas : clair, icônes grises, la page ouverte en turquoise --- */
@@ -74,12 +69,17 @@ html body .contour-actif { outline: 2.5px solid var(--gris) !important; outline-
 html body .btn .des-lances:not(#_) { --fond-sous-des: var(--surface); }
 html body .btn.btn-encours .des-lances:not(#_), html body .btn.btn-corail .des-lances:not(#_) { --fond-sous-des: transparent; }
 
-/* --- Touche fantasy : cadre double comme une carte à collectionner.
-   Un second trait fin, dans la couleur de la section, à l'intérieur des grandes tuiles et des cartes. --- */
-html body .btn.metal:not(.alt), html body .grille-degrade > .btn, html body .profil-acces > .btn, .carte:not(#_) { position: relative; }
-html body .btn.metal:not(.alt)::after, html body .grille-degrade > .btn::after, html body .profil-acces > .btn::after, .carte:not(#_)::after {
-  content: '' !important; position: absolute; inset: 4px; pointer-events: none; z-index: 1;
-  border: 1px solid color-mix(in srgb, var(--teinte, var(--btn, var(--turquoise))) 45%, transparent);
-  border-radius: calc(var(--rayon-m) - 4px); background: none !important; animation: none !important; transform: none !important;
-}
-.carte:not(#_)::after { border-radius: calc(var(--rayon-l) - 4px); }
+/* --- Grands boutons : contour épais dans la couleur qui remplissait le bouton avant.
+   L'onglet ouvert garde son contour foncé chromé par-dessus. --- */
+html body .btn.metal:not(.alt):not(#_) { border: 3px solid var(--teinte, var(--turquoise)) !important; outline: none; }
+html body .grille-degrade > .btn[class*="teinte-"]:not(#_) { border: 3px solid var(--teinte-clair, var(--teinte)) !important; outline: none; }
+html body .profil-acces > .profil-acces-lien:not(#_) { border: 3px solid var(--tuile, var(--turquoise)) !important; outline: none; }
+html body .profil-acces > .tuile-framboise { --tuile: var(--framboise); }
+html body .profil-acces > .tuile-turquoise { --tuile: var(--turquoise); }
+html body .profil-acces > .tuile-mauve { --tuile: var(--mauve); }
+html body .profil-acces > .tuile-lime { --tuile: var(--lime); }
+html body .profil-acces > .tuile-violet { --tuile: var(--violet); }
+html body .profil-acces > .profil-acces-lien svg { color: var(--tuile, var(--turquoise)); }
+html body .profil-acces > .tuile-lime svg { color: var(--texte-principal); }
+html body .grille-degrade > .btn[class*="teinte-"] svg { color: var(--teinte); }
+html body .contour-actif:not(#_) { outline: 2.5px solid var(--gris) !important; outline-offset: -2.5px !important; }

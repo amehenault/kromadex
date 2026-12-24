@@ -78,18 +78,18 @@ html body .contour-actif:not(#_) { outline: 2.5px solid var(--gris) !important; 
    et un filet fin à l'intérieur (double cadre). Icône à gauche du texte.
    L'onglet ouvert : cadre foncé avec le reflet chromé qui fait le tour. --- */
 html body .zone-activites .grille-degrade > .btn:not(#_) {
-  --bord: var(--teinte-clair, var(--violet-clair)); --p: 18px;
+  --bord: var(--teinte-clair, var(--violet-clair)); --p: 18px; --k: 4px;
   position: relative; isolation: isolate; border: none !important; outline: none !important; border-radius: 0;
   background: var(--bord) !important;
   flex-direction: row !important; gap: 10px !important; padding: 8px calc(var(--p) + 12px) !important;
   clip-path: polygon(var(--p) 0, calc(100% - var(--p)) 0, 100% 50%, calc(100% - var(--p)) 100%, var(--p) 100%, 0 50%);
 }
-/* Intérieur, en blanc (contour de 3 px) */
+/* Intérieur, en blanc (contour épais de --k) */
 html body .zone-activites .grille-degrade > .btn:not(#_)::after {
   content: '' !important; position: absolute; inset: 0; z-index: -1; pointer-events: none; animation: none !important; transform: none !important;
   background: var(--surface) !important; border: none;
-  clip-path: polygon(calc(var(--p) + 2px) 3px, calc(100% - var(--p) - 2px) 3px, calc(100% - 3.4px) 50%,
-    calc(100% - var(--p) - 2px) calc(100% - 3px), calc(var(--p) + 2px) calc(100% - 3px), 3.4px 50%);
+  clip-path: polygon(calc(var(--p) + var(--k) * 0.62) var(--k), calc(100% - var(--p) - var(--k) * 0.62) var(--k), calc(100% - var(--k) * 1.12) 50%,
+    calc(100% - var(--p) - var(--k) * 0.62) calc(100% - var(--k)), calc(var(--p) + var(--k) * 0.62) calc(100% - var(--k)), calc(var(--k) * 1.12) 50%);
 }
 /* Filet fin à l'intérieur, qui suit la forme */
 html body .zone-activites .grille-degrade > .btn:not(#_)::before {
@@ -105,8 +105,12 @@ html body .zone-activites .grille-degrade > .btn:not(#_)::before {
 html body .zone-activites .grille-degrade > .btn:not(#_) > * { position: relative; z-index: 1; }
 /* Onglet ouvert : cadre et filet foncés, avec un reflet clair qui fait le tour */
 html body .zone-activites .grille-degrade > .btn.contour-actif:not(#_) {
-  --bord: var(--gris);
+  --bord: var(--gris); --k: 6px;
   background: conic-gradient(from var(--angle-contour), var(--gris) 0deg, var(--gris) 250deg, rgb(247 243 234 / 0.95) 300deg, var(--gris) 350deg) !important;
   animation: scintille-contour 9s ease-in-out infinite;
 }
 html body .zone-activites .grille-degrade > .btn .pastille:not(#_) { position: absolute !important; z-index: 2; top: 50% !important; right: calc(var(--p) + 6px) !important; margin-top: -5px; }
+/* Onglet ouvert : pas de filet fin, seulement le contour épais */
+html body .zone-activites .grille-degrade > .btn.contour-actif:not(#_)::before { content: none !important; }
+/* Plus d'espace entre les boutons de la grille */
+html body .zone-activites .grille-degrade:not(#_) { gap: 14px 12px !important; }

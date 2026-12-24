@@ -6,26 +6,29 @@ import QuetesDuDestin from './QuetesDuDestin';
 import ObjectifsPerso from './ObjectifsPerso';
 
 // Deux onglets côte à côte : Mes quêtes du Destin et Mes objectifs.
+// Fermés au départ : un onglet ne s'ouvre (contour chromé et étincelles) que quand on le touche ; le retoucher le referme.
 export default function OngletsQuetesObjectifs({ destin, objectifs, bibliotheque }) {
   const enCours = objectifs.filter((o) => !o.termine_le).length;
-  const [onglet, setOnglet] = useState(destin.length || !enCours ? 'destin' : 'objectifs');
+  const [onglet, setOnglet] = useState(null);
   const ONGLETS = [['destin', 'Mes quêtes du Destin', Dices, destin.length], ['objectifs', 'Mes objectifs', Target, enCours]];
   return (
     // Quêtes du Destin et objectifs font partie des activités : tout est dans les tons d'Activités (violet).
     <div className="zone-activites" style={{ marginBottom: 'var(--espace-3)' }}>
       <div role="tablist" aria-label="Quêtes et objectifs" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', marginBottom: '8px' }}>
         {ONGLETS.map(([cle, label, Icone, n]) => (
-          <button key={cle} type="button" role="tab" aria-selected={onglet === cle} onClick={() => setOnglet(cle)} className={`btn metal teinte-activites${onglet === cle ? ' contour-actif' : ''}`}
+          <button key={cle} type="button" role="tab" aria-selected={onglet === cle} onClick={() => setOnglet(onglet === cle ? null : cle)} className={`btn metal teinte-activites${onglet === cle ? ' contour-actif' : ''}`}
             style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '2px', minHeight: '58px', padding: '6px 4px', fontWeight: 700, fontSize: '0.85rem', lineHeight: 1.2, minWidth: 0, overflowWrap: 'normal', wordBreak: 'normal' }}>
             <Icone size={18} aria-hidden="true" /> {label}{n ? ` (${n})` : ''}
           </button>
         ))}
       </div>
-      <div role="tabpanel">
-        {onglet === 'destin'
-          ? <QuetesDuDestin quetes={destin} titre="Mes quêtes du Destin" sansTitre />
-          : <ObjectifsPerso objectifs={objectifs} bibliotheque={bibliotheque} sansTitre />}
-      </div>
+      {onglet && (
+        <div role="tabpanel">
+          {onglet === 'destin'
+            ? <QuetesDuDestin quetes={destin} titre="Mes quêtes du Destin" sansTitre />
+            : <ObjectifsPerso objectifs={objectifs} bibliotheque={bibliotheque} sansTitre />}
+        </div>
+      )}
     </div>
   );
 }

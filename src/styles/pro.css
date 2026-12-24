@@ -71,5 +71,5 @@ html body .contour-actif { outline: 2.5px solid var(--gris) !important; outline-
 .pastille-coin { border-color: var(--surface); }
 
 /* --- Dés de la Roue du Destin : sur les tuiles blanches, dés blancs dessinés dans la couleur de la section --- */
-html body .btn .des-lances { --fond-sous-des: var(--surface); }
-html body .btn.btn-encours .des-lances, html body .btn.btn-corail .des-lances { --fond-sous-des: transparent; }
+html body .btn .des-lances:not(#_) { --fond-sous-des: var(--surface); }
+html body .btn.btn-encours .des-lances:not(#_), html body .btn.btn-corail .des-lances:not(#_) { --fond-sous-des: transparent; }

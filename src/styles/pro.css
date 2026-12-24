@@ -31,13 +31,8 @@ h2 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.01em; }
 h3 { font-weight: 800; }
 .btn { font-weight: 700; }
 
-/* --- Bandeau du haut : crème, logo seul, trait fin --- */
-.entete { background: var(--blanc); border-bottom: 1px solid var(--ligne) !important; }
-.entete:not(#_) { border-bottom-color: var(--ligne) !important; }
-.entete-logo { background: transparent; }
-
 /* --- Plus de textures ni de reflets (le contour chromé qui scintille sur l'onglet ouvert est gardé) --- */
-html body .btn, html body .btn.btn, html body .profil-acces > .btn { background-image: none !important; }
+html body .btn:not(#_), html body .profil-acces > .btn:not(#_) { background-image: none !important; }
 .btn.btn-corail::after, .btn.btn-encours::after, .profil-acces > .profil-acces-long::after { content: none !important; }
 .boussole, svg.lucide-compass { animation: none; }
 
@@ -60,14 +55,6 @@ html body .btn.metal:not(.alt), html body .grille-degrade > .btn[class*="teinte-
 html body .btn.metal:not(.alt) svg, html body .grille-degrade > .btn[class*="teinte-"] svg { color: var(--teinte, var(--turquoise)); }
 html body .contour-actif { outline: 2.5px solid var(--gris) !important; outline-offset: -2.5px !important; }
 
-/* --- Menu du bas : clair, icônes grises, la page ouverte en turquoise --- */
-.menu-bas:not(#_) { background: var(--surface); color: var(--texte-secondaire); border-top: 1px solid var(--ligne) !important; }
-.menu-bas-lien { color: var(--texte-secondaire); font-weight: 700; font-size: 0.72rem; }
-.menu-bas-lien.actif, .menu-bas-lien.actif:hover { background: transparent; color: var(--turquoise); }
-.menu-bas-lien:hover { background: transparent; color: var(--texte-principal); }
-.menu-bas-plus:not(#_) { border-color: var(--surface) !important; border-width: 4px; }
-.pastille-coin { border-color: var(--surface); }
-
 /* --- Dés de la Roue du Destin : sur les tuiles blanches, dés blancs dessinés dans la couleur de la section --- */
 html body .btn .des-lances:not(#_) { --fond-sous-des: var(--surface); }
 html body .btn.btn-encours .des-lances:not(#_), html body .btn.btn-corail .des-lances:not(#_) { --fond-sous-des: transparent; }
@@ -86,3 +73,42 @@ html body .profil-acces > .profil-acces-lien svg { color: var(--tuile, var(--tur
 html body .profil-acces > .tuile-lime svg { color: var(--texte-principal); }
 html body .grille-degrade > .btn[class*="teinte-"] svg { color: var(--teinte); }
 html body .contour-actif:not(#_) { outline: 2.5px solid var(--gris) !important; outline-offset: -2.5px !important; }
+
+/* --- Essai fantasy sur la grille d'Activités : cadre à coins coupés, contour épais coloré,
+   un petit losange au milieu du haut et du bas. L'onglet ouvert : cadre foncé avec le reflet chromé qui fait le tour. --- */
+html body .zone-activites .grille-degrade > .btn:not(#_) {
+  --bord: var(--teinte-clair, var(--violet-clair)); --k: 3px; --c: 12px; --t: 5px;
+  position: relative; isolation: isolate; border: none !important; outline: none !important; border-radius: 0;
+  background: var(--bord) !important; padding-top: calc(var(--t) + 8px); padding-bottom: calc(var(--t) + 8px);
+  clip-path: polygon(
+    var(--c) var(--t), calc(50% - 3.5px) var(--t), 50% 1.5px, calc(50% + 3.5px) var(--t), calc(100% - var(--c)) var(--t),
+    100% calc(var(--t) + var(--c)), 100% calc(100% - var(--t) - var(--c)),
+    calc(100% - var(--c)) calc(100% - var(--t)), calc(50% + 3.5px) calc(100% - var(--t)), 50% calc(100% - 1.5px), calc(50% - 3.5px) calc(100% - var(--t)), var(--c) calc(100% - var(--t)),
+    0 calc(100% - var(--t) - var(--c)), 0 calc(var(--t) + var(--c)));
+}
+/* Intérieur du cadre, en blanc */
+html body .zone-activites .grille-degrade > .btn:not(#_)::after {
+  content: '' !important; position: absolute; inset: 0; z-index: -1; pointer-events: none; animation: none !important; transform: none !important;
+  background: var(--surface) !important; border: none;
+  clip-path: polygon(
+    calc(var(--c) + 1.24px) calc(var(--t) + var(--k)), calc(100% - var(--c) - 1.24px) calc(var(--t) + var(--k)),
+    calc(100% - var(--k)) calc(var(--t) + var(--c) + 1.24px), calc(100% - var(--k)) calc(100% - var(--t) - var(--c) - 1.24px),
+    calc(100% - var(--c) - 1.24px) calc(100% - var(--t) - var(--k)), calc(var(--c) + 1.24px) calc(100% - var(--t) - var(--k)),
+    var(--k) calc(100% - var(--t) - var(--c) - 1.24px), var(--k) calc(var(--t) + var(--c) + 1.24px));
+}
+/* Les deux losanges, posés sur le cadre */
+html body .zone-activites .grille-degrade > .btn:not(#_)::before {
+  content: '' !important; position: absolute; inset: 0; z-index: 1; pointer-events: none; padding: 0; border-radius: 0;
+  -webkit-mask: none; mask: none; animation: none;
+  background: var(--bord);
+  clip-path: polygon(
+    calc(50% - 5px) calc(var(--t) + 1.5px), 50% 1.5px, calc(50% + 5px) calc(var(--t) + 1.5px), 50% calc(var(--t) + 6.5px), 50% calc(100% - var(--t) - 6.5px),
+    calc(50% + 5px) calc(100% - var(--t) - 1.5px), 50% calc(100% - 1.5px), calc(50% - 5px) calc(100% - var(--t) - 1.5px), 50% calc(100% - var(--t) - 6.5px), 50% calc(var(--t) + 6.5px));
+}
+/* Onglet ouvert : cadre et losanges foncés, avec un reflet clair qui fait le tour */
+html body .zone-activites .grille-degrade > .btn.contour-actif:not(#_) {
+  --bord: var(--gris);
+  background: conic-gradient(from var(--angle-contour), var(--gris) 0deg, var(--gris) 250deg, rgb(247 243 234 / 0.95) 300deg, var(--gris) 350deg) !important;
+  animation: scintille-contour 9s ease-in-out infinite;
+}
+html body .zone-activites .grille-degrade > .btn .pastille { z-index: 2; top: 14px !important; right: 16px !important; }

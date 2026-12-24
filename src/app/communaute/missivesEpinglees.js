@@ -68,10 +68,7 @@ export default function MissivesEpinglees({ monId, seulementEpinglees, vide, ges
                   ...(ouverte === m.id ? {} : { WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }),
                 }}>{m.contenu}</span>
               )}
-              <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginTop: '6px' }}>
-                {!m.lue ? <small style={{ fontWeight: 700, fontStyle: 'italic' }}>Touche pour dérouler</small> : <span />}
-                <SceauCire taille={m.lue ? 36 : 46} />
-              </span>
+              {!m.lue && <small style={{ display: 'block', marginTop: '4px', fontWeight: 700, fontStyle: 'italic' }}>Touche pour dérouler</small>}
             </span>
           </button>
 
@@ -97,6 +94,11 @@ export default function MissivesEpinglees({ monId, seulementEpinglees, vide, ges
 
           {ouverte === m.id && (m.commentaires || m.nb_commentaires > 0) && (
             <Commentaires missive={m} monId={monId} onNombre={(n) => maj(m.id, { nb_commentaires: n })} />
+          )}
+
+          {/* Sceau de cire, au centre en bas, seulement quand la missive est déroulée */}
+          {ouverte === m.id && (
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '14px' }}><SceauCire taille={52} /></div>
           )}
         </div>
       ))}

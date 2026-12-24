@@ -64,3 +64,14 @@ html body .zone-activites .grille-degrade > .btn.contour-actif:not(#_)::before {
   .coffre-etincelle { transform: translate(var(--x), var(--y)) scale(var(--t)); }
   .coffre-lueur { opacity: 0.55; }
 }
+
+/* --- Dans un parchemin : champs et bouton d'envoi en bruns, pour s'agencer au papier --- */
+.parchemin input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not(#_),
+.parchemin textarea:not(#_), .parchemin select:not(#_) {
+  background-color: color-mix(in srgb, var(--parchemin-centre) 75%, transparent) !important;
+  border: 2px solid var(--parchemin-bord) !important; color: var(--noir);
+}
+.parchemin input::placeholder, .parchemin textarea::placeholder { color: color-mix(in srgb, var(--parchemin-brule) 75%, transparent); }
+.parchemin .btn:not(.alt):not(.danger):not(#_) { background-color: var(--parchemin-brule) !important; background-image: none !important; color: var(--blanc) !important; }
+.parchemin .btn.alt:not(.danger):not(#_) { background-color: var(--parchemin-rouleau-clair) !important; color: var(--noir) !important; }
+.parchemin .btn:disabled:not(#_) { opacity: 0.55; }

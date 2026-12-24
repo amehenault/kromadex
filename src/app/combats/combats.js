@@ -38,6 +38,11 @@ export default function Combats({ inviter, integre }) {
     if (n?.combats) setEnAttente(n.combats);
     window.dispatchEvent(new Event('kromadex-lu'));
   }
+  // Ouvrir un onglet marque comme vues les joutes ouvertes ou les tournois en inscription.
+  useEffect(() => {
+    fetch('/api/notifications', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ combatsVus: onglet === 'tournois' ? 'tournois' : 'joutes' }) })
+      .then((x) => (x.ok ? x.json() : null)).then((n) => { if (n?.combats) setEnAttente(n.combats); window.dispatchEvent(new Event('kromadex-lu')); }).catch(() => {});
+  }, [onglet]);
   useEffect(() => {
     charger();
     fetch('/api/abonnements?liste=abonnements').then((r) => r.json()).then((d) => setAbonnements(d.membres || [])).catch(() => {});

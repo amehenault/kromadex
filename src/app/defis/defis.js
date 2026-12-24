@@ -36,7 +36,6 @@ export default function Defis({ monId, integre }) {
       fetch('/api/combats').then((r) => (r.ok ? r.json() : null)).catch(() => null),
       fetch('/api/verdicts?a_rendre=1').then((r) => (r.ok ? r.json() : null)).catch(() => null),
     ]);
-    fetch('/api/notifications').then((r) => (r.ok ? r.json() : null)).then((n) => n && setCombatsEnAttente(n.combats?.total || 0)).catch(() => {});
     if (vr) setAVoter((vr.activites || []).filter((x) => !x.votee).length);
     setNbCombats((c?.combats || []).filter((x) => ['invitation', 'soumission', 'ouvert', 'verdict'].includes(x.statut)).length);
     setDonnees(d || { defis: [] });
@@ -45,6 +44,12 @@ export default function Defis({ monId, integre }) {
     if (v) setNonVues(v);
   }
   useEffect(() => { charger(); }, []);
+  useEffect(() => {
+    const verifier = () => fetch('/api/notifications').then((r) => (r.ok ? r.json() : null)).then((n) => n && setCombatsEnAttente(n.combats?.total || 0)).catch(() => {});
+    verifier();
+    window.addEventListener('kromadex-lu', verifier);
+    return () => window.removeEventListener('kromadex-lu', verifier);
+  }, []);
 
   const SORTE_DE = { mois: 'epreuves', bingos: 'bingos', aventures: 'aventures' };
   async function ouvrir(cle) {
@@ -60,8 +65,8 @@ export default function Defis({ monId, integre }) {
   const ONGLETS = [['mois', 'Épreuves', Trophy], ['groupe', 'Épreuves de groupe', Users], ['bingos', 'Bingos', Grid3x3], ['aventures', 'Aventures', Compass], ['combats', 'Combats', Swords], ['roue', 'Roue du Destin', Dices, '/roue']];
   // Tout ce qui est dans Activités a la même couleur (violet), sauf Verdicts à rendre et Activités en cours.
   const TEINTE = { mois: 'teinte-activites', groupe: 'teinte-activites', bingos: 'teinte-activites', aventures: 'teinte-activites', combats: 'teinte-activites', roue: 'teinte-activites' };
-  const pastilleDe = (cle) => (cle === 'combats' ? combatsEnAttente > 0 : SORTE_DE[cle] && nonVues[SORTE_DE[cle]] > 0);
-  const totalNonVues = nonVues.epreuves + nonVues.bingos + nonVues.aventures;
+  const pastilleDe = (cle) => (cle === 'combats' ? combatsEnAttente > 0 : cle !== 'aventures' && SORTE_DE[cle] && nonVues[SORTE_DE[cle]] > 0);
+  const totalNonVues = nonVues.epreuves + nonVues.bingos;
   const duMois = (donnees?.defis || []).filter((d) => role === 'tous' || ROLE_DU_GENRE[d.genre] === role);
   const groupe = (donnees?.defis || []).filter((d) => d.genre === 'groupe');
   const enCours = (d) => !d.cloture && !d.programme;

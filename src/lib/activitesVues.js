@@ -24,7 +24,8 @@ export async function activitesNonVues(userId) {
   const vues = new Set((await sql`SELECT cible FROM vues WHERE user_id = ${userId} AND genre = 'activite'`).map((v) => v.cible));
   const r = { epreuves: 0, bingos: 0, aventures: 0 };
   for (const a of enCours) if (!vues.has(a.cle)) r[a.sorte]++;
-  return { ...r, total: r.epreuves + r.bingos + r.aventures };
+  // Les aventures n'allument pas le point d'Activités : elles s'affichent déjà en haut de l'accueil.
+  return { ...r, total: r.epreuves + r.bingos };
 }
 
 export async function marquerActivitesVues(userId, sorte) {

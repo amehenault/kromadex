@@ -19,7 +19,7 @@ const nomRonde = (ronde, taille) => {
 };
 const INFO = `La période d’inscription est de ${TOURNOIS.joursInscription} jours. Pour chaque ronde, les participantes ont ${TOURNOIS.joursSoumission} jours pour soumettre leur coloriage, puis l’Assemblée a ${TOURNOIS.joursVerdict} jours pour rendre son verdict. Un tournoi dure en moyenne entre 31 et 39 jours et demande un nouveau coloriage à chaque ronde.`;
 
-export default function Tournois() {
+export default function Tournois({ onChange }) {
   const acc = useAccord();
   const [donnees, setDonnees] = useState(null);
   const [form, setForm] = useState(null);
@@ -39,7 +39,7 @@ export default function Tournois() {
     setErreur('');
     const r = await fetch('/api/tournois', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) });
     if (!r.ok) { setErreur((await r.json().catch(() => ({}))).error || 'Erreur'); return; }
-    setForm(null); setChoix(null); charger();
+    setForm(null); setChoix(null); charger(); onChange?.();
   }
 
   if (!donnees) return <p>Chargement…</p>;

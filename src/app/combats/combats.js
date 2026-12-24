@@ -29,10 +29,14 @@ export default function Combats({ inviter, integre }) {
   const [choix, setChoix] = useState(null);
   const [verdict, setVerdict] = useState(null);
   const [erreur, setErreur] = useState('');
+  const [enAttente, setEnAttente] = useState({ duels: 0, tournois: 0 });
 
   async function charger() {
     const r = await fetch('/api/combats');
     if (r.ok) setCombats((await r.json()).combats || []);
+    const n = await fetch('/api/notifications').then((x) => (x.ok ? x.json() : null)).catch(() => null);
+    if (n?.combats) setEnAttente(n.combats);
+    window.dispatchEvent(new Event('kromadex-lu'));
   }
   useEffect(() => {
     charger();
@@ -136,13 +140,14 @@ export default function Combats({ inviter, integre }) {
       <div role="tablist" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', marginBottom: 'var(--espace-3)' }}>
         {[['combats', 'Duels et joutes', Swords], ['tournois', 'Tournois', Crown]].map(([cle, label, Icone]) => (
           <button key={cle} type="button" role="tab" aria-selected={onglet === cle} className={`btn alt teinte-activites${onglet === cle ? ' contour-actif' : ''}`} onClick={() => setOnglet(cle)}
-            style={{ minHeight: '48px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontWeight: 700, minWidth: 0 }}>
+            style={{ position: 'relative', minHeight: '48px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontWeight: 700, minWidth: 0 }}>
             <Icone size={18} aria-hidden="true" /> {label}
+            {(cle === 'tournois' ? enAttente.tournois : enAttente.duels) > 0 && <span className="pastille" aria-label="En attente" style={{ position: 'absolute', top: 6, right: 6 }} />}
           </button>
         ))}
       </div>
 
-      {onglet === 'tournois' ? <Tournois /> : (
+      {onglet === 'tournois' ? <Tournois onChange={charger} /> : (
         <>
           <small style={{ display: 'flex', gap: '6px', alignItems: 'flex-start', color: 'var(--texte-secondaire)' }}>
             <Gift size={16} aria-hidden="true" style={{ flex: '0 0 auto', color: 'var(--btn)', marginTop: '1px' }} />

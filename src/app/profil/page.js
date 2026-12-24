@@ -36,6 +36,7 @@ import {
   Compass,
   CalendarClock,
   AlertTriangle,
+  MessageCircle,
 } from 'lucide-react';
 import { ChessQueen as IconePersonnage } from 'lucide-react';
 import { recompensesDe } from '@/lib/recompensesServeur';
@@ -552,7 +553,14 @@ export default async function ProfilPage() {
         <Link href="/combats" className="btn profil-acces-lien teinte-communaute tuile-mauve">
           <Swords size={22} aria-hidden="true" />
           <span>Combats</span>
-          {nonLus.invitations > 0 && <span className="pastille" aria-hidden="true" />}
+          {nonLus.combats.total > 0 && <span className="pastille" aria-hidden="true" />}
+        </Link>
+
+        <Link href="/commentaires" className="btn profil-acces-lien teinte-communaute tuile-lime"
+          aria-label={nonLus.commentaires ? `Commentaires reçus, ${nonLus.commentaires} nouveau${nonLus.commentaires > 1 ? 'x' : ''}` : undefined}>
+          <MessageCircle size={22} aria-hidden="true" />
+          <span>Commentaires reçus</span>
+          {nonLus.commentaires > 0 && <span className="pastille" aria-hidden="true" />}
         </Link>
 
         {role !== 'admin' && (

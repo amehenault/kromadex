@@ -1,12 +1,11 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Avatar, BoutonJaime, imagePage, poster } from './outils';
+import { Avatar, BoutonJaime, BoutonCommentaires, imagePage, poster } from './outils';
 import FicheDetail from './ficheDetail';
 import { CartePublication, PublicationDetail, aimerPublication } from './publications';
 import Pseudo from '@/components/Pseudo';
 import { mentionActivite } from '@/lib/activitesNoms';
-import { MessageCircle } from 'lucide-react';
 import FichePersonnage, { PhotoPersonnage, BandeCouleurs, nbCouleurs } from '@/components/Personnage';
 
 const quand = (d) => new Date(d).toLocaleDateString('fr-CA', { day: 'numeric', month: 'long' });
@@ -96,10 +95,7 @@ export default function FilActualites({ vue = 'fil' }) {
               {(x.title || x.tome) && <small style={{ overflowWrap: 'anywhere' }}><b>{x.title}</b>{x.tome ? `${x.title ? ', ' : ''}${x.tome}` : ''}{x.page_no ? `, p. ${x.page_no}` : ''}</small>}
               <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                 <BoutonJaime aime={x.aime} likes={x.likes} onClick={() => aimerColoriage(x)} petit />
-                <button type="button" onClick={(e) => { e.stopPropagation(); setFiche(x.id); }} aria-label="Voir et écrire des commentaires"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', border: 'none', background: 'transparent', cursor: 'pointer', color: 'var(--texte-secondaire)', fontWeight: 700, minHeight: '44px', fontSize: '0.8rem', padding: '4px' }}>
-                  <MessageCircle size={16} aria-hidden="true" /> {x.nb_commentaires || 0}
-                </button>
+                <BoutonCommentaires n={x.nb_commentaires} onClick={() => setFiche(x.id)} />
               </div>
             </div>
           ) : (
@@ -118,7 +114,10 @@ export default function FilActualites({ vue = 'fil' }) {
                 </div>
               ) : null}
               <small style={{ overflowWrap: 'anywhere' }}><b>{x.title}</b>{x.tome ? `, ${x.tome}` : ''}{x.page_no ? `, p. ${x.page_no}` : ''}</small>
-              <div><BoutonJaime aime={x.aime} likes={x.likes} onClick={() => aimerColoriage(x)} petit /></div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <BoutonJaime aime={x.aime} likes={x.likes} onClick={() => aimerColoriage(x)} petit />
+                <BoutonCommentaires n={x.nb_commentaires} onClick={() => setFiche(x.id)} />
+              </div>
             </div>
           )))}
       </div>

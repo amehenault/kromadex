@@ -1,6 +1,8 @@
 import { sql } from '@/lib/db';
 import { rappelsDuJour } from '@/lib/planification';
 import { nbDouteusesColoriees } from '@/lib/douteusesColoriees';
+import { nbCommentairesNonVus } from '@/lib/commentairesRecus';
+import { combatsEnAttente } from '@/lib/combatsEnAttente';
 
 export async function aLire(userId) {
   const [r] = await sql`
@@ -29,11 +31,13 @@ export async function aLire(userId) {
         (SELECT count(*)::int FROM users n WHERE n.role <> 'admin' AND n.created_at > COALESCE(u.lancement_vu, now())) ELSE 0 END AS inscriptions,
       (SELECT count(*)::int FROM combats c WHERE c.invite = u.id AND c.statut = 'invitation') AS invitations
     FROM users u WHERE u.id = ${userId}`;
-  if (!r) return { missives: 0, sondages: 0, reponses: 0, demandes: 0, signales: 0, mots_cles_signales: 0, personnages_signales: 0, validation: 0, missives_attente: 0, inscriptions: 0, invitations: 0, rappels: 0, douteuses: 0, espace: 0, total: 0 };
+  if (!r) return { missives: 0, sondages: 0, reponses: 0, demandes: 0, signales: 0, mots_cles_signales: 0, personnages_signales: 0, validation: 0, missives_attente: 0, inscriptions: 0, invitations: 0, rappels: 0, douteuses: 0, espace: 0, commentaires: 0, combats: { duels: 0, tournois: 0, total: 0 }, total: 0 };
   const { role, ...d } = r;
   d.rappels = role === 'admin' ? (await rappelsDuJour()).length : 0;
   d.douteuses = role === 'admin' ? await nbDouteusesColoriees().catch(() => 0) : 0;
+  d.commentaires = await nbCommentairesNonVus(userId).catch(() => 0);
+  d.combats = await combatsEnAttente(userId).catch(() => ({ duels: 0, tournois: 0, total: 0 }));
   d.espace = d.demandes + d.signales + d.mots_cles_signales + d.personnages_signales + d.validation + d.missives_attente + d.inscriptions + d.douteuses;
-  d.total = d.missives + d.sondages + d.reponses + d.espace + d.invitations + d.rappels;
+  d.total = d.missives + d.sondages + d.reponses + d.espace + d.invitations + d.rappels + d.commentaires;
   return d;
 }

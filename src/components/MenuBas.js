@@ -9,10 +9,11 @@ export default function MenuBas({ avatar }) {
   const surDefis = chemin === '/' || chemin.startsWith('/defis') || chemin.startsWith('/communaute');
   const surProfil = chemin.startsWith('/profil');
   const [aLire, setALire] = useState(false);
+  const [combats, setCombats] = useState(false);
 
   useEffect(() => {
     const verifier = () => fetch('/api/notifications').then((r) => (r.ok ? r.json() : null))
-      .then((d) => d && setALire(d.total > 0)).catch(() => {});
+      .then((d) => { if (d) { setALire(d.total > 0); setCombats(d.combats?.total > 0); } }).catch(() => {});
     verifier();
     window.addEventListener('kromadex-lu', verifier);
     return () => window.removeEventListener('kromadex-lu', verifier);
@@ -20,9 +21,10 @@ export default function MenuBas({ avatar }) {
 
   return (
     <nav className="menu-bas garde-contour" aria-label="Navigation principale">
-      <Link href="/" aria-label="Épreuves" aria-current={surDefis ? 'page' : undefined}
-        className={`menu-bas-lien${surDefis ? ' actif' : ''}`}>
+      <Link href="/" aria-label={combats ? 'Épreuves, combat en attente' : 'Épreuves'} aria-current={surDefis ? 'page' : undefined}
+        className={`menu-bas-lien${surDefis ? ' actif' : ''}`} style={{ position: 'relative' }}>
         <Trophy size={28} aria-hidden="true" />
+        {combats && <span className="pastille pastille-coin" aria-hidden="true" />}
       </Link>
       <Link href="/pages/new" className="menu-bas-plus garde-contour" aria-label="Ajouter un coloriage">
         <Plus size={32} aria-hidden="true" />

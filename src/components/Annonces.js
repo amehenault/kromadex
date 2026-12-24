@@ -19,11 +19,13 @@ export default function Annonces() {
   const [avertissements, setAvertissements] = useState([]);
   const [reponses, setReponses] = useState(0);
   const [invitations, setInvitations] = useState(0);
+  const [commentaires, setCommentaires] = useState(0);
 
   useEffect(() => {
     json('/api/missives').then((d) => d && setMissives((d.missives || []).filter((m) => !m.lue && !m.epinglee)));
     json('/api/aventures').then((d) => d && setAventures((d.aventures || []).filter((a) => !a.terminee)));
     json('/api/moderation?miens=1').then((d) => d && setAvertissements(d.avertissements || []));
+    json('/api/notifications').then((d) => d && setCommentaires(d.commentaires || 0));
     json('/api/demandes').then((d) => d && setReponses((d.demandes || []).filter((x) => !x.reponse_vue).length));
     json('/api/combats').then((d) => d && setInvitations((d.combats || []).filter((c) => c.statut === 'ouvert' && String(c.invite) === d.moi).length));
   }, []);
@@ -33,7 +35,7 @@ export default function Annonces() {
     await poster('/api/moderation', { lus: true });
   }
 
-  if (!aventures.length && !missives.length && !avertissements.length && !reponses && !invitations) return null;
+  if (!aventures.length && !missives.length && !avertissements.length && !reponses && !invitations && !commentaires) return null;
 
   const carte = {
     background: 'var(--teinte-pale, var(--fond-carte))', border: 'none', borderRadius: 'var(--rayon-m)',
@@ -63,6 +65,12 @@ export default function Annonces() {
         <Link href="/combats" className="teinte-combats" style={{ ...carte, textDecoration: 'none', color: 'inherit' }}>
           <Swords size={20} aria-hidden="true" style={{ flex: '0 0 auto', marginTop: '2px' }} />
           <b>{invitations > 1 ? `${invitations} invitations` : 'Une invitation'} à un combat</b>
+        </Link>
+      )}
+      {commentaires > 0 && (
+        <Link href="/commentaires" className="teinte-communaute" style={{ ...carte, textDecoration: 'none', color: 'inherit' }}>
+          <MessageCircle size={20} aria-hidden="true" style={{ flex: '0 0 auto', marginTop: '2px' }} />
+          <b>{commentaires > 1 ? `${commentaires} nouveaux commentaires` : 'Un nouveau commentaire'} pour toi</b>
         </Link>
       )}
       {reponses > 0 && (

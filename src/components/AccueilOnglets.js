@@ -19,8 +19,12 @@ export default function AccueilOnglets({ monId }) {
   }
 
   const [nouveautes, setNouveautes] = useState(0);
+  const [combats, setCombats] = useState(0);
   useEffect(() => {
-    const verifier = () => fetch('/api/activites-vues').then((r) => (r.ok ? r.json() : null)).then((d) => d && setNouveautes(d.total)).catch(() => {});
+    const verifier = () => {
+      fetch('/api/activites-vues').then((r) => (r.ok ? r.json() : null)).then((d) => d && setNouveautes(d.total)).catch(() => {});
+      fetch('/api/notifications').then((r) => (r.ok ? r.json() : null)).then((d) => d && setCombats(d.combats?.total || 0)).catch(() => {});
+    };
     verifier();
     window.addEventListener('kromadex-lu', verifier);
     return () => window.removeEventListener('kromadex-lu', verifier);
@@ -39,7 +43,7 @@ export default function AccueilOnglets({ monId }) {
             className={`btn metal ${cle === 'defis' ? 'teinte-activites' : 'teinte-communaute'}${onglet === cle ? ' contour-actif' : ''}`}
             style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', minHeight: '48px', fontWeight: 700, minWidth: 0, padding: '8px 6px', whiteSpace: 'nowrap', overflowWrap: 'normal' }}>
             <Icone size={18} aria-hidden="true" /> {label}
-            {cle === 'defis' && nouveautes > 0 && <span className="pastille" aria-label="Nouveautés à voir" style={{ position: 'absolute', top: 6, right: 8 }} />}
+            {cle === 'defis' && nouveautes + combats > 0 && <span className="pastille" aria-label="Nouveautés à voir" style={{ position: 'absolute', top: 6, right: 8 }} />}
           </button>
         ))}
       </div>

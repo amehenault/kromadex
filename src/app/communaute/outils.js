@@ -1,5 +1,5 @@
 'use client';
-import { Heart, User } from 'lucide-react';
+import { Heart, User, MessageCircle } from 'lucide-react';
 import { TYPES_COLORIAGE } from '@/lib/typesColoriage';
 
 export const nomType = (v) => TYPES_COLORIAGE.find((t) => t.valeur === v)?.label || '';
@@ -34,6 +34,15 @@ export function BoutonJaime({ aime, likes, onClick, petit }) {
         minHeight: '44px', fontSize: petit ? '0.8rem' : '0.9rem',
       }}>
       <Heart size={petit ? 16 : 20} fill={aime ? 'var(--framboise)' : 'none'} /> {likes || 0}
+    </button>
+  );
+}
+
+export function BoutonCommentaires({ n, onClick }) {
+  return (
+    <button type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); onClick(); }} aria-label={`${n || 0} commentaire${n > 1 ? 's' : ''}, voir et écrire`}
+      style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', border: 'none', background: 'transparent', cursor: 'pointer', color: 'var(--texte-secondaire)', fontWeight: 700, minHeight: '44px', fontSize: '0.8rem', padding: '4px' }}>
+      <MessageCircle size={16} aria-hidden="true" /> {n || 0}
     </button>
   );
 }

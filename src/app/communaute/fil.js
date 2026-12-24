@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { TYPES_COLORIAGE } from '@/lib/typesColoriage';
-import { Avatar, BoutonJaime, imagePage, poster } from './outils';
+import { Avatar, BoutonJaime, BoutonCommentaires, imagePage, poster } from './outils';
 import FicheDetail from './ficheDetail';
 import useTypesVisibles from '@/components/useTypesVisibles';
 import Pseudo from '@/components/Pseudo';
@@ -66,7 +66,10 @@ export default function Fil() {
                   <Avatar x={f} taille={20} />
                   <small style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}><Pseudo x={f} /></small>
                 </Link>
-                <BoutonJaime aime={f.aime} likes={f.likes} onClick={() => aimer(f)} petit />
+                <span style={{ display: 'inline-flex', alignItems: 'center', flex: '0 0 auto' }}>
+                  <BoutonJaime aime={f.aime} likes={f.likes} onClick={() => aimer(f)} petit />
+                  <BoutonCommentaires n={f.nb_commentaires} onClick={() => setOuverte(f.id)} />
+                </span>
               </div>
             </div>
           </div>

@@ -51,9 +51,10 @@ export async function GET(req) {
     SELECT 'coloriage' AS sorte, p.id, p.title, p.tome, p.page_no, p.type_coloriage, p.publiee_le AS date, OCTET_LENGTH(p.image_b64) AS img_size,
            u.id AS auteur_id, u.pseudo, u.name, u.role, (u.avatar_b64 IS NOT NULL) AS a_avatar, u.avatar_maj,
            (SELECT count(*)::int FROM page_likes l WHERE l.page_id = p.id) AS likes,
-           EXISTS (SELECT 1 FROM page_likes l WHERE l.page_id = p.id AND l.user_id = ${moi}) AS aime
+           EXISTS (SELECT 1 FROM page_likes l WHERE l.page_id = p.id AND l.user_id = ${moi}) AS aime,
+           (SELECT count(*)::int FROM page_commentaires c WHERE c.page_id = p.id) AS nb_commentaires
     FROM pages p JOIN users u ON u.id = p.user_id
-    WHERE p.publiee AND p.type_coloriage = ANY(${visibles})
+    WHERE p.publiee AND p.image_b64 IS NOT NULL AND p.type_coloriage = ANY(${visibles})
       AND (${avant}::timestamptz IS NULL OR p.publiee_le < ${avant}::timestamptz)
       AND (${suivis}::boolean IS NOT TRUE OR p.user_id IN (SELECT suivi FROM abonnements WHERE suiveur = ${moi}))
     ORDER BY p.publiee_le DESC LIMIT 20`;

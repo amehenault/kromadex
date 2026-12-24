@@ -275,6 +275,7 @@ export default async function ProfilPage() {
               fontWeight: 600,
               fontSize: '0.85rem',
               color: 'inherit',
+              textDecoration: 'none',
             }}
           >
             <span className="ruban-titre">

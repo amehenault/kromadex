@@ -1,0 +1,72 @@
+/* =========================================================
+   LOOK « PRO » (essai sur la branche look-pro)
+   Ajouté par-dessus les autres styles : retirer l'import dans layout.js suffit pour revenir en arrière.
+   Principes : fond crème, cartes blanches avec un trait fin, une seule police moderne,
+   la couleur réservée aux boutons importants, aux icônes et aux images. Aucune texture, aucune ombre.
+   ========================================================= */
+:root {
+  --surface: #FFFFFF;                    /* seule couleur ajoutée : le blanc des cartes */
+  --ligne: rgb(11 31 42 / 0.10);         /* trait fin des cartes et des champs */
+  --ligne-forte: rgb(11 31 42 / 0.18);
+  --typo-corps: var(--police-pro), system-ui, sans-serif;
+  --typo-code: var(--police-pro), system-ui, sans-serif;
+  --fond-page: var(--blanc);
+  --fond-bloc: var(--surface);
+  --fond-carte: var(--surface);
+  --carte: var(--blanc);
+  --bordure-carte: var(--ligne);
+  --rayon-m: 14px;
+  --rayon-l: 18px;
+}
+/* Les sections gardent leur couleur pour les boutons, mais leurs cartes sont blanches. */
+html .zone-activites, html .zone-communaute, html [class*="zone-c-"] {
+  --fond-bloc: var(--surface); --fond-carte: var(--surface);
+}
+
+body { font-variant-numeric: tabular-nums; letter-spacing: 0.005em; }
+h2 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.01em; }
+h3 { font-weight: 800; }
+.btn { font-weight: 700; }
+
+/* --- Bandeau du haut : crème, logo seul, trait fin --- */
+.entete { background: var(--blanc); border-bottom: 1px solid var(--ligne) !important; }
+.entete:not(#_) { border-bottom-color: var(--ligne) !important; }
+.entete-logo { background: transparent; }
+
+/* --- Plus de textures, de reflets ni de scintillement --- */
+html body .btn, html body .btn.btn, html body .profil-acces > .btn { background-image: none !important; }
+.btn.btn-corail::after, .btn.btn-encours::after, .profil-acces > .profil-acces-long::after { content: none !important; }
+.contour-actif::before { content: none !important; }
+.boussole, svg.lucide-compass { animation: none; }
+
+/* --- Cartes blanches avec un trait fin --- */
+.carte:not(#_) { background: var(--surface); outline: 1px solid var(--ligne); outline-offset: -1px; }
+[style*="bordure-carte"]:not(#_) { border-color: var(--ligne) !important; }
+
+/* --- Champs : blancs avec un trait fin --- */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not(#_),
+select:not(#_), textarea:not(#_), .deroulant:not(#_) {
+  background-color: var(--surface) !important; border: 1px solid var(--ligne-forte) !important;
+}
+
+/* --- Grands boutons de navigation (onglets de l'accueil, grilles, tuiles du profil) :
+   blancs avec un trait fin, l'icône prend la couleur de la section. L'onglet ouvert garde le contour foncé. --- */
+html body .btn.metal:not(.alt), html body .grille-degrade > .btn[class*="teinte-"], html body .profil-acces > .profil-acces-lien[class] {
+  background-color: var(--surface) !important; color: var(--texte-principal) !important;
+  outline: 1px solid var(--ligne); outline-offset: -1px;
+}
+html body .btn.metal:not(.alt) svg, html body .grille-degrade > .btn[class*="teinte-"] svg { color: var(--teinte, var(--turquoise)); }
+html body .profil-acces > .profil-acces-lien svg { color: var(--turquoise); }
+html body .profil-acces > .tuile-framboise svg { color: var(--framboise); }
+html body .profil-acces > .tuile-mauve svg { color: var(--mauve); }
+html body .profil-acces > .tuile-violet svg { color: var(--violet-clair); }
+html body .profil-acces > .tuile-lime svg { color: var(--turquoise); }
+html body .contour-actif { outline: 2px solid var(--gris) !important; outline-offset: -2px !important; }
+
+/* --- Menu du bas : clair, icônes grises, la page ouverte en turquoise --- */
+.menu-bas:not(#_) { background: var(--surface); color: var(--texte-secondaire); border-top: 1px solid var(--ligne) !important; }
+.menu-bas-lien { color: var(--texte-secondaire); font-weight: 700; font-size: 0.72rem; }
+.menu-bas-lien.actif, .menu-bas-lien.actif:hover { background: transparent; color: var(--turquoise); }
+.menu-bas-lien:hover { background: transparent; color: var(--texte-principal); }
+.menu-bas-plus:not(#_) { border-color: var(--surface) !important; border-width: 4px; }
+.pastille-coin { border-color: var(--surface); }

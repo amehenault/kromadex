@@ -23,7 +23,8 @@ export default function MenuBas({ avatar }) {
     <nav className="menu-bas garde-contour" aria-label="Navigation principale">
       <Link href="/" aria-label={combats ? 'Épreuves, combat en attente' : 'Épreuves'} aria-current={surDefis ? 'page' : undefined}
         className={`menu-bas-lien${surDefis ? ' actif' : ''}`} style={{ position: 'relative' }}>
-        <Trophy size={28} aria-hidden="true" />
+        <Trophy size={24} aria-hidden="true" />
+        <span aria-hidden="true">Accueil</span>
         {combats && <span className="pastille pastille-coin" aria-hidden="true" />}
       </Link>
       <Link href="/pages/new" className="menu-bas-plus garde-contour" aria-label="Ajouter un coloriage">
@@ -32,8 +33,9 @@ export default function MenuBas({ avatar }) {
       <Link href="/profil" aria-label={aLire ? 'Profil, contenu à lire' : 'Profil'} aria-current={surProfil ? 'page' : undefined}
         className={`menu-bas-lien${surProfil ? ' actif' : ''}`} style={{ position: 'relative' }}>
         {avatar
-          ? <img src={avatar} alt="" width={32} height={32} style={{ borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--blanc)' }} />
-          : <User size={28} aria-hidden="true" />}
+          ? <img src={avatar} alt="" width={26} height={26} style={{ borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--blanc)' }} />
+          : <User size={24} aria-hidden="true" />}
+        <span aria-hidden="true">Profil</span>
         {aLire && <span className="pastille pastille-coin" aria-hidden="true" />}
       </Link>
     </nav>

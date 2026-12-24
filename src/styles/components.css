@@ -989,28 +989,43 @@ input[type="checkbox"], input[type="radio"], input[type="range"], input[type="co
 .bouton-teinte { display: inline-flex; align-items: center; min-height: 36px; margin-top: 6px; padding: 4px 14px; border-radius: 999px; background: var(--teinte); color: var(--teinte-texte, var(--noir)); font-weight: 700; font-size: 0.85rem; }
 
 /* --- MISSIVES : parchemin qui se déroule ---
-   Papier crème au centre, bords brûlés, côtés ondulés et rouleaux arrondis en haut et en bas.
-   Le masque a trois couches : rouleau du haut, rouleau du bas (arrondis), corps ondulé entre les deux. */
-@keyframes derouler { from { clip-path: inset(0 0 calc(100% - 22px) 0); } to { clip-path: inset(0 0 0 0); } }
+   Rendu réaliste : grain et fibres du papier, taches d'humidité, bords brûlés et irréguliers,
+   papier qui s'assombrit là où il s'enroule, rouleaux en relief (cylindres avec reflet et bouts plus foncés).
+   Le masque a trois couches : rouleau du haut, rouleau du bas (arrondis), corps aux bords irréguliers entre les deux. */
+@keyframes derouler { from { clip-path: inset(0 0 calc(100% - 26px) 0); } to { clip-path: inset(0 0 0 0); } }
 .parchemin {
-  position: relative; margin: 10px 0; padding: 30px 26px 30px; border-radius: 0; color: var(--noir);
-  /* Texture de vieux papier, pâlie par les couleurs actuelles du parchemin posées par-dessus en transparence. */
-  background: radial-gradient(ellipse 75% 70% at 50% 50%, color-mix(in srgb, var(--parchemin-centre) 78%, transparent) 0%, color-mix(in srgb, var(--parchemin-papier) 72%, transparent) 45%, color-mix(in srgb, var(--parchemin-ombre) 62%, transparent) 75%, color-mix(in srgb, var(--parchemin-bord) 55%, transparent) 92%, color-mix(in srgb, var(--parchemin-brule) 60%, transparent) 100%),
+  --haut-rouleau: 24px;
+  position: relative; margin: 10px 0; padding: 36px 28px 36px; border-radius: 0; color: color-mix(in srgb, var(--noir) 82%, var(--parchemin-brule));
+  background:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27220%27%20height%3D%27220%27%3E%3Cfilter%20id%3D%27f%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.85%27%20numOctaves%3D%273%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200.36%200%200%200%200%200.22%200%200%200%200%200.09%200%200%200%200.5%20-0.08%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url(%23f)%27%2F%3E%3C%2Fsvg%3E") 0 0 / 220px 220px,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Cfilter%20id%3D%27t%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.012%27%20numOctaves%3D%273%27%20seed%3D%277%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200.45%200%200%200%200%200.28%200%200%200%200%200.1%200%200%200%201.4%20-0.62%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url(%23t)%27%2F%3E%3C%2Fsvg%3E") center / cover,
+    /* Bords brûlés : foncés et irréguliers sur les côtés */
+    radial-gradient(ellipse 58% 120% at 50% 50%, transparent 72%, color-mix(in srgb, var(--parchemin-bord) 45%, transparent) 88%, color-mix(in srgb, var(--parchemin-brule) 75%, transparent) 100%),
+    radial-gradient(circle at 4% 30%, color-mix(in srgb, var(--parchemin-brule) 35%, transparent) 0, transparent 9%),
+    radial-gradient(circle at 97% 68%, color-mix(in srgb, var(--parchemin-brule) 30%, transparent) 0, transparent 8%),
+    radial-gradient(circle at 88% 14%, color-mix(in srgb, var(--parchemin-ombre) 40%, transparent) 0, transparent 12%),
+    /* Le papier s'assombrit là où il entre dans les rouleaux */
+    linear-gradient(180deg, color-mix(in srgb, var(--parchemin-brule) 55%, transparent) 0, color-mix(in srgb, var(--parchemin-ombre) 30%, transparent) 22px, transparent 46px, transparent calc(100% - 46px), color-mix(in srgb, var(--parchemin-ombre) 30%, transparent) calc(100% - 22px), color-mix(in srgb, var(--parchemin-brule) 55%, transparent) 100%),
+    /* Centre plus clair pour la lecture */
+    radial-gradient(ellipse 70% 62% at 50% 48%, color-mix(in srgb, var(--parchemin-centre) 85%, transparent) 0%, color-mix(in srgb, var(--parchemin-papier) 70%, transparent) 55%, color-mix(in srgb, var(--parchemin-ombre) 55%, transparent) 85%, color-mix(in srgb, var(--parchemin-bord) 60%, transparent) 100%),
     url("/fonds/parchemin.jpg") center / cover, var(--parchemin-papier);
-  --masque-rouleau: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20rx%3D'10'%20ry%3D'10'%2F%3E%3C%2Fsvg%3E");
-  --masque-corps: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M0%2C0%20H100%20C97%2C8%2099%2C16%2097%2C24%20C95%2C32%2099%2C40%2097.5%2C48%20C96%2C56%2099%2C64%2097%2C72%20C95%2C80%2099%2C90%20100%2C100%20H0%20C1%2C92%203%2C86%202%2C78%20C0.5%2C70%203.5%2C62%202%2C54%20C0.5%2C46%203.5%2C38%202%2C30%20C0.5%2C22%203%2C10%200%2C0%20Z'%2F%3E%3C%2Fsvg%3E");
-  -webkit-mask: var(--masque-rouleau) top / 100% 20px no-repeat, var(--masque-rouleau) bottom / 100% 20px no-repeat, var(--masque-corps) center / 100% calc(100% - 20px) no-repeat;
-  mask: var(--masque-rouleau) top / 100% 20px no-repeat, var(--masque-rouleau) bottom / 100% 20px no-repeat, var(--masque-corps) center / 100% calc(100% - 20px) no-repeat;
+  --masque-rouleau: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20rx%3D%2712%27%20ry%3D%2712%27%2F%3E%3C%2Fsvg%3E");
+  --masque-corps: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2C0%20H100%20C98%2C5%2099.5%2C9%2097.5%2C13%20C96%2C17%2099%2C21%2098.2%2C26%20C97.5%2C31%2096.3%2C34%2097.8%2C39%20C99.2%2C44%2097%2C48%2096.6%2C53%20C96.2%2C58%2099.4%2C61%2098.4%2C66%20C97.4%2C71%2096%2C75%2097.6%2C80%20C99%2C85%2097.2%2C90%2098.4%2C94%20C99%2C97%20100%2C99%20100%2C100%20H0%20C0.5%2C97%202.6%2C94%201.6%2C90%20C0.6%2C86%203.4%2C82%202.4%2C77%20C1.4%2C72%200.4%2C69%201.8%2C64%20C3.2%2C59%203.6%2C55%202.2%2C50%20C0.8%2C45%200.6%2C41%202%2C36%20C3.4%2C31%202.8%2C27%201.4%2C22%20C0.4%2C18%202.2%2C13%201.2%2C8%20C0.6%2C5%200.2%2C2%200%2C0%20Z%27%2F%3E%3C%2Fsvg%3E");
+  -webkit-mask: var(--masque-rouleau) top / 100% var(--haut-rouleau) no-repeat, var(--masque-rouleau) bottom / 100% var(--haut-rouleau) no-repeat, var(--masque-corps) center / 100% calc(100% - var(--haut-rouleau)) no-repeat;
+  mask: var(--masque-rouleau) top / 100% var(--haut-rouleau) no-repeat, var(--masque-rouleau) bottom / 100% var(--haut-rouleau) no-repeat, var(--masque-corps) center / 100% calc(100% - var(--haut-rouleau)) no-repeat;
   animation: derouler 700ms ease-out backwards;
 }
 .parchemin::before, .parchemin::after {
-  content: ''; position: absolute; left: 0; right: 0; height: 20px; border-radius: 10px;
-  /* Texture du papier sous un dégradé d'opacité : pâle en haut, plus foncé en bas (le rouleau du bas est retourné). */
-  background: linear-gradient(180deg, color-mix(in srgb, var(--parchemin-rouleau-clair) 55%, transparent) 0%, color-mix(in srgb, var(--parchemin-rouleau) 65%, transparent) 45%, color-mix(in srgb, var(--parchemin-rouleau-fonce) 75%, transparent) 80%, color-mix(in srgb, var(--parchemin-brule) 85%, transparent) 100%),
+  content: ''; position: absolute; left: 0; right: 0; height: var(--haut-rouleau); border-radius: 12px;
+  /* Cylindre : bouts plus foncés à gauche et à droite, reflet clair au tiers du haut, dessous foncé ; fibres du papier par-dessus. */
+  background:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27220%27%20height%3D%27220%27%3E%3Cfilter%20id%3D%27f%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.85%27%20numOctaves%3D%273%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200.36%200%200%200%200%200.22%200%200%200%200%200.09%200%200%200%200.5%20-0.08%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url(%23f)%27%2F%3E%3C%2Fsvg%3E") 0 0 / 220px 220px,
+    linear-gradient(90deg, color-mix(in srgb, var(--parchemin-brule) 85%, transparent) 0, color-mix(in srgb, var(--parchemin-rouleau-fonce) 40%, transparent) 2.5%, transparent 6%, transparent 94%, color-mix(in srgb, var(--parchemin-rouleau-fonce) 40%, transparent) 97.5%, color-mix(in srgb, var(--parchemin-brule) 85%, transparent) 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--parchemin-rouleau-fonce) 80%, transparent) 0%, color-mix(in srgb, var(--parchemin-rouleau) 55%, transparent) 16%, color-mix(in srgb, var(--parchemin-rouleau-clair) 85%, transparent) 34%, color-mix(in srgb, var(--parchemin-rouleau) 50%, transparent) 55%, color-mix(in srgb, var(--parchemin-rouleau-fonce) 75%, transparent) 82%, color-mix(in srgb, var(--parchemin-brule) 92%, transparent) 100%),
     url("/fonds/parchemin.jpg") center / cover, var(--parchemin-rouleau);
 }
 .parchemin::before { top: 0; }
-.parchemin::after { bottom: 0; transform: scaleY(-1); }
+.parchemin::after { bottom: 0; }
 
 /* --- EFFET MÉTAL ---
    Les boutons pleins sont en couleur unie avec une texture de métal en transparence

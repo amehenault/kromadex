@@ -92,16 +92,17 @@ export default function QuetesDuDestin({ quetes: initiales, titre = 'Quêtes du 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '10px', borderRadius: 'var(--rayon-m)', background: 'var(--accent-doux)', marginTop: '4px' }}>
                 {peutProlonger(q.prolongations) && (
                   <button type="button" className="btn alt" onClick={async () => { await prolonger(q); setPlanif(null); }}
-                    style={{ minHeight: '44px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontWeight: 700 }}>
-                    <CalendarPlus size={18} aria-hidden="true" /> +{JOURS_PROLONGATION} jours{!xpQueteDestin(q.prolongations) ? '' : xpQueteDestin((q.prolongations || 0) + 1) ? ' (XP divisée par 2)' : ' (plus d’XP)'}
+                    style={{ minHeight: '44px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontWeight: 700, textAlign: 'center', whiteSpace: 'normal' }}>
+                    <CalendarPlus size={18} aria-hidden="true" /> Repousser de {JOURS_PROLONGATION} jours et diviser le nombre d’XP par deux
                   </button>
                 )}
+                {!q.planifiee && <b style={{ fontSize: '0.85rem', marginTop: '4px' }}>Ou repousser à une date ultérieure</b>}
                 {!q.planifiee && (
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px' }}>
                     <input type="date" aria-label="Nouvelle date de début" value={date} {...bornesPlanif()} onChange={(e) => setDate(e.target.value)} style={{ minHeight: '44px', flex: '1 1 140px', minWidth: 0 }} />
                     <button type="button" className="btn" disabled={!date} onClick={() => planifier(q)}
                       style={{ minHeight: '44px', display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 700 }}>
-                      <CalendarDays size={18} aria-hidden="true" /> Planifier (XP gardée)
+                      <CalendarDays size={18} aria-hidden="true" /> Planifier
                     </button>
                   </div>
                 )}

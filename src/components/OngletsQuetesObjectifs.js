@@ -6,10 +6,10 @@ import QuetesDuDestin from './QuetesDuDestin';
 import ObjectifsPerso from './ObjectifsPerso';
 
 // Deux onglets côte à côte : Mes quêtes du Destin et Mes objectifs.
-// Fermés au départ : un onglet ne s'ouvre (contour chromé et étincelles) que quand on le touche ; le retoucher le referme.
+// Ouvert au départ : Mes quêtes du Destin s'il y en a en cours, sinon Mes objectifs s'il y en a ; retoucher un onglet le referme.
 export default function OngletsQuetesObjectifs({ destin, objectifs, bibliotheque }) {
   const enCours = objectifs.filter((o) => !o.termine_le).length;
-  const [onglet, setOnglet] = useState(null);
+  const [onglet, setOnglet] = useState(destin.length ? 'destin' : enCours ? 'objectifs' : null);
   const ONGLETS = [['destin', 'Mes quêtes du Destin', Dices, destin.length], ['objectifs', 'Mes objectifs', Target, enCours]];
   return (
     // Quêtes du Destin et objectifs font partie des activités : tout est dans les tons d'Activités (violet).

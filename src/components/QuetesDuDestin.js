@@ -19,7 +19,10 @@ export default function QuetesDuDestin({ quetes: initiales, titre = 'Quêtes du 
 
   async function prolonger(q) {
     const n = q.prolongations || 0;
-    if (!confirm(`Rajouter ${JOURS_PROLONGATION} jours à la quête ${q.tome}, page ${q.page_no} ? Elle rapportera ${xpQueteDestin(n + 1)} XP au lieu de ${xpQueteDestin(n)}.`)) return;
+    const apres = xpQueteDestin(n + 1), avant = xpQueteDestin(n);
+    const xp = !avant ? 'Elle ne rapportera pas d’XP.'
+      : apres ? `Elle rapportera ${apres} XP au lieu de ${avant}.` : `Elle ne rapportera plus d’XP (au lieu de ${avant}).`;
+    if (!confirm(`Rajouter ${JOURS_PROLONGATION} jours à la quête ${q.tome}, page ${q.page_no} ? ${xp}`)) return;
     const r = await fetch('/api/roue', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ quete: q.id }) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { alert(d.error || 'Erreur, réessaie.'); return; }
@@ -45,14 +48,14 @@ export default function QuetesDuDestin({ quetes: initiales, titre = 'Quêtes du 
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px' }}>
               <b style={{ fontSize: '0.92rem', overflowWrap: 'anywhere' }}>{q.tome}, page {q.page_no}</b>
-              <small style={{ flex: '0 0 auto', fontWeight: 700, color: 'var(--btn)' }}>+{xpQueteDestin(q.prolongations)} XP</small>
+              <small style={{ flex: '0 0 auto', fontWeight: 700, color: 'var(--btn)' }}>{xpQueteDestin(q.prolongations) ? `+${xpQueteDestin(q.prolongations)} XP` : 'Sans XP'}</small>
             </div>
             <TempsRestant fin={q.fin} />
             {peutProlonger(q.prolongations) && (
               <button type="button" onClick={() => prolonger(q)}
                 style={{ display: 'flex', alignItems: 'center', gap: '4px', minHeight: '44px', fontWeight: 700, fontSize: '0.85rem',
                   color: 'inherit', border: 'none', background: 'transparent', cursor: 'pointer', padding: 0 }}>
-                <CalendarPlus size={14} aria-hidden="true" /> Rajouter {JOURS_PROLONGATION} jours (XP divisée par 2)
+                <CalendarPlus size={14} aria-hidden="true" /> Rajouter {JOURS_PROLONGATION} jours{!xpQueteDestin(q.prolongations) ? '' : xpQueteDestin((q.prolongations || 0) + 1) ? ' (XP divisée par 2)' : ' (plus d’XP)'}
               </button>
             )}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 16px' }}>

@@ -22,7 +22,7 @@ export async function quetesDestin(userId) {
     RETURNING r.id, r.prolongations`;
   for (const f of finies) await accorderXP(userId, `destin:${f.id}`, xpQueteDestin(f.prolongations));
   return sql`
-    SELECT r.id, r.tome, r.page_no, r.prolongations, r.quete_le + make_interval(days => ${JOURS_QUETE_DESTIN} + ${JOURS_PROLONGATION} * r.prolongations) AS fin,
+    SELECT r.id, r.tome, r.page_no, r.prolongations, r.planifiee, r.quete_le AS debut, r.quete_le + make_interval(days => ${JOURS_QUETE_DESTIN} + ${JOURS_PROLONGATION} * r.prolongations) AS fin,
       -- Coloriage déjà commencé (dans sa liste, encore privé ou sans image) : on l'ouvre au lieu d'en créer un autre.
       (SELECT p.id FROM pages p WHERE p.user_id = ${userId} AND lower(trim(p.tome)) = lower(trim(r.tome))
          AND trim(r.page_no) = ANY(string_to_array(trim(p.page_no), '-'))

@@ -856,3 +856,5 @@ create table if not exists crayons_douteux_colories (
   depuis timestamptz not null default now()
 );
 alter table marker_colors add column if not exists pastille_verifiee boolean not null default false;
+
+alter table roue_tirages add column if not exists planifiee boolean not null default false;

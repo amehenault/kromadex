@@ -2,14 +2,35 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Pencil, Trash2, CalendarPlus } from 'lucide-react';
+import { Pencil, Trash2, CalendarPlus, CalendarDays } from 'lucide-react';
 import Dices from '@/components/DesLances';
-import { TempsRestant } from '@/components/Fuseau';
-import { XP_QUETE_DESTIN, JOURS_PROLONGATION, xpQueteDestin, peutProlonger } from '@/lib/destin';
+import { TempsRestant, useFuseau } from '@/components/Fuseau';
+import { jourQuebec } from '@/lib/temps';
+import { XP_QUETE_DESTIN, JOURS_PROLONGATION, JOURS_PLANIF_MAX, xpQueteDestin, peutProlonger } from '@/lib/destin';
+
+// « 5 février », « 1er mars »
+export function jourEtMois(instant, fuseau) {
+  const p = new Intl.DateTimeFormat('fr-CA', { timeZone: fuseau, day: 'numeric', month: 'long' }).formatToParts(new Date(instant));
+  const jour = p.find((x) => x.type === 'day')?.value, mois = p.find((x) => x.type === 'month')?.value;
+  return `${jour === '1' ? '1er' : jour} ${mois}`;
+}
+export const bornesPlanif = () => ({ min: jourQuebec(new Date(Date.now() + 86400000)), max: jourQuebec(new Date(Date.now() + JOURS_PLANIF_MAX * 86400000)) });
 
 export default function QuetesDuDestin({ quetes: initiales, titre = 'Quêtes du Destin', sansTitre = false }) {
   const router = useRouter();
   const [quetes, setQuetes] = useState(initiales);
+  const fuseau = useFuseau();
+  const [planif, setPlanif] = useState(null); // id de la quête dont on choisit la date
+  const [date, setDate] = useState('');
+
+  async function planifier(q) {
+    if (!date) return;
+    const r = await fetch('/api/roue', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ quete: q.id, debut: date }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { alert(d.error || 'Erreur, réessaie.'); return; }
+    setQuetes((l) => l.map((x) => (x.id === q.id ? { ...x, planifiee: true, debut: d.debut, fin: d.fin } : x)));
+    setPlanif(null); setDate('');
+  }
 
   async function abandonner(q) {
     if (!confirm(`Abandonner la quête ${q.tome}, page ${q.page_no} ? Elle disparaîtra sans donner d’XP.`)) return;
@@ -50,7 +71,24 @@ export default function QuetesDuDestin({ quetes: initiales, titre = 'Quêtes du 
               <b style={{ fontSize: '0.92rem', overflowWrap: 'anywhere' }}>{q.tome}, page {q.page_no}</b>
               <small style={{ flex: '0 0 auto', fontWeight: 700, color: 'var(--btn)' }}>{xpQueteDestin(q.prolongations) ? `+${xpQueteDestin(q.prolongations)} XP` : 'Sans XP'}</small>
             </div>
-            <TempsRestant fin={q.fin} />
+            {q.debut && new Date(q.debut) > new Date()
+              ? <small style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 700, color: 'var(--texte-secondaire)' }}>
+                  <CalendarDays size={14} aria-hidden="true" /> Commence le {jourEtMois(q.debut, fuseau)}, fin le {jourEtMois(q.fin, fuseau)}
+                </small>
+              : <TempsRestant fin={q.fin} />}
+            {!q.planifiee && (planif === q.id ? (
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', margin: '6px 0' }}>
+                <input type="date" aria-label="Date de début" value={date} {...bornesPlanif()} onChange={(e) => setDate(e.target.value)} style={{ minHeight: '44px' }} />
+                <button type="button" className="btn" disabled={!date} onClick={() => planifier(q)} style={{ minHeight: '44px' }}>Planifier</button>
+                <button type="button" className="btn alt" onClick={() => { setPlanif(null); setDate(''); }} style={{ minHeight: '44px' }}>Annuler</button>
+              </div>
+            ) : (
+              <button type="button" onClick={() => { setPlanif(q.id); setDate(''); }}
+                style={{ display: 'flex', alignItems: 'center', gap: '4px', minHeight: '44px', fontWeight: 700, fontSize: '0.85rem',
+                  color: 'inherit', border: 'none', background: 'transparent', cursor: 'pointer', padding: 0 }}>
+                <CalendarDays size={14} aria-hidden="true" /> Planifier une date de début (sans perdre d’XP, une fois)
+              </button>
+            ))}
             {peutProlonger(q.prolongations) && (
               <button type="button" onClick={() => prolonger(q)}
                 style={{ display: 'flex', alignItems: 'center', gap: '4px', minHeight: '44px', fontWeight: 700, fontSize: '0.85rem',

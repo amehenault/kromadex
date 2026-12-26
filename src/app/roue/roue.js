@@ -2,7 +2,8 @@
 import CouvertureTome from '@/components/CouvertureTome';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Compass, BookOpen, Pencil, Map, Check, Search, Plus, X } from 'lucide-react';
+import { ArrowLeft, Compass, BookOpen, Pencil, Map, Check, Search, Plus, X, CalendarDays } from 'lucide-react';
+import { jourEtMois, bornesPlanif } from '@/components/QuetesDuDestin';
 import Dices from '@/components/DesLances';
 import AvisPagesCozy from '@/components/AvisPagesCozy';
 import { TYPES_COLORIAGE } from '@/lib/typesColoriage';
@@ -28,6 +29,10 @@ export default function Roue({ tomes }) {
   const [tourne, setTourne] = useState(false);
   const [resultat, setResultat] = useState(null);
   const [message, setMessage] = useState('');
+  // Date de début choisie avant de faire tourner la Roue : la quête commencera ce jour-là.
+  const [debut, setDebut] = useState('');
+  const [choixDate, setChoixDate] = useState(false);
+  const debutTexte = debut ? jourEtMois(`${debut}T12:00:00Z`, 'UTC') : '';
 
   const typesPresents = TYPES_COLORIAGE.filter((t) => tomes.some((x) => (x.type || 'autre') === t.valeur));
   const filtreLibre = typesPresents.length > 1 && typesPresents.some((t) => t.valeur === typeLibre) ? typeLibre : 'tous';
@@ -70,8 +75,9 @@ export default function Roue({ tomes }) {
 
   async function ajouterQuete() {
     if (!tirage) return false;
-    const r = await fetch('/api/roue', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ quete: tirage }) });
+    const r = await fetch('/api/roue', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ quete: tirage, ...(debut ? { debut } : {}) }) });
     if (r.ok) setEnQuete(true);
+    else { const d = await r.json().catch(() => ({})); alert(d.error || 'Erreur, réessaie.'); }
     return r.ok;
   }
   async function commencer() {
@@ -200,10 +206,23 @@ export default function Roue({ tomes }) {
             transform: `rotate(${angle}deg)`, transition: 'transform 2.2s cubic-bezier(0.17, 0.67, 0.21, 1)',
           }} />
         </div>
+        <div style={{ display: 'flex', gap: '8px', alignItems: 'stretch', justifyContent: 'center' }}>
         <button type="button" className="btn" onClick={lancer} disabled={tourne}
           style={{ minHeight: '50px', minWidth: '200px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
           <Dices size={20} aria-hidden="true" /> {tourne ? 'La Roue tourne…' : 'Faire tourner la Roue'}
         </button>
+        <button type="button" className={`btn alt${debut || choixDate ? ' contour-actif' : ''}`} onClick={() => setChoixDate((v) => !v)}
+          aria-label={debut ? `Quête planifiée au ${debutTexte}` : 'Planifier la date de début'} aria-expanded={choixDate}
+          style={{ minHeight: '50px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontWeight: 700 }}>
+          <CalendarDays size={20} aria-hidden="true" />{debut ? ` ${debutTexte}` : ''}
+        </button>
+        </div>
+        {choixDate && (
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '6px', width: '100%' }}>
+            <input type="date" aria-label="Date de début de la quête" value={debut} {...bornesPlanif()} onChange={(e) => setDebut(e.target.value)} style={{ minHeight: '44px' }} />
+            {debut && <button type="button" className="btn alt" onClick={() => setDebut('')} style={{ minHeight: '44px' }}>Retirer la date</button>}
+          </div>
+        )}
       </div>
 
       <p style={{ margin: '0 0 var(--espace-3)', fontSize: '0.88rem', color: 'var(--texte-secondaire)', background: 'var(--accent-doux)', borderRadius: 'var(--rayon-m)', padding: '10px 12px' }}>
@@ -228,11 +247,11 @@ export default function Roue({ tomes }) {
               </button>
               {enQuete ? (
                 <small style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 700, color: 'var(--btn)', minHeight: '44px' }}>
-                  <Check size={16} aria-hidden="true" /> Ajoutée à tes quêtes
+                  <Check size={16} aria-hidden="true" /> {debut ? `Ajoutée à tes quêtes, commence le ${debutTexte}` : 'Ajoutée à tes quêtes'}
                 </small>
               ) : (
                 <button type="button" className="btn alt" onClick={ajouterQuete} disabled={!tirage} style={{ minHeight: '44px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                  <Map size={16} aria-hidden="true" /> Ajouter à mes quêtes
+                  <Map size={16} aria-hidden="true" /> {debut ? `Ajouter à mes quêtes le ${debutTexte}` : 'Ajouter à mes quêtes'}
                 </button>
               )}
             </div>

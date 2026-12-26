@@ -96,7 +96,8 @@ export default function QuetesDuDestin({ quetes: initiales, titre = 'Quêtes du 
                     <CalendarPlus size={18} aria-hidden="true" /> Repousser de {JOURS_PROLONGATION} jours et diviser le nombre d’XP par deux
                   </button>
                 )}
-                {!q.planifiee && <b style={{ fontSize: '0.85rem', marginTop: '4px' }}>Ou repousser à une date ultérieure</b>}
+                <b style={{ fontSize: '0.85rem', marginTop: '4px' }}>Ou repousser à une date ultérieure</b>
+                {q.planifiee && <small style={{ color: 'var(--texte-secondaire)' }}>Déjà fait pour cette quête : possible une seule fois.</small>}
                 {!q.planifiee && (
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px' }}>
                     <input type="date" aria-label="Nouvelle date de début" value={date} {...bornesPlanif()} onChange={(e) => setDate(e.target.value)} style={{ minHeight: '44px', flex: '1 1 140px', minWidth: 0 }} />

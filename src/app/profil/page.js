@@ -69,23 +69,26 @@ export default async function ProfilPage() {
 
   if (!authUser) redirect('/login');
 
-  const { liste: quetes } = await verifierQuetes(authUser.id);
+  // Les requêtes indépendantes partent en même temps (sinon la page attend chacune à tour de rôle).
+  // Les quêtes passent d'abord : elles peuvent donner de l'XP, que le profil doit ensuite afficher.
   const destin = await quetesDestin(authUser.id);
-  const objectifs = await listerObjectifs(authUser.id);
-  const parrainageActif = await lireReglage('parrainage_actif');
-  const activitesNouvelles = await activitesNonVues(authUser.id);
-  const [codeInvitation, mesInvitees] = parrainageActif ? await Promise.all([codeParrainage(authUser.id), filleules(authUser.id)]) : [null, []];
-
-  const profile = await getUserProfile(authUser.id);
-  const nonLus = await aLire(authUser.id);
-
-  await parcheminDuMois(authUser.id);
-  const recompenses = await recompensesDe(authUser.id);
+  const [{ liste: quetes }, objectifs, parrainageActif, activitesNouvelles, nonLus, recompenses, mesTomes] = await Promise.all([
+    verifierQuetes(authUser.id),
+    listerObjectifs(authUser.id),
+    lireReglage('parrainage_actif'),
+    activitesNonVues(authUser.id),
+    aLire(authUser.id),
+    parcheminDuMois(authUser.id).then(() => recompensesDe(authUser.id)),
+    listerMesTomes(authUser.id),
+  ]);
+  const [[codeInvitation, mesInvitees], profile] = await Promise.all([
+    parrainageActif ? Promise.all([codeParrainage(authUser.id), filleules(authUser.id)]) : [null, []],
+    getUserProfile(authUser.id),
+  ]);
   const debloques = cadresDebloques({ relique: recompenses.some((r) => r.genre === 'relique'), parrainage: recompenses.some((r) => r.genre === 'parrainage'), pionnier: profile?.pionnier, role: profile?.role });
   const cadre = cadreAffiche(profile?.cadre, debloques);
   const rappels = profile?.role === 'admin' ? await rappelsDuJour() : [];
 
-  const mesTomes = await listerMesTomes(authUser.id);
   const visibles = typesVisibles(profile?.types_pratiques, profile?.types_vus);
   const voitMystere = visibles.includes('mystere');
   const voitCozy = visibles.includes('cozy');

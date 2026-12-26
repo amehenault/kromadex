@@ -79,7 +79,7 @@ export default function QuetesDuDestin({ quetes: initiales, titre = 'Quêtes du 
             {/* Une seule rangée d'actions ; le calendrier ouvre le choix : +5 jours (XP ÷ 2) ou une date ultérieure (une fois, sans perdre d'XP). */}
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '4px 16px' }}>
               <button type="button" onClick={() => { setPlanif(planif === q.id ? null : q.id); setDate(''); }} aria-expanded={planif === q.id} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', minHeight: '44px', fontWeight: 700, fontSize: '0.85rem', fontFamily: 'inherit', lineHeight: 1.2, color: 'inherit', border: 'none', background: 'transparent', cursor: 'pointer', padding: 0, textDecoration: 'none' }}>
-                <CalendarDays size={20} aria-hidden="true" /> Repousser
+                <CalendarDays size={20} aria-hidden="true" /> Repousser l’échéance
               </button>
               <Link href={q.page_id ? `/pages/${q.page_id}` : `/pages/new?tome=${encodeURIComponent(q.tome)}&page=${q.page_no}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', minHeight: '44px', fontWeight: 700, fontSize: '0.85rem', fontFamily: 'inherit', lineHeight: 1.2, color: 'inherit', border: 'none', background: 'transparent', cursor: 'pointer', padding: 0, textDecoration: 'none' }}>
                 <Pencil size={18} aria-hidden="true" /> Ajouter ce coloriage

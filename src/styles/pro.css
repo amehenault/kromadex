@@ -59,6 +59,10 @@ html body .contour-actif { outline: 2.5px solid var(--gris) !important; outline-
 /* --- Dés de la Roue du Destin : sur les tuiles blanches, dés blancs dessinés dans la couleur de la section --- */
 html body .btn .des-lances:not(#_) { --fond-sous-des: var(--surface); }
 html body .btn.btn-encours .des-lances:not(#_), html body .btn.btn-corail .des-lances:not(#_) { --fond-sous-des: transparent; }
+/* Sur un bouton plein (foncé), les dés restent blancs comme à l'accueil, et leurs points prennent la couleur du bouton
+   pour rester visibles (sinon : points blancs sur dé blanc). */
+html body .btn:not(.alt):not(.metal):not(.btn-encours):not(.btn-corail):not(.grille-degrade > .btn) .des-lances svg:not(#_) { color: var(--btn); }
+html body .btn[class*="teinte-"]:not(.alt):not(.metal):not(.btn-encours):not(.btn-corail):not(.grille-degrade > .btn) .des-lances svg:not(#_) { color: var(--teinte); }
 
 /* --- Grands boutons : contour épais dans la couleur qui remplissait le bouton avant.
    L'onglet ouvert garde son contour foncé chromé par-dessus. --- */

@@ -186,7 +186,7 @@ export default async function StatistiquesPage({ searchParams }) {
 
   const ligneCrayon = (c, i) => (
     <div key={c.num} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.9rem', minWidth: 0 }}>
-      <span aria-hidden="true" style={{ flex: '0 0 auto', width: 18, height: 18, borderRadius: '50%', border: '1px solid var(--bordure-carte)', background: c.hex || 'var(--fond-carte)' }} />
+      <span aria-hidden="true" className="garde-contour" style={{ flex: '0 0 auto', boxSizing: 'border-box', width: 20, height: 20, borderRadius: '50%', border: '3px solid #FFFFFF', background: c.hex || 'var(--fond-carte)' }} />
       <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{i === null ? '' : `${i + 1}. `}{c.num}</span>
       <b style={{ flex: '0 0 auto' }}>{c.n} coloriage{c.n > 1 ? 's' : ''}</b>
     </div>

@@ -18,15 +18,15 @@
 .contour-actif:not(.zone-activites .grille-degrade > .btn)::after {
   content: '' !important; position: absolute; inset: 0; z-index: 3; pointer-events: none; border: none; transform: none !important;
   background: var(--teinte, var(--btn, var(--turquoise))) !important;
-  -webkit-mask: var(--etincelle) 9% 22% / 11px 11px no-repeat, var(--etincelle) 91% 28% / 8px 8px no-repeat, var(--etincelle) 82% 80% / 10px 10px no-repeat;
-  mask: var(--etincelle) 9% 22% / 11px 11px no-repeat, var(--etincelle) 91% 28% / 8px 8px no-repeat, var(--etincelle) 82% 80% / 10px 10px no-repeat;
+  -webkit-mask: var(--etincelle) left 5px top 5px / 10px 10px no-repeat, var(--etincelle) right 6px top 6px / 7px 7px no-repeat, var(--etincelle) right 5px bottom 5px / 9px 9px no-repeat;
+  mask: var(--etincelle) left 5px top 5px / 10px 10px no-repeat, var(--etincelle) right 6px top 6px / 7px 7px no-repeat, var(--etincelle) right 5px bottom 5px / 9px 9px no-repeat;
   animation: scintiller 2.6s ease-in-out infinite !important;
 }
 /* Grille d'Activités : les étincelles remplacent le filet fin sur l'onglet ouvert */
 html body .zone-activites .grille-degrade > .btn.contour-actif:not(#_)::before {
   clip-path: none; opacity: 1; z-index: 3; background: var(--teinte, var(--violet-clair));
-  -webkit-mask: var(--etincelle) 24% 20% / 11px 11px no-repeat, var(--etincelle) 78% 24% / 8px 8px no-repeat, var(--etincelle) 70% 80% / 10px 10px no-repeat;
-  mask: var(--etincelle) 24% 20% / 11px 11px no-repeat, var(--etincelle) 78% 24% / 8px 8px no-repeat, var(--etincelle) 70% 80% / 10px 10px no-repeat;
+  -webkit-mask: var(--etincelle) left calc(var(--p, 12px) + 4px) top 10px / 10px 10px no-repeat, var(--etincelle) right calc(var(--p, 12px) + 4px) top 10px / 7px 7px no-repeat, var(--etincelle) right calc(var(--p, 12px) + 4px) bottom 10px / 9px 9px no-repeat;
+  mask: var(--etincelle) left calc(var(--p, 12px) + 4px) top 10px / 10px 10px no-repeat, var(--etincelle) right calc(var(--p, 12px) + 4px) top 10px / 7px 7px no-repeat, var(--etincelle) right calc(var(--p, 12px) + 4px) bottom 10px / 9px 9px no-repeat;
   animation: scintiller 2.6s ease-in-out infinite;
 }
 
@@ -42,6 +42,7 @@ html body .zone-activites .grille-degrade > .btn.contour-actif:not(#_)::before {
   margin: -2px -13px 0 !important; padding: 3px 20px !important; border-radius: 0 !important;
   background: color-mix(in srgb, var(--cc-couleur) 80%, var(--gris)) !important; color: var(--blanc) !important;
   clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 50%, 100% 100%, 0 100%, 8px 50%);
+  white-space: normal !important; overflow-wrap: anywhere; line-height: 1.2;
 }
 
 /* --- Coffre qui s'ouvre (XP gagnés) --- */
@@ -153,7 +154,7 @@ html body .zone-activites .grille-degrade > .btn.contour-actif:not(#_)::before {
   clip-path: polygon(13.24px 3px, calc(100% - 13.24px) 3px, calc(100% - 3px) 13.24px, calc(100% - 3px) calc(100% - 13.24px), calc(100% - 13.24px) calc(100% - 3px), 13.24px calc(100% - 3px), 3px calc(100% - 13.24px), 3px 13.24px);
 }
 .losange-quantite {
-  position: absolute; right: -8px; bottom: -8px; width: 26px; height: 26px; display: grid; place-items: center;
+  position: absolute; right: -8px; bottom: -6px; width: 24px; height: 24px; display: grid; place-items: center;
   background: var(--btn, var(--turquoise)); color: var(--blanc); transform: rotate(45deg); border-radius: 4px; font-size: 0.75rem;
 }
 .losange-quantite > span { transform: rotate(-45deg); }
@@ -202,10 +203,10 @@ html body .zone-activites .grille-degrade > .btn.contour-actif:not(#_)::before {
   isolation: isolate;
 }
 .carte:not(.garde-design *):not(.parchemin *):not(.feuille .carte):not(#_)::before {
-  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: var(--trait, var(--turquoise-clair));
-  -webkit-mask: var(--orne-hg) left top / 34px 34px no-repeat, var(--orne-hd) right top / 34px 34px no-repeat, var(--orne-bg) left bottom / 34px 34px no-repeat, var(--orne-bd) right bottom / 34px 34px no-repeat;
-  mask: var(--orne-hg) left top / 34px 34px no-repeat, var(--orne-hd) right top / 34px 34px no-repeat, var(--orne-bg) left bottom / 34px 34px no-repeat, var(--orne-bd) right bottom / 34px 34px no-repeat;
+  -webkit-mask: var(--orne-hg) left top / 26px 26px no-repeat, var(--orne-hd) right top / 26px 26px no-repeat, var(--orne-bg) left bottom / 26px 26px no-repeat, var(--orne-bd) right bottom / 26px 26px no-repeat;
+  mask: var(--orne-hg) left top / 26px 26px no-repeat, var(--orne-hd) right top / 26px 26px no-repeat, var(--orne-bg) left bottom / 26px 26px no-repeat, var(--orne-bd) right bottom / 26px 26px no-repeat;
 }
 /* Coins presque carrés pour que les équerres collent au cadre */
-.carte:not(.garde-design *):not(.parchemin *):not(.feuille .carte):not(#_) { border-radius: 6px; position: relative; }
+.carte:not(.garde-design *):not(.parchemin *):not(.feuille .carte):not(#_) { border-radius: 6px; position: relative; padding: 20px; }

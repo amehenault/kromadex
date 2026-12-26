@@ -210,3 +210,5 @@ html body .zone-activites .grille-degrade > .btn.contour-actif:not(#_)::before {
 }
 /* Coins presque carrés pour que les équerres collent au cadre */
 .carte:not(.garde-design *):not(.parchemin *):not(.feuille .carte):not(#_) { border-radius: 6px; position: relative; padding: 20px; }
+/* Une liste déroulante ouverte dans une carte passe par-dessus les blocs qui suivent (boutons du profil, etc.) */
+.carte:has([aria-haspopup="listbox"][aria-expanded="true"]):not(#_) { z-index: 70; }

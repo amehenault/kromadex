@@ -76,37 +76,37 @@ export default function QuetesDuDestin({ quetes: initiales, titre = 'Quêtes du 
                   <CalendarDays size={14} aria-hidden="true" /> Commence le {jourEtMois(q.debut, fuseau)}, fin le {jourEtMois(q.fin, fuseau)}
                 </small>
               : <TempsRestant fin={q.fin} />}
-            {!q.planifiee && (planif === q.id ? (
-              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', margin: '6px 0' }}>
-                <input type="date" aria-label="Date de début" value={date} {...bornesPlanif()} onChange={(e) => setDate(e.target.value)} style={{ minHeight: '44px' }} />
-                <button type="button" className="btn" disabled={!date} onClick={() => planifier(q)} style={{ minHeight: '44px' }}>Planifier</button>
-                <button type="button" className="btn alt" onClick={() => { setPlanif(null); setDate(''); }} style={{ minHeight: '44px' }}>Annuler</button>
-              </div>
-            ) : (
-              <button type="button" onClick={() => { setPlanif(q.id); setDate(''); }}
-                style={{ display: 'flex', alignItems: 'center', gap: '4px', minHeight: '44px', fontWeight: 700, fontSize: '0.85rem',
-                  color: 'inherit', border: 'none', background: 'transparent', cursor: 'pointer', padding: 0 }}>
-                <CalendarDays size={14} aria-hidden="true" /> Planifier une date de début (sans perdre d’XP, une fois)
+            {/* Une seule rangée d'actions ; le calendrier ouvre le choix : +5 jours (XP ÷ 2) ou une date ultérieure (une fois, sans perdre d'XP). */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '4px 16px' }}>
+              <button type="button" onClick={() => { setPlanif(planif === q.id ? null : q.id); setDate(''); }} aria-expanded={planif === q.id} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', minHeight: '44px', fontWeight: 700, fontSize: '0.85rem', fontFamily: 'inherit', lineHeight: 1.2, color: 'inherit', border: 'none', background: 'transparent', cursor: 'pointer', padding: 0, textDecoration: 'none' }}>
+                <CalendarDays size={20} aria-hidden="true" /> Repousser
               </button>
-            ))}
-            {peutProlonger(q.prolongations) && (
-              <button type="button" onClick={() => prolonger(q)}
-                style={{ display: 'flex', alignItems: 'center', gap: '4px', minHeight: '44px', fontWeight: 700, fontSize: '0.85rem',
-                  color: 'inherit', border: 'none', background: 'transparent', cursor: 'pointer', padding: 0 }}>
-                <CalendarPlus size={14} aria-hidden="true" /> Rajouter {JOURS_PROLONGATION} jours{!xpQueteDestin(q.prolongations) ? '' : xpQueteDestin((q.prolongations || 0) + 1) ? ' (XP divisée par 2)' : ' (plus d’XP)'}
-              </button>
-            )}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 16px' }}>
-              <Link href={q.page_id ? `/pages/${q.page_id}` : `/pages/new?tome=${encodeURIComponent(q.tome)}&page=${q.page_no}`}
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', minHeight: '44px', fontWeight: 700, fontSize: '0.85rem', color: 'inherit' }}>
-                <Pencil size={14} aria-hidden="true" /> Ajouter ce coloriage
+              <Link href={q.page_id ? `/pages/${q.page_id}` : `/pages/new?tome=${encodeURIComponent(q.tome)}&page=${q.page_no}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', minHeight: '44px', fontWeight: 700, fontSize: '0.85rem', fontFamily: 'inherit', lineHeight: 1.2, color: 'inherit', border: 'none', background: 'transparent', cursor: 'pointer', padding: 0, textDecoration: 'none' }}>
+                <Pencil size={18} aria-hidden="true" /> Ajouter ce coloriage
               </Link>
-              <button type="button" onClick={() => abandonner(q)}
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', minHeight: '44px', fontWeight: 700, fontSize: '0.85rem',
-                  color: 'var(--texte-secondaire)', border: 'none', background: 'transparent', cursor: 'pointer', padding: 0 }}>
-                <Trash2 size={14} aria-hidden="true" /> Abandonner la quête
+              <button type="button" onClick={() => abandonner(q)} style={{ ...{ display: 'inline-flex', alignItems: 'center', gap: '6px', minHeight: '44px', fontWeight: 700, fontSize: '0.85rem', fontFamily: 'inherit', lineHeight: 1.2, color: 'inherit', border: 'none', background: 'transparent', cursor: 'pointer', padding: 0, textDecoration: 'none' }, color: 'var(--texte-secondaire)' }}>
+                <Trash2 size={18} aria-hidden="true" /> Abandonner
               </button>
             </div>
+            {planif === q.id && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '10px', borderRadius: 'var(--rayon-m)', background: 'var(--accent-doux)', marginTop: '4px' }}>
+                {peutProlonger(q.prolongations) && (
+                  <button type="button" className="btn alt" onClick={async () => { await prolonger(q); setPlanif(null); }}
+                    style={{ minHeight: '44px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontWeight: 700 }}>
+                    <CalendarPlus size={18} aria-hidden="true" /> +{JOURS_PROLONGATION} jours{!xpQueteDestin(q.prolongations) ? '' : xpQueteDestin((q.prolongations || 0) + 1) ? ' (XP divisée par 2)' : ' (plus d’XP)'}
+                  </button>
+                )}
+                {!q.planifiee && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px' }}>
+                    <input type="date" aria-label="Nouvelle date de début" value={date} {...bornesPlanif()} onChange={(e) => setDate(e.target.value)} style={{ minHeight: '44px', flex: '1 1 140px', minWidth: 0 }} />
+                    <button type="button" className="btn" disabled={!date} onClick={() => planifier(q)}
+                      style={{ minHeight: '44px', display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 700 }}>
+                      <CalendarDays size={18} aria-hidden="true" /> Planifier (XP gardée)
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </div>
       ))}

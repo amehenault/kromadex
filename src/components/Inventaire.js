@@ -22,7 +22,7 @@ export default function Inventaire({ objets, compact = false }) {
         {plus && (
           <button type="button" onClick={() => setOuvert(plus)} aria-label={`${plus.nombre > 1 ? `${plus.nombre}x ` : ''}${nom(plus)}`}
             style={{ all: 'unset', cursor: 'pointer', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', textAlign: 'center', minWidth: 0 }}>
-            <span style={{ position: 'relative', display: 'inline-flex', marginBottom: plus.nombre > 1 ? '12px' : 0 }}>
+            <span style={{ position: 'relative', display: 'inline-flex', marginTop: plus.nombre > 1 ? '12px' : 0 }}>
               <span className="case-inventaire"><IconeRecompense r={plus} taille={60} carre /></span>
               {plus.nombre > 1 && <b className="losange-quantite" aria-hidden="true"><span>{plus.nombre}</span></b>}
             </span>

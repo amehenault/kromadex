@@ -154,7 +154,7 @@ html body .zone-activites .grille-degrade > .btn.contour-actif:not(#_)::before {
   clip-path: polygon(13.24px 3px, calc(100% - 13.24px) 3px, calc(100% - 3px) 13.24px, calc(100% - 3px) calc(100% - 13.24px), calc(100% - 13.24px) calc(100% - 3px), 13.24px calc(100% - 3px), 3px calc(100% - 13.24px), 3px 13.24px);
 }
 .losange-quantite {
-  position: absolute; right: -8px; bottom: -6px; width: 24px; height: 24px; display: grid; place-items: center;
+  position: absolute; right: -8px; top: -6px; width: 24px; height: 24px; display: grid; place-items: center;
   background: var(--btn, var(--turquoise)); color: var(--blanc); transform: rotate(45deg); border-radius: 4px; font-size: 0.75rem;
 }
 .losange-quantite > span { transform: rotate(-45deg); }

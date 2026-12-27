@@ -13,7 +13,7 @@ export function reunirCoffretsPro({ crayons, packs }) {
     const format = formatPro(p.marque, p.gamme);
     if (!format) { listePacks.push(p); continue; }
     if (![...pro.values()].some((x) => x.format === format)) {
-      listePacks.push({ id: idPro(format), marque: p.marque, sorte: p.sorte, gamme: `Pro ${format}` });
+      listePacks.push({ id: idPro(format), marque: p.marque, sorte: p.sorte, gamme: '' });
     }
     pro.set(p.id, { format, boite: p.gamme.match(MOTIF)[2] });
   }
@@ -28,7 +28,7 @@ export function reunirCoffretsPro({ crayons, packs }) {
     const cle = `${format}|${c.code}`;
     const deja = vus.get(cle);
     if (deja) { if (!deja.boites.includes(boite)) deja.boites.push(boite); continue; }
-    const reuni = { ...c, pack: idPro(format), gamme: `Pro ${format}`, boites: [boite] };
+    const reuni = { ...c, pack: idPro(format), gamme: '', boites: [boite] };
     vus.set(cle, reuni);
     listeCrayons.push(reuni);
   }

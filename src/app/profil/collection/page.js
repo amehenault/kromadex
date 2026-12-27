@@ -319,7 +319,7 @@ export default function CollectionCrayonsPage() {
                         {(() => {
                           // Nom complet : la sorte et son coffret (« High Gloss - Set de 168 »).
                           const kits = coffretsMarque.filter((b) => texteTri(b.sub_type) === t);
-                          const coffret = kits.length === 1 ? kits[0].range_name : kits.map((b) => b.range_name).join(', ');
+                          const coffret = kits.length === 1 ? kits[0].range_name : kits.length > 3 ? `${kits.length} coffrets` : kits.map((b) => b.range_name).join(', ');
                           return <>{t || 'Autre'}{coffret ? <><br />{coffret}</> : null}</>;
                         })()}
                       </button>
@@ -515,14 +515,15 @@ export default function CollectionCrayonsPage() {
             zIndex: 1000
           }}
         >
+          {/* Le défilement est sur le contour : le cadre de la carte suit tout le contenu, ses coins du bas restent à la fin. */}
           <div
-            className="carte"
             onClick={(e) => e.stopPropagation()}
             style={{
               width: '100%', maxWidth: '560px', height: '92dvh', overflowY: 'auto', overscrollBehavior: 'contain',
-              background: 'var(--fond-carte)', margin: 0, borderRadius: 'var(--rayon-l) var(--rayon-l) 0 0', paddingTop: 0
+              background: 'var(--fond-carte)', borderRadius: 'var(--rayon-l) var(--rayon-l) 0 0'
             }}
           >
+          <div className="carte" style={{ boxSizing: 'border-box', minHeight: '100%', background: 'var(--fond-carte)', margin: 0, paddingTop: 0, paddingBottom: '36px' }}>
             <div style={{
               position: 'sticky', top: 0, zIndex: 2, background: 'var(--fond-carte)',
               display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 0 10px'
@@ -617,7 +618,7 @@ export default function CollectionCrayonsPage() {
                         return (
                           <button key={format} type="button" className="btn" onClick={() => ajouterPlusieursSets(manquants)}
                             style={{ width: '100%', minHeight: '48px', marginBottom: '8px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
-                            <Plus size={18} aria-hidden="true" /> {manquants.length === pro.length ? `Ajouter les ${pro.length} coffrets de ${format}` : `Ajouter les coffrets de ${format} manquants (${manquants.length})`}
+                            <Plus size={18} aria-hidden="true" /> {manquants.length === pro.length ? `Ajouter toute la Série Pro paquet de ${format}` : `Ajouter le reste de la Série Pro paquet de ${format} (${manquants.length})`}
                           </button>
                         );
                       })}
@@ -691,6 +692,7 @@ export default function CollectionCrayonsPage() {
                 </button>
               </div>
             )}
+          </div>
           </div>
         </div>
       )}

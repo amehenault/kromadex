@@ -12,6 +12,6 @@ export function familleCrayon(sorte, marque = '') {
   if (/alcool/.test(s)) return 'alcool';
   if (/crayons? de couleur/.test(s)) return 'bois';
   if (/eau|super tips/.test(s)) return 'eau';
-  if (/acryl|gel|high gloss/.test(s) || /tooli/i.test(marque)) return 'acrylique';
+  if (/acryl|gel|high gloss|série pro/.test(s) || /tooli/i.test(marque)) return 'acrylique';
   return null;
 }

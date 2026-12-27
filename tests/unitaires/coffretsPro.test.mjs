@@ -1,8 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { familleCrayon } from '../../src/lib/famillesCrayons.js';
+import { libelleMarque } from '../../src/lib/libelleCrayon.js';
 import { reunirCoffretsPro, formatPro, idPro } from '../../src/lib/coffretsPro.js';
 
-const sorte = 'Acrylique Pro pointe 0,7 mm';
+const sorte = 'Série Pro paquet de 36 (0,7 mm)';
 const packs = [
   { id: 1, marque: 'Flysea', sorte, gamme: 'Pro 36 Bleus (ZX-1904-004)' },
   { id: 2, marque: 'Flysea', sorte, gamme: 'Pro 36 Tons de peau (ZX-1902-014)' },
@@ -33,4 +35,9 @@ test('rien ne change sans coffret Pro', () => {
   assert.equal(formatPro('Flysea', 'Set de 36'), null);
   assert.equal(formatPro('Flysea', 'Set de 330 (15 boîtes de 22)'), null);
   assert.equal(formatPro('Autre', 'Pro 36 Bleus'), null);
+});
+
+test('la Série Pro reste de l’acrylique et garde un nom court', () => {
+  assert.equal(familleCrayon(sorte, 'Flysea'), 'acrylique');
+  assert.equal(libelleMarque('Flysea', sorte), 'Flysea série Pro paquet de 36');
 });

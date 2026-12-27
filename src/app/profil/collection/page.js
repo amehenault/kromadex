@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Palette, Plus, Trash2, ArrowLeft, Search, ChevronRight, Check, X, ShoppingCart, Heart } from 'lucide-react';
+import { Palette, Plus, Minus, Trash2, ArrowLeft, Search, ChevronRight, Check, X, ShoppingCart, Heart } from 'lucide-react';
 import CrayonsUnite from '@/components/CrayonsUnite';
 import OngletsCollections from '@/components/OngletsCollections';
 import Feuille from '@/components/Feuille';
@@ -47,6 +47,18 @@ export default function CollectionCrayonsPage() {
     }).catch(() => {});
     chargerRacheter();
   }
+
+  // Quantité d'un crayon à racheter (1 à 99) : affichée tout de suite, puis enregistrée.
+  async function changerQuantite(colorId, quantite) {
+    const n = Math.min(99, Math.max(1, quantite));
+    setARacheter((liste) => liste.map((c) => (Number(c.id) === Number(colorId) ? { ...c, quantite: n } : c)));
+    const r = await fetch('/api/racheter', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ colorId, action: 'QTE', quantite: n }),
+    }).catch(() => null);
+    if (!r?.ok) chargerRacheter();
+  }
+  const totalRacheter = aRacheter.reduce((t, c) => t + (Number(c.quantite) || 1), 0);
 
   async function basculerSouhaitCoffret(idNum) {
     const voulu = souhaitsCoffrets.has(idNum);
@@ -197,7 +209,13 @@ export default function CollectionCrayonsPage() {
     return na - nb || a.range_name.localeCompare(b.range_name, 'fr');
   };
 
-  const marquesAffichees = toutesMarques.filter((b) => mesSetsIds.has(Number(b.id))).sort(parNumero);
+  // Mes coffrets : classés par marque, puis par sorte (Brush, High Gloss…), puis par nombre de crayons.
+  const texteTri = (t) => String(t || '').trim();
+  const parMarqueSorte = (a, b) =>
+    texteTri(a.brand_name).localeCompare(texteTri(b.brand_name), 'fr', { sensitivity: 'base' })
+    || texteTri(a.sub_type).localeCompare(texteTri(b.sub_type), 'fr', { sensitivity: 'base' })
+    || parNumero(a, b);
+  const marquesAffichees = toutesMarques.filter((b) => mesSetsIds.has(Number(b.id))).sort(parMarqueSorte);
   const setActifInfo = toutesMarques.find((b) => Number(b.id) === Number(setActif));
 
   const couleursFiltrees = couleurs.filter(
@@ -391,6 +409,9 @@ export default function CollectionCrayonsPage() {
 
       {voirRacheter && (
         <Feuille titre={`Crayons à racheter (${aRacheter.length})`} onFermer={() => setVoirRacheter(false)} haute>
+          {totalRacheter > aRacheter.length && (
+            <small style={{ color: 'var(--texte-secondaire)' }}>{totalRacheter} crayons au total</small>
+          )}
           {!aRacheter.length && (
             <p style={{ margin: 0, color: 'var(--texte-secondaire)' }}>
               Ta liste est vide. Touche une couleur de tes coffrets pour l’ajouter.
@@ -407,6 +428,19 @@ export default function CollectionCrayonsPage() {
                       <b style={{ display: 'block' }}>{c.code}</b>
                       {c.nom && <small style={{ color: 'var(--texte-secondaire)', overflowWrap: 'anywhere' }}>{c.nom}</small>}
                     </span>
+                  </span>
+                  <span role="group" aria-label={`Quantité de ${c.code}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '2px', flex: '0 0 auto', marginLeft: 'auto' }}>
+                    <button type="button" className="btn alt" aria-label={`Un ${c.code} de moins`} disabled={(Number(c.quantite) || 1) <= 1}
+                      onClick={() => changerQuantite(c.id, (Number(c.quantite) || 1) - 1)}
+                      style={{ minWidth: '36px', minHeight: '44px', padding: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <Minus size={16} aria-hidden="true" />
+                    </button>
+                    <b aria-live="polite" style={{ minWidth: '24px', textAlign: 'center' }}>{Number(c.quantite) || 1}</b>
+                    <button type="button" className="btn alt" aria-label={`Un ${c.code} de plus`} disabled={(Number(c.quantite) || 1) >= 99}
+                      onClick={() => changerQuantite(c.id, (Number(c.quantite) || 1) + 1)}
+                      style={{ minWidth: '36px', minHeight: '44px', padding: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <Plus size={16} aria-hidden="true" />
+                    </button>
                   </span>
                   <button type="button" className="btn alt" aria-label={`Retirer ${c.code} de la liste`} onClick={() => changerRacheter(c.id, true)}
                     style={{ minWidth: '44px', minHeight: '44px', padding: 0, flex: '0 0 auto', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>

@@ -8,23 +8,36 @@ export const dynamic = 'force-dynamic';
 export async function GET() {
   const user = await getUser();
   if (!user) return NextResponse.json({ error: 'Non autorisé' }, { status: 401 });
-  const crayons = await sql`
+  const requete = (avecQuantite) => sql`
     SELECT mc.id, mc.color_code AS code, mc.color_name AS nom, mc.hex_value AS hex, mb.id AS pack,
-           concat_ws(' - ', nullif(trim(mb.brand_name), ''), nullif(trim(mb.sub_type), ''), nullif(trim(mb.range_name), '')) AS nom_pack
+           concat_ws(' - ', nullif(trim(mb.brand_name), ''), nullif(trim(mb.sub_type), ''), nullif(trim(mb.range_name), '')) AS nom_pack,
+           ${avecQuantite ? sql`r.quantite` : sql`1`} AS quantite
     FROM crayons_a_racheter r
     JOIN marker_colors mc ON mc.id = r.color_id
     JOIN marker_brands mb ON mb.id = mc.brand_id
     WHERE r.user_id = ${user.id}
     ORDER BY mb.brand_name, mb.range_name, mc.id`;
+  // Tant que la colonne quantite n'existe pas encore en base, chaque crayon compte pour 1.
+  const crayons = await requete(true).catch((e) => (e?.code === '42703' ? requete(false) : Promise.reject(e)));
   return NextResponse.json({ crayons: trierParCode(crayons, 'code', (c) => c.pack) });
 }
 
 export async function POST(req) {
   const user = await getUser();
   if (!user) return NextResponse.json({ error: 'Non autorisé' }, { status: 401 });
-  const { colorId, action } = await req.json().catch(() => ({}));
+  const { colorId, action, quantite } = await req.json().catch(() => ({}));
   const id = parseInt(colorId, 10);
   if (!id) return NextResponse.json({ error: 'Crayon introuvable.' }, { status: 400 });
+  if (action === 'QTE') {
+    const n = Math.min(99, Math.max(1, parseInt(quantite, 10) || 1));
+    try {
+      await sql`UPDATE crayons_a_racheter SET quantite = ${n} WHERE user_id = ${user.id} AND color_id = ${id}`;
+    } catch (e) {
+      if (e?.code === '42703') return NextResponse.json({ error: 'La quantité n’est pas encore activée.' }, { status: 503 });
+      throw e;
+    }
+    return NextResponse.json({ success: true, quantite: n });
+  }
   if (action === 'REMOVE') {
     await sql`DELETE FROM crayons_a_racheter WHERE user_id = ${user.id} AND color_id = ${id}`;
   } else {

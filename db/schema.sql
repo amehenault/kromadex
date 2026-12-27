@@ -671,6 +671,7 @@ create table if not exists crayons_a_racheter (
   cree_le timestamptz not null default now(),
   primary key (user_id, color_id)
 );
+alter table crayons_a_racheter add column if not exists quantite int not null default 1;
 
 create table if not exists souhaits (
   id serial primary key,

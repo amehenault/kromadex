@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { reunirCoffretsPro, estCoffretPro, ID_PRO } from '../../src/lib/coffretsPro.js';
 
-const sorte = 'Acrylique Pro pointe fine 0,7 mm';
+const sorte = 'Acrylique Pro pointe 0,7 mm';
 const packs = [
   { id: 1, marque: 'Flysea', sorte, gamme: 'Pro 36 Bleus (ZX-1904-004)' },
   { id: 2, marque: 'Flysea', sorte, gamme: 'Pro 36 Tons de peau (ZX-1902-014)' },

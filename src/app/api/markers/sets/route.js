@@ -9,7 +9,7 @@ export async function POST(req) {
     const user = await getUser();
     if (!user) return NextResponse.json({ error: 'Non autorisé' }, { status: 401 });
 
-    const { brandId, action, customBrandName, customRangeName } = await req.json();
+    const { brandId, brandIds, action, customBrandName, customRangeName } = await req.json();
     const userIdStr = String(user.id);
 
     if (action === 'CREATE_CUSTOM') {
@@ -34,7 +34,16 @@ export async function POST(req) {
       return NextResponse.json({ success: true, newBrandId });
     }
 
-    if (action === 'ADD') {
+    if (action === 'ADD_PLUSIEURS') {
+      const ids = [...new Set((Array.isArray(brandIds) ? brandIds : []).map(Number).filter((n) => Number.isInteger(n) && n > 0))].slice(0, 50);
+      if (!ids.length) return NextResponse.json({ error: 'Aucun coffret choisi' }, { status: 400 });
+      await sql`
+        INSERT INTO user_sets (user_id, brand_id)
+        SELECT ${userIdStr}, id FROM marker_brands WHERE id = ANY(${ids}::int[]) AND created_by IS NULL
+        ON CONFLICT DO NOTHING
+      `;
+      await sql`DELETE FROM souhaits WHERE user_id = ${user.id} AND brand_id = ANY(${ids}::int[])`;
+    } else if (action === 'ADD') {
       await sql`
         INSERT INTO user_sets (user_id, brand_id)
         VALUES (${userIdStr}, ${brandId})

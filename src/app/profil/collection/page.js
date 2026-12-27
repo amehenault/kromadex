@@ -6,6 +6,7 @@ import CrayonsUnite from '@/components/CrayonsUnite';
 import OngletsCollections from '@/components/OngletsCollections';
 import Feuille from '@/components/Feuille';
 import ExportRacheter from '@/components/ExportRacheter';
+import { estCoffretPro } from '@/lib/coffretsPro';
 
 export default function CollectionCrayonsPage() {
   const [toutesMarques, setToutesMarques] = useState([]);
@@ -170,6 +171,17 @@ export default function CollectionCrayonsPage() {
       body: JSON.stringify({ action: 'ADD', brandId: idNum }),
     });
     if (!res.ok) setMesSetsIds((prev) => { const m = new Set(prev); m.delete(idNum); return m; });
+  }
+
+  async function ajouterPlusieursSets(ids) {
+    setMesSetsIds((prev) => new Set([...prev, ...ids]));
+    if (!setActif) setSetActif(ids[0]);
+    const res = await fetch('/api/markers/sets', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'ADD_PLUSIEURS', brandIds: ids }),
+    }).catch(() => null);
+    if (!res?.ok) setMesSetsIds((prev) => { const m = new Set(prev); ids.forEach((id) => m.delete(id)); return m; });
   }
 
   async function retirerSet(idNum) {
@@ -598,6 +610,17 @@ export default function CollectionCrayonsPage() {
                       <div style={{ fontSize: '0.9rem', fontWeight: '700', color: 'var(--texte-secondaire)', margin: '0 0 6px' }}>
                         {subType}
                       </div>
+                      {(() => {
+                        const pro = structureMarques[marqueOuverte][subType].filter((b) => estCoffretPro(b.brand_name, b.range_name));
+                        const manquants = pro.map((b) => Number(b.id)).filter((id) => !mesSetsIds.has(id));
+                        if (!manquants.length) return null;
+                        return (
+                          <button type="button" className="btn" onClick={() => ajouterPlusieursSets(manquants)}
+                            style={{ width: '100%', minHeight: '48px', marginBottom: '8px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                            <Plus size={18} aria-hidden="true" /> {manquants.length === pro.length ? `Ajouter les ${pro.length} coffrets` : `Ajouter les coffrets manquants (${manquants.length})`}
+                          </button>
+                        );
+                      })()}
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '6px' }}>
                         {structureMarques[marqueOuverte][subType].map((b) => {
                           const possede = mesSetsIds.has(Number(b.id));

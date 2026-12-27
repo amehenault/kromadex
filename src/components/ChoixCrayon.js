@@ -4,16 +4,17 @@ import Link from 'next/link';
 import { ArrowLeft, Search, ChevronRight } from 'lucide-react';
 import Feuille from './Feuille';
 import { libelleMarque } from '@/lib/libelleCrayon';
+import { reunirCoffretsPro } from '@/lib/coffretsPro';
 import { styleCorps } from './CarteCode';
 
 const UNITE = 'unite';
 const lire = (url) => fetch(url).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
 const charger = () => (Promise.all([lire('/api/palettes?vue=crayons'), lire('/api/crayons-unite')]).then(([d, u]) => {
   const unite = (u.crayons || []).map((c) => ({ id: `u${c.id}`, code: c.code, nom: '', hex: c.hex || '', pack: UNITE, marque: c.marque }));
-  return {
+  return reunirCoffretsPro({
     crayons: [...unite, ...(d.crayons || [])],
     packs: [...(unite.length ? [{ id: UNITE, marque: 'Crayons à l’unité' }] : []), ...(d.packs || [])],
-  };
+  });
 }));
 
 const nomPack = (p) => [p.marque, p.sorte, p.gamme].filter(Boolean).join(' - ');
@@ -145,7 +146,7 @@ export default function ChoixCrayon({ onChoisir, onFermer, onManuel, rappel }) {
                 aria-label={`${c.code || ''} ${c.nom || ''} ${marqueDe(c)}`.trim()}>
                 <b className="code">{c.code || c.nom}</b>
                 {c.nom && c.code && <b className="nom">{c.nom}</b>}
-                <small>{marqueDe(c)}</small>
+                <small>{c.boites ? c.boites.join(', ') : marqueDe(c)}</small>
               </button>
             ))}
           </div>

@@ -21,6 +21,7 @@ export async function GET() {
   const requete = (avecQuantite) => sql`
     SELECT mc.id, mc.color_code AS code, mc.color_name AS nom, mc.hex_value AS hex, mb.id AS pack,
            concat_ws(' - ', nullif(trim(mb.brand_name), ''), nullif(trim(mb.sub_type), ''), nullif(trim(mb.range_name), '')) AS nom_pack,
+           trim(mb.brand_name) AS marque, nullif(trim(mb.sub_type), '') AS sorte, nullif(trim(mb.range_name), '') AS coffret,
            ${avecQuantite ? sql`r.quantite` : sql`1`} AS quantite
     FROM crayons_a_racheter r
     JOIN marker_colors mc ON mc.id = r.color_id

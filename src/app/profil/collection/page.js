@@ -5,6 +5,7 @@ import { Palette, Plus, Minus, Trash2, ArrowLeft, Search, ChevronRight, Check, X
 import CrayonsUnite from '@/components/CrayonsUnite';
 import OngletsCollections from '@/components/OngletsCollections';
 import Feuille from '@/components/Feuille';
+import ExportRacheter from '@/components/ExportRacheter';
 
 export default function CollectionCrayonsPage() {
   const [toutesMarques, setToutesMarques] = useState([]);
@@ -268,7 +269,7 @@ export default function CollectionCrayonsPage() {
           onClick={() => setVoirRacheter(true)}
           style={{ fontWeight: 'bold', display: 'flex', width: '100%', minHeight: '48px', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
         >
-          <ShoppingCart size={18} aria-hidden="true" /> Crayons à racheter ({aRacheter.length})
+          <ShoppingCart size={18} aria-hidden="true" /> Crayons à racheter ({totalRacheter})
         </button>
 
         {marquesAffichees.length > 0 ? (() => {
@@ -445,10 +446,8 @@ export default function CollectionCrayonsPage() {
       })()}
 
       {voirRacheter && (
-        <Feuille titre={`Crayons à racheter (${aRacheter.length})`} onFermer={() => setVoirRacheter(false)} haute>
-          {totalRacheter > aRacheter.length && (
-            <small style={{ color: 'var(--texte-secondaire)' }}>{totalRacheter} crayons au total</small>
-          )}
+        <Feuille titre={`Crayons à racheter (${totalRacheter})`} onFermer={() => setVoirRacheter(false)} haute>
+          {aRacheter.length > 0 && <ExportRacheter crayons={aRacheter} />}
           {!aRacheter.length && (
             <p style={{ margin: 0, color: 'var(--texte-secondaire)' }}>
               Ta liste est vide. Touche une couleur de tes coffrets pour l’ajouter.

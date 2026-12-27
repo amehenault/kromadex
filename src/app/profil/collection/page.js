@@ -611,17 +611,17 @@ export default function CollectionCrayonsPage() {
                       <div style={{ fontSize: '0.9rem', fontWeight: '700', color: 'var(--texte-secondaire)', margin: '0 0 6px' }}>
                         {subType}
                       </div>
-                      {['22', '36'].map((format) => {
-                        const pro = structureMarques[marqueOuverte][subType].filter((b) => formatPro(b.brand_name, b.range_name) === format);
+                      {(() => {
+                        const pro = structureMarques[marqueOuverte][subType].filter((b) => formatPro(b.brand_name, b.sub_type, b.range_name) === '36');
                         const manquants = pro.map((b) => Number(b.id)).filter((id) => !mesSetsIds.has(id));
                         if (!manquants.length) return null;
                         return (
-                          <button key={format} type="button" className="btn" onClick={() => ajouterPlusieursSets(manquants)}
+                          <button type="button" className="btn" onClick={() => ajouterPlusieursSets(manquants)}
                             style={{ width: '100%', minHeight: '48px', marginBottom: '8px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
-                            <Plus size={18} aria-hidden="true" /> {manquants.length === pro.length ? `Ajouter toute la Série Pro paquet de ${format}` : `Ajouter le reste de la Série Pro paquet de ${format} (${manquants.length})`}
+                            <Plus size={18} aria-hidden="true" /> {manquants.length === pro.length ? 'Ajouter toute la Série Pro paquet de 36' : `Ajouter le reste de la Série Pro paquet de 36 (${manquants.length})`}
                           </button>
                         );
-                      })}
+                      })()}
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '6px' }}>
                         {structureMarques[marqueOuverte][subType].map((b) => {
                           const possede = mesSetsIds.has(Number(b.id));

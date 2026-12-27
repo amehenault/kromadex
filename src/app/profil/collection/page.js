@@ -56,7 +56,11 @@ export default function CollectionCrayonsPage() {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ colorId, action: 'QTE', quantite: n }),
     }).catch(() => null);
-    if (!r?.ok) chargerRacheter();
+    if (!r?.ok) {
+      const erreur = await r?.json().catch(() => null);
+      window.alert(erreur?.error || 'La quantité n’a pas pu être enregistrée. Réessaie dans un instant.');
+      chargerRacheter();
+    }
   }
   const totalRacheter = aRacheter.reduce((t, c) => t + (Number(c.quantite) || 1), 0);
 

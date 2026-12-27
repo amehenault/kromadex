@@ -5,9 +5,19 @@ import { trierParCode } from '@/lib/ordreCrayons';
 
 export const dynamic = 'force-dynamic';
 
+// La colonne quantite est créée au besoin (une fois par démarrage du serveur) : rien à lancer à la main dans Neon.
+let colonnePrete = null;
+const assurerQuantite = () => {
+  colonnePrete ||= sql`ALTER TABLE crayons_a_racheter ADD COLUMN IF NOT EXISTS quantite int NOT NULL DEFAULT 1`
+    .then(() => true)
+    .catch((e) => { console.error('Colonne quantite (crayons_a_racheter) :', e); colonnePrete = null; return false; });
+  return colonnePrete;
+};
+
 export async function GET() {
   const user = await getUser();
   if (!user) return NextResponse.json({ error: 'Non autorisé' }, { status: 401 });
+  await assurerQuantite();
   const requete = (avecQuantite) => sql`
     SELECT mc.id, mc.color_code AS code, mc.color_name AS nom, mc.hex_value AS hex, mb.id AS pack,
            concat_ws(' - ', nullif(trim(mb.brand_name), ''), nullif(trim(mb.sub_type), ''), nullif(trim(mb.range_name), '')) AS nom_pack,
@@ -30,13 +40,16 @@ export async function POST(req) {
   if (!id) return NextResponse.json({ error: 'Crayon introuvable.' }, { status: 400 });
   if (action === 'QTE') {
     const n = Math.min(99, Math.max(1, parseInt(quantite, 10) || 1));
+    await assurerQuantite();
     try {
       await sql`UPDATE crayons_a_racheter SET quantite = ${n} WHERE user_id = ${user.id} AND color_id = ${id}`;
     } catch (e) {
       if (e?.code === '42703') return NextResponse.json({ error: 'La quantité n’est pas encore activée.' }, { status: 503 });
       throw e;
     }
-    return NextResponse.json({ success: true, quantite: n });
+    const [ligne] = await sql`SELECT quantite FROM crayons_a_racheter WHERE user_id = ${user.id} AND color_id = ${id}`;
+    if (!ligne) return NextResponse.json({ error: 'Ce crayon n’est plus dans ta liste.' }, { status: 404 });
+    return NextResponse.json({ success: true, quantite: ligne.quantite });
   }
   if (action === 'REMOVE') {
     await sql`DELETE FROM crayons_a_racheter WHERE user_id = ${user.id} AND color_id = ${id}`;

@@ -2,29 +2,29 @@
 // visible par l'admin (publié, ou à elle) : on peut alors corriger la pastille à la pipette.
 import { sql } from '@/lib/db';
 import { normeCode } from '@/lib/possession';
+import { memeCrayon } from '@/lib/memeCrayon';
 import { estDouteuse } from '@/lib/couleursDouteuses';
 import { prevenir } from '@/lib/push';
 
-const premierMot = (s) => String(s || '').trim().split(/\s+/)[0].toLowerCase();
 const estHex = (h) => /^#[0-9A-F]{6}$/i.test(h || '');
 
 // Douteux tant que la pastille n'est pas corrigée : tous les High Gloss (pastilles génériques), et les noms qui ne vont pas avec la couleur.
 const crayonDouteux = (m) => !m.verifiee
   && (/high gloss/i.test(m.sub_type || '') || (Boolean(m.color_name) && estHex(m.hex) && estDouteuse(m.color_name, m.hex)));
 
-// Crayons d'un coloriage : leur code, le premier mot de leur marque (« 733 Guangna » → 733, guangna) et le nom donné dans le coloriage.
+// Crayons d'un coloriage : leur code, la ligne telle que notée (« 733 Guangna ») et le nom donné dans le coloriage.
 export function crayonsDesCodes(codes) {
   const liste = [];
   for (const r of (Array.isArray(codes) ? codes : []).flatMap((g) => g?.rows || [])) {
     const num = String(r?.num || '').trim();
     if (!num) continue;
     const code = String(r.code || num.split(/\s+/)[0]).trim();
-    liste.push({ code: normeCode(code), marque: premierMot(r.marque || num.slice(code.length)), label: String(r.label || '').trim() });
+    liste.push({ code: normeCode(code), ligne: r, label: String(r.label || '').trim() });
   }
   return liste;
 }
 
-const correspond = (m, c) => normeCode(m.color_code) === c.code && (!c.marque || premierMot(m.brand_name) === c.marque);
+const correspond = (m, c) => memeCrayon(c.ligne, m);
 
 // Toutes les couleurs douteuses, une ligne par crayon (marque, sorte, code), avec leurs coffrets.
 export async function couleursDouteuses() {
@@ -59,6 +59,8 @@ export async function douteusesParColoriage() {
     avec.push({ ...d, noms: [...vus.values()] });
   }
   const ids = avec.flatMap((d) => d.ids);
+  // Retenues à tort ou coloriage retiré : elles ne comptent plus dans la pastille de l'admin.
+  await sql`DELETE FROM crayons_douteux_colories WHERE marker_id = ANY(${sans.flatMap((d) => d.ids)}::int[])`;
   if (ids.length) await sql`INSERT INTO crayons_douteux_colories (marker_id) SELECT unnest(${ids}::int[]) ON CONFLICT DO NOTHING`;
   return { avec, sans };
 }

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { sql } from '@/lib/db';
 import { exigerPoste } from '@/lib/roles';
 import { normeCode } from '@/lib/possession';
+import { memeCrayon } from '@/lib/memeCrayon';
 import { douteusesParColoriage } from '@/lib/douteusesColoriees';
 
 export const dynamic = 'force-dynamic';
@@ -46,17 +47,18 @@ export async function GET(req) {
     const crayons = await groupes(marque
       ? sql`lower(c.color_code) = lower(${code}) AND lower(b.brand_name) LIKE ${`${marque}%`}`
       : sql`lower(c.color_code) = lower(${code})`);
-    // Coloriages avec image (les miens et ceux publiés) où ce code est utilisé : pour prendre la couleur à la pipette.
+    // Coloriages avec image (les miens et ceux publiés) où ce crayon est utilisé (même code, même marque, même sorte) : pour la pipette.
+    const crayon = { color_code: code, brand_name: p.get('marque') || '', sub_type: p.get('sorte') || '' };
     const pages = await sql`
       SELECT id, title, tome, page_no, codes FROM pages
       WHERE (user_id = ${profil.id} OR publiee) AND image_b64 IS NOT NULL AND codes::text ILIKE ${`%${code}%`}
       ORDER BY (user_id = ${profil.id}) DESC, created_at DESC LIMIT 60`;
     const images = pages
-      .filter((pg) => (Array.isArray(pg.codes) ? pg.codes : []).some((g) => (g?.rows || []).some((r) => memeCode(r.num, code))))
+      .filter((pg) => (Array.isArray(pg.codes) ? pg.codes : []).some((g) => (g?.rows || []).some((r) => memeCrayon(r, crayon))))
       .slice(0, 24)
       // Où ce crayon est utilisé dans le coloriage : personnage lié (sinon sous-catégorie) et nom donné (« Fond : Barque »).
       .map(({ codes, ...pg }) => ({ ...pg, noms: [...new Set((Array.isArray(codes) ? codes : []).flatMap((g) => (g?.rows || [])
-        .filter((r) => memeCode(r.num, code))
+        .filter((r) => memeCrayon(r, crayon))
         .map((r) => [String(g.personnage?.nom || g.name || '').trim(), String(r.label || '').trim()].filter(Boolean).join(' : ')))
         .filter(Boolean))] }));
     return NextResponse.json({ crayons, images });

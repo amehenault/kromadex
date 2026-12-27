@@ -240,7 +240,7 @@ function Editeur({ crayon, onRetour, onEnregistre }) {
   const [erreur, setErreur] = useState('');
 
   useEffect(() => {
-    fetch(`/api/markers/admin?code=${encodeURIComponent(crayon.color_code)}&marque=${encodeURIComponent(crayon.brand_name)}`)
+    fetch(`/api/markers/admin?code=${encodeURIComponent(crayon.color_code)}&marque=${encodeURIComponent(crayon.brand_name)}&sorte=${encodeURIComponent(crayon.sub_type || '')}`)
       .then((r) => (r.ok ? r.json() : {})).then((d) => {
         const liste = d.crayons || [];
         setCopies(liste);

@@ -267,33 +267,61 @@ export default function CollectionCrayonsPage() {
           <ShoppingCart size={18} aria-hidden="true" /> Crayons à racheter ({aRacheter.length})
         </button>
 
-        {marquesAffichees.length > 0 ? (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--espace-2)' }}>
-            {marquesAffichees.map((b) => {
-              const estActif = Number(setActif) === Number(b.id);
-              return (
-                <button
-                  key={b.id}
-                  type="button"
-                  onClick={() => setSetActif(Number(b.id))}
-                  className={`btn${estActif ? ' contour-actif' : ''}`}
-                  style={{
-                    width: '100%',
-                    justifyContent: 'flex-start',
-                    textAlign: 'left',
-                    whiteSpace: 'normal',
-                    overflowWrap: 'anywhere',
-                    fontSize: '0.9rem',
-                    padding: '10px 14px',
-                    minHeight: '48px'
-                  }}
-                >
-                  {b.brand_name} - {b.sub_type ? `${b.sub_type} - ` : ''}{b.range_name}
-                </button>
-              );
-            })}
-          </div>
-        ) : (
+        {marquesAffichees.length > 0 ? (() => {
+          // Navigation en 3 niveaux : un bouton par marque, puis par sorte (Brush, High Gloss…),
+          // puis par coffret seulement s'il y en a plusieurs de la même sorte.
+          const marqueActive = texteTri(setActifInfo?.brand_name);
+          const sorteActive = texteTri(setActifInfo?.sub_type);
+          const marques = [...new Set(marquesAffichees.map((b) => texteTri(b.brand_name)))];
+          const coffretsMarque = marquesAffichees.filter((b) => texteTri(b.brand_name) === marqueActive);
+          const sortes = [...new Set(coffretsMarque.map((b) => texteTri(b.sub_type)))];
+          const coffretsSorte = coffretsMarque.filter((b) => texteTri(b.sub_type) === sorteActive);
+          const styleBouton = { width: '100%', justifyContent: 'center', textAlign: 'center', whiteSpace: 'normal', overflowWrap: 'anywhere', fontSize: '0.9rem', padding: '8px 10px', minHeight: '48px' };
+          const grille = { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 'var(--espace-2)' };
+          const titre = (t) => <small style={{ color: 'var(--texte-secondaire)', fontWeight: 700, marginTop: '4px' }}>{t}</small>;
+          return (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--espace-2)' }}>
+              {titre('Marque')}
+              <div style={grille}>
+                {marques.map((m) => (
+                  <button key={m} type="button" aria-pressed={m === marqueActive}
+                    onClick={() => { const premier = marquesAffichees.find((b) => texteTri(b.brand_name) === m); if (premier) setSetActif(Number(premier.id)); }}
+                    className={`btn${m === marqueActive ? ' contour-actif' : ''}`} style={styleBouton}>
+                    {m}
+                  </button>
+                ))}
+              </div>
+              {sortes.length > 0 && (
+                <>
+                  {titre('Sorte')}
+                  <div style={grille}>
+                    {sortes.map((t) => (
+                      <button key={t} type="button" aria-pressed={t === sorteActive}
+                        onClick={() => { const premier = coffretsMarque.find((b) => texteTri(b.sub_type) === t); if (premier) setSetActif(Number(premier.id)); }}
+                        className={`btn alt${t === sorteActive ? ' contour-actif' : ''}`} style={styleBouton}>
+                        {t || 'Autre'}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+              {coffretsSorte.length > 1 && (
+                <>
+                  {titre('Coffret')}
+                  <div style={grille}>
+                    {coffretsSorte.map((b) => (
+                      <button key={b.id} type="button" aria-pressed={Number(setActif) === Number(b.id)}
+                        onClick={() => setSetActif(Number(b.id))}
+                        className={`btn alt${Number(setActif) === Number(b.id) ? ' contour-actif' : ''}`} style={styleBouton}>
+                        {b.range_name}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          );
+        })() : (
           <p style={{ color: 'var(--texte-secondaire)', margin: 0 }}>
             Aucun coffret dans ta collection pour l’instant.
           </p>

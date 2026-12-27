@@ -212,3 +212,6 @@ html body .zone-activites .grille-degrade > .btn.contour-actif:not(#_)::before {
 .carte:not(.garde-design *):not(.parchemin *):not(.feuille .carte):not(#_) { border-radius: 6px; position: relative; padding: 20px; }
 /* Une liste déroulante ouverte dans une carte passe par-dessus les blocs qui suivent (boutons du profil, etc.) */
 .carte:has([aria-haspopup="listbox"][aria-expanded="true"]):not(#_) { z-index: 70; }
+
+/* Une fenêtre ouverte depuis une carte passe par-dessus le menu du bas : sans ça, « isolation » l'enferme dans la carte */
+:is(.carte, .parchemin, .fiche-parchemin):has(.fond-feuille, .voile, .photo-grande, [data-feuille], [role="dialog"]):not(#_) { z-index: 1000; }

@@ -15,6 +15,8 @@ const jourLong = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('fr-CA
 
 export default function Missives({ role, monId }) {
   const [missives, setMissives] = useState([]);
+  // Change après un envoi ou une approbation : la liste « Toutes les missives » se recharge.
+  const [version, setVersion] = useState(0);
   const [titre, setTitre] = useState('');
   const [contenu, setContenu] = useState('');
   const [commentaires, setCommentaires] = useState(true);
@@ -48,12 +50,13 @@ export default function Missives({ role, monId }) {
       sondage: sondage.actif ? { options: sondage.options, multiple: sondage.multiple, heures: sondage.heures } : null,
     });
     setMessage(r.ok ? (r.statut === 'publiee' ? 'Missive envoyée' : "Missive envoyée à l’Invocatrice des couleurs pour approbation") : r.error);
-    if (r.ok) { setTitre(''); setContenu(''); setEpingler(false); setSondage(sondageVide()); brouillon.effacer(); charger(); }
+    if (r.ok) { setTitre(''); setContenu(''); setEpingler(false); setSondage(sondageVide()); brouillon.effacer(); charger(); setVersion((v) => v + 1); }
   }
 
   async function decider(m, statut) {
     await envoyer('/api/missives', 'PUT', { id: m.id, statut });
     charger();
+    setVersion((v) => v + 1);
     window.dispatchEvent(new Event('kromadex-lu'));
   }
 
@@ -166,7 +169,7 @@ export default function Missives({ role, monId }) {
       {estAdmin && (
         <div style={colonne}>
           <b>Toutes les missives</b>
-          <MissivesEpinglees monId={String(monId || '')} gestion vide="Aucune missive pour le moment." />
+          <MissivesEpinglees key={version} monId={String(monId || '')} gestion vide="Aucune missive pour le moment." />
         </div>
       )}
 

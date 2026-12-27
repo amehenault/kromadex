@@ -299,7 +299,12 @@ export default function CollectionCrayonsPage() {
                       <button key={t} type="button" aria-pressed={t === sorteActive}
                         onClick={() => { const premier = coffretsMarque.find((b) => texteTri(b.sub_type) === t); if (premier) setSetActif(Number(premier.id)); }}
                         className={`btn alt${t === sorteActive ? ' contour-actif' : ''}`} style={styleBouton}>
-                        {t || 'Autre'}
+                        {(() => {
+                          // Nom complet : la sorte et son coffret (« High Gloss - Set de 168 »).
+                          const kits = coffretsMarque.filter((b) => texteTri(b.sub_type) === t);
+                          const coffret = kits.length === 1 ? kits[0].range_name : kits.map((b) => b.range_name).join(', ');
+                          return <>{t || 'Autre'}{coffret ? <><br />{coffret}</> : null}</>;
+                        })()}
                       </button>
                     ))}
                   </div>

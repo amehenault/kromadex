@@ -76,14 +76,17 @@ export default function ChoixCrayon({ onChoisir, onFermer, onManuel, rappel }) {
         aria-label={pack ? 'Rechercher un numéro de couleur' : 'Rechercher un coffret'} />
     </label>
   );
-  const ligne = (cle, libelle, nb, onClick) => (
+  // Les lignes sont dans un seul cadre, séparées par un trait fin (pas un cadre épais par ligne).
+  const ligne = (cle, libelle, nb, onClick, i) => (
     <button key={cle} type="button" onClick={onClick}
-      style={{ all: 'unset', boxSizing: 'border-box', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', minHeight: '48px', padding: '6px 4px', borderBottom: '1px solid var(--bordure-carte)' }}>
+      style={{ all: 'unset', boxSizing: 'border-box', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', minHeight: '48px', padding: '6px 12px',
+        boxShadow: i ? 'inset 0 1px 0 var(--ligne, rgb(11 31 42 / 0.14))' : 'none' }}>
       <span style={{ flex: 1, minWidth: 0, fontWeight: 600, overflowWrap: 'anywhere' }}>{libelle}</span>
       <small style={{ color: 'var(--texte-secondaire)', flex: '0 0 auto' }}>{nb} couleurs</small>
       <ChevronRight size={18} aria-hidden="true" style={{ flex: '0 0 auto' }} />
     </button>
   );
+  const cadreListe = { display: 'flex', flexDirection: 'column', border: '1px solid var(--bordure-carte)', borderRadius: 'var(--rayon-m)', overflow: 'hidden', background: 'var(--surface, var(--blanc))' };
   const boutonRetour = (texte) => (
     <button type="button" className="btn alt" onClick={retour}
       style={{ minHeight: '44px', display: 'inline-flex', alignItems: 'center', gap: '6px', alignSelf: 'flex-start' }}>
@@ -112,10 +115,11 @@ export default function ChoixCrayon({ onChoisir, onFermer, onManuel, rappel }) {
       {donnees && donnees.packs.length > 0 && !marque && (
         <>
           {barre}
-          <div style={{ display: 'flex', flexDirection: 'column' }}>
-            {marques.map((m) => ligne(m, m, nbCouleurs(packsDe(m).map((p) => p.id)), () => ouvrirMarque(m)))}
-            {!marques.length && <small style={{ color: 'var(--texte-secondaire)', padding: '8px 0' }}>Aucun coffret trouvé.</small>}
-          </div>
+          {marques.length ? (
+            <div style={cadreListe}>
+              {marques.map((m, i) => ligne(m, m, nbCouleurs(packsDe(m).map((p) => p.id)), () => ouvrirMarque(m), i))}
+            </div>
+          ) : <small style={{ color: 'var(--texte-secondaire)', padding: '8px 0' }}>Aucun coffret trouvé.</small>}
         </>
       )}
 
@@ -123,10 +127,11 @@ export default function ChoixCrayon({ onChoisir, onFermer, onManuel, rappel }) {
         <>
           {boutonRetour('Changer de marque')}
           {barre}
-          <div style={{ display: 'flex', flexDirection: 'column' }}>
-            {packs.map((p) => ligne(p.id, nomCoffret(p), nbCouleurs([p.id]), () => { setPack(p); setRecherche(''); }))}
-            {!packs.length && <small style={{ color: 'var(--texte-secondaire)', padding: '8px 0' }}>Aucun coffret trouvé.</small>}
-          </div>
+          {packs.length ? (
+            <div style={cadreListe}>
+              {packs.map((p, i) => ligne(p.id, nomCoffret(p), nbCouleurs([p.id]), () => { setPack(p); setRecherche(''); }, i))}
+            </div>
+          ) : <small style={{ color: 'var(--texte-secondaire)', padding: '8px 0' }}>Aucun coffret trouvé.</small>}
         </>
       )}
 

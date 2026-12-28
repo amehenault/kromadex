@@ -702,6 +702,9 @@ create table if not exists objectifs_perso (
   termine_le timestamptz
 );
 create index if not exists objectifs_perso_user on objectifs_perso (user_id, termine_le);
+alter table objectifs_perso add column if not exists genre text not null default 'libre';
+alter table objectifs_perso add column if not exists cible int;
+alter table objectifs_perso add column if not exists annee int;
 
 create table if not exists albums (
   id serial primary key,

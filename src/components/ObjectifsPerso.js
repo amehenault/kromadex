@@ -6,7 +6,43 @@ import ChoixTome from '@/components/ChoixTome';
 import TexteErreur from '@/components/TexteErreur';
 
 const XP = 2;
-const libelle = (o) => o.texte || `Colorier la page ${o.page_no} de ${o.tome}`;
+const libelle = (o) => {
+  if (o.genre === 'annee') return `Finir ${o.cible} coloriage${o.cible > 1 ? 's' : ''} en ${o.annee}`;
+  if (o.genre === 'mois') return `Faire ${o.cible} coloriage${o.cible > 1 ? 's' : ''} par mois`;
+  if (o.genre === 'tome') return `Finir ${o.tome} à ${o.cible} %`;
+  return o.texte || `Colorier la page ${o.page_no} de ${o.tome}`;
+};
+const SORTES = [
+  ['annee', 'Coloriages dans une année'],
+  ['mois', 'Coloriages par mois'],
+  ['tome', 'Finir un tome à un %'],
+  ['libre', 'Autre objectif'],
+];
+
+// Barre de progression d'un objectif mesuré.
+function Progression({ progres, accompli }) {
+  if (!progres) return null;
+  const { fait, cible, unite, detail } = progres;
+  const ratio = cible ? Math.min(1, fait / cible) : 0;
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', marginTop: '4px' }}>
+      {cible ? (
+        <>
+          <div role="progressbar" aria-valuemin={0} aria-valuemax={cible} aria-valuenow={Math.min(fait, cible)}
+            style={{ height: '10px', borderRadius: '999px', background: 'var(--fond-secondaire, rgb(11 31 42 / 0.1))', overflow: 'hidden', boxShadow: 'inset 0 0 0 1px rgb(11 31 42 / 0.12)' }}>
+            <div style={{ width: `${Math.round(ratio * 100)}%`, height: '100%', borderRadius: '999px', background: accompli || ratio >= 1 ? 'var(--succes, #2E9E6A)' : 'var(--btn)' }} />
+          </div>
+          <small style={{ fontWeight: 700 }}>
+            {unite === '%' ? `${fait} % sur ${cible} %` : `${fait} / ${cible} ${unite}`}
+          </small>
+        </>
+      ) : (
+        <small style={{ fontWeight: 700 }}>{fait} {unite}</small>
+      )}
+      {detail && <small style={{ color: 'var(--texte-secondaire)' }}>{detail}</small>}
+    </div>
+  );
+}
 
 export default function ObjectifsPerso({ objectifs: initiaux, bibliotheque, sansTitre = false }) {
   const router = useRouter();
@@ -15,6 +51,10 @@ export default function ObjectifsPerso({ objectifs: initiaux, bibliotheque, sans
   const [texte, setTexte] = useState('');
   const [tome, setTome] = useState('');
   const [page, setPage] = useState('');
+  const [genre, setGenre] = useState('annee');
+  const [cible, setCible] = useState('');
+  const anneeActuelle = new Date().getFullYear();
+  const [annee, setAnnee] = useState(new Date().getMonth() === 11 ? anneeActuelle + 1 : anneeActuelle);
   const [erreur, setErreur] = useState('');
   const [occupe, setOccupe] = useState(false);
 
@@ -31,11 +71,13 @@ export default function ObjectifsPerso({ objectifs: initiaux, bibliotheque, sans
 
   async function ajouter(e) {
     e.preventDefault();
-    const d = await appeler('POST', { texte, tome, page_no: page });
-    if (d) { setTexte(''); setTome(''); setPage(''); setOuvert(false); }
+    const d = await appeler('POST', genre === 'libre' ? { texte, tome, page_no: page } : { genre, cible, annee, tome });
+    if (d) { setTexte(''); setTome(''); setPage(''); setCible(''); setOuvert(false); }
   }
 
   const enCours = objectifs.filter((o) => !o.termine_le);
+  const accomplis = objectifs.filter((o) => o.termine_le);
+  const peutAjouter = genre === 'libre' ? (texte.trim() || (tome && page)) : (Number(cible) > 0 && (genre !== 'tome' || tome));
   const lien = { display: 'inline-flex', alignItems: 'center', gap: '4px', minHeight: '44px', fontWeight: 700, fontSize: '0.85rem', border: 'none', background: 'transparent', cursor: 'pointer', padding: 0 };
 
   return (
@@ -46,7 +88,7 @@ export default function ObjectifsPerso({ objectifs: initiaux, bibliotheque, sans
         </b>
       )}
       <small style={{ color: 'var(--texte-secondaire)' }}>
-        Fixe tes propres objectifs, chacun rapporte {XP} XP une fois accompli.
+        Fixe tes propres objectifs (ex. 30 coloriages en {new Date().getFullYear() + (new Date().getMonth() === 11 ? 1 : 0)}, 3 par mois, un tome à 50 %). Chacun rapporte {XP} XP une fois accompli.
       </small>
 
       {enCours.map((o) => (
@@ -57,9 +99,10 @@ export default function ObjectifsPerso({ objectifs: initiaux, bibliotheque, sans
               <b style={{ fontSize: '0.92rem', overflowWrap: 'anywhere' }}>{libelle(o)}</b>
               <small style={{ flex: '0 0 auto', fontWeight: 700, color: 'var(--btn)' }}>+{XP} XP</small>
             </div>
+            <Progression progres={o.progres} />
             {o.texte && o.tome && <small style={{ display: 'block', color: 'var(--texte-secondaire)', overflowWrap: 'anywhere' }}>{o.tome}, page {o.page_no}</small>}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 16px' }}>
-              {!o.tome && (
+              {(!o.genre || o.genre === 'libre') && !o.tome && (
                 <button type="button" disabled={occupe} onClick={() => appeler('PATCH', { id: o.id })} style={{ ...lien, color: 'inherit' }}>
                   <Check size={14} aria-hidden="true" /> C’est accompli
                 </button>
@@ -72,8 +115,56 @@ export default function ObjectifsPerso({ objectifs: initiaux, bibliotheque, sans
         </div>
       ))}
 
+      {accomplis.map((o) => (
+        <div key={o.id} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
+          <span style={{ flex: '0 0 auto', width: 20, height: 20, borderRadius: '50%', background: 'var(--succes, #2E9E6A)', color: '#fff', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }} aria-hidden="true"><Check size={14} /></span>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <b style={{ fontSize: '0.92rem', overflowWrap: 'anywhere' }}>{libelle(o)}</b>
+            <small style={{ display: 'block', color: 'var(--texte-secondaire)', fontWeight: 700 }}>Accompli ! +{XP} XP</small>
+            <Progression progres={o.progres} accompli />
+          </div>
+        </div>
+      ))}
+
       {ouvert ? (
         <form onSubmit={ajouter} style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+          <small style={{ color: 'var(--texte-secondaire)', fontWeight: 700 }}>Sorte d’objectif</small>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '6px' }}>
+            {SORTES.map(([cle, nom]) => (
+              <button key={cle} type="button" aria-pressed={genre === cle} onClick={() => { setGenre(cle); setErreur(''); }}
+                className={`btn alt${genre === cle ? ' contour-actif' : ''}`}
+                style={{ minHeight: '48px', fontSize: '0.85rem', fontWeight: 700, whiteSpace: 'normal', padding: '6px 8px' }}>
+                {nom}
+              </button>
+            ))}
+          </div>
+          {genre === 'annee' && (
+            <>
+              <label style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '0.9rem', fontWeight: 600 }}>Nombre de coloriages à finir
+                <input type="number" inputMode="numeric" min={1} max={9999} value={cible} onChange={(e) => setCible(e.target.value)} placeholder="ex. 30" />
+              </label>
+              <label style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '0.9rem', fontWeight: 600 }}>En quelle année
+                <select value={annee} onChange={(e) => setAnnee(Number(e.target.value))}>
+                  {[0, 1, 2].map((i) => <option key={i} value={anneeActuelle + i}>{anneeActuelle + i}</option>)}
+                </select>
+              </label>
+            </>
+          )}
+          {genre === 'mois' && (
+            <label style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '0.9rem', fontWeight: 600 }}>Nombre de coloriages chaque mois
+              <input type="number" inputMode="numeric" min={1} max={9999} value={cible} onChange={(e) => setCible(e.target.value)} placeholder="ex. 3" />
+            </label>
+          )}
+          {genre === 'tome' && (
+            <>
+              <small style={{ color: 'var(--texte-secondaire)' }}>Tome ou livre</small>
+              <ChoixTome valeur={tome} bibliotheque={bibliotheque} onChange={setTome} />
+              <label style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '0.9rem', fontWeight: 600 }}>À combien de % le finir
+                <input type="number" inputMode="numeric" min={1} max={100} value={cible} onChange={(e) => setCible(e.target.value)} placeholder="ex. 50" />
+              </label>
+            </>
+          )}
+          {genre === 'libre' && (<>
           <label style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '0.9rem', fontWeight: 600 }}>Mon objectif
             <input value={texte} onChange={(e) => setTexte(e.target.value)} maxLength={200} placeholder="ex. Terminer la double page du château" />
           </label>
@@ -84,9 +175,10 @@ export default function ObjectifsPerso({ objectifs: initiaux, bibliotheque, sans
               <input type="number" inputMode="numeric" min={1} value={page} onChange={(e) => setPage(e.target.value)} placeholder="ex. 12" />
             </label>
           )}
+          </>)}
           {erreur && <small style={{ color: 'var(--danger)', fontWeight: 600 }}><TexteErreur texte={erreur} /></small>}
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-            <button type="submit" className="btn" disabled={occupe || (!texte.trim() && !(tome && page))} style={{ flex: 1, minHeight: '48px', fontWeight: 700 }}>Ajouter l’objectif</button>
+            <button type="submit" className="btn" disabled={occupe || !peutAjouter} style={{ flex: 1, minHeight: '48px', fontWeight: 700 }}>Ajouter l’objectif</button>
             <button type="button" className="btn alt" onClick={() => { setOuvert(false); setErreur(''); }} style={{ minHeight: '48px' }}>Annuler</button>
           </div>
         </form>

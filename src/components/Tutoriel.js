@@ -2,10 +2,12 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
-  Sparkles, Star, Map, Plus, BookOpen, Users, Mail, Trophy, Grid3x3, Swords, Compass, Crown, HelpCircle, Rocket, ArrowLeft, ArrowRight, X, Bell,
+  Sparkles, Star, Map, Plus, Palette, BookOpen, Users, Mail, Trophy, Grid3x3, Swords, Compass, Crown, HelpCircle, Rocket, ArrowLeft, ArrowRight, X, Bell,
 } from 'lucide-react';
 import Dices from '@/components/DesLances';
 import NotificationsAppareil from '@/components/NotificationsAppareil';
+import TutoCrayons from '@/components/tutoriel/TutoCrayons';
+import TutoTomes from '@/components/tutoriel/TutoTomes';
 
 const ECRANS = [
   {
@@ -29,8 +31,13 @@ const ECRANS = [
   },
   {
     icone: BookOpen, titre: 'Ta bibliothèque',
-    texte: 'Ajoute tes tomes de coloriage mystère et tes livres de Cozy colo pour suivre ta progression, qui se remplit toute seule.',
-    points: ['Dans Ma collection, tu peux ajouter les différents crayons que tu possèdes'],
+    texte: 'Ajoute tes tomes de coloriage mystère et tes livres de Cozy colo pour suivre ta progression, qui se remplit toute seule. Touche ceux que tu possèdes :',
+    tomes: true,
+  },
+  {
+    icone: Palette, titre: 'Tes crayons',
+    texte: 'Dans Ma collection, tu retrouves tes coffrets de crayons et leurs couleurs. Choisis une marque, puis touche les coffrets que tu possèdes :',
+    crayons: true,
   },
   {
     icone: Dices, titre: 'Roue du Destin',
@@ -107,7 +114,15 @@ const ECRANS = [
 export default function Tutoriel({ ouvertAuDepart, clePublique }) {
   const router = useRouter();
   const [ouvert, setOuvert] = useState(ouvertAuDepart);
-  const [i, setI] = useState(0);
+  // L'étape est gardée : en revenant de la page d'aide, le tutoriel reprend là où la personne était.
+  const [i, setIBrut] = useState(0);
+  const setI = (n) => { setIBrut(n); try { localStorage.setItem('kromadex-tutoriel-etape', String(n)); } catch {} };
+  useEffect(() => {
+    try {
+      const n = Number(localStorage.getItem('kromadex-tutoriel-etape'));
+      if (n > 0 && n < ECRANS.length) setIBrut(n);
+    } catch {}
+  }, []);
 
   useEffect(() => {
     if (!ouvert) return;
@@ -118,6 +133,7 @@ export default function Tutoriel({ ouvertAuDepart, clePublique }) {
 
   function terminer() {
     setOuvert(false);
+    try { localStorage.removeItem('kromadex-tutoriel-etape'); } catch {}
     fetch('/api/user/tutoriel', { method: 'POST' }).catch(() => {});
     if (window.location.search.includes('tutoriel')) router.replace('/');
   }
@@ -157,6 +173,8 @@ export default function Tutoriel({ ouvertAuDepart, clePublique }) {
           </ul>
         )}
         {e.notifications && <NotificationsAppareil clePublique={clePublique} />}
+        {e.tomes && <TutoTomes />}
+        {e.crayons && <TutoCrayons />}
         {e.roles && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
             {e.roles.map(([couleur, nom, detail]) => (

@@ -6,6 +6,9 @@ import ChoixTome from '@/components/ChoixTome';
 import TexteErreur from '@/components/TexteErreur';
 
 const XP = 2;
+const XP_GENRE = { libre: 2, annee: 150, tome: 100, mois: 25 };
+const xpDe = (o) => XP_GENRE[o.genre] ?? XP;
+const special = (o) => o.genre && o.genre !== 'libre';
 const libelle = (o) => {
   if (o.genre === 'annee') return `Finir ${o.cible} coloriage${o.cible > 1 ? 's' : ''} en ${o.annee}`;
   if (o.genre === 'mois') return `Faire ${o.cible} coloriage${o.cible > 1 ? 's' : ''} par mois`;
@@ -88,16 +91,18 @@ export default function ObjectifsPerso({ objectifs: initiaux, bibliotheque, sans
         </b>
       )}
       <small style={{ color: 'var(--texte-secondaire)' }}>
-        Fixe tes propres objectifs (ex. 30 coloriages en {new Date().getFullYear() + (new Date().getMonth() === 11 ? 1 : 0)}, 3 par mois, un tome à 50 %). Chacun rapporte {XP} XP une fois accompli.
+        Fixe tes propres objectifs (ex. 30 coloriages en {new Date().getFullYear() + (new Date().getMonth() === 11 ? 1 : 0)}, 3 par mois, un tome à 50 %). Une page rapporte {XP} XP. Les objectifs spéciaux rapportent plus : {XP_GENRE.annee} XP pour une année, {XP_GENRE.tome} XP pour un tome, {XP_GENRE.mois} XP chaque mois réussi.
       </small>
 
-      {enCours.map((o) => (
+      {[...enCours.filter(special), ...(enCours.some(special) && enCours.some((o) => !special(o)) ? [{ separateur: true, id: 'sep' }] : []), ...enCours.filter((o) => !special(o))].map((o) => o.separateur ? (
+        <hr key="sep" style={{ border: 0, borderTop: '2px solid var(--bordure-carte)', margin: '4px 0', width: '100%' }} />
+      ) : (
         <div key={o.id} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
           <span style={{ flex: '0 0 auto', width: 20, height: 20, borderRadius: '50%', border: '2px solid var(--bordure-carte)' }} aria-hidden="true" />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px' }}>
               <b style={{ fontSize: '0.92rem', overflowWrap: 'anywhere' }}>{libelle(o)}</b>
-              <small style={{ flex: '0 0 auto', fontWeight: 700, color: 'var(--btn)' }}>+{XP} XP</small>
+              <small style={{ flex: '0 0 auto', fontWeight: 700, color: 'var(--btn)' }}>+{xpDe(o)} XP{o.genre === 'mois' ? ' / mois' : ''}</small>
             </div>
             <Progression progres={o.progres} />
             {o.texte && o.tome && <small style={{ display: 'block', color: 'var(--texte-secondaire)', overflowWrap: 'anywhere' }}>{o.tome}, page {o.page_no}</small>}
@@ -120,7 +125,7 @@ export default function ObjectifsPerso({ objectifs: initiaux, bibliotheque, sans
           <span style={{ flex: '0 0 auto', width: 20, height: 20, borderRadius: '50%', background: 'var(--succes, #2E9E6A)', color: '#fff', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }} aria-hidden="true"><Check size={14} /></span>
           <div style={{ flex: 1, minWidth: 0 }}>
             <b style={{ fontSize: '0.92rem', overflowWrap: 'anywhere' }}>{libelle(o)}</b>
-            <small style={{ display: 'block', color: 'var(--texte-secondaire)', fontWeight: 700 }}>Accompli ! +{XP} XP</small>
+            <small style={{ display: 'block', color: 'var(--texte-secondaire)', fontWeight: 700 }}>Accompli ! +{xpDe(o)} XP</small>
             <Progression progres={o.progres} accompli />
           </div>
         </div>

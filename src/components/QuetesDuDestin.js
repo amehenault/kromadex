@@ -16,6 +16,12 @@ export function jourEtMois(instant, fuseau) {
 }
 export const bornesPlanif = () => ({ min: jourQuebec(new Date(Date.now() + 86400000)), max: jourQuebec(new Date(Date.now() + JOURS_PLANIF_MAX * 86400000)) });
 
+// Date affichée d'une quête : son début si elle est planifiée plus tard, sinon sa fin. La plus proche en premier.
+const dateQuete = (q) => {
+  const debut = q.debut ? new Date(q.debut).getTime() : 0;
+  return debut > Date.now() ? debut : new Date(q.fin || 0).getTime() || Infinity;
+};
+
 export default function QuetesDuDestin({ quetes: initiales, titre = 'Quêtes du Destin', sansTitre = false }) {
   const router = useRouter();
   const [quetes, setQuetes] = useState(initiales);
@@ -63,7 +69,7 @@ export default function QuetesDuDestin({ quetes: initiales, titre = 'Quêtes du 
           tu as 14 jours pour la colorier et gagner {XP_QUETE_DESTIN} XP.
         </small>
       )}
-      {quetes.map((q, i) => (
+      {[...quetes].sort((a, b) => dateQuete(a) - dateQuete(b)).map((q, i) => (
         <div key={q.id} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', ...(i > 0 ? { paddingTop: '12px', boxShadow: 'inset 0 1.5px 0 rgb(11 31 42 / 0.25)' } : {}) }}>
           <span style={{ flex: '0 0 auto', width: 20, height: 20, borderRadius: '50%', border: '2px solid var(--bordure-carte)' }} aria-hidden="true" />
           <div style={{ flex: 1, minWidth: 0 }}>

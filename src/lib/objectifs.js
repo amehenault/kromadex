@@ -3,6 +3,9 @@ import { accorderXP, FUSEAU } from '@/lib/series';
 import { listerMesTomes } from '@/lib/mesTomes';
 
 export const XP_OBJECTIF = 2;
+// Les objectifs spéciaux (mesurés) valent bien plus qu'une page : ils ne passent pas par la limite par jour.
+export const XP_OBJECTIFS = { libre: XP_OBJECTIF, annee: 150, tome: 100, mois: 25 };
+export const xpObjectif = (genre) => XP_OBJECTIFS[genre] ?? XP_OBJECTIF;
 export const MAX_OBJECTIFS_ACTIFS = 30;
 export const MAX_XP_OBJECTIFS_JOUR = 5;
 
@@ -22,18 +25,19 @@ export function assurerColonnes() {
   return colonnesPretes;
 }
 
-async function recompenser(userId, id) {
+async function recompenser(userId, id, genre = 'libre', cle = `objectif:${id}`) {
+  if (genre !== 'libre') return (await accorderXP(userId, cle, xpObjectif(genre))) ? xpObjectif(genre) : 0;
   const [{ n }] = await sql`
     SELECT count(*)::int AS n FROM xp_journal
     WHERE user_id = ${userId} AND cle LIKE 'objectif:%'
       AND (cree_le AT TIME ZONE ${FUSEAU})::date = (now() AT TIME ZONE ${FUSEAU})::date`;
   if (n >= MAX_XP_OBJECTIFS_JOUR) return 0;
-  return (await accorderXP(userId, `objectif:${id}`, XP_OBJECTIF)) ? XP_OBJECTIF : 0;
+  return (await accorderXP(userId, cle, XP_OBJECTIF)) ? XP_OBJECTIF : 0;
 }
 
-export async function terminerObjectif(userId, id) {
+export async function terminerObjectif(userId, id, genre = 'libre') {
   const [o] = await sql`UPDATE objectifs_perso SET termine_le = now() WHERE id = ${Number(id) || 0} AND user_id = ${userId} AND termine_le IS NULL RETURNING id`;
-  return o ? { xp: await recompenser(userId, o.id) } : null;
+  return o ? { xp: await recompenser(userId, o.id, genre) } : null;
 }
 
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -72,7 +76,7 @@ async function mesurer(userId, objectifs) {
         comptes += 1;
         if ((nMois[cle] || 0) >= o.cible) reussis += 1;
       }
-      return { ...o, progres: { fait, cible: o.cible, unite: `coloriages en ${MOIS[ici.getMonth()]}`, detail: `Mois réussis en ${an} : ${reussis} sur ${comptes}` } };
+      return { ...o, progres: { fait, cible: o.cible, mois: moisCourant, unite: `coloriages en ${MOIS[ici.getMonth()]}`, detail: `Mois réussis en ${an} : ${reussis} sur ${comptes}` } };
     }
     if (o.genre === 'tome') {
       const t = tomes.find((x) => x.nom.toLowerCase() === String(o.tome).toLowerCase());
@@ -108,9 +112,15 @@ export async function listerObjectifs(userId) {
   for (const o of mesures) {
     if (o.termine_le || !(o.genre === 'annee' || o.genre === 'tome') || !o.progres?.cible) continue;
     if (o.progres.fait >= o.progres.cible) {
-      const r = await terminerObjectif(userId, o.id);
+      const r = await terminerObjectif(userId, o.id, o.genre);
       if (r) o.termine_le = new Date().toISOString();
     }
+  }
+  // Objectif par mois : ses XP sont gagnés chaque mois où il est atteint.
+  for (const o of mesures) {
+    if (o.genre !== 'mois' || o.termine_le || !o.progres?.cible || o.progres.fait < o.progres.cible) continue;
+    await recompenser(userId, o.id, 'mois', `objectif:${o.id}:${o.progres.mois}`);
+    o.progres.atteint = true;
   }
   return mesures;
 }

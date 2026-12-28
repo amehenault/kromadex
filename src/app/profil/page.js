@@ -95,7 +95,7 @@ export default async function ProfilPage() {
   const prochesQuetes = quetes
     .filter((q) => !q.terminee)
     .sort((a, b) => b.valeur / b.objectif - a.valeur / a.objectif || (a.objectif - a.valeur) - (b.objectif - b.valeur))
-    .slice(0, 2);
+    .slice(0, 1);
 
   const xpActuel = profile?.xp || 0;
   const niv = progressionNiveau(xpActuel);
@@ -425,6 +425,9 @@ export default async function ProfilPage() {
               </div>
             </div>
           ))}
+          <Link href="/quetes" className="btn" style={{ minHeight: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontWeight: 700, textDecoration: 'none' }}>
+            Voir le tableau des quêtes <ChevronRight size={18} aria-hidden="true" />
+          </Link>
         </div>
       )}
 

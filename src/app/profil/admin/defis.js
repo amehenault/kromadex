@@ -13,7 +13,7 @@ import Deroulant from '@/components/Deroulant';
 
 const jour = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('fr-CA', { day: 'numeric', month: 'long', year: 'numeric' });
 const GENRES = { officiel: 'Officielle', modo: 'De sentinelle', cheffe: 'De cheffe', menestrel: 'De ménestrelle' };
-const vide = () => ({ id: null, titre: '', description: '', categorie: 'tous', debut: '', fin: '', titre_gagnant: '', image: '', sceau: 1 });
+const vide = () => ({ id: null, titre: '', description: '', categorie: 'tous', debut: '', fin: '', titre_gagnant: '', image: '', sceau: 1, faire_tome: false, tome: '' });
 const DOSSIER_BADGE = { officiel: 'epreuve/mensuelles', modo: 'epreuve/sentinelles' };
 
 export default function Defis({ role, monId }) {
@@ -21,6 +21,7 @@ export default function Defis({ role, monId }) {
   const [form, setForm] = useState(vide);
   const [choixDepart, setChoixDepart] = useState(false);
   const [message, setMessage] = useState('');
+  const [catalogue, setCatalogue] = useState([]);
   const estAdmin = role === 'admin';
   const fuseau = useFuseau();
   const genre = estAdmin ? 'officiel' : role;
@@ -33,6 +34,11 @@ export default function Defis({ role, monId }) {
     if (res.ok) setDonnees(await res.json());
   }
   useEffect(() => { charger(); }, []);
+  useEffect(() => {
+    if (!form.faire_tome || catalogue.length) return;
+    fetch('/api/tomes/catalog').then((r) => (r.ok ? r.json() : { tomes: [] }))
+      .then((d) => setCatalogue((d.tomes || []).filter((t) => t.nb_pages > 0))).catch(() => {});
+  }, [form.faire_tome, catalogue.length]);
 
   async function publier(depart) {
     setChoixDepart(false);
@@ -94,6 +100,18 @@ export default function Defis({ role, monId }) {
         <label style={champ}>Thème de l'épreuve
           <input value={form.titre} onChange={(e) => setForm({ ...form, titre: e.target.value })} placeholder="ex. Que des tons pastel" maxLength={100} />
         </label>
+        <label style={{ display: 'flex', alignItems: 'center', gap: '10px', minHeight: '44px', fontWeight: 700, cursor: 'pointer' }}>
+          <input type="checkbox" checked={form.faire_tome} onChange={(e) => setForm({ ...form, faire_tome: e.target.checked })} style={{ width: '22px', height: '22px' }} />
+          Faire le tome
+        </label>
+        {form.faire_tome && (
+          <label style={champ}>Tome à faire
+            <Deroulant titre="Tome à faire" value={form.tome} onChange={(v) => setForm({ ...form, tome: v })} recherche
+              placeholder={catalogue.length ? 'Choisir le tome' : 'Chargement des tomes…'}
+              options={catalogue.map((t) => ({ valeur: t.nom, label: t.nom, aide: `${t.nb_pages} pages` }))} />
+            <small style={{ ...aide, fontWeight: 400 }}>Les membres voient la grille du tome et y envoient un coloriage par page, fait pendant l’épreuve. Le but : finir le tome avant la fin de l’épreuve.</small>
+          </label>
+        )}
         <label style={champ}>Catégorie
           <Deroulant titre="Catégorie" value={form.categorie} onChange={(v) => setForm({ ...form, categorie: v })}
             options={CATEGORIES_DEFI.map((c) => ({ valeur: c.valeur, label: c.label }))} />
@@ -127,7 +145,7 @@ export default function Defis({ role, monId }) {
           </fieldset>
         )}
         <div style={actions}>
-          <button type="submit" className="btn" disabled={!form.titre.trim() || (estAdmin && !form.debut) || cheffeBloquee} style={{ flex: 1, minHeight: '44px' }}>
+          <button type="submit" className="btn" disabled={!form.titre.trim() || (estAdmin && !form.debut) || cheffeBloquee || (form.faire_tome && !form.tome)} style={{ flex: 1, minHeight: '44px' }}>
             Enregistrer l'épreuve
           </button>
           {form.id && <button type="button" className="btn alt" onClick={() => setForm(vide())}>Annuler</button>}
@@ -145,11 +163,12 @@ export default function Defis({ role, monId }) {
                 {GENRES[d.genre]}{d.genre !== 'officiel' && d.choisi_par && <> <Pseudo x={{ pseudo: d.choisi_par, role: d.role_createur }} /></>}, {d.programme ? 'programmée : ' : ''}{jour(d.debut)} au {jour(d.fin)}
               </small>
               <b>{d.titre}</b>
+              {d.tome && <small style={{ fontWeight: 700 }}>Faire le tome : {d.tome}</small>}
               <small>{nomCategorie(d.categorie)}, {d.participants} participant{d.participants > 1 ? 's' : ''}</small>
               <div style={actions}>
                 {d.genre === genre && (estAdmin || String(d.createur_id) === monId) && (
                   <button type="button" className="btn alt" style={petitBtn}
-                    onClick={() => { setForm({ id: d.id, titre: d.titre, description: d.description, categorie: d.categorie, debut: d.debut, fin: d.fin, titre_gagnant: d.titre_gagnant || '', image: d.image || '', sceau: d.sceau || 1 }); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+                    onClick={() => { setForm({ id: d.id, titre: d.titre, description: d.description, categorie: d.categorie, debut: d.debut, fin: d.fin, titre_gagnant: d.titre_gagnant || '', image: d.image || '', sceau: d.sceau || 1, faire_tome: Boolean(d.tome), tome: d.tome || '' }); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
                     Modifier
                   </button>
                 )}

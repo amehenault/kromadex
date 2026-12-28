@@ -7,7 +7,7 @@ import TexteErreur from '@/components/TexteErreur';
 
 const image = (f) => `/api/pages/${f.id}/image?s=${f.img_size || 0}`;
 
-export default function ChoixColoriage({ titre = 'Choisis ton coloriage', type, tomes, publiees, nonPubliees, avertissement = true, exclure = [], aide, onChoisir, onFermer, erreur }) {
+export default function ChoixColoriage({ titre = 'Choisis ton coloriage', type, tomes, tome, depuis, publiees, nonPubliees, avertissement = true, exclure = [], aide, onChoisir, onFermer, erreur }) {
   const [fiches, setFiches] = useState(null);
   const [tout, setTout] = useState(false);
 
@@ -17,8 +17,10 @@ export default function ChoixColoriage({ titre = 'Choisis ton coloriage', type, 
     if (tomes) p.set('tomes', '1');
     if (publiees) p.set('publiees', '1');
     if (nonPubliees) p.set('nonpubliees', '1');
+    if (tome) p.set('tome', tome);
+    if (depuis) p.set('depuis', depuis);
     fetch(`/api/mes-coloriages?${p}`).then((r) => r.json()).then((d) => setFiches(d.fiches || [])).catch(() => setFiches([]));
-  }, [type, tomes, publiees, nonPubliees]);
+  }, [type, tomes, tome, depuis, publiees, nonPubliees]);
 
   const visibles = (fiches || []).filter((f) => !exclure.includes(f.id));
   const parTome = tomes && !tout

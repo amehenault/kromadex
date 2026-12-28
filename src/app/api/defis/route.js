@@ -8,6 +8,7 @@ import { mesTypesVisibles } from '@/lib/visibilite';
 import { cloturerEpreuves } from '@/lib/clotures';
 import { ajouterJours } from '@/lib/temps';
 import { verifierLimite } from '@/lib/abonnement';
+import { assurerColonneTome, tomeEpreuve } from '@/lib/defisTome';
 
 const veilleFinDuMois = (iso) => ajouterJours(finDuMois(iso), -1);
 const reglages = (c) => ({
@@ -35,6 +36,7 @@ export async function GET(req) {
   if (erreur) return erreur;
   const gestion = new URL(req.url).searchParams.get('gestion') === '1';
   await cloturerEpreuves();
+  await assurerColonneTome();
   const visibles = await mesTypesVisibles(profil.id);
   const defis = await sql`
     SELECT d.id, d.genre, d.categorie, to_char(d.mois, 'YYYY-MM-DD') AS mois, d.titre, d.description,
@@ -50,7 +52,12 @@ export async function GET(req) {
            CASE WHEN d.cloture THEN (SELECT COALESCE('@' || g.pseudo, g.name) FROM users g WHERE g.id = d.gagnant) END AS nom_gagnant,
            d.gagnant = ${profil.id} AS j_ai_gagne,
            (SELECT count(*)::int FROM defi_envois e WHERE e.defi_id = d.id) AS envois,
-           (SELECT count(*)::int FROM defi_envois e WHERE e.defi_id = d.id AND e.user_id = ${profil.id}) AS mes_envois
+           (SELECT count(*)::int FROM defi_envois e WHERE e.defi_id = d.id AND e.user_id = ${profil.id}) AS mes_envois,
+           d.tome,
+           CASE WHEN d.tome <> '' THEN (SELECT c.nb_pages FROM tome_catalog c WHERE lower(c.nom) = lower(d.tome) LIMIT 1) END AS tome_pages,
+           CASE WHEN d.tome <> '' THEN (SELECT c.type FROM tome_catalog c WHERE lower(c.nom) = lower(d.tome) LIMIT 1) END AS tome_type,
+           CASE WHEN d.tome <> '' THEN (SELECT COALESCE(json_agg(json_build_object('id', p.id, 'page_no', p.page_no, 'title', p.title, 'img_size', OCTET_LENGTH(p.image_b64)) ORDER BY e.cree_le), '[]')
+             FROM defi_envois e JOIN pages p ON p.id = e.page_id WHERE e.defi_id = d.id AND e.user_id = ${profil.id}) END AS mes_pages_tome
     FROM defis d
     LEFT JOIN users u ON u.id = d.choisi_par
     LEFT JOIN defi_participations mp ON mp.defi_id = d.id AND mp.user_id = ${profil.id}
@@ -79,6 +86,10 @@ export async function POST(req) {
   if (!titre) return NextResponse.json({ error: 'Le thème de l’épreuve est requis' }, { status: 400 });
   const ajd = aujourdhui();
   const { titreGagnant, image, sceau } = reglages(c);
+  const choixTome = genre === 'groupe' ? { tome: '' } : await tomeEpreuve(c);
+  if (choixTome.erreur) return NextResponse.json({ error: choixTome.erreur }, { status: 400 });
+  const { tome } = choixTome;
+  if (genre !== 'groupe' && !(await assurerColonneTome())) return NextResponse.json({ error: 'Réessaie dans un instant.' }, { status: 503 });
 
   if (genre === 'groupe') {
     const fin = date(c.fin);
@@ -108,17 +119,17 @@ export async function POST(req) {
     const debut = premiersJours && c.depart === 'maintenant' ? ajd : premierDuMois(1);
     const mois = `${debut.slice(0, 7)}-01`;
     if (genre === 'modo') await sql`
-      INSERT INTO defis (genre, mois, titre, description, categorie, debut, fin, choisi_par, titre_gagnant, image)
-      VALUES ('modo', ${mois}, ${titre}, ${description}, ${categorie}, ${debut}, ${veilleFinDuMois(debut)}, ${profil.id}, ${titreGagnant}, ${image})
+      INSERT INTO defis (genre, mois, titre, description, categorie, debut, fin, choisi_par, titre_gagnant, image, tome)
+      VALUES ('modo', ${mois}, ${titre}, ${description}, ${categorie}, ${debut}, ${veilleFinDuMois(debut)}, ${profil.id}, ${titreGagnant}, ${image}, ${tome})
       ON CONFLICT (mois, choisi_par) WHERE genre = 'modo'
       DO UPDATE SET titre = EXCLUDED.titre, description = EXCLUDED.description, categorie = EXCLUDED.categorie,
-        titre_gagnant = EXCLUDED.titre_gagnant, image = EXCLUDED.image`;
+        titre_gagnant = EXCLUDED.titre_gagnant, image = EXCLUDED.image, tome = EXCLUDED.tome`;
     else await sql`
-      INSERT INTO defis (genre, mois, titre, description, categorie, debut, fin, choisi_par, titre_gagnant, image)
-      VALUES ('menestrel', ${mois}, ${titre}, ${description}, ${categorie}, ${debut}, ${veilleFinDuMois(debut)}, ${profil.id}, ${titreGagnant}, ${image})
+      INSERT INTO defis (genre, mois, titre, description, categorie, debut, fin, choisi_par, titre_gagnant, image, tome)
+      VALUES ('menestrel', ${mois}, ${titre}, ${description}, ${categorie}, ${debut}, ${veilleFinDuMois(debut)}, ${profil.id}, ${titreGagnant}, ${image}, ${tome})
       ON CONFLICT (mois, choisi_par) WHERE genre = 'menestrel'
       DO UPDATE SET titre = EXCLUDED.titre, description = EXCLUDED.description, categorie = EXCLUDED.categorie,
-        titre_gagnant = EXCLUDED.titre_gagnant, image = EXCLUDED.image`;
+        titre_gagnant = EXCLUDED.titre_gagnant, image = EXCLUDED.image, tome = EXCLUDED.tome`;
     return NextResponse.json({ ok: true, debut });
   }
 
@@ -127,7 +138,7 @@ export async function POST(req) {
     const delai = await delaiCheffe(profil.id);
     if (c.id) {
       const maj = await sql`UPDATE defis SET titre = ${titre}, description = ${description}, categorie = ${categorie},
-          titre_gagnant = ${titreGagnant}, sceau = ${sceau}
+          titre_gagnant = ${titreGagnant}, sceau = ${sceau}, tome = ${tome}
         WHERE id = ${Number(c.id)} AND genre = 'cheffe' AND choisi_par = ${profil.id} RETURNING id`;
       if (!maj.length) return NextResponse.json({ error: 'Tu ne peux modifier que ton épreuve de cheffe' }, { status: 403 });
       return NextResponse.json({ ok: true });
@@ -136,8 +147,8 @@ export async function POST(req) {
     if (!delai.ouvert) return NextResponse.json({ error: 'Le délai de 7 jours après ta nomination est passé : tu ne peux plus créer d’épreuve de cheffe' }, { status: 403 });
     const fin = delai.finMandat && delai.finMandat > ajd ? ajouterJours(delai.finMandat, -1) : veilleFinDuMois(ajd);
     const cree = await sql`
-      INSERT INTO defis (genre, mois, titre, description, categorie, debut, fin, choisi_par, titre_gagnant, sceau)
-      VALUES ('cheffe', date_trunc('month', ${ajd}::date), ${titre}, ${description}, ${categorie}, ${ajd}, ${fin}, ${profil.id}, ${titreGagnant}, ${sceau})
+      INSERT INTO defis (genre, mois, titre, description, categorie, debut, fin, choisi_par, titre_gagnant, sceau, tome)
+      VALUES ('cheffe', date_trunc('month', ${ajd}::date), ${titre}, ${description}, ${categorie}, ${ajd}, ${fin}, ${profil.id}, ${titreGagnant}, ${sceau}, ${tome})
       ON CONFLICT (mois, choisi_par) WHERE genre = 'cheffe' DO NOTHING RETURNING id`;
     if (!cree.length) return NextResponse.json({ error: 'Tu as déjà une épreuve de cheffe ce mois-ci' }, { status: 409 });
     return NextResponse.json({ ok: true, debut: ajd });
@@ -151,14 +162,14 @@ export async function POST(req) {
   const mois = `${debut.slice(0, 7)}-01`;
   if (c.id) {
     const maj = await sql`UPDATE defis SET titre = ${titre}, description = ${description}, categorie = ${categorie},
-        debut = ${debut}, fin = ${fin}, mois = ${mois}, titre_gagnant = ${titreGagnant}, image = ${image}
+        debut = ${debut}, fin = ${fin}, mois = ${mois}, titre_gagnant = ${titreGagnant}, image = ${image}, tome = ${tome}
       WHERE id = ${Number(c.id)} AND genre = 'officiel' RETURNING id`.catch(() => null);
     if (!maj) return NextResponse.json({ error: 'Il y a déjà une épreuve officielle ce mois-là' }, { status: 409 });
     return NextResponse.json({ ok: true });
   }
   const cree = await sql`
-    INSERT INTO defis (genre, mois, titre, description, categorie, debut, fin, choisi_par, titre_gagnant, image)
-    VALUES ('officiel', ${mois}, ${titre}, ${description}, ${categorie}, ${debut}, ${fin}, ${profil.id}, ${titreGagnant}, ${image})
+    INSERT INTO defis (genre, mois, titre, description, categorie, debut, fin, choisi_par, titre_gagnant, image, tome)
+    VALUES ('officiel', ${mois}, ${titre}, ${description}, ${categorie}, ${debut}, ${fin}, ${profil.id}, ${titreGagnant}, ${image}, ${tome})
     ON CONFLICT (mois) WHERE genre = 'officiel' DO NOTHING RETURNING id`;
   if (!cree.length) return NextResponse.json({ error: 'Il y a déjà une épreuve officielle ce mois-là' }, { status: 409 });
   return NextResponse.json({ ok: true });

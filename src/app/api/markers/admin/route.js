@@ -3,7 +3,7 @@ import { sql } from '@/lib/db';
 import { exigerPoste } from '@/lib/roles';
 import { normeCode } from '@/lib/possession';
 import { memeCrayon } from '@/lib/memeCrayon';
-import { douteusesParColoriage } from '@/lib/douteusesColoriees';
+import { douteusesParColoriage, assurerColonneAVerifier } from '@/lib/douteusesColoriees';
 
 export const dynamic = 'force-dynamic';
 
@@ -95,7 +95,8 @@ export async function PUT(req) {
 
   const anciens = await sql`SELECT id, color_code, upper(coalesce(hex_value, '')) AS hex FROM marker_colors WHERE id = ANY(${ids})`;
   if (!anciens.length) return NextResponse.json({ error: 'Crayon introuvable' }, { status: 404 });
-  await sql`UPDATE marker_colors SET hex_value = ${hex}, pastille_verifiee = true WHERE id = ANY(${ids})`;
+  await assurerColonneAVerifier();
+  await sql`UPDATE marker_colors SET hex_value = ${hex}, pastille_verifiee = true, a_verifier = false WHERE id = ANY(${ids})`;
 
   // Les pastilles déjà enregistrées (coloriages, personnages, crayons à l'unité) suivent le catalogue.
   const corrections = [...new Map(anciens.filter((a) => a.hex && a.hex !== hex)

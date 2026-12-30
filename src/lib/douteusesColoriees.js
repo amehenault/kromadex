@@ -8,9 +8,18 @@ import { prevenir } from '@/lib/push';
 
 const estHex = (h) => /^#[0-9A-F]{6}$/i.test(h || '');
 
+// Couleurs mises « à vérifier » à la main (ex. couleurs prises sur une photo) : douteuses jusqu'à leur correction.
+// La colonne se crée d'elle-même, rien à lancer à la main dans Neon.
+let colonnePrete = null;
+export function assurerColonneAVerifier() {
+  colonnePrete ||= sql`ALTER TABLE marker_colors ADD COLUMN IF NOT EXISTS a_verifier boolean NOT NULL DEFAULT false`
+    .then(() => true).catch((e) => { console.error('Colonne a_verifier :', e); colonnePrete = null; return false; });
+  return colonnePrete;
+}
+
 // Douteux tant que la pastille n'est pas corrigée : tous les High Gloss (pastilles génériques), et les noms qui ne vont pas avec la couleur.
 const crayonDouteux = (m) => !m.verifiee
-  && (/high gloss/i.test(m.sub_type || '') || (Boolean(m.color_name) && estHex(m.hex) && estDouteuse(m.color_name, m.hex)));
+  && (m.a_verifier || /high gloss/i.test(m.sub_type || '') || (Boolean(m.color_name) && estHex(m.hex) && estDouteuse(m.color_name, m.hex)));
 
 // Crayons d'un coloriage : leur code, la ligne telle que notée (« 733 Guangna ») et le nom donné dans le coloriage.
 export function crayonsDesCodes(codes) {
@@ -28,13 +37,14 @@ const correspond = (m, c) => memeCrayon(c.ligne, m);
 
 // Toutes les couleurs douteuses, une ligne par crayon (marque, sorte, code), avec leurs coffrets.
 export async function couleursDouteuses() {
+  await assurerColonneAVerifier();
   const toutes = await sql`
     SELECT b.brand_name, coalesce(b.sub_type, '') AS sub_type, c.color_code, c.color_name, upper(coalesce(c.hex_value, '')) AS hex,
-      array_agg(c.id ORDER BY c.id) AS ids, array_agg(DISTINCT b.range_name) AS coffrets, bool_and(c.pastille_verifiee) AS verifiee
+      array_agg(c.id ORDER BY c.id) AS ids, array_agg(DISTINCT b.range_name) AS coffrets, bool_and(c.pastille_verifiee) AS verifiee, bool_or(c.a_verifier) AS a_verifier
     FROM marker_colors c JOIN marker_brands b ON b.id = c.brand_id
-    WHERE (c.color_name IS NOT NULL AND c.hex_value ~ '^#[0-9A-Fa-f]{6}$') OR b.sub_type ILIKE '%high gloss%'
+    WHERE (c.color_name IS NOT NULL AND c.hex_value ~ '^#[0-9A-Fa-f]{6}$') OR b.sub_type ILIKE '%high gloss%' OR c.a_verifier
     GROUP BY 1, 2, 3, 4, 5 ORDER BY b.brand_name, sub_type, c.color_code`;
-  return toutes.filter(crayonDouteux).map(({ verifiee, ...l }) => ({ ...l, cle: l.ids.join('-') }));
+  return toutes.filter(crayonDouteux).map(({ verifiee, a_verifier, ...l }) => ({ ...l, cle: l.ids.join('-') }));
 }
 
 // Coloriages avec photo que l'admin peut ouvrir à la pipette : les publiés et les siens.
@@ -67,9 +77,10 @@ export async function douteusesParColoriage() {
 
 // Nombre de couleurs encore douteuses qui ont un coloriage (pastille de l'admin).
 export async function nbDouteusesColoriees() {
+  await assurerColonneAVerifier();
   const lignes = await sql`
     SELECT b.brand_name, coalesce(b.sub_type, '') AS sub_type, c.color_code, c.color_name, upper(coalesce(c.hex_value, '')) AS hex,
-      bool_and(c.pastille_verifiee) AS verifiee
+      bool_and(c.pastille_verifiee) AS verifiee, bool_or(c.a_verifier) AS a_verifier
     FROM crayons_douteux_colories d JOIN marker_colors c ON c.id = d.marker_id JOIN marker_brands b ON b.id = c.brand_id
     GROUP BY 1, 2, 3, 4, 5`;
   return lignes.filter(crayonDouteux).length;
@@ -84,9 +95,10 @@ export async function signalerDouteusesColoriees(pageId) {
   const crayons = crayonsDesCodes(p.codes);
   if (!crayons.length) return;
   const codes = [...new Set(crayons.map((c) => c.code))];
+  await assurerColonneAVerifier();
   const candidats = await sql`
     SELECT c.id, c.color_code, c.color_name, upper(coalesce(c.hex_value, '')) AS hex, b.brand_name,
-      coalesce(b.sub_type, '') AS sub_type, c.pastille_verifiee AS verifiee,
+      coalesce(b.sub_type, '') AS sub_type, c.pastille_verifiee AS verifiee, c.a_verifier,
       EXISTS (SELECT 1 FROM crayons_douteux_colories d WHERE d.marker_id = c.id) AS deja
     FROM marker_colors c JOIN marker_brands b ON b.id = c.brand_id
     WHERE lower(trim(c.color_code)) = ANY(${codes})`;

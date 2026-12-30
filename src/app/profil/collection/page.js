@@ -6,6 +6,7 @@ import CrayonsUnite from '@/components/CrayonsUnite';
 import OngletsCollections from '@/components/OngletsCollections';
 import Feuille from '@/components/Feuille';
 import ExportRacheter from '@/components/ExportRacheter';
+import { CATEGORIES_CRAYONS, categorieCrayon } from '@/lib/famillesCrayons';
 import { formatPro } from '@/lib/coffretsPro';
 
 export default function CollectionCrayonsPage() {
@@ -287,10 +288,15 @@ export default function CollectionCrayonsPage() {
         {marquesAffichees.length > 0 ? (() => {
           // Navigation en 3 niveaux : un bouton par marque, puis par sorte (Brush, High Gloss…),
           // puis par coffret seulement s'il y en a plusieurs de la même sorte.
+          // Catégorie (acrylique, gel, bois…), puis marque, puis sorte : seules les catégories de ses coffrets sont montrées.
+          const cat = (b) => categorieCrayon(b.sub_type, b.brand_name);
+          const categorieActive = setActifInfo ? cat(setActifInfo) : '';
+          const categories = CATEGORIES_CRAYONS.filter(([cle]) => marquesAffichees.some((b) => cat(b) === cle));
+          const coffretsCategorie = marquesAffichees.filter((b) => cat(b) === categorieActive);
           const marqueActive = texteTri(setActifInfo?.brand_name);
           const sorteActive = texteTri(setActifInfo?.sub_type);
-          const marques = [...new Set(marquesAffichees.map((b) => texteTri(b.brand_name)))];
-          const coffretsMarque = marquesAffichees.filter((b) => texteTri(b.brand_name) === marqueActive);
+          const marques = [...new Set(coffretsCategorie.map((b) => texteTri(b.brand_name)))];
+          const coffretsMarque = coffretsCategorie.filter((b) => texteTri(b.brand_name) === marqueActive);
           const sortes = [...new Set(coffretsMarque.map((b) => texteTri(b.sub_type)))];
           const coffretsSorte = coffretsMarque.filter((b) => texteTri(b.sub_type) === sorteActive);
           const styleBouton = { width: '100%', justifyContent: 'center', textAlign: 'center', whiteSpace: 'normal', overflowWrap: 'anywhere', fontSize: '0.9rem', padding: '8px 10px', minHeight: '48px' };
@@ -298,12 +304,22 @@ export default function CollectionCrayonsPage() {
           const titre = (t) => <small style={{ color: 'var(--texte-secondaire)', fontWeight: 700, marginTop: '4px' }}>{t}</small>;
           return (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--espace-2)' }}>
+              {titre('Catégorie')}
+              <div style={grille}>
+                {categories.map(([cle, nom]) => (
+                  <button key={cle} type="button" aria-pressed={cle === categorieActive}
+                    onClick={() => { const premier = marquesAffichees.find((b) => cat(b) === cle); if (premier) setSetActif(Number(premier.id)); }}
+                    className={`btn${cle === categorieActive ? ' contour-actif' : ''}`} style={styleBouton}>
+                    {nom}
+                  </button>
+                ))}
+              </div>
               {titre('Marque')}
               <div style={grille}>
                 {marques.map((m) => (
                   <button key={m} type="button" aria-pressed={m === marqueActive}
-                    onClick={() => { const premier = marquesAffichees.find((b) => texteTri(b.brand_name) === m); if (premier) setSetActif(Number(premier.id)); }}
-                    className={`btn${m === marqueActive ? ' contour-actif' : ''}`} style={styleBouton}>
+                    onClick={() => { const premier = coffretsCategorie.find((b) => texteTri(b.brand_name) === m); if (premier) setSetActif(Number(premier.id)); }}
+                    className={`btn alt${m === marqueActive ? ' contour-actif' : ''}`} style={styleBouton}>
                     {m}
                   </button>
                 ))}

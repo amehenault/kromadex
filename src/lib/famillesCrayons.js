@@ -15,3 +15,24 @@ export function familleCrayon(sorte, marque = '') {
   if (/acryl|gel|high gloss|série pro/.test(s) || /tooli/i.test(marque)) return 'acrylique';
   return null;
 }
+
+// Catégories affichées dans Ma collection, dans cet ordre : acrylique, acrylique gel, gel, bois, alcool, eau.
+export const CATEGORIES_CRAYONS = [
+  ['acrylique', 'Acrylique'],
+  ['acrylique_gel', 'Acrylique gel'],
+  ['gel', 'Gel'],
+  ['bois', 'Bois'],
+  ['alcool', 'Alcool'],
+  ['eau', 'À l’eau'],
+  ['autre', 'Autres'],
+];
+
+export function categorieCrayon(sorte, marque = '') {
+  const s = String(sorte || '').toLowerCase();
+  if (/alcool/.test(s)) return 'alcool';
+  if (/crayons? de couleur|bois/.test(s)) return 'bois';
+  if (/eau|super tips/.test(s)) return 'eau';
+  if (/gel/.test(s)) return /acryl/.test(s) ? 'acrylique_gel' : 'gel';
+  if (/acryl|high gloss|série pro/.test(s) || /tooli/i.test(marque)) return 'acrylique';
+  return 'autre';
+}

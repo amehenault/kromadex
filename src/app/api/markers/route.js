@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { appliquerCorrectifs } from '@/lib/correctifsCatalogue';
 import { sql } from '@/lib/db';
 import { getUser } from '@/lib/auth';
 
@@ -8,6 +9,7 @@ export async function GET() {
   try {
     const user = await getUser();
     if (!user) return NextResponse.json({ error: 'Non autorisé' }, { status: 401 });
+    await appliquerCorrectifs();
 
     const allBrands = await sql`
       SELECT id, brand_name, range_name, COALESCE(sub_type, 'Autre') AS sub_type, created_by
